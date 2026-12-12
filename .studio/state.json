@@ -35,7 +35,8 @@
   "notes": [
     "2026-12-12: user approved S0-008 (a) and (b); Playwright 1.66 browsers installed (Chromium, Firefox, WebKit). R-009 browser part mitigated.",
     "2026-12-12: user direction UD-001 — mobile users are the first priority (planning/DECISIONS.md).",
-    "2026-12-12: S0-008 hook enforcement check PASSED — guard-paths blocked product-planner Write to design/ui/__guard_probe.txt (file not created). R-013 resolved: node on hook PATH."
+    "2026-12-12: S0-008 hook enforcement check PASSED — guard-paths blocked product-planner Write to design/ui/__guard_probe.txt (file not created). R-013 resolved: node on hook PATH.",
+    "2026-12-12: guard-paths path-resolution defect found and fixed (judged paths against tool cwd instead of project root: falsely blocked planner when cwd=planning/, and would falsely ALLOW denied roles). Regression tests scripts/tests/guard-paths.test.mjs (8); node --test scripts/tests/: 38 pass, 0 fail."
   ],
-  "updated_at": "2026-12-12T16:33:57.582Z"
+  "updated_at": "2026-12-12T16:50:49.425Z"
 }

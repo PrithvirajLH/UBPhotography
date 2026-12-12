@@ -45,12 +45,18 @@ process.stdin.on('end', () => {
   if (!target) process.exit(0); // not a path-bearing call
 
   const norm = (p) => p.replace(/\\/g, '/');
-  const bases = [input.cwd, process.env.CLAUDE_PROJECT_DIR].filter(Boolean);
-  let rel = null;
-  for (const base of bases) {
-    const r = norm(path.relative(base, path.resolve(base, target)));
-    if (!r.startsWith('../') && r !== '..' && !path.isAbsolute(r)) { rel = r; break; }
+  // Resolve a relative target against the tool's cwd, but always judge it relative to the PROJECT ROOT.
+  // (Judging against cwd let a session whose cwd was a subfolder, e.g. planning/, see "DECISIONS.md"
+  // instead of "planning/DECISIONS.md" — wrongly blocking owners and wrongly allowing denied roles.)
+  const root = process.env.CLAUDE_PROJECT_DIR || input.cwd;
+  if (!root) {
+    process.stderr.write('guard-paths: project root unknown; refusing write.\n');
+    process.exit(2);
   }
+  const abs = path.resolve(input.cwd || root, target);
+  let rel = norm(path.relative(root, abs));
+  if (rel === '' ) rel = '.';
+  if (rel.startsWith('../') || rel === '..' || path.isAbsolute(rel)) rel = null;
   if (rel === null) {
     process.stderr.write(`Blocked: ${role} may not write outside the project (${target}).\n`);
     process.exit(2);
