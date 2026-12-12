@@ -372,3 +372,467 @@ Next.js 16 to Astro 7 (ADR-0003); Tailwind to none (0004); dnd-kit to React Aria
 - https://gsap.com/standard-license
 - https://react-aria.adobe.com/dnd
 - npm registry via read-only `npm view` (astro, @astrojs/*, eslint-plugin-*, typescript-eslint, react-aria-components, @dnd-kit/core, better-auth, @neondatabase/serverless, @cloudflare/vite-plugin, oxc-transform-react)
+
+---
+
+## S0-007 amendments (2026-12-12)
+
+- **Author:** fullstack-builder · **Date:** 2026-12-12 · **Task:** S0 retrospective item P-07 (builder concurrence on the S0-007 amendment notes).
+- **Inputs read:** the six "Amendment (S0-007, 2026-12-12)" notes in `planning/DECISIONS.md` (ADR-0003, 0006, 0007, 0008, 0009, 0010),
+  `planning/sprints/S0-content-model.md` §3.15, §7.1, §11.1, RISK-REGISTER R-025 and R-041, and my S0-004 conditions above.
+- **Assessment only.** Nothing installed, no code, no accounts. Condition ids here are `C-A-<adr>-<n>` ("A" = amendment) and are
+  written as testable statements. Web facts were read on 2026-12-12 (sources at the end of this section).
+- **Headline:** no OBJECT. All six amendments are sound in direction. Four need conditions that change what gets built:
+  (1) the live set must be keyed by `<assetId>/<hash16>` pairs, not asset ids alone, otherwise a replaced or taken-down rendition stays
+  reachable; (2) Better Auth must run on the Neon WebSocket `Pool` (per request), not an HTTP dialect, and the S3-006 spike must measure
+  that exact wiring; (3) the authenticated preview-media route must not do a full database session lookup per image; (4) Mux text tracks
+  exist only in the HLS stream, so captions for the native MP4 path need a self-hosted WebVTT `<track>`.
+  One earlier statement of mine is corrected below (the `caches.default` suggestion in C-0007-3).
+
+### Verdict table (amendments)
+
+| ADR amendment | Verdict |
+|---|---|
+| 0003 (`/studio/preview/media/**` on-demand route; `_redirects` slug redirects; Workers Builds prerequisite) | CONCUR-WITH-CONDITIONS |
+| 0006 (four roles incl. `ub_auth`; `ub_inquiry` function-only; `ub_build` exact reads; owner/editor in `admin_users`) | CONCUR-WITH-CONDITIONS |
+| 0007 (live-set `/media` proxy; authenticated preview-media route) | CONCUR-WITH-CONDITIONS |
+| 0008 (content-hash keys; `favicon` profile; raster-only CMS logos) | CONCUR-WITH-CONDITIONS |
+| 0009 (≤ 10 Mux assets, ≤ 2 loops; captions as Mux text tracks) | CONCUR-WITH-CONDITIONS |
+| 0010 (exact rich-text allowlist, `quote`, `ilink`) | CONCUR-WITH-CONDITIONS |
+
+OBJECT items: none. No exact change is demanded of the planner; the conditions below are additions to acceptance criteria.
+
+### Facts verified for this section (2026-12-12)
+
+| # | Fact | Source |
+|---|---|---|
+| W1 | `_redirects`: 2,000 static + 100 dynamic = 2,100 rules; 1,000 characters per declaration; "not applied to requests served by your Worker code"; "Redirects are always followed, whether or not an asset matches the request" (a redirect beats a matching static asset and beats `_headers`); duplicate sources: top-most wins; one splat per rule; malformed lines are silently ignored; loops and chains are not addressed in the docs; statuses 301/302/303/307/308/200 | https://developers.cloudflare.com/workers/static-assets/redirects/ |
+| W2 | Better Auth Postgres: `database` accepts a `pg` `Pool`, or a Kysely `PostgresDialect` wrapping a Pool, or a Kysely instance (`type: "postgres"`); `database.schemaName` selects a non-`public` schema, and the role must already have access to it. The page says nothing about transactions, Neon or Workers | https://better-auth.com/docs/adapters/postgresql |
+| W3 | Neon serverless driver: `Pool`/`Client` are node-postgres-compatible; on Workers they must be created, used and closed inside one request ("WebSocket connections can't outlive a single request"); HTTP `neon()` is one fetch per query, no sessions, no interactive transactions; its `transaction([...])` accepts `isolationLevel`/`readOnly` options. Kysely compatibility with the driver is not stated on the page | https://neon.com/docs/serverless/serverless-driver |
+| W4 | Neon roles: roles created with SQL get only basic `public` schema privileges, no `neon_superuser`, therefore no `BYPASSRLS`/`CREATEROLE`; `CREATE ROLE x NOLOGIN` is supported; passwords must be plaintext in the SQL (hashed passwords rejected); connection strings are per role and per branch; roles are branch-scoped, a password reset applies only to that branch; pooled sessions survive a password reset until closed | https://neon.com/docs/manage/roles |
+| W5 | PostgreSQL: a `SECURITY DEFINER` function runs with its owner's privileges; set `search_path` to exclude untrusted-writable schemas and put `pg_temp` **last**; EXECUTE is granted to `PUBLIC` by default, so `REVOKE ALL ... FROM PUBLIC` then `GRANT EXECUTE` to named roles, in the same transaction as `CREATE FUNCTION` | https://www.postgresql.org/docs/current/sql-createfunction.html |
+| W6 | Cache API: "Workers deployed to custom domains have access to functional `cache` operations" (so not on `workers.dev`); the page does not say whether `cache.put` counts as a subrequest | https://developers.cloudflare.com/workers/runtime-apis/cache/ |
+| W7 | R2 free tier: 10 GB-month, 1 M Class A, 10 M Class B per month, free egress. `GetObject` is Class B; the pricing page does not address 404 misses, and the FAQ exempts only 401/some 403, so a miss is most likely billed (inference) | https://developers.cloudflare.com/r2/pricing/ |
+| W8 | Mux Free plan: up to 10 on-demand video assets; text tracks created from a source URL in the `inputs` array or later via `POST /video/v1/assets/{id}/tracks` once the asset is `ready`; SRT and WebVTT accepted; the guide says tracks are enabled "in the stream URL" (HLS) and does not say MP4 static renditions carry them; direct upload of a WebVTT file is not described (a URL is) | https://www.mux.com/docs/changelog/video-free-plan ; https://www.mux.com/docs/guides/add-subtitles-to-your-videos |
+| W9 | Workers Free limits (V1, re-read 2026-12-12): 10 ms CPU/request, 50 subrequests/invocation, 100,000 requests/day, 1 s startup, 128 MB memory | https://developers.cloudflare.com/workers/platform/limits/ |
+
+---
+
+### ADR-0003 amendment: CONCUR-WITH-CONDITIONS
+
+**Reasoning.** The limits in the amendment are right (W1: 2,000 static, 100 dynamic, not applied to Worker responses). Public pages are
+prerendered, so slug redirects on them are served by the asset layer, and `/api`, `/studio`, `/media` are never redirect sources.
+Adding `/studio/preview/media/**` to the Worker route list is consistent with the rest.
+
+The limits are handled, but the amendment covers only the *count*. Three failure modes that W1 makes real are not covered:
+
+1. **A redirect beats a live page.** Cloudflare follows a redirect "whether or not an asset matches" (W1). If a project is renamed
+   `a -> b` and later a new project takes slug `a`, the old rule `a -> b` silently shadows the new page. Likewise a revert
+   (`a -> b`, then `b -> a`) is a loop, which the docs do not address, and a visible redirect loop on a published page. The generator must
+   treat the *current published route set* as the authority and drop or reject any rule whose source is a live route.
+2. **Chains.** Renaming twice gives `a -> b`, `b -> c`. Chain semantics are undocumented (W1). Flatten at generation: `a -> c`, `b -> c`.
+3. **Silent loss.** "Malformed lines are ignored" (W1). A slug containing a space, `:`, `*` or `#` would produce a rule that is dropped
+   or reinterpreted as a placeholder or splat. Slugs are constrained by the content model, but the generator must validate rather than trust.
+
+Permanence: a 301 is cached hard by browsers. Use 301 for slug changes, but the redirect table needs an owner "delete redirect"
+operation (already in §7.2). A wrong rename is corrected with a new rule, since a browser that cached the 301 will not re-ask. That is a
+known limitation, not a blocker.
+
+Headroom: the 2,100 combined limit is per `_redirects` file, and the Astro `redirects` config and the adapter can emit rules into the same
+file, so the budget is shared. A single-photographer site will not approach 2,000, so failing the build at the limit is correct; add a
+lower soft warning.
+
+Workers Builds prerequisite (item 3): concur; it matches my C-0003-4 and the earlier note that build variables are not available at
+runtime (V5).
+
+**Conditions** (S4-011 unless stated)
+- C-A-0003-1 (S4-011): The generator is a pure function with unit tests proving: (a) it fails the build with a clear message when static
+  rules exceed 2,000 (and warns at 1,500); (b) it never emits a dynamic rule (no `:name`, no `*`), so the 100-rule dynamic limit is not in
+  play; (c) every emitted line is ≤ 1,000 characters.
+- C-A-0003-2 (S4-011, S6-004): Chain and loop safety: given `a->b, b->c` the output is `a->c, b->c`; given `a->b, b->a` the build fails
+  (or the later rule wins and the earlier is dropped, planner's choice, but never both emitted); given a rule whose source equals a
+  currently published route, the rule is dropped and a build warning is printed.
+- C-A-0003-3 (S4-011): Source and target are percent-encoded or rejected by the same slug validator the content model uses; a fixture with
+  a space, `#`, `*`, `:` and a non-ASCII character produces a correct rule or a build failure, never a silently ignored line. The test
+  re-parses the generated file with the documented line grammar and asserts the rule count equals the input count.
+- C-A-0003-4 (S3-005, deployed spike): one `_redirects` rule for a prerendered path returns the expected status and `Location` and does
+  **not** appear as a Worker invocation; a rule for a path that a Worker route handles is shown not to apply (W1 confirmed empirically, so
+  nobody later redirects `/media/**` or `/studio/**` and expects it to work).
+- C-A-0003-5 (S6-004): `redirects` rows read by `ub_build` carry `created_at` and a deletion path; after an owner deletes a redirect, the
+  next build omits it (test with a seed fixture).
+
+**Evidence:** W1; S0-005 §3.13, §11.1; my C-0003-4, C-0003-5, C-0003-6.
+
+---
+
+### ADR-0006 amendment: CONCUR-WITH-CONDITIONS
+
+Sub-verdicts: (1) four roles with `ub_auth` CONCUR-WITH-CONDITIONS; (2) `ub_inquiry` function-only CONCUR-WITH-CONDITIONS;
+(3) `ub_build` exact reads CONCUR; (4) roles in `admin_users` CONCUR-WITH-CONDITIONS.
+
+#### 1. Can Better Auth run under a separate `ub_auth` connection?
+
+**Yes.** Better Auth takes one `database` option (W2), which is what we want: one adapter, one connection, bound to the `ub_auth`
+credential. There is no conflict with the other roles because Better Auth never touches the app tables, and the app touches Better Auth's
+tables by only two separated paths: session validation (`auth.api.getSession`, as `ub_auth`) and the display read `user(id, name, email)`
+(column-level `SELECT`, as `ub_app`). The validated `user.id` is what the Worker then passes to `ub_app` as `app.user_id`.
+
+Wiring that works on Workers Free:
+- **Use the Neon WebSocket `Pool` for Better Auth, not HTTP.** Better Auth's database layer is a `pg`-shaped `Pool` or a Kysely
+  `PostgresDialect` over one (W2). Neon's `Pool` is node-postgres-compatible (W3) and supports interactive transactions; HTTP `neon()` does
+  not. Better Auth's docs do not say whether its adapter wraps multi-statement operations in transactions, so I treat that as unknown and
+  require the `Pool`. I do not recommend a Kysely-over-HTTP dialect (a community package may exist; I have not verified it, and HTTP has no
+  interactive transactions by W3).
+- **Construct per request.** WebSocket connections cannot outlive a request (W3), so `betterAuth({ database: new Pool({ connectionString:
+  env.DATABASE_URL_AUTH }) })` is built inside the request handler (endpoint or middleware for `/api/auth/*` and for the session check), and
+  the pool closed with `ctx.waitUntil(pool.end())`. This costs a WebSocket handshake and Better Auth initialisation on every authenticated
+  request. I/O wait is not CPU, but the object construction is, which is why S3-006 must measure this wiring.
+- **Dedicated schema.** `database.schemaName: "auth"` (W2) puts Better Auth's tables in schema `auth`. `ub_app` gets `USAGE` on `auth` plus a
+  column-level `SELECT (id, name, email)` on `auth."user"` and nothing else; no other role has `USAGE` on `auth`. "Only `ub_auth` can read
+  `account.password` and `twoFactor`" becomes a schema-level fact that is easy to test. The schema must exist already (W2), which our
+  migration creates; the Better Auth CLI is used only to generate SQL that we review and commit.
+- **Two credentials on the Worker.** Neon connection strings are per role (W4), so the Worker holds separate secrets:
+  `DATABASE_URL_APP` (HTTP `neon()`, batched `set_config` + RLS statements), `DATABASE_URL_AUTH` (WebSocket `Pool`), `DATABASE_URL_INQUIRY`
+  (HTTP `neon()`, single statement). `neon(url)` is one fetch per query with no session (W3), so roles never share session state. `ub_build`
+  is **not** a Worker secret at all: it exists only as a Workers Builds build variable (V5). That is a real separation benefit and should be
+  stated.
+- **Honest limitation.** All runtime secrets sit in one Worker environment. The role split protects against SQL-level bugs, a mis-routed
+  query, an injection in one endpoint and a compromised read path; it does not protect against arbitrary code execution inside the Worker.
+  Say so in the ADR. Keep each credential reachable from exactly one module (a `db/` factory), enforced by the import-boundary lint.
+- **Hash verification stays on `ub_auth`.** With ADR-0006 (a), Better Auth's `password.hash/verify` hooks are replaced by SQL calls to
+  `pgcrypto` `crypt()` on the `ub_auth` connection. `ub_auth` needs `EXECUTE` on those specific functions and nothing broader.
+- **Neon role facts that matter:** SQL-created roles have no `BYPASSRLS` and no `neon_superuser` (W4), which is what we want for `ub_app`
+  and `ub_inquiry`. The default project owner role does have them, so it is a migration-only credential, never a runtime secret. Roles and
+  passwords are per branch (W4), so each branch used for tests or previews needs its own role setup, and the runbook must say so.
+
+**Conditions** (S5-004, S5-005; S3-006 for the spike wiring)
+- C-A-0006-1 (S3-006): The auth CPU spike uses the production wiring: Better Auth on a per-request Neon `Pool` with the `ub_auth` role built
+  inside the handler, plus the `ub_app` HTTP lookup that follows it. It reports p95/max CPU for (i) sign-in and (ii) one authenticated
+  request (session check + `ub_app` batch) on a deployed Free Worker. An HTTP-only or in-process measurement is not accepted. Extends C-0006-1
+  and C-0003-2.
+- C-A-0006-2 (S5-004): Better Auth tables live in schema `auth`; an integration test asserts `ub_app` has `USAGE` on `auth` and column
+  `SELECT` on `auth."user"(id,name,email)` only; `has_column_privilege('ub_app','auth.account','password','SELECT')` and the same for the
+  `twoFactor` secret and backup-code columns are false; `ub_inquiry` and `ub_build` have no `USAGE` on `auth`.
+- C-A-0006-3 (S5-004): A generated privilege-matrix test loops over every role in {`ub_build`,`ub_app`,`ub_inquiry`,`ub_auth`} and every
+  table, column, sequence, view and function in the app schemas, and compares `has_*_privilege` results with a golden file generated from
+  S0-005 §7.1. Any difference fails. This turns §7.1 into an executable spec and catches a forgotten `PUBLIC` grant.
+- C-A-0006-4 (S5-005): Only the Worker's `db/` factory reads `DATABASE_URL_*`; a lint or unit test fails if another module references them.
+  `DATABASE_URL_BUILD` appears only in the build-variable section of `.env.example` and `docs/technical/`, never as a runtime secret
+  (extends C-0003-6).
+- C-A-0006-5 (S5-004): No role password appears under `db/migrations/`. Migrations create roles `NOLOGIN` (or without password); a runbook
+  step sets passwords out of band (W4 requires plaintext in the statement, so they must not be committed). A grep test over `db/migrations/`
+  for `PASSWORD` fails the build.
+- C-A-0006-6 (S5-005): If a spike or Better Auth's docs show its adapter issues multi-statement transactions, the suite includes one such
+  operation (for example enabling 2FA) end to end on the `Pool` path to prove it commits atomically; otherwise record "no transactions used"
+  in `docs/technical/`.
+- C-A-0006-7 (S5-005): `ub_app` RLS policies derive the caller's role from `admin_users` (join on `current_setting('app.user_id', true)`)
+  and treat `app.role` only as a hint, or the ADR records that `app.role` is client-asserted and RLS is a second layer only. The Worker sets
+  both settings, so a policy trusting `app.role` adds no defence against a Worker bug that sets the wrong value; deriving it from
+  `admin_users` does. This is a hardening request, not a spec contradiction.
+
+#### 2. Can the SECURITY DEFINER functions be made safe?
+
+**Yes**, with the standard recipe (W5) and four choices the amendment leaves open. The design (no table privileges for `ub_inquiry`, only
+`EXECUTE`) is correct: `ON CONFLICT DO UPDATE` and `RETURNING` need `SELECT` on the columns read, so any table-level design would
+contradict "cannot SELECT anything" ([PG-INSERT] in S0-005 §7.1; I accept it).
+
+**search_path pinning.** Each function has `SET search_path = pg_catalog, pg_temp` with every object schema-qualified in the body (for
+example `inq_data.inquiries`), or `SET search_path = pg_catalog, inq_data, pg_temp`. `pg_temp` goes **last** (W5). Never include `public`.
+No dynamic SQL (`EXECUTE format(...)`). `gen_random_uuid()` is in `pg_catalog` on supported Postgres versions, so no extension schema is needed.
+
+**REVOKE from PUBLIC.** EXECUTE is granted to `PUBLIC` by default (W5). One migration transaction does `CREATE FUNCTION ... SECURITY DEFINER
+SET search_path = ...; REVOKE ALL ON FUNCTION <full signature> FROM PUBLIC; GRANT EXECUTE ON FUNCTION <full signature> TO ub_inquiry;` so
+there is no window where the function is world-executable. Add `ALTER DEFAULT PRIVILEGES ... REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC` for
+the migration role so a later function cannot be exposed by omission; spell the full signature, because an added overload is a separate
+object with default privileges.
+
+**Owner role.** Use a dedicated **`ub_definer`**: `NOLOGIN`, not superuser, no `BYPASSRLS`, `CREATEROLE`, `CREATEDB`; it owns only these two
+functions (not the tables). Neon allows `CREATE ROLE ... NOLOGIN` by SQL and SQL-created roles have no `BYPASSRLS` (W4). Grant it only
+`USAGE` on the data schema, `INSERT` (column list) on `inquiries`, and `SELECT, INSERT, UPDATE, DELETE` on `rate_limit_counters` (DELETE for
+pruning). Do not make it the table owner and do not reuse the project owner role (which has `BYPASSRLS`, W4). Consequences: (a) because
+`ub_definer` is not the table owner, RLS on `inquiries` applies to it, so the migration adds `CREATE POLICY ... FOR INSERT TO ub_definer
+WITH CHECK (true)` plus table `CHECK` constraints on length and format as a second layer; (b) to `ALTER FUNCTION ... OWNER TO ub_definer`
+the creator must be a member of `ub_definer`, so the migration does `GRANT ub_definer TO <migration role>` and the runbook notes it.
+
+**Minimising what `ub_inquiry` can see.** Put the two functions in a dedicated schema (for example `inq_api`) and give `ub_inquiry` `USAGE` on
+that schema only; revoke `USAGE` on `public` and the data schemas from it, and `REVOKE TEMPORARY ON DATABASE ... FROM PUBLIC`. Then "zero
+table, column, sequence or view privileges" holds literally (schema `USAGE` is not a table privilege). The functions return a UUID or a small
+status (`allowed boolean, retry_after int`), never a row. Raise on NULL or over-long arguments inside the function instead of using `STRICT`
+(which silently returns NULL on NULL input and hides a caller bug). The rate-limit function prunes expired buckets in the same call (a
+bounded `DELETE` with a row cap) so the table cannot grow without bound on a 0.5 GB free database.
+
+**Neon HTTP fit.** Each call is one `neon()` fetch (W3). Per inquiry: Turnstile siteverify (1), rate limit (1), submit (1), Resend (1) = 4
+subrequests, far below 50 (W9). No `Pool` is needed on this route.
+
+**Conditions** (S4-009 for the functions; S5-004 extends the matrix)
+- C-A-0006-8 (S4-009): A catalog test over `pg_proc` for every `prosecdef` function in the app schemas asserts: `proconfig` has a
+  `search_path` ending in `pg_temp` and not containing `public`; `proacl` has no `PUBLIC` entry; the owner is `ub_definer`; `ub_definer` is
+  not superuser, not `rolbypassrls`, and `rolcanlogin = false`; the only grantee with EXECUTE (besides the owner) is `ub_inquiry`.
+- C-A-0006-9 (S4-009): Hostile-`search_path` test (R-041's control): as a role that can create objects in a scratch schema and in
+  `pg_temp`, create shadow tables, functions and operators with the names the function body uses, set a hostile `search_path`, call the
+  function as `ub_inquiry`, and assert the row lands in the real table and the shadow objects are untouched. Run on PGlite and, because
+  C-0011-3 may show PGlite cannot model roles faithfully, once on a Neon branch.
+- C-A-0006-10 (S4-009): `ub_inquiry` privilege test: `has_table_privilege`, `has_column_privilege` and `has_sequence_privilege` are false
+  for every table, view and sequence in the database; direct `SELECT`, `INSERT`, `UPDATE` fail with `42501`; `ub_app` and `ub_build` calling
+  the two functions fail with `42501`; `ub_inquiry` cannot `CREATE` in any schema.
+- C-A-0006-11 (S4-009): Function behaviour: NULL/over-length arguments raise; the rate-limit function returns `(allowed, retry_after)`
+  only; 100 calls with one key and limit 5 allow exactly 5; expired buckets are pruned and the table stays within the stated cap in a flood
+  test (10,000 distinct keys, then the window passes).
+- C-A-0006-12 (S4-009): The RLS policy for `ub_definer` on `inquiries` exists and `ub_definer` is not the table owner
+  (`pg_class.relowner`); a test inserts via the function successfully and a row violating a `CHECK` is rejected.
+- C-A-0006-13 (S5-004): The migration creates each function, revokes `PUBLIC` and grants `ub_inquiry` in one transaction (a test parses the
+  migration, or applies it while a second connection polls `has_function_privilege('public', ...)` and asserts it was never true).
+  `ALTER DEFAULT PRIVILEGES` for functions is present.
+
+#### 3. `ub_build` reads exactly `live_snapshots`, `live_media_ids`, `redirects`: CONCUR
+
+The narrowing is right and testable (C-0006-6). A plain Postgres view runs with its owner's privileges unless `security_invoker` is set, so
+`live_media_ids` can expose ids from `media_asset` without `ub_build` having `SELECT` on it. That is the intended mechanism and is safe
+only if the view exposes nothing but `(asset_id, hash16)` and derives from the **live snapshots' references**, not from a mutable
+`media_asset.status`.
+- C-A-0006-14 (S5-004, S6-004): `live_media_ids` is defined over `live_snapshots` content, has columns `(asset_id, hash16)` only, does not
+  set `security_invoker`, and a test flips a `media_asset` to archived/draft without republishing and shows the view output is unchanged.
+
+#### 4. Owner/editor in `admin_users`: CONCUR-WITH-CONDITIONS
+
+Sound; the default "no inquiry PII for editors" (U1, S5-003) is the safe choice. The one technical point is C-A-0006-7. Also keep the
+existing rules: a Better Auth user with no active `admin_users` row gets 403 everywhere (C-0015-5), and `ub_app` queries fail closed when
+`app.user_id` is unset (§7.1).
+
+**Evidence for ADR-0006:** W2, W3, W4, W5, W9; S0-005 §3.15, §7.1, §11.1; R-025, R-041; my C-0006-1 to C-0006-6.
+
+---
+
+### ADR-0007 amendment: CONCUR-WITH-CONDITIONS
+
+**Reasoning.** A build-time live set gives a proxy that never calls the database, which is the right design for the Free CPU and
+subrequest limits. I have two corrections to the *granularity* of the set and one new concern about the preview route.
+
+#### 1. Does the live-set proxy stay within Workers Free limits with no DB call?
+
+Yes, by arithmetic, per request (W9):
+- **CPU:** one anchored regex match, one `Set` lookup, one R2 `get` (or `head`) with the conditional/range options from the request
+  headers, `writeHttpMetadata`, and a streamed body. R2 and body streaming are I/O, not CPU. Expected well under 1 ms against the 10 ms
+  limit. It must still be measured on a deployed Worker, because `wrangler dev` does not enforce it (C-0003-2 principle).
+- **Subrequests:** exactly one (the R2 operation) of 50, and zero for any request the live set rejects (404 without touching R2).
+- **Startup and memory:** the live set is a generated module of a few hundred to a few thousand short strings (tens of KB) loaded into a
+  `Set` at module scope: negligible against the 1 s startup and 128 MB limits. It ships in the same bundle as Astro SSR and Better Auth,
+  so an isolate started for `/media` evaluates the whole bundle. That cold-start cost is bounded by the startup limit, not the per-request
+  CPU limit, but it should be measured once.
+- **No DB:** confirmed possible, since the set is compiled in at publish and the proxy holds no credentials.
+- **Request cap:** every image is still a Worker request while `/media/**` is Worker-served (100,000/day; my C-0007-4).
+
+**Corrections to the amendment and to my own earlier note.**
+1. **The set must contain `(assetId, hash16)` pairs, not asset ids.** With ids only, after a replacement (ADR-0008 amendment) the *old*
+   rendition set at `/media/<assetId>/<oldHash16>/...` stays reachable, because the id is still live. If the owner replaces a photo because
+   it was wrong or private, or someone asked for its removal, the old bytes keep being served until deleted from R2, and the immutable
+   cache header means any copy already fetched lives a year. With pairs, a replacement changes the live pair at the next build and the old
+   URL returns 404 from the Worker without an R2 call. Pairs also remove a cost: with ids only, a crawler or attacker who knows one live id
+   can request random `<hash16>` values, each an R2 `get` miss, most likely billed as Class B (W7, inference) and counted as a
+   subrequest, bounded by the 100,000/day cap but avoidable. `live_media_ids` already derives from the snapshot (C-A-0006-14); expose
+   `hash16` there.
+2. **Strict path grammar.** The proxy matches `/media/<assetId>/<hash16>/<file>` with one anchored regex (`assetId` charset and length
+   fixed, `hash16` = 16 lowercase hex, `file` from a closed allowlist of rendition names and extensions), rejects `%2e`, `%2f`, `..`,
+   double slashes and any query-driven key, and **never maps a URL to an R2 prefix that contains originals or `uploads/tmp/`**. Originals
+   must live under a key prefix the proxy cannot produce.
+3. **Cache API.** My C-0007-3 and ADR-0007 note suggested `caches.default` in the proxy. Cloudflare documents functional cache operations
+   on custom domains (W6), so on `workers.dev` (the launch default, UA-3) it must not be relied on. Browser caching via `Cache-Control:
+   public, max-age=31536000, immutable` plus `ETag`/304 is the only mechanism to promise until a domain exists. `caches.default` becomes an
+   optional enhancement, not a dependency.
+4. **Takedown semantics.** Removing a pair takes effect at the next successful deploy; copies already in browsers remain. Acceptable, but
+   state it next to the unpublish timing of C-0003-5.
+
+#### 2. The authenticated `/studio/preview/media/**` route
+
+Concur with the intent (`private, no-store`, `noindex`). Technical problem: a preview page with 30 images makes 30 requests to this route,
+and if each does a full Better Auth session lookup (WebSocket handshake + query as `ub_auth`), that is 30 database round trips, 30 Pool
+constructions and a CPU risk against the 10 ms limit, plus Neon compute use. Do not do that. Options (S6-003 records one): (a) Better
+Auth's cookie cache, so a signed cookie is verified without a database call (I did not read that documentation in this review, so this is
+"to confirm"), with revocation lag up to its `maxAge`; or (b) a short-lived (for example ≤ 10 minutes), path-scoped, HMAC-signed preview
+token in an `HttpOnly; Secure; SameSite=Strict` cookie, set by the preview page route (which did the full session check) and verified with
+WebCrypto, no DB call. Either way the media route checks expiry and scope, and the preview HTML route still does the full check.
+`no-store` means every preview image is re-fetched; for a single owner that is cheap against the daily cap and the right privacy default.
+
+**Conditions**
+- C-A-0007-1 (S6-004, S6-005): The compiled live set holds `(assetId, hash16)` pairs derived from `live_media_ids`; a test replaces an asset,
+  rebuilds, and shows the old `/media/<id>/<oldHash16>/<file>` returns 404 with **zero R2 calls** (spy on the binding) while the new one
+  returns 200; an unpublished asset also returns 404 with zero R2 calls.
+- C-A-0007-2 (S6-005): Path-grammar fuzz test: encoded dots/slashes, `..`, extra segments, uppercase hex, wrong extension, original-file
+  and `uploads/tmp/` names, over-long segments and query strings all return the same 404 (identical body and headers; no oracle for
+  "exists but unpublished"), and none reaches R2.
+- C-A-0007-3 (S3-005 first, then S6-005): On a deployed Free Worker, `/media/**` p95 and max CPU < 10 ms for a hit, a 304, a HEAD and a
+  Range request, from Workers observability; R2 subrequests per request = 1 for hits and 0 for rejections; cold-start startup time of the
+  full bundle recorded against the 1 s limit.
+- C-A-0007-4 (S6-005): The proxy does not depend on `caches.default`; behaviour on `workers.dev` is identical with the Cache API stubbed
+  out. Any later Cache API use on a custom domain is a separate measured change.
+- C-A-0007-5 (S6-003): The preview-media route makes **no database call on the hot path** after the first authenticated preview request
+  (spy on the DB factory: 0 calls for 30 consecutive image requests with a valid token/cookie); rejects a missing, expired or out-of-scope
+  token with 401/403; returns `Cache-Control: private, no-store` and `X-Robots-Tag: noindex`; p95 CPU < 10 ms on a deployed Worker.
+  Revocation lag is documented (≤ token lifetime) and sign-out clears the token.
+- C-A-0007-6 (S6-005): A `/media/**` response never reveals an unpublished asset id in headers or body; a pair that was live in the previous
+  deployment but not the current one returns 404 after deploy. The runbook states that a dashboard rollback restores the old live set, so
+  hard-deleting R2 renditions still referenced by a recent deployment can break a rolled-back site (see C-A-0008-2 grace period).
+
+**Evidence:** W6, W7, W9; S0-005 §5.6, §7.3, §11.1; ADR-0015 draft leakage; my C-0007-3, C-0007-4.
+
+---
+
+### ADR-0008 amendment: CONCUR-WITH-CONDITIONS
+
+**Reasoning.** Content-hash keys are the right fix for replacement under immutable caching, and they cooperate with the pair-keyed live set
+(the pair is the unit of publish and of takedown). Sixteen hex characters (64 bits) of the *source* hash is enough as a cache
+discriminator; it is not a security boundary and the ADR should not describe it as one. `assetId` must be an unguessable random id (UUID or
+similar), not a counter; add that to the content model if it is not already so.
+
+Points to add:
+1. **Garbage collection of superseded renditions.** Replacement leaves the old rendition set in R2 (counts against 10 GB, W7). Delete it
+   after the first successful deploy that no longer references it, with a grace period covering a rollback window (C-A-0007-6). The
+   amendment does not say who deletes them.
+2. **Hash input.** Hash the validated source bytes, so the same upload twice yields the same key (idempotent finalize, my C-0008-2) and a
+   re-encode with different parameters does not change the key unless the parameter set is in the rendition file name.
+3. **`favicon` profile.** PNG at 32, 180, 192, 512 is 4 transformations, only for the chosen asset: fine (13 + 4 = 17 for that asset).
+   Two traps: the favicon `<link>` appears on every page, so it goes through the `/media` proxy as a Worker request (browser-cached; one per
+   visitor per cache lifetime; count it in the C-0007-4 traffic ceiling); and a chosen favicon is not in the live set until the next build, so
+   the head must fall back to the committed static favicon until then. Do not generate `favicon.ico`; PNG links plus `apple-touch-icon`
+   (180) are sufficient for the target browsers.
+4. **Logos, raster-only.** Concur (same reason as no SVG at ingest: SVG can carry script). The amendment defines a favicon profile but not a
+   logo profile. A logo needs transparency: output formats must preserve alpha (AVIF and WebP do; JPEG does not), and a logo should be a small
+   width ladder (for example 1x/2x/3x of the header height), not the 13-transformation photo ladder. A developer-committed cleaned SVG is the
+   right route for an SVG logo (U2 default).
+
+**Conditions**
+- C-A-0008-1 (S5-007): Rendition key = `<assetId>/<hash16>/<profile>-<width>.<ext>` where `hash16` is the first 16 hex characters of the
+  SHA-256 of the validated source bytes; uploading the same bytes twice gives identical keys and no duplicate R2 objects; a replacement with
+  different bytes gives a different `hash16` while `assetId` and all entity references are unchanged.
+- C-A-0008-2 (S5-007, S6-004): After a replacement and a successful publish, the superseded rendition set is deleted after a documented
+  grace period; a fake-R2 test shows no orphaned prefix remains after it and the *current* set is never deleted, including after a rollback
+  to the previous snapshot inside the grace period.
+- C-A-0008-3 (S5-007): The `favicon` profile produces exactly four PNGs (32, 180, 192, 512) for the favicon asset only, counted as 4 in the
+  quota ledger; choosing another asset does not re-transform the previous one; a GPS-tagged favicon source yields stripped output (extends
+  C-0008-4).
+- C-A-0008-4 (S5-007, S7-002): A `logo` profile (alpha-preserving, small width ladder, no JPEG output) is defined and counted; a test with a
+  transparent PNG shows stored renditions keep an alpha channel; an SVG upload (any MIME) is rejected at ingest with a message pointing to
+  the developer-committed route.
+- C-A-0008-5 (S6-004): Head output uses the committed static favicon when no favicon pair is live and the media URL when one is; neither
+  case leaves a broken `<link>` (test on both builds).
+
+**Evidence:** W7; S0-005 §3.1, §5.6, §11.1; my C-0008-2, C-0008-4.
+
+---
+
+### ADR-0009 amendment: CONCUR-WITH-CONDITIONS
+
+**Reasoning.** The allocation (≤ 10 Mux assets, ≤ 2 ambient loops, further loops as committed static assets, further films via the YouTube
+facade) closes my C-0009-2 and matches the Free plan's 10-asset cap (W8). The counter must be authoritative on the server, because two
+concurrent uploads can both see "9 / 10".
+
+The captions line needs a design change. Per the Mux guide, text tracks are enabled "in the stream URL", the HLS stream; the guide does not
+say MP4 static renditions carry them (W8). The point of ADR-0009 is that a film plays natively as MP4 on Android without hls.js. If
+captions exist only in HLS, the MP4 path has **no captions**, which fails the prerecorded-captions requirement for films with speech
+(WCAG 2.2 AA is the project standard). So:
+- **Primary caption path for the native MP4 `<video>`:** a self-hosted WebVTT file in R2, served as `text/vtt` through the `/media` proxy
+  (a live-set pair under the same rules), referenced by `<track kind="captions" srclang=...>`. WebVTT is plain text; validate it as data
+  (size limit, UTF-8, cue text limited to the WebVTT subset); the browser renders it, we never inject it as HTML.
+- **Mux text track:** an optional addition for the HLS path (Safari). Mux creates the track from a source **URL**, and the track API needs
+  the asset to be `ready` (W8), so the Worker hands Mux a short-expiry presigned GET URL to the uploaded VTT, then deletes the temp object.
+  Direct upload of a file for a track is not documented.
+The S3-007 spike settles whether MP4 renditions expose Mux tracks; I expect not, so plan for the self-hosted track.
+
+**Conditions**
+- C-A-0009-1 (S5-008): The "n / 10" counter and the 2-loop sub-cap are enforced server-side in one database transaction (or a counter row
+  with a check constraint), so two concurrent creates cannot exceed 10 or 2; a concurrency test with two simultaneous 11th (or 3rd loop)
+  requests lets exactly one through. A slot is released only after the Mux delete API call succeeds (fake Mux that fails the delete: the slot
+  is not freed).
+- C-A-0009-2 (S3-007): The spike records (a) whether the static MP4 rendition exposes any caption track (expected no, per W8), (b) whether a
+  Mux text track can be created from a presigned R2 URL on a Free account, and (c) the asset state in which tracks can be added. The result
+  decides whether the self-hosted `<track>` is primary or the only path.
+- C-A-0009-3 (S3-012, S5-008): A film on the native MP4 path with captions enabled shows cues in Chromium (Playwright, Android emulation) and
+  iOS Safari (owner device task), with a keyboard-reachable caption toggle; the `<track>` is served as `text/vtt` with `nosniff` via the
+  proxy. A film without a caption file shows a visible "no captions" warning in the admin before publish.
+- C-A-0009-4 (S5-008): WebVTT upload validation: non-UTF-8, missing `WEBVTT` header, oversize (stated cap, for example 256 KB), cue text with
+  HTML outside the WebVTT subset, or script-like payloads are rejected or reduced to plain text; tests with hostile files.
+
+**Evidence:** W8, W9; S0-005 §11.1; my C-0009-1 to C-0009-5.
+
+---
+
+### ADR-0010 amendment: CONCUR-WITH-CONDITIONS
+
+**Reasoning.** An exact, closed allowlist (blocks: paragraph, `h2`, `h3`, lists, quote; inline: `link`, `ilink`; marks `b`, `i`) is the right
+shape for "page-builder content is data only". Storing internal links by entity id with the href computed at build avoids stored relative
+paths, a validation simplification and a rename-safety win. Gaps:
+1. **`ilink` target state.** If the target is unpublished, deleted or not in the snapshot, the behaviour must be defined. Recommended:
+   publish-time validation (S6-004) blocks publishing the *source* document with a visible "link target not live" message, and the renderer
+   degrades to plain text with no `href` as a backstop.
+2. **URL allowlist matching.** "`https://wa.me/`" described as a prefix is bypassable by string-prefix checks (`https://wa.me@evil.example/`,
+   `https://wa.me.evil.example/`, backslash and userinfo tricks, mixed case, control characters). Parse with `new URL()` and compare
+   `protocol`, `hostname` and empty `username`/`password`; never a string prefix. Same care for `https:` (no `javascript:` even with
+   whitespace tricks, no `data:`), `mailto:` and `tel:` (strict character sets).
+3. **Editor is not the authority.** Tiptap can be configured to the same node set (`Heading.configure({ levels: [2, 3] })`, no
+   underline/strike/code) and ProseMirror drops unknown nodes on paste, but the *server* Zod schema is the contract (S2-005). Pasted Word or
+   web HTML is normalised by the editor schema and still validated on save.
+4. **Depth and size.** The AST needs limits (nodes, depth, characters) so a crafted document cannot exhaust CPU during Zod parse on the
+   10 ms Worker.
+5. **External link attributes.** External `https:` links render `rel="noopener noreferrer"`; no `target` is stored.
+
+**Conditions**
+- C-A-0010-1 (S2-005): Zod tests accept exactly the listed nodes and reject: heading levels 1 and 4-6, `code`, `strike`, `underline`, `image`,
+  `html`, unknown node types and marks, extra properties (strict objects), and any link `href` string beginning with `/` or `#`.
+- C-A-0010-2 (S2-005): URL tests parse with `URL` and cover `javascript:`, `data:`, `vbscript:`, whitespace/newline/tab-obfuscated and
+  uppercase schemes, `https://wa.me@evil.example/`, `https://wa.me.evil.example/`, backslash and userinfo forms, over-long URLs, and
+  malformed `tel:`/`mailto:`; only the allowlisted forms pass.
+- C-A-0010-3 (S2-005, then S3-005): Size limits are in the schema (max nodes, depth, characters), tested at the limit and one over; parsing a
+  limit-sized document is benchmarked (reported) and re-measured on a deployed Worker under S3-005 (target well under 10 ms CPU).
+- C-A-0010-4 (S6-004, S2-004): `ilink` resolution is defined: publishing a document whose `ilink` target is not live in the resulting
+  snapshot set is blocked with an error naming the link; the renderer outputs a non-link `<span>` (no `href`) if it still meets a dangling
+  target; unit tests cover both. No relative path string from user input is ever stored or emitted.
+- C-A-0010-5 (S6-002): Editor mapping test: pasting hostile HTML (scripts, styles, `javascript:` anchors, images, tables, Word markup) into
+  the editor yields only allowlisted nodes in the saved AST, and the server rejects a hand-crafted POST containing extra nodes.
+
+**Evidence:** S0-005 §6.2, §6.3, §11.1; my C-0010-1 to C-0010-4; BA §8.
+
+---
+
+### New conditions: where they attach (for the planner)
+
+| Task | Conditions to add to the acceptance criteria |
+|---|---|
+| S3-005 (hosting spike) | C-A-0003-4 (redirect on asset layer, none on Worker routes); C-A-0007-3 first measurement (CPU, subrequests, startup of a `/media`-shaped route); C-A-0010-3 deployed re-measure of a limit-sized AST parse |
+| S3-006 (auth CPU spike) | C-A-0006-1 (production wiring: per-request Neon `Pool` as `ub_auth`, then `ub_app` HTTP lookup) |
+| S3-007 (Mux video spike) | C-A-0009-2 (captions in MP4? track from a presigned URL?) |
+| S3-012 (film player) | C-A-0009-3 (self-hosted `<track>` on the native MP4 path) |
+| S2-004 / S2-005 (registry, sanitisation) | C-A-0010-1, C-A-0010-2, C-A-0010-3, C-A-0010-4 (renderer backstop) |
+| S4-009 (inquiry pipeline, functions) | C-A-0006-8, -9, -10, -11, -12. Ordering note: S4-009 precedes S5-004, so the first migration set (roles `ub_inquiry` and `ub_definer`, schema `inq_api`, the two functions, `inquiries`, counters) ships in S4-009 and S5-004 adds the other roles and the matrix; S5-004 must extend, not redo it |
+| S4-011 (`_redirects`) | C-A-0003-1, C-A-0003-2, C-A-0003-3 |
+| S5-004 (migrations, four roles, RLS) | C-A-0006-2, -3, -5, -13, -14 (view definition) |
+| S5-005 (auth) | C-A-0006-4, -6, -7 |
+| S5-007 (media ingest) | C-A-0008-1, C-A-0008-2 (GC), C-A-0008-3, C-A-0008-4 |
+| S5-008 (media UI, Mux counter) | C-A-0009-1, C-A-0009-4 |
+| S6-003 (preview media route) | C-A-0007-5 |
+| S6-004 (publish pipeline) | C-A-0003-2 (publish side), C-A-0003-5, C-A-0007-1, C-A-0008-2, C-A-0008-5, C-A-0010-4 (publish validation), C-A-0006-14 |
+| S6-005 (live-set proxy) | C-A-0007-1, -2, -3, -4, -6 |
+| S6-002 (editor) | C-A-0010-5 |
+| S7-002 (branding) | C-A-0008-4 (logo profile), C-A-0008-5 |
+| S5-010 / S8-003 (security verification and review) | Re-run C-A-0006-3 (privilege matrix), C-A-0006-8 (catalog test), C-A-0007-2 (path fuzz) as independent checks; confirm no `DATABASE_URL_BUILD` in runtime secrets (C-A-0006-4) |
+
+### Corrections to my own S0-004 text
+- C-0007-3 and the ADR-0007 note suggested `caches.default`; per W6 it is functional only on custom domains, so it is an optional
+  enhancement after a domain exists (C-A-0007-4 supersedes that part).
+- Kysely licence: the ADR-0006 amendment states MIT [A25]; I have not independently queried it. Run `npm view kysely license` when
+  dependencies are installed (S2-001) and record it on the licence list (C-0002-4).
+
+### New dependencies implied
+None beyond S0-004. `kysely` stays transitive via `better-auth`; Better Auth is given a `Pool` from `@neondatabase/serverless` (already
+planned), so no extra Kysely dialect package is required.
+
+### Sources for this section (all accessed 2026-12-12)
+- https://developers.cloudflare.com/workers/static-assets/redirects/
+- https://developers.cloudflare.com/workers/platform/limits/
+- https://developers.cloudflare.com/workers/runtime-apis/cache/
+- https://developers.cloudflare.com/r2/pricing/
+- https://better-auth.com/docs/adapters/postgresql
+- https://neon.com/docs/serverless/serverless-driver
+- https://neon.com/docs/manage/roles
+- https://www.postgresql.org/docs/current/sql-createfunction.html
+- https://www.mux.com/docs/changelog/video-free-plan
+- https://www.mux.com/docs/guides/add-subtitles-to-your-videos
