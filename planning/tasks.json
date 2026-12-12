@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T16:56:46.649Z",
+  "updated_at": "2026-12-12T17:01:45.510Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -446,9 +446,25 @@
       "accessibility": "Include accessibility risks of immersive motion.",
       "performance": "Include performance risks.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "ac17235",
+      "evidence": {
+        "artifacts": [
+          "planning/RISK-REGISTER.md"
+        ],
+        "commits": [
+          "ac17235"
+        ],
+        "tests": [
+          "Orchestrator mechanical check 2026-12-12: 33 risk rows, 33 unique ids, every row has L/I/Owner/Mitigation/Trigger/Status; every impact-H row cites ADR/UD/UA/C-cond/S0-007-to-create except R-001 (mitigated by recorded user install consent)",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 coverage (WebGL Android, iOS Safari, free tier, licensing, brand facts, toolchain R-009..R-013, security/privacy, motion a11y)": "PASS - RISK-REGISTER §4 coverage map",
+          "AC2 every risk has L, I, owner, mitigation, trigger, status": "PASS - mechanical check, 0 empty cells",
+          "AC3 every high-impact risk has task/ADR/user decision": "PASS - refs present; 19 S0-007-to-create items listed in §3"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0
     },
