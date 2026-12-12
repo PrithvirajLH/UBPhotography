@@ -4,7 +4,20 @@ Owner: product-planner. Deliverable-based sprints (not calendar). The planner ma
 justification recorded in `DECISIONS.md`. Machine-readable source: `tasks.json` → `sprints`.
 
 ## Vision
-_To be written by product-planner in S0-002._
+**UB Photography is a curated digital exhibition of photography and film that turns admiration into a conversation.**
+A visitor on a mid-range Android phone on a patchy network sees real photography instantly, feels the craft through an
+original, photography-derived cinematic experience, trusts what they see because every fact is real, and can start a
+WhatsApp chat, a call, an email or an inquiry from anywhere in two taps or fewer. Behind it, UB Studio lets the owner
+run the whole site — work, pages, contact details, inquiries — without a developer.
+
+Principles (trade-off order): (1) contact is never far — all four channels ≤ 2 taps on mobile from any page;
+(2) photography first, effects second — a real photo is the LCP element, 3D is progressive enhancement;
+(3) real or placeholder, never invented; (4) shallow and predictable — every public page ≤ 2 navigation steps from home;
+(5) owner-run — every public content element is editable in UB Studio.
+
+Primary audience: Indian prospective clients on mobile (WhatsApp-first); secondary: agencies/brands on desktop; plus the
+owner/editor in UB Studio. IA hypothesis, journeys and brand-fact list: `planning/sprints/S0-ia-and-journeys.md`
+(status: draft, awaiting user approval under S0-002).
 
 ## Sprints
 | Sprint | Deliverable (runnable/reviewable increment) | Key gates |

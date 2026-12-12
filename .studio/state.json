@@ -1,12 +1,15 @@
 {
   "schema": "ubstudio.state/v1",
   "project": "UB Photography",
-  "phase": "sprint_active",
+  "phase": "awaiting_user_decision",
   "current_sprint": "S0",
-  "active_tasks": ["S0-001"],
+  "active_tasks": [
+    "S0-002",
+    "S0-003"
+  ],
   "blocked_tasks": [],
   "gate_attempts": {},
-  "last_checkpoint": "0a3162f",
+  "last_checkpoint": "5bccf0d",
   "release_status": "not_ready",
   "environment": {
     "claude_code_version": "2.1.346",
@@ -22,12 +25,17 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "Restart terminal/Claude Code so node and git are on PATH",
-    "Run /studio (or /sprint S0) to start Sprint 0 with product-planner on S0-001"
+    "User answers S0-002 and S0-003 decisions and S0-008",
+    "Orchestrator records user approvals bound to artifact_version, marks S0-002/S0-003 done",
+    "S0-004 ADRs (planner, using docs/technical/S0-stack-assessment.md), then S0-005 + S0-006 in parallel, then S0-007",
+    "Planner to fold proposed risks R-014..R-019 into RISK-REGISTER in S0-006"
   ],
   "open_user_decisions": [
-    "Owner-supplied brand facts (logo, bio, services, contact numbers, social handles, city/region)"
+    "S0-002 IA decisions D1-D11 (planning/sprints/S0-ia-and-journeys.md §10)",
+    "S0-003 infrastructure decisions D1-D6 (planning/sprints/S0-infrastructure-assessment.md §10)",
+    "S0-008: approve Playwright browser download and project-local QA devDependencies; restart Claude Code so hooks find node (R-013)",
+    "Owner-supplied brand facts B1-B26 (or accept placeholders)"
   ],
   "notes": [],
-  "updated_at": "2026-12-12T09:00:00Z"
+  "updated_at": "2026-12-12T18:00:00Z"
 }
