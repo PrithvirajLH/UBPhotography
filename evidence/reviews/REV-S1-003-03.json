@@ -1,0 +1,102 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S1-003-03",
+  "type": "creative_review",
+  "task_id": "S1-003",
+  "artifact": "design/motion/concepts.md (S1-003-v3; recommended Concept C 'The Easel', fallback A) + design/motion/research.md (S1-003-v3)",
+  "artifact_version": "8ed9a9e",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-12T18:18:34Z",
+  "evidence_inspected": [
+    "design/motion/concepts.md@8ed9a9e (git show, 733 lines, read in full)",
+    "design/motion/research.md diff a8b8660..8ed9a9e (v3 delta only; no new references)",
+    "evidence/reviews/REV-S1-003-01.json/.md and REV-S1-003-02.json/.md (DEF-S1-003-01..16)",
+    "planning/tasks.json#S1-003; docs/QUALITY-STANDARDS.md §1-§2; docs/MOTION-STANDARDS.md §1-§6; docs/PRODUCT-REQUIREMENTS.md P1/P2/§4; planning/DECISIONS.md UD-001, ADR-0005, ADR-0014",
+    "Independent recomputation (node): 2^-0.14 = 0.9075; sRGB-alpha equivalent 0.043; buffers 6.09 / 3.43 MB; 20 MB desktop; T3 bitmaps 7.0 MB each; A/B textures 9.33 MB (1080 w) and 29.49 MB (1920 w); A/B buffer 11.5 MB; grain 0.35 MB; JS sums 177 / 203.4 / ~23 KB; draw calls 2 (5)",
+    "Reference checks carried from REV-S1-003-01 (FOCAL, Rack Focus Scroll, Awwwards Félix Péault, Codrops HAOQI, clip-path inset reveal search)"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "scores": {
+    "original_art_direction": {
+      "score": 19,
+      "max": 20,
+      "notes": "The lamp moment (§4.3a) gives the GPU tier a real, photography-derived job: one area lamp producing contact-hardening penumbrae, cross-shadows between two blade heights, sliding rim light and a directional slot, all on the blades and the darkening around the photo, never on it. This is R9 made visible and not ornament. Combined with §4.8a it stays clearly distinct from inset reveals. Deduction: at 390 px Tier 2 the difference from Tier 3 is penumbra variation (≈ 6 vs 3 px) and corner cross-shadows within 720 ms, and the slot has no dwell, so legibility on the primary device is unproven until S1-006 (DEF-19). Strictly, it is shader-lit 2.5D rather than 3D, which the doc handles honestly through Q3 (raw WebGL2 ~23 KB)."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "The photograph is the native-density DOM image at every moment: never sampled, redrawn, tinted or resampled. 'Every frame is a decision', the border as the hang and the lamp making the print form a coherent exhibition story for Indian clients without darkroom literacy. Minor: the uncropped landscape default (47 % of the stage at 390 px) remains a UI-lane follow-up."
+    },
+    "mobile_ux": {
+      "score": 19,
+      "max": 20,
+      "notes": "The DEF-13 sharpness snap is eliminated by construction. Acknowledgement ≤ 100 ms; 20 px edge dead zone; pan-y; no long-press; bounded coverage; Tier 4 off-screen decode with a one-step swap; no-JS <details>; 0 KB 3D texture transfer; ≤ 6.5 MB GPU on mobile. Deduction: the worst visual-motion wait is understated (≈ 400 ms from the tap, not 280 ms; DEF-18), and the landscape-default coverage is deferred."
+    },
+    "motion_craftsmanship": {
+      "score": 14,
+      "max": 15,
+      "notes": "Overlay architecture is the right call: 2 draw calls, 0 textures, darken-only compositing, blade handoff at ±0.5 CSS px and ΔE00 ≤ 1 with the photo never changing layers, contact-hardening formula stated, a staggered two-level choreography that is physically motivated. Budgets recomputed and correct. Deduction: the falloff bound is derived in linear light, but a black-alpha overlay is composited on gamma-encoded values, so alpha must be specified in compositing space (≈ 0.043, not 0.0925; DEF-17). The latency arithmetic is off (DEF-18)."
+    },
+    "accessibility": {
+      "score": 9,
+      "max": 10,
+      "notes": "Strong: one event per blade cycle, ≤ 2 per rolling second, coalescing (repeat ignored, retarget, hold-closed), sub-threshold area for shadows (≈ 6.6 %) and blade gradient (±0.05), scoped keys (SC 2.1.4), button twins, reduced motion → Tier 4 with instant one-step swaps, A's sequence fixed to a single photo → paper → photo pair. Deduction: the falloff's 'never an event' proof holds only if the alpha is computed in compositing space. An alpha of 0.0925 on sRGB-encoded pixels would darken bright pixels by ≈ 19 % in linear light (DEF-17). The practical risk is low (a one-way ramp at the corners, starting under closed blades), but the safety argument must be exact."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, rounded to 1 decimal",
+  "overall_score": 94.1,
+  "verdict": "APPROVED",
+  "defects": [
+    { "id": "DEF-S1-003-01", "severity": "high", "status": "verified", "location": "concepts.md §1.3, §1.4, §4.4, §4.4a, §6.2", "description": "Resting photo softer than <img> (REV-01).", "required_correction": "Re-verified at 8ed9a9e, strengthened: for C the photo is the DOM <img> at native density at rest and during transitions; WebGL never samples it. A/B render the print region at native density (cost shown).", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-02", "severity": "high", "status": "verified", "location": "concepts.md §1.5, §1.5a, §4.5, §4.11", "description": "Flash analysis omitted blade cycle and key repeat (REV-01).", "required_correction": "Re-verified: blade cycle = 1 event, ≤ 2 per rolling second, coalescing intact. The lamp light adds no lightening on the photo (darken-only; rim specular on blade bevels only). The falloff's sub-threshold claim needs the compositing-space fix in DEF-S1-003-17 (low), which does not reopen this defect: the falloff is a one-way ramp that starts under closed blades.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-03", "severity": "medium", "status": "verified", "location": "concepts.md §4.8a, §7", "description": "Inset-reveal proximity.", "required_correction": "Re-verified; lamp row added.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-04", "severity": "medium", "status": "verified", "location": "concepts.md §1.6b, §8 Q1", "description": "Q1 understated strict-reading overrun.", "required_correction": "Re-verified: C is now 0 KB of 3D texture transfer under all three readings (DOM images are under the ADR-0014 image budgets). Q1 still governs A/B and future 3D features (planner, ADR-0017).", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-05", "severity": "medium", "status": "verified", "location": "concepts.md §1.3, §4.9", "description": "Tier 4 structure and anchors.", "required_correction": "Re-verified; improved by the off-screen decode.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-06", "severity": "medium", "status": "verified", "location": "concepts.md §1.4, §4.6, §4.11", "description": "Shortcut scope.", "required_correction": "Re-verified, unchanged.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-07", "severity": "medium", "status": "verified", "location": "concepts.md §1.2, §4.9a", "description": "Mat cost at 390 px.", "required_correction": "Re-verified, unchanged; sketches now consistent.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-08", "severity": "low", "status": "verified", "location": "concepts.md §4.3", "description": "Press-and-hold.", "required_correction": "Re-verified: absent.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-09", "severity": "low", "status": "verified", "location": "concepts.md §1.4, §4.3a, §4.8", "description": "Rest parity.", "required_correction": "Re-verified: DOM blades with a static shadow and lamp gradient at rest; canvas hidden. Canvas blades converge over the last 120 ms (±0.5 CSS px, ΔE00 ≤ 1) and swap in the same rAF; the photo never changes layer. Per-pair shadow widths can be matched by per-blade DOM box-shadow.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-10", "severity": "low", "status": "verified", "location": "concepts.md §1.2", "description": "Edge gestures.", "required_correction": "Re-verified, unchanged.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-11", "severity": "low", "status": "verified", "location": "concepts.md §7, §3.12", "description": "B/FOCAL overlap.", "required_correction": "Re-verified, unchanged.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-12", "severity": "medium", "status": "verified", "location": "concepts.md §4.3a, §4.7, §4.8, §4.8b, §4.10, §4.12, §8 Q3", "description": "Tier 1 had no reason for 3D (REV-02).", "required_correction": "Verified, option (a): the lamp-through-the-aperture moment is lighting on the blades and darkening around the photo, never on it. It has 390 px and desktop frame descriptions, costs (2 draw calls, ~40 ALU, 0 fetches) and a T1/T2 vs T3 perception table. The raw WebGL2 option (~23 KB) is recorded with a decision trigger. Its legibility at 390 px is carried as DEF-S1-003-19.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-13", "severity": "medium", "status": "verified", "location": "concepts.md §1.4, §1.6a, §4.4, §4.7, §4.10", "description": "Sharpness snap at canvas handoff (REV-02).", "required_correction": "Verified: transparent premultiplied overlay (no depth, stencil or MSAA); the photo is always the DOM; 0 image textures; Q2 is no longer needed for C. GPU memory recomputed and correct (≤ 20.4 / ≤ 6.5 / 3.4 / 14.0 MB).", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-14", "severity": "low", "status": "verified", "location": "concepts.md §1.5, §1.5a, §4.4, §8 Q7", "description": "Token latency and over-counted falloff (REV-02).", "required_correction": "Verified: one token per C cycle, acknowledgement ≤ 100 ms, S1-006 latency measurement (Q7). Residual issues are split out as DEF-S1-003-17 (compositing space) and DEF-S1-003-18 (latency arithmetic).", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-15", "severity": "low", "status": "verified", "location": "concepts.md §2.3, §2.5, §2.11", "description": "A flash undercount (REV-02).", "required_correction": "Verified: the paper sheet sits under the outgoing print, giving a single photo → paper → photo pair.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-16", "severity": "low", "status": "verified", "location": "concepts.md §1.3, §4.9, sketches §1.2/§4.5/§4.8a/§4.9", "description": "Tier 4 colour blank; sketch inconsistency (REV-02).", "required_correction": "Verified: off-screen decode then a one-step swap; dominant_color only on failure or after a 3 s timeout; sketches show 0 px side baseboard.", "responsible_agent": "motion-designer" },
+    {
+      "id": "DEF-S1-003-17",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §1.4 (C overlay: 'darken as black with alpha'), §1.5 falloff bullet, §4.4 Falloff, §4.7 uFalloff",
+      "description": "The −0.14 EV bound (factor 0.9075, max change 0.0925 < 0.10) is a linear-light figure. A premultiplied black-alpha canvas is composited over the DOM on gamma-encoded sRGB values, so an alpha of 0.0925 would give a linear factor of ≈ 0.808 (≈ 19 % darkening of bright pixels), above the 0.10 threshold. The doc does not state the alpha in compositing space. The same applies to the stated shadow and gradient magnitudes.",
+      "required_correction": "In S1-005, state the falloff, shadow and gradient magnitudes as compositing-space alpha derived from the linear-light target (−0.14 EV ⇒ α ≈ 1 − 0.9075^(1/2.2) ≈ 0.043, or the exact sRGB EOTF). In S1-006, verify by sampling composited pixel luminance at the corners against the 0.10 limit.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-18",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §1.5a rule 7, §4.11 Input latency row",
+      "description": "The worst-case wait is measured from the end of the 120 ms completion, not from the tap. Example: tap at 241 ms (cycle 1 reveal) → cycle 2 starts ≈ 361 ms; tap at ≈ 602 ms (cycle 2 reveal) → reveal completes ≈ 722 ms → next token at 1000 ms. That is ≈ 400 ms from tap to blade motion, above the Q7 target of ≤ 300 ms, not ≤ 280 ms.",
+      "required_correction": "Correct the arithmetic in S1-005. Either accept ≈ 400 ms as the worst case (the ≤ 100 ms acknowledgement covers perception) and align the Q7 target, or let a queued request start its close as soon as a token frees, with the measurement in S1-006.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-19",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §4.3a (390 px frame table), §4.8b, §4.12 bullet 3",
+      "description": "The lamp moment's legibility on a 390 px Tier 2 phone is asserted, not shown. At Tier 2 the difference from Tier 3 is penumbra variation (~6 vs ~3 px) and corner cross-shadows during a 240 ms close and 480 ms open, and the slot exists for an instant (no dwell). If it is not perceptible on mobile, the 3D download on mobile has no visible return (UD-001).",
+      "required_correction": "S1-005: state a mobile legibility rule (e.g. minimum penumbra contrast or width at 390 px, an optional ≤ 60 ms slot dwell within the cinematic duration band). S1-006: provide 390 px Tier 2 vs Tier 3 frame captures at t ≈ 120 / 240 / 480 ms for side-by-side review. If they are indistinguishable, S1-005 routes Tier 2 mobile to the Tier 3 path (no 3D chunk) and the planner records it.",
+      "responsible_agent": "motion-designer"
+    }
+  ],
+  "re_review_requirements": "None for S1-003. APPROVED binds to artifact_version 8ed9a9e only; any later edit to concepts.md or research.md requires re-review. Carry the open low defects into downstream gates: DEF-S1-003-17 and DEF-S1-003-18 must be resolved in the S1-005 spec, and DEF-S1-003-19 must be evidenced in the S1-006 prototype review (390 px Tier 2 vs Tier 3 frame captures). The S1-005/S1-006 reviews will check them. Planner items, not S1-003 gates: Q1 reading for A/B and future 3D (ADR-0017), Q3 raw WebGL2 vs three.js trigger, Q4, Q5, and the landscape stage-inset follow-up for the UI lane.",
+  "report": "evidence/reviews/REV-S1-003-03.md"
+}
