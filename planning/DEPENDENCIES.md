@@ -1,26 +1,112 @@
 # Dependencies & Critical Path
 
-Owner: product-planner. The machine-checked graph is `tasks.json` (`dependencies`); `validate-studio` rejects unknown
-ids and cycles. This document explains the graph and parallel lanes.
+Owner: product-planner. The graph the machine checks is `tasks.json` (`dependencies`); `validate-studio` rejects unknown
+ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S0-007
+(2026-12-12). Per-task file ownership is in each task's `owned_paths`.
 
-## Sprint 0
+## Rules used in the graph
+1. **Design before build.** Every build task that renders a design depends on the design task that produces the approved
+   spec. Under dual-track (DECISIONS PD-001), that design task sits in the previous sprint.
+2. **Approvals before action.** Every task that needs an account, a deployment or an owner fact lists the `user` task as a
+   dependency. User tasks complete with a recorded decision (approved, declined or deferred), and dependents branch on
+   the outcome (PD-004).
+3. **Playwright.** Every task needing Playwright browsers depends on S0-008 (done), either directly (S1-002, S1-006,
+   S1-008, S2-001, S2-013) or through S2-001/S2-013. Checked mechanically by S0-007: 0 tasks without that path.
+4. **Integration closes the sprint.** Each implementation sprint ends with a QA integration task (S2-017, S3-014, S4-015,
+   S5-012, S6-008, S7-006, S8-008). Each depends on all of its sprint's build tasks and carries the demo script. The next
+   sprint's build tasks depend on it, so a sprint never builds on an unverified increment.
+
+## Critical path (longest dependency chain, 43 tasks, computed from tasks.json)
+```
+S0-001 → S0-002 → S0-004 → S0-005
+→ S1-001 → S1-002 → S1-004 → S1-005 → S1-007 → S1-008 → S1-010
+→ S2-003 → S2-010 → S2-011 → S2-012 → S2-017
+→ S3-004 (UA-6 Mux) → S3-007 → S3-012 → S3-014
+→ S4-002 → S4-003 (privacy approval) → S4-010 → S4-011 → S4-015
+→ S5-003 (U1/U2/U5) → S5-005 → S5-006 → S5-008 → S5-009 → S5-012
+→ S6-001 → S6-004 → S6-005 → S6-008
+→ S7-001 → S7-004 → S7-005 → S7-006
+→ S8-001 → S8-008 → S8-006 → S8-009
+```
+**Schedule risks on the path:** the S1 creative gates (S1-002, S1-005, S1-007, S1-008 each need ≥ 90; up to 4 attempts);
+the user approvals S3-004, S4-003 and S5-003 (ask at sprint start so a reply never waits on the path); S2-012 (XL signature
+build, R-002); S6-004 (publishing, R-021, which also needs S5-002).
+
+## Sprint 0 (unchanged)
 ```
 S0-001 ──┬──► S0-002 ──┬──────────────► S0-005 ──┐
          │             │                 ▲        │
          └──► S0-003 ──┴──► S0-004 ──────┘        ├──► S0-007
                               └──► S0-006 ────────┘
+S0-001 ──► S0-008 (user approvals; feeds S1 screenshots and all QA)
 ```
-Critical path: S0-001 → S0-002/S0-003 (+ user approval of both) → S0-004 → S0-005 → S0-007.
-Parallel lanes after S0-001: S0-002 and S0-003 (disjoint output files) and S0-008 (user approval; no planner files).
-S0-008 (Playwright browsers, QA devDependency downloads, Claude Code restart) is off the S0 critical path but gates
-S1 screenshot-based creative review and all S2+ QA. Details: `planning/sprints/S0-plan.md`.
 
-## Cross-sprint dependencies (initial)
-- S1 design work depends on S0-002 (IA) and S0-004 (motion/rendering ADRs).
-- S2 build depends on S1 creative approval of tokens, homepage design and signature motion spec.
-- S5–S7 admin depend on the S0-005 content model and the S2 section registry.
+## Sprint 1 — creative direction (plan: `sprints/S1-plan.md`)
+```
+S1-001 (ui) ──► S1-002 (ui) ──┐
+                              ├──► S1-004 (planner ADR-0016) ──► S1-005 (motion) ──┬──► S1-006 (motion) ──────┐
+S1-003 (motion) ──────────────┘                                                    └──► S1-007 (ui) ──► S1-008 (ui) ──┤
+                                                              S1-005 + S1-007 ──► S1-009 (planner ADR-0017) ─────────┴──► S1-010 (orchestrator)
+```
+Ready now: **S1-001** (ui-ux-designer) and **S1-003** (motion-designer), in parallel, with disjoint files.
 
-## External dependencies
-- Owner-supplied brand facts and real photography/films (placeholders until supplied).
-- Prerequisite tooling: Node.js v26.15.0 LTS and Git 2.56.1 present (S0-001); Playwright browsers not installed (S0-008,
-  R-009); Docker (R-010) and ffmpeg (R-011) absent — needed only if S0-004 ADRs choose them.
+## Sprint 2 — foundation + homepage (builder lanes after the S2-001 scaffold)
+```
+S2-001 ─┬─► S2-002 ─► S2-009 ─┐
+        ├─► S2-003 ─┐         │
+        ├─► S2-004 ─┼─► S2-007 ─► S2-010 ─► S2-011 ─► S2-012 ─► S2-017 ─► S2-016 (owner device)
+        ├─► S2-005 ─┘    ▲
+        ├─► S2-006 ──────┘
+        ├─► S2-008 ─────────────────────────────────────────────► S2-017
+        └─► S2-013 (QA harness) ─────────────────────────────────► S2-017
+Design track (parallel): S2-014 (ui, S3 pages), S2-015 (motion, S3 motion)
+```
+Parallel lanes once S2-001 is done (each lane has disjoint `owned_paths`; use worktrees):
+- L1 builder: S2-002 → S2-009 (`scripts/check-budgets.mjs`, `src/motion/` runtime)
+- L2 builder: S2-004 → S2-005 (`src/sections/definitions`, `src/lib/richtext`, `src/lib/security/sanitise`)
+- L3 builder: S2-006, then S2-008 (`scripts/process-seed-media.mjs`, `src/components/Picture.astro`, `src/lib/security/headers.ts`)
+- L4 QA: S2-013 (`tests/qa/`)
+- L5 designers: S2-014 (`design/ui/pages/{work,collection,project,films}`, `design/prototypes/ui-portfolio/`), S2-015 (`design/motion/portfolio.md`)
+
+S2-003 and S2-007 are short joins. S2-010 → S2-011 → S2-012 is serial because they share `src/pages/index.astro` and the
+home layout.
+
+## Sprint 3 — portfolio + platform spikes
+- Ask at sprint start (user, in parallel): S3-001 (UA-1), S3-002 (UA-4), S3-004 (UA-6), S3-008 (consent); then S3-003 (UA-8, after S3-001).
+- Builder lane A (portfolio): S3-009 ∥ S3-010 → S3-011; S3-012 after S3-007.
+- Builder lane B (spikes, `spikes/**`, `docs/technical/spikes/**`): S3-005, S3-006, S3-007.
+- Design lane: S3-013 (S4 pages).
+- Close: S3-014.
+
+## Sprint 4 — public completion
+- User tasks at sprint start: S4-001 (brand facts/U4), S4-004 (UA-7), S4-005 (UA-5), S4-006 (UA-3); S4-002 (planner) → S4-003 (user).
+- Builder lanes: S4-007 ∥ S4-008 ∥ S4-009 (disjoint renderers vs `src/pages/api/inquiry.ts` + `db/migrations/0001`); then S4-010, S4-011, S4-012.
+- Design lane: S4-013 (S5 admin).
+- Close: S4-015 → S4-014 (owner device check #2).
+
+## Sprint 5 — UB Studio foundation
+S5-001, S5-002, S5-003 (user, at sprint start) · S5-004 → S5-005 → S5-006 → {S5-007 → S5-008 → S5-009} · S5-010 (QA security)
+after S5-005/006/007 · design lane S5-011 · close S5-012.
+
+## Sprint 6 — page builder and publishing
+S6-001 → {S6-002 ∥ S6-003 ∥ S6-004} → S6-005 (after S6-004), S6-006 (after S6-002 + S6-004) · design lane S6-007 · close S6-008.
+
+## Sprint 7 — history, settings, inquiries
+{S7-001 ∥ S7-002 ∥ S7-003} → S7-004 → S7-005 (owner acceptance e2e) → S7-006.
+
+## Sprint 8 — hardening and release
+{S8-001 ∥ S8-002 ∥ S8-003 ∥ S8-004 ∥ S8-005} + S8-007 (user) → S8-008 → S8-006 (owner device #3) → S8-009 (user: production
+deployment, optional for sprint closure).
+
+## External dependencies (user tasks, by sprint)
+| Sprint | Task | What | First dependent |
+|---|---|---|---|
+| S2 | S2-016 | Owner device check #1 | none (closes S2) |
+| S3 | S3-001 / S3-002 / S3-003 / S3-004 | UA-1 Cloudflare, UA-4 Neon, UA-8 spike deploys, UA-6 Mux | S3-005, S3-006, S3-007 |
+| S3 | S3-008 | Media consent / demo-only confirmation (R-029) | S3-009, S3-010, S3-012 |
+| S4 | S4-001 | Brand facts B1–B26 + U4 | S4-007, S4-008 |
+| S4 | S4-003 | Privacy, copyright, retention (U3, R-028) | S4-010, S7-003, S8-009 |
+| S4 | S4-004 / S4-005 / S4-006 | UA-7 Turnstile + Analytics, UA-5 Resend, UA-3 domain | S4-012, S8-009, S4-011 |
+| S4 | S4-014 | Owner device check #2 | none |
+| S5 | S5-001 / S5-002 / S5-003 | UA-2 R2, Git provider / Workers Builds (R-021), U1/U2/U5 | S5-007, S6-004, S5-005 |
+| S8 | S8-006 / S8-007 / S8-009 | Owner device check #3, final brand facts, UA-9 production deploy | S8-009, S8-008, — |

@@ -17,21 +17,61 @@ Principles (trade-off order): (1) contact is never far — all four channels ≤
 
 Primary audience: Indian prospective clients on mobile (WhatsApp-first); secondary: agencies/brands on desktop; plus the
 owner/editor in UB Studio. IA hypothesis, journeys and brand-fact list: `planning/sprints/S0-ia-and-journeys.md`
-(status: draft, awaiting user approval under S0-002).
+(approved by the user, UD-002, 2026-12-12).
 
-## Sprints
-| Sprint | Deliverable (runnable/reviewable increment) | Key gates |
-|---|---|---|
-| S0 Discovery & architecture | Vision, IA hypothesis, ADRs, content model + section registry contract, risks, free-tier assessment, refined backlog | User approval of IA and infrastructure |
-| S1 Creative direction & motion | 3 visual directions, 3 motion concepts, selected signature direction, tokens, mobile-first key screens, Tier 1–4 prototypes | Creative approval ≥ 90 |
-| S2 Foundation + homepage slice | App foundation, auth/content contracts, section registry, cinematic homepage across tiers | QA + creative |
-| S3 Portfolio & films | Collections, project stories, mixed galleries, cinematography | QA + creative |
-| S4 Brand, services, contact | About, services, contact/booking, inquiry pipeline, SEO; public site complete | QA + creative |
-| S5 UB Studio: media & projects | Admin shell, auth, media library, uploads, projects/collections | QA + creative (admin) |
-| S6 UB Studio: page builder | Sections add/remove/reorder/hide, editing, drafts, preview, publish | QA + creative (admin) |
-| S7 UB Studio: history & settings | Version history, rollback, inquiries, SEO/site settings | QA + creative (admin) |
-| S8 Hardening & release readiness | Performance, accessibility, security, full regression, release candidate | All gates; user approval for any deployment |
+## Sprints (refined by S0-007, 2026-12-12)
 
-## Critical path (initial hypothesis)
-S0 content model → S1 approved direction → S2 section registry + homepage → S3/S4 public pages → S5 admin auth/media →
-S6 page builder → S7 versioning → S8 release.
+Each implementation sprint ends with a **runnable increment** and a **demo script**. The script is recorded in the sprint's
+integration task and summarised below. Task-level detail: `tasks.json`, `PRODUCT-BACKLOG.md`; graph: `DEPENDENCIES.md`.
+
+| Sprint | Runnable / reviewable increment | Integration task (demo) | Key gates | User tasks |
+|---|---|---|---|---|
+| S0 Discovery & architecture | Vision, IA, ADRs 0002–0015 (+ S0-007 amendments), content model, risks, free-tier assessment, S1–S8 backlog | — (planning sprint) | User approval of IA and infrastructure (done) | S0-008 (done) |
+| S1 Creative direction & motion | Offline prototypes `ui-home` and `motion-signature` + versioned spec set (`design/HANDOFF-S1.md`) | S1-010 | Creative ≥ 90 on S1-002, 003, 005, 006, 007, 008 | none (optional owner preference) |
+| S2 Foundation + homepage slice | `npm ci && npm run build && npm run preview` serves the cinematic homepage across Tiers 1–4 on the static seed adapter | S2-017 | QA on every build task; creative on S2-010/011/012; C-0014-3 Lighthouse | S2-016 device check #1 |
+| S3 Portfolio & films | Work, collections, project stories, gallery viewer, films added; spike reports decide the provisional ADRs | S3-014 | QA + creative; spikes QA-verified | S3-001 UA-1, S3-002 UA-4, S3-003 UA-8, S3-004 UA-6, S3-008 consent |
+| S4 Brand, contact, public completion | Complete public site: about, services, contact + inquiry pipeline, legal, SEO, conversion counters | S4-015 | QA + creative; security (S4-009) | S4-001 brand facts, S4-003 privacy/retention, S4-004 UA-7, S4-005 UA-5, S4-006 UA-3, S4-014 device #2 |
+| S5 UB Studio: media & projects | Owner signs in (TOTP), uploads 50 photos, curates projects; admin on the Neon dev branch | S5-012 | QA + creative (admin rubric); security S5-004/005/007 + independent S5-010 | S5-001 UA-2, S5-002 Git provider / Workers Builds, S5-003 U1/U2/U5 |
+| S6 UB Studio: page builder & publishing | Edit → preview → publish → live, with status and timed unpublish; public site renders Neon snapshots | S6-008 | QA + creative; security S6-003 | — (uses S5-002) |
+| S7 UB Studio: history, settings, inquiries | Restore, settings, inquiry inbox with retention, audit; ADMIN §7 owner list as e2e | S7-006 | QA + creative; owner acceptance e2e (S7-005) | — (uses S4-003, S5-003) |
+| S8 Hardening & release readiness | Release candidate passing every gate; production deployment only if the user approves | S8-008 | All gates; security S8-003; a11y S8-002 | S8-006 device #3, S8-007 final brand facts, S8-009 UA-9 deploy (optional for closure) |
+
+### Demo scripts (summary; full steps in each integration task's acceptance criteria)
+- **S1:** prototypes at 390 and 1440 px; Contact sheet tap count; Tier 1→4 switch with FPS readout; reduced motion; the
+  Tier 4 still without WebGL; measurement table; tokens and the enum mapping.
+- **S2:** build + preview; JS disabled at 390 px (photo, nav, Contact visible); Contact taps; forced tiers and reduced
+  motion; WebGL off; `npm run budgets` table; Lighthouse mobile report.
+- **S3:** home → Work → filter → project at 390 px; gallery viewer (swipe, keys); film playback with zero Mux bytes before
+  tap; spike HOLDS/FIRED outcomes; Lighthouse on /work and a project.
+- **S4:** Services → "Enquire about this" → submit with JS on and off; stored row and faked notification; 429 state with
+  alternatives; privacy label, sitemap, robots, JSON-LD; conversion counters.
+- **S5:** invitation → TOTP → sign-in; 50-photo upload with retry; alt text and focal point with zero re-encodes; project
+  reorder by keyboard; Mux counter; authorization matrix and brute-force 429.
+- **S6:** add, reorder (keyboard), hide and edit home sections; preview at 390/1440 in the iframe; publish with
+  queued → building → live timing; timed unpublish; draft URL returns 404 anonymously.
+- **S7:** change the WhatsApp number and SEO title and publish; restore yesterday's homepage; inquiry note, status and CSV
+  export with formula guard; audit rows.
+- **S8:** full public journey at 390 px; full owner journey; Lighthouse table for every template; security and
+  accessibility summaries; release summary with lab and field data kept separate.
+
+### Changes to the S0 roadmap and why
+1. **Dual-track design (PD-001).** S3–S7 designs move one sprint earlier (S2-014/015, S3-013, S4-013, S5-011, S6-007), so
+   each build sprint starts from approved specs instead of waiting on a creative gate.
+2. **Platform spikes placed in S3 (PD-002).** The hosting, auth-CPU and video spikes need accounts and a deployment
+   approval. The S2 increment needs neither, so the spikes run in S3 in a parallel builder lane, before the first Worker
+   data route (S4-009) and before the admin (S5).
+3. **Motion budget gate in S2, pre-signal in S1 (PD-003).** The build-output measurement (C-0005-1) needs the S2 budget
+   script; S1-006 provides a labelled prototype measurement first.
+4. **Explicit user tasks (PD-004).** UA-1…UA-9 from S0-003 §10, plus Git provider/Workers Builds (R-021), privacy and
+   retention (R-028), media consent (R-029), brand facts (R-005), owner device checks (R-006) and U1/U2/U5. Each is placed
+   in the sprint that first needs it and always completes with a recorded decision and a named fallback.
+5. **Security tasks** in S2 (S2-005, S2-008), S4 (S4-009), S5 (S5-004, S5-005, S5-007, S5-010), S6 (S6-003) and S8 (S8-003).
+6. No sprint was merged or removed; the S0 sprint goals were refined in `tasks.json`.
+
+## Critical path (computed from tasks.json, 43 tasks)
+S0 content model → S1 direction (S1-001 → 002 → 004 → 005 → 007 → 008 → 010) → S2 tokens → shell → home → signature
+(S2-003 → 010 → 011 → 012 → 017) → S3 video spike → films (S3-004 → 007 → 012 → 014) → S4 privacy approval → legal → SEO
+(S4-002 → 003 → 010 → 011 → 015) → S5 auth → shell → media → projects (S5-003 → 005 → 006 → 008 → 009 → 012) → S6 drafts →
+publish → media delivery (S6-001 → 004 → 005 → 008) → S7 versions → audit → owner acceptance (S7-001 → 004 → 005 → 006) →
+S8 hardening → release candidate → device check → deployment decision (S8-001 → 008 → 006 → 009).
+Full chain and schedule risks: `DEPENDENCIES.md`.
