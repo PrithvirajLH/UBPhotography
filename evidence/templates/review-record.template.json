@@ -1,0 +1,26 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-<task-id>-<nn>",
+  "type": "creative_review",
+  "task_id": "<task-id>",
+  "artifact": "<path or URL reviewed>",
+  "artifact_version": "<commit hash or design version label>",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "<ISO 8601 UTC>",
+  "evidence_inspected": ["evidence/screenshots/<task-id>/<file>.png"],
+  "applicable_categories": ["original_art_direction", "photographic_storytelling", "mobile_ux", "motion_craftsmanship", "accessibility", "client_conversion"],
+  "scores": {
+    "original_art_direction": { "score": 0, "max": 20, "notes": "" },
+    "photographic_storytelling": { "score": 0, "max": 20, "notes": "" },
+    "mobile_ux": { "score": 0, "max": 20, "notes": "" },
+    "motion_craftsmanship": { "score": 0, "max": 15, "notes": "" },
+    "accessibility": { "score": 0, "max": 10, "notes": "" },
+    "client_conversion": { "score": 0, "max": 10, "notes": "" }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, rounded to 1 decimal",
+  "overall_score": 0,
+  "verdict": "BLOCKED",
+  "defects": [],
+  "re_review_requirements": "",
+  "report": "evidence/reviews/REV-<task-id>-<nn>.md"
+}

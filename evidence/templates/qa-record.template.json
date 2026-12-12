@@ -1,0 +1,25 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-<task-id>-<nn>",
+  "type": "qa_report",
+  "task_id": "<task-id>",
+  "artifact_version": "<commit hash under test>",
+  "tester": "qa-performance",
+  "tested_at": "<ISO 8601 UTC>",
+  "environment": {
+    "kind": "emulation",
+    "os": "",
+    "node": "",
+    "browsers": ["chromium", "firefox", "webkit"],
+    "viewports": [320, 360, 375, 390, 414, 768, 1024, 1440, 1920],
+    "network": "",
+    "cpu_throttle": "",
+    "physical_devices": []
+  },
+  "summary": { "total": 0, "passed": 0, "failed": 0, "blocked": 0 },
+  "cases": [],
+  "performance": { "lab": null, "field": null, "fps": null },
+  "defects": [],
+  "verdict": "BLOCKED",
+  "report": "evidence/tests/QA-<task-id>-<nn>.md"
+}

@@ -1,0 +1,39 @@
+# dependencies & builds
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets — only .env.example is committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# tooling output
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+.vercel/
+.netlify/
+supabase/.temp/
+
+# Claude Code personal/local
+.claude/settings.local.json
+.claude/worktrees/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

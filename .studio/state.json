@@ -1,0 +1,33 @@
+{
+  "schema": "ubstudio.state/v1",
+  "project": "UB Photography",
+  "phase": "bootstrap_complete",
+  "current_sprint": "S0",
+  "active_tasks": [],
+  "blocked_tasks": [],
+  "gate_attempts": {},
+  "last_checkpoint": null,
+  "release_status": "not_ready",
+  "environment": {
+    "claude_code_version": "2.1.346",
+    "node": "v26.15.0 (installed via winget with user consent)",
+    "git": "2.56.1.windows.2 (installed via winget with user consent)",
+    "os": "Windows 11 Pro"
+  },
+  "stop_conditions": [
+    "release ready (awaiting user approval)",
+    "decision only the user can make",
+    "gate unresolved after 4 attempts with no other safe work",
+    "missing prerequisite requiring user consent",
+    "user-specified stop condition"
+  ],
+  "next_actions": [
+    "Restart terminal/Claude Code so node and git are on PATH",
+    "Run /studio (or /sprint S0) to start Sprint 0 with product-planner on S0-001"
+  ],
+  "open_user_decisions": [
+    "Owner-supplied brand facts (logo, bio, services, contact numbers, social handles, city/region)"
+  ],
+  "notes": [],
+  "updated_at": "2026-12-12T00:00:00Z"
+}
