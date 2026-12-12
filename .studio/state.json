@@ -3,9 +3,7 @@
   "project": "UB Photography",
   "phase": "sprint_active",
   "current_sprint": "S0",
-  "active_tasks": [
-    "S0-007"
-  ],
+  "active_tasks": [],
   "blocked_tasks": [],
   "gate_attempts": {},
   "last_checkpoint": "5bccf0d",
@@ -37,5 +35,5 @@
     "2026-12-12: S0-008 hook enforcement check PASSED — guard-paths blocked product-planner Write to design/ui/__guard_probe.txt (file not created). R-013 resolved: node on hook PATH.",
     "2026-12-12: guard-paths path-resolution defect found and fixed (judged paths against tool cwd instead of project root: falsely blocked planner when cwd=planning/, and would falsely ALLOW denied roles). Regression tests scripts/tests/guard-paths.test.mjs (8); node --test scripts/tests/: 38 pass, 0 fail."
   ],
-  "updated_at": "2026-12-12T17:08:17.172Z"
+  "updated_at": "2026-12-12T17:37:39.823Z"
 }

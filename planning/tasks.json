@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T17:31:27.536Z",
+  "updated_at": "2026-12-12T17:37:39.820Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -531,9 +531,33 @@
       "accessibility": "Accessibility acceptance criteria on every user-facing task.",
       "performance": "Performance acceptance criteria on every user-facing task.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "0ca26fe",
+      "evidence": {
+        "artifacts": [
+          "planning/tasks.json",
+          "planning/PRODUCT-BACKLOG.md",
+          "planning/DEPENDENCIES.md",
+          "planning/ROADMAP.md",
+          "planning/sprints/S1-plan.md",
+          "planning/DECISIONS.md",
+          "planning/RISK-REGISTER.md"
+        ],
+        "commits": [
+          "0ca26fe"
+        ],
+        "tests": [
+          "node scripts/validate-studio.mjs: 99 tasks, dependencies valid, no cycles; 52 passed, 0 errors (2026-12-12)",
+          "Orchestrator mechanical check 2026-12-12: 0 tasks missing EVIDENCE-SCHEMA fields; 0 implementation tasks without qa; visual/motion user-facing tasks require creative (7 keyword hits reviewed: infra/API/runtime tasks, visual output gated at S2-012 etc.); S0 task records byte-identical to previous commit; ROADMAP sprint table lists integration/demo task per sprint S1-S8",
+          "Accountability: 58/58 builder conditions, 19/19 risk §3 items, 13/13 content-model §11.3 rows mapped to task ids (planner handoff)"
+        ],
+        "acceptance": {
+          "AC1 all tasks have EVIDENCE-SCHEMA fields": "PASS - mechanical check, 0 missing",
+          "AC2 dependency graph acyclic": "PASS - validate-studio",
+          "AC3 implementation requires qa; user-facing visual requires creative": "PASS - mechanical check + review",
+          "AC4 each implementation sprint ends with runnable increment and demo script": "PASS - ROADMAP sprint table + integration tasks S2-017..S8-008"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0
     },
