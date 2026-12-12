@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T17:37:39.820Z",
+  "updated_at": "2026-12-12T17:41:52.638Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -12,17 +12,17 @@
       "id": "S0",
       "name": "Discovery & architecture",
       "goal": "Product vision, IA hypothesis, architecture ADRs, content model and section registry contract, risk register, free-tier assessment, refined S1-S8 backlog.",
-      "status": "active",
+      "status": "closed",
       "mandatory": true,
       "plan": "planning/sprints/S0-plan.md",
-      "retrospective": null,
-      "checkpoint_commit": null
+      "retrospective": "planning/retrospectives/S0-retrospective.md",
+      "checkpoint_commit": "8d3469a"
     },
     {
       "id": "S1",
       "name": "Creative direction & motion prototypes",
       "goal": "Three visual directions and three motion concepts, the selected signature direction (ADR-0016), signature motion spec with tiers/budgets/tokens (ADR-0017), design system tokens and components, mobile-first homepage and shell designs, Tier 1-4 motion prototypes; creative approval >= 90 on each.",
-      "status": "planned",
+      "status": "active",
       "mandatory": true,
       "plan": "planning/sprints/S1-plan.md",
       "retrospective": null,
@@ -366,7 +366,7 @@
       },
       "status": "done",
       "blockers": [],
-      "attempt_count": 0
+      "attempt_count": 2
     },
     {
       "id": "S0-005",
@@ -664,7 +664,8 @@
         "Source >= 24 photographs under licences that permit commercial web use, covering >= 4 demo categories (demo only, not the owner's categories)",
         "Include >= 3 grain-rich or high-texture photographs tagged `budget-test` for C-0008-5 / C-0014-4",
         "Optionally source <= 2 short licensed video clips for ambient-loop and poster prototypes",
-        "Write the licence log"
+        "Write the licence log",
+        "Assets are downloaded only from sources that need no account sign-in, payment or trial; a source requiring any of these is skipped and noted (CLAUDE.md: no accounts or spend) (S0 retro P-05)"
       ],
       "out_of_scope": [
         "Owner portfolio media (S3-008)",
@@ -727,7 +728,8 @@
         "Research photography/portfolio design with URLs and the principle taken from each",
         "Three distinct directions D1-D3, each with typography pairing, colour system, grid, image treatment, wordmark treatment (typographic placeholder), a 390 px homepage mock and a 390 px project-story mock, then 1440 px versions",
         "Static HTML prototypes at real widths for each direction",
-        "A recommendation with rationale"
+        "A recommendation with rationale",
+        "Prototype runs from its README with Node only: no package.json, no npm install; if it uses ES modules or fetch it ships a dependency-free static server (node:http, e.g. serve.mjs bound to 127.0.0.1) because file:// blocks module scripts in Chromium and Python is not installed (S0-001 audit); third-party libraries are vendored as single files with version, source URL and licence (e.g. three MIT; GSAP licence per ADR-0005/R-007) recorded in the README (PD-005)"
       ],
       "out_of_scope": [
         "Final tokens (S1-007)",
@@ -748,11 +750,13 @@
         "Every reference is cited with URL and the principle taken; no layout, artwork or copy is reproduced from a reference (creative-reviewer imitation check)",
         "All placeholder brand facts and demo images are labelled PLACEHOLDER (G-10); no invented clients, testimonials or awards",
         "Prototype screenshots at 320, 390 and 1440 px for each direction captured with Playwright (S0-008) for review",
-        "Creative review of the recommended direction APPROVED with score >= 90 on art direction, storytelling, mobile UX, accessibility and conversion (G-09)"
+        "Creative review of the recommended direction APPROVED with score >= 90 on art direction, storytelling, mobile UX, accessibility and conversion (G-09)",
+        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/<task-id>/ from the artifact_version under review (designer working captures, if any, stay in design/prototypes/<prototype>/screenshots/ and are not review evidence) (S0 retro P-04)"
       ],
       "required_tests": [
         "Playwright screenshot capture of each prototype at 320/390/1440",
-        "Contrast ratio table recomputation"
+        "Contrast ratio table recomputation",
+        "Capture command needs no project install: npx -y playwright@1.66 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
       ],
       "required_approvals": [
         "creative"
@@ -794,7 +798,8 @@
       "scope": [
         "Research award-level and photography-led motion with URLs and principle taken",
         ">= 3 concepts derived from photography (exposure, lens, film, depth, framing): narrative, signature interaction, photo reveal, 390 px behaviour first, tier 1-4 degradation, accessibility risks, cost estimate",
-        "Recommendation"
+        "Recommendation",
+        "Concepts are documents (storyboards, frame descriptions, still sketches); no runnable prototype is required in S1-003 (prototypes are S1-006), so the creative review of S1-003 needs no screenshots"
       ],
       "out_of_scope": [
         "Prototypes (S1-006)",
@@ -977,7 +982,8 @@
         "Self-contained prototype with FPS readout, tier switcher and reduced-motion toggle",
         "Measurements in desktop emulation (390x844, 4x CPU throttle) labelled emulation",
         "Prototype JS gzip measured with and without GSAP",
-        "Disposal and context-loss checks"
+        "Disposal and context-loss checks",
+        "Prototype runs from its README with Node only: no package.json, no npm install; if it uses ES modules or fetch it ships a dependency-free static server (node:http, e.g. serve.mjs bound to 127.0.0.1) because file:// blocks module scripts in Chromium and Python is not installed (S0-001 audit); third-party libraries are vendored as single files with version, source URL and licence (e.g. three MIT; GSAP licence per ADR-0005/R-007) recorded in the README (PD-005)"
       ],
       "out_of_scope": [
         "Production motion runtime (S2-009/S2-012)",
@@ -994,12 +1000,15 @@
         "Prototype JS gzip for the Tier 1/2 bundle recorded with GSAP and without GSAP (labelled \"prototype measurement\", a pre-signal for C-0005-1/C-0005-2, not the build gate)",
         "50 mount/unmount cycles return renderer.info memory geometries/textures and programs to baseline; forced WEBGL_lose_context leads to Tier 4 after repeated loss (pre-signal for C-0005-3)",
         "Uses only S1-001 licensed assets; placeholders labelled (G-10)",
-        "Creative review APPROVED >= 90 (art direction, storytelling, mobile UX, motion, accessibility) (G-09)"
+        "Creative review APPROVED >= 90 (art direction, storytelling, mobile UX, motion, accessibility) (G-09)",
+        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/<task-id>/ from the artifact_version under review (designer working captures, if any, stay in design/prototypes/<prototype>/screenshots/ and are not review evidence) (S0 retro P-04)",
+        "Tier and reduced-motion state are selectable by URL query (e.g. ?tier=1..4&reduced=1) so every review screenshot and measurement is reproducible from a URL; the Playwright CLI has no reduced-motion flag (PD-005)"
       ],
       "required_tests": [
         "Playwright screenshot capture per tier",
         "FPS/frame-time log export",
-        "Disposal cycle log"
+        "Disposal cycle log",
+        "Capture command needs no project install: npx -y playwright@1.66 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
       ],
       "required_approvals": [
         "creative"
@@ -1105,7 +1114,8 @@
         "Section specs and all layout variants for hero.cinematic, signature.experience (incl. Tier 4 still), featured.work, collections.strip, teaser.link, contact.cta",
         "Global shell: header, navigation, Contact button + sheet, footer, skip link",
         "Mocks at 390 px first, then 320, 768, 1024, 1440, 1920",
-        "Static HTML prototype"
+        "Static HTML prototype",
+        "Prototype runs from its README with Node only: no package.json, no npm install; if it uses ES modules or fetch it ships a dependency-free static server (node:http, e.g. serve.mjs bound to 127.0.0.1) because file:// blocks module scripts in Chromium and Python is not installed (S0-001 audit); third-party libraries are vendored as single files with version, source URL and licence (e.g. three MIT; GSAP licence per ADR-0005/R-007) recorded in the README (PD-005)"
       ],
       "out_of_scope": [
         "S3/S4 pages (S2-014, S3-013)",
@@ -1125,11 +1135,13 @@
         "Focus-order diagram for the page; skip link; landmark map; reduced-motion and Tier 4 states drawn",
         "Placeholders labelled (G-10); body text >= 16 px; targets >= 44 px for primary actions",
         "Page weight estimate at load (mobile) <= 700 KB with image count and sizes (ADR-0014)",
-        "Creative review APPROVED >= 90 (art direction, storytelling, mobile UX, accessibility, conversion) (G-09)"
+        "Creative review APPROVED >= 90 (art direction, storytelling, mobile UX, accessibility, conversion) (G-09)",
+        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/<task-id>/ from the artifact_version under review (designer working captures, if any, stay in design/prototypes/<prototype>/screenshots/ and are not review evidence) (S0 retro P-04)"
       ],
       "required_tests": [
         "Playwright screenshots of the prototype at all 9 viewports",
-        "Tap-count table review"
+        "Tap-count table review",
+        "Capture command needs no project install: npx -y playwright@1.66 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
       ],
       "required_approvals": [
         "creative"
@@ -6533,5 +6545,20 @@
       ]
     }
   ],
-  "defects": []
+  "defects": [
+    {
+      "id": "DEF-S0-008-01",
+      "task_id": "S0-008",
+      "severity": "high",
+      "status": "verified",
+      "found_by": "orchestrator (S0-008 hook verification; planner handoff reported false block)",
+      "responsible_agent": "orchestrator",
+      "summary": "guard-paths judged write targets relative to tool cwd instead of project root: falsely blocked product-planner when cwd=planning/, and could falsely allow denied roles (e.g. fullstack-builder writing planning/ files)",
+      "report": "scripts/tests/guard-paths.test.mjs",
+      "found_in": "5d4f36b",
+      "fixed_in": "31c3b6e",
+      "verified_in": "31c3b6e",
+      "verification_note": "Verified by orchestrator-run regression suite (node --test scripts/tests/: 38 pass, 0 fail); old hook reproduced the bug. Tooling defect, not product code; no qa-performance run."
+    }
+  ]
 }

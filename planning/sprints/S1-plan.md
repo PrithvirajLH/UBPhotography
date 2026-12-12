@@ -1,12 +1,15 @@
 # Sprint S1 — Creative direction & motion: plan
 
-- **Status:** planned (the orchestrator activates it after S0 closes) · **Planner:** product-planner (S0-007) · **Written:** 2026-12-12
+- **Status:** planned (the orchestrator activates it after S0 closes) · **Planner:** product-planner (S0-007) · **Written:** 2026-12-12 · **Revised:** 2026-12-12 by the S0
+  retrospective (§4: PD-005 prototype serving and review screenshots, P-02 handoff self-check; S1-001/002/003/006/008
+  refined in `tasks.json`)
 - **Goal:** An original, photography-derived creative direction for UB Photography that is approved before any
   design-dependent build: three visual directions and three motion concepts; the selected direction (ADR-0016); the
   signature motion spec with tiers, budgets and tokens (budgets and enum names bound in ADR-0017); the design-system
   tokens and core components; mobile-first homepage and shell designs; Tier 1–4 motion prototypes. Every artifact is
   creative-approved (score ≥ 90, no open critical/high defect).
-- **Increment (reviewable, runnable):** static prototypes `design/prototypes/ui-home/` and
+- **Increment (reviewable, runnable):** static prototypes `design/prototypes/ui-directions/` (S1-002),
+  `design/prototypes/ui-home/` and
   `design/prototypes/motion-signature/` run offline from their READMEs at real widths, plus the versioned spec set indexed
   in `design/HANDOFF-S1.md`. S1 contains no application code (S2 is the first build sprint).
 - **Binding inputs:** UD-001 (mobile first: 390 px is designed and reviewed first), UD-002 D1–D11 (page list, Pattern A
@@ -73,6 +76,17 @@ S1-004, and the only coupling after that (motion tokens) is one-directional (B �
 - Mobile-first review: the reviewer inspects the 390 px screenshots first. A desktop-only strength cannot compensate for
   a mobile defect (UD-001).
 - Evidence the reviewer needs: Playwright screenshots captured from the prototypes (browsers installed under S0-008).
+  **Refined by the S0 retrospective (PD-005):** creative-reviewer captures the review-evidence screenshots itself into
+  `evidence/screenshots/S1-0nn/` from the `artifact_version` under review, with
+  `npx -y playwright@1.66 screenshot --viewport-size="<w>,<h>" -b <browser> <url> <file>` (no project install). Designers
+  may keep working captures in `design/prototypes/<prototype>/screenshots/`; those are not review evidence. Prototypes
+  that use ES modules ship a dependency-free `serve.mjs` (`node:http`, `127.0.0.1`) because `file://` blocks module
+  scripts and Python is not installed; vendored libraries carry version, source URL and licence in the README. The motion
+  prototype selects tier and reduced motion by URL query (`?tier=1..4&reduced=1`) because the CLI has no reduced-motion
+  flag.
+- Designer handoff self-check (S0 retrospective P-02): before returning, each designer lists every acceptance criterion
+  with the file and line/section that satisfies it, and runs any mechanical count the AC implies (assets vs licence rows,
+  contrast pairs, viewports captured). A handoff without this map is returned unreviewed.
   Measurements in S1-006 are labelled "desktop emulation" and never presented as device results.
 - Rejection routing: defects go back to the owning lane with ids `DEF-S1-0nn-nn`. A REJECTED S1-002 or S1-003 delays
   S1-004 and so the whole sprint. Escalate after attempt 2 if the score gap exceeds 10 points.

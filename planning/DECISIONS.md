@@ -4,6 +4,16 @@ Owner: product-planner (records); fullstack-builder (technical assessment); user
 Format: `ADR-NNNN — Title` · Status (proposed | accepted | superseded by ADR-x) · Date · Context · Options · Decision ·
 Consequences · Sources (URL + access date).
 
+**ADR completeness checklist (mandatory before any ADR handoff; added by the S0 retrospective, P-01).** Each ADR has one
+bold-labelled line for every field: `**Status:**`, `**Date:**`, `**Context:**`, `**Options:**` (at least 2, including
+"do nothing / status quo" where meaningful, each with its main trade-off), `**Decision:**`, `**Consequences:**`,
+`**Licence / cost:**` (technical ADRs) and `**Sources:**` (every external claim has a full `https://` URL and an access
+date; internal ids such as A-, S- or BA § refs are in addition to, never instead of, a URL). Technical ADRs also have a
+`**Builder concurrence:**` line (CONCUR | CONCUR-WITH-CONDITIONS | OBJECT, with record path) or "pending — relayed with
+<task id>". The planner runs a mechanical check (count of each label = count of ADR headings in the changed range) and
+reports the counts in the handoff. In S0, missing Options (ADR-0011…0015) and missing URLs (ADR-0004, ADR-0012) cost two
+rework rounds on S0-004.
+
 ---
 
 ## ADR-0001 — Native Claude Code multi-agent studio
@@ -879,3 +889,28 @@ An objection backed by evidence re-opens the ADR.
   Dependent tasks list the approval task as a dependency and branch on its outcome, so no task starts on an assumed
   approval and a decline does not stall a sprint without a plan. S8-009 (production deployment) is the only
   non-mandatory task: S8 can close with a release candidate even if deployment is declined.
+
+### PD-005 — S1 prototypes run with Node only; review screenshots belong to the reviewer (accepted, reversible; S0 retrospective, 2026-12-12)
+- **Context:** S1 prototypes (S1-002, S1-006, S1-008) must run offline and be screenshotted with Playwright, but S1 has no
+  `package.json` and no installs (S1 plan §1). Chromium refuses ES-module scripts loaded from `file://` (opaque origin),
+  and Python is not installed (S0-001 audit §1), so `python -m http.server` is not available. Designers cannot write to
+  `evidence/` (guard-paths roles), and review evidence should be captured independently of the author.
+- **Options:** (a) require `npx serve`/`http-server` (a network download of an unvetted tool per run); (b) classic
+  scripts only (three.js no longer ships a UMD build, so this forces an old version); (c) a dependency-free Node static
+  server shipped in the prototype folder plus vendored single-file libraries; (d) postpone runnable prototypes to S2.
+- **Decision:** (c). Each prototype that needs HTTP ships a small `serve.mjs` using only `node:http`/`node:fs`, bound to
+  `127.0.0.1`, documented in its README. Third-party libraries are vendored as single files with version, source URL and
+  licence recorded in the README (three: MIT; GSAP per ADR-0005/R-007). Review-evidence screenshots are captured by
+  creative-reviewer into `evidence/screenshots/<task-id>/` with
+  `npx -y playwright@1.66 screenshot --viewport-size="<w>,<h>" <url> <file>` (same Playwright version as the browsers
+  installed under S0-008). Designer working captures stay inside `design/prototypes/<prototype>/screenshots/`.
+- **Consequences:** No project manifest or install in S1; prototypes stay self-contained. Vendored files are prototype
+  assets only and never enter `src/` (S2-001 installs production dependencies through `package.json`). Reversible: S2
+  replaces prototype serving with the Astro dev server.
+- **Sources:** S0-001 audit (`planning/sprints/S0-environment-audit.md` §1, Python not installed); guard-paths role table
+  (`scripts/hooks/guard-paths.mjs`); `npx -y playwright@1.66 screenshot --help` run by the planner 2026-12-12 (shows `--viewport-size <size>`, `-b,
+  --browser`, `--wait-for-timeout`, `--full-page`; no reduced-motion flag, so Tier 4 / reduced-motion captures need a
+  URL parameter in the prototype, e.g. `?tier=4&reduced=1`); https://playwright.dev/docs/test-cli (states the current
+  CLI is listed by `npx playwright --help`; accessed 2026-12-12);
+  https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-single-module-script (module scripts are fetched with
+  CORS; accessed 2026-12-12). Applied to S1-002, S1-006, S1-008 in `planning/tasks.json`.

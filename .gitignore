@@ -37,3 +37,6 @@ desktop.ini
 !.vscode/extensions.json
 .idea/
 *.log
+
+# planner scratch workspace (P-06, S0 retrospective); never evidence
+planning/.tmp/

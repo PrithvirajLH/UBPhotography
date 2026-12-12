@@ -2,11 +2,16 @@
   "schema": "ubstudio.state/v1",
   "project": "UB Photography",
   "phase": "sprint_active",
-  "current_sprint": "S0",
+  "current_sprint": "S1",
   "active_tasks": [],
   "blocked_tasks": [],
-  "gate_attempts": {},
-  "last_checkpoint": "5bccf0d",
+  "gate_attempts": {
+    "S0-004": {
+      "orchestrator_acceptance_review": 2,
+      "note": "AC1 failed twice (Options/URLs missing; then ADR-0015 Options); passed on 3rd review"
+    }
+  },
+  "last_checkpoint": "8d3469a",
   "release_status": "not_ready",
   "environment": {
     "claude_code_version": "2.1.346",
@@ -33,7 +38,8 @@
     "2026-12-12: user approved S0-008 (a) and (b); Playwright 1.66 browsers installed (Chromium, Firefox, WebKit). R-009 browser part mitigated.",
     "2026-12-12: user direction UD-001 — mobile users are the first priority (planning/DECISIONS.md).",
     "2026-12-12: S0-008 hook enforcement check PASSED — guard-paths blocked product-planner Write to design/ui/__guard_probe.txt (file not created). R-013 resolved: node on hook PATH.",
-    "2026-12-12: guard-paths path-resolution defect found and fixed (judged paths against tool cwd instead of project root: falsely blocked planner when cwd=planning/, and would falsely ALLOW denied roles). Regression tests scripts/tests/guard-paths.test.mjs (8); node --test scripts/tests/: 38 pass, 0 fail."
+    "2026-12-12: guard-paths path-resolution defect found and fixed (judged paths against tool cwd instead of project root: falsely blocked planner when cwd=planning/, and would falsely ALLOW denied roles). Regression tests scripts/tests/guard-paths.test.mjs (8); node --test scripts/tests/: 38 pass, 0 fail.",
+    "2026-12-12: Sprint S0 closed (checkpoint 8d3469a, retrospective planning/retrospectives/S0-retrospective.md). Retro P-04 applied retroactively: S0-004 attempt_count=2, DEF-S0-008-01 recorded. P-06: planning/.tmp/ git-ignored."
   ],
-  "updated_at": "2026-12-12T17:37:39.823Z"
+  "updated_at": "2026-12-12T17:41:52.641Z"
 }
