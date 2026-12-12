@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T19:00:00Z",
+  "updated_at": "2026-12-12T20:00:00Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -205,17 +205,29 @@
       "accessibility": "IA supports skip links, landmarks and shallow navigation depth.",
       "performance": "IA avoids pages that require heavy media above the fold without need.",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "e62393b",
       "evidence": {
         "artifacts": [
           "planning/sprints/S0-ia-and-journeys.md",
-          "planning/ROADMAP.md#vision"
+          "planning/ROADMAP.md"
         ],
         "tests": [
           "Orchestrator traceability review 2026-12-12: P1-P19 all mapped (S0-ia-and-journeys.md §4)"
+        ],
+        "commits": [
+          "e62393b"
+        ],
+        "approvals": [
+          {
+            "type": "user",
+            "approved_by": "user (in session, structured questions)",
+            "date": "2026-12-12",
+            "artifact_version": "e62393b",
+            "record": "planning/DECISIONS.md#UD-002"
+          }
         ]
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0
     },
@@ -262,14 +274,26 @@
       "accessibility": "n/a",
       "performance": "Evaluate image/video CDN capabilities for Indian users (edge locations in India).",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "e62393b",
       "evidence": {
         "artifacts": [
           "planning/sprints/S0-infrastructure-assessment.md",
-          "docs/technical/S0-stack-assessment.md (builder input)"
+          "docs/technical/S0-stack-assessment.md"
+        ],
+        "commits": [
+          "e62393b"
+        ],
+        "approvals": [
+          {
+            "type": "user",
+            "approved_by": "user (in session, structured questions)",
+            "date": "2026-12-12",
+            "artifact_version": "e62393b",
+            "record": "planning/DECISIONS.md#UD-002"
+          }
         ]
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0
     },
@@ -317,7 +341,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0
     },

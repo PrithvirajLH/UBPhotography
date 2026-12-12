@@ -1,11 +1,10 @@
 {
   "schema": "ubstudio.state/v1",
   "project": "UB Photography",
-  "phase": "awaiting_user_decision",
+  "phase": "sprint_active",
   "current_sprint": "S0",
   "active_tasks": [
-    "S0-002",
-    "S0-003"
+    "S0-004"
   ],
   "blocked_tasks": [],
   "gate_attempts": {},
@@ -25,20 +24,18 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "User answers S0-002 and S0-003 decisions and S0-008",
-    "Orchestrator records user approvals bound to artifact_version, marks S0-002/S0-003 done",
-    "S0-004 ADRs (planner, using docs/technical/S0-stack-assessment.md), then S0-005 + S0-006 in parallel, then S0-007",
-    "Planner to fold proposed risks R-014..R-019 into RISK-REGISTER in S0-006"
+    "S0-004 architecture ADRs (product-planner + docs/technical/S0-stack-assessment.md), honouring UD-001/UD-002",
+    "Then S0-005 + S0-006 in parallel, then S0-007",
+    "After user restarts Claude Code: verify guard-paths hook blocks an out-of-scope write (S0-008)"
   ],
   "open_user_decisions": [
-    "S0-002 IA decisions D1-D11 (planning/sprints/S0-ia-and-journeys.md §10)",
-    "S0-003 infrastructure decisions D1-D6 (planning/sprints/S0-infrastructure-assessment.md §10)",
-    "Owner-supplied brand facts B1-B26 (or accept placeholders)",
-    "S0-008 remainder: restart Claude Code from a new terminal so hooks find node (R-013)"
+    "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
+    "S0-008 remainder: restart Claude Code from a new terminal so hooks find node (R-013)",
+    "Owner to supply brand facts B1-B26 and real testimonials when ready"
   ],
   "notes": [
     "2026-12-12: user approved S0-008 (a) and (b); Playwright 1.66 browsers installed (Chromium, Firefox, WebKit). R-009 browser part mitigated.",
     "2026-12-12: user direction UD-001 — mobile users are the first priority (planning/DECISIONS.md)."
   ],
-  "updated_at": "2026-12-12T19:00:00Z"
+  "updated_at": "2026-12-12T20:00:00Z"
 }
