@@ -1,0 +1,117 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S1-003-02",
+  "type": "creative_review",
+  "task_id": "S1-003",
+  "artifact": "design/motion/concepts.md (S1-003-v2; recommended Concept C 'The Easel', fallback A) + design/motion/research.md (S1-003-v2)",
+  "artifact_version": "a8b8660",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-12T18:09:03Z",
+  "evidence_inspected": [
+    "design/motion/concepts.md@a8b8660 (git show, 706 lines, read in full)",
+    "design/motion/research.md@a8b8660 (git diff 9be4d56..a8b8660, all changed rows read)",
+    "evidence/reviews/REV-S1-003-01.json and .md (prior defects DEF-S1-003-01..11)",
+    "planning/tasks.json#S1-003 (acceptance criteria)",
+    "docs/QUALITY-STANDARDS.md §1-§2; docs/MOTION-STANDARDS.md §1-§6; docs/PRODUCT-REQUIREMENTS.md (P1, P2, §4)",
+    "planning/DECISIONS.md UD-001, ADR-0005, ADR-0014",
+    "Reference checks carried from REV-S1-003-01 (FOCAL, Rack Focus Scroll, Awwwards Félix Péault, Codrops HAOQI, clip-path inset reveal search)",
+    "Independent recomputation of §1.6a GPU memory, §1.6b transfer table and §4.9a photo-coverage table"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "scores": {
+    "original_art_direction": {
+      "score": 18,
+      "max": 20,
+      "notes": "§4.8a now separates C clearly from the clip-path inset reveal at every tier: opaque occluding bodies, a close-then-open cycle, a 40 ms pair stagger and ending on the owner crop. The matted-print hang is a strong motif. Deduction: with the canvas transition-only and the tilt removed, the Tier 1 WebGL layer adds only subtle, sub-second detail over the 6 KB Tier 3 DOM path. Nothing is left that 'only 3D can do', which weakens the P2 'signature immersive 3D' claim and the case for a 176 KB chunk on Indian 4G (DEF-S1-003-12)."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "The rest state is now the native-density DOM <img>, so the photograph is exactly what a plain page shows, and 'every frame is a decision / the border is the hang' is intact. Minor: uncropped landscape frames default to full frame at 47 % stage coverage at 390 px. This matters for landscape-heavy wedding work, and the stage aspect is deferred to the UI lane."
+    },
+    "mobile_ux": {
+      "score": 17,
+      "max": 20,
+      "notes": "Strong 390 px specification: 20 px edge dead zone, pan-y, no press-and-hold, bounded photo coverage (recomputed: 88 / 75 / 70 / 47 / 40 %), a single Tier 4 composition with in-place swaps (no hash, history or scroll), and a no-JS <details> fallback that does not harm mobile. Deductions: on DPR 2.6-3 phones every Tier 1/2 transition shows a visible sharpness step when the canvas takes over and again at handback (DEF-13). The token bucket can delay a deliberate second tap by up to ~0.7 s (DEF-14). The landscape default coverage is a follow-up only."
+    },
+    "motion_craftsmanship": {
+      "score": 13,
+      "max": 15,
+      "notes": "Excellent: coalescing rules (latest-target, retarget while covering, hold-closed, repeat ignored), a measurable handoff tolerance (±0.5 CSS px, ΔE00 ≤ 1), decode-before-reveal with an 800 ms hold and an lqip fallback, and re-laying the print under cover instead of a visible zoom. Budgets were recomputed and are correct (9.1 / 5.8 / 7.0 MB per texture; totals 47.3 / 33.4 / 20.9 / 14.0 MB). Deductions: the photo is drawn in the canvas at all, which causes the handoff sharpness step (DEF-13). Tier 1 differentiation is thin (DEF-12)."
+    },
+    "accessibility": {
+      "score": 9,
+      "max": 10,
+      "notes": "Rigorous: the SC 2.3.1 definitions are applied correctly, compliance is by frequency at ≤ 2 events/s with blade cycles counted, coalescing defeats key repeat and tap bursts, the keyboard scope satisfies the SC 2.1.4 focus exception, no gesture-only action, and reduced motion gives Tier 4 with instant swaps. Deductions: fallback Concept A's transition (photo → ink tray → paper sheet → develop) can contain two opposing luminance pairs but is counted as 1 event (DEF-15). The Tier 4 swap shows a dominant_color field between photos instead of decoding before the swap (DEF-16)."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, rounded to 1 decimal",
+  "overall_score": 89.4,
+  "verdict": "REJECTED",
+  "defects": [
+    { "id": "DEF-S1-003-01", "severity": "high", "status": "verified", "location": "concepts.md §1.3, §1.4, §1.6, §1.6a, §4.4, §4.4a, §4.8, §6.2", "description": "Resting photo softer than <img> (REV-S1-003-01).", "required_correction": "Verified at a8b8660: rest state is the DOM <img> at native density at every tier; canvas hidden at rest; 390 px Tier 2 rest state given (366 × 458 CSS px from 1080 w, downsampled). Follow-on artifact at transitions tracked as DEF-S1-003-13.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-02", "severity": "high", "status": "verified", "location": "concepts.md §1.5, §1.5a, §4.3-§4.5, §4.11", "description": "Flash analysis omitted blade cycle and key repeat (REV-S1-003-01).", "required_correction": "Verified at a8b8660: blade and baseboard luminance roles stated; each blade cycle counted as 1 event and exposure as 1; token bucket ≤ 2 per rolling second at Tiers 1-4; repeat ignored, retarget while covering, hold-closed < 333 ms, latest-only queue; 5-taps-in-800 ms worked example; §4.11 re-rated with the E11 definitions.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-03", "severity": "medium", "status": "verified", "location": "concepts.md §4.8a, §7; research W11-W13", "description": "Inset-reveal proximity (REV-S1-003-01).", "required_correction": "Verified: identity table per tier vs clip-path inset, 390 px Tier 2/3 mid-close sketch, Tier 3 uses opaque translated bodies rather than clip, §7 row added.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-04", "severity": "medium", "status": "verified", "location": "concepts.md §1.6b, §8 Q1", "description": "Q1 understated strict-reading overrun (REV-S1-003-01).", "required_correction": "Verified: per-tier table under readings E, X and S with mitigations; recomputed and correct. Every tier passes under reading E (T3 at exactly 100 KB via the DPR ≤ 2 prefetch rule). X passes only if Q2 (CORS-clean <img>) holds. No tier passes under S without cutting content or resolution, and the document says so. Flagged as a blocking planner decision for S1-005/ADR-0017; it does not block S1-003.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-05", "severity": "medium", "status": "verified", "location": "concepts.md §1.3, §4.9", "description": "Contradictory Tier 4 and jumping anchors (REV-S1-003-01).", "required_correction": "Verified: one matted-print composition; with JS, in-place swap with no hash, history or scroll; without JS, a closed <details> list (lazy images inside, 0 bytes until opened). Does not degrade mobile UX.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-06", "severity": "medium", "status": "verified", "location": "concepts.md §1.4, §4.6, §4.11; research E13", "description": "Keyboard shortcut scope (REV-S1-003-01).", "required_correction": "Verified: keydown only on the labelled stage-controls group; modifiers and repeat ignored; no document-level handler.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-07", "severity": "medium", "status": "verified", "location": "concepts.md §1.2, §4.9a", "description": "Unbounded mat cost at 390 px (REV-S1-003-01).", "required_correction": "Verified: 12 px mat (8-16 px range), 0 px side baseboard below 600 px, coverage table recomputed and correct, constraints handed to the UI lane.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-08", "severity": "low", "status": "verified", "location": "concepts.md §4.3", "description": "Press-and-hold conflict.", "required_correction": "Verified: removed.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-09", "severity": "low", "status": "verified", "location": "concepts.md §1.4, §4.7, §4.8", "description": "Surround pop on canvas upgrade.", "required_correction": "Verified: DOM rest surround at every tier; Tier 1 extras converge in the last 120 ms; tilt removed. Consequence for the signature tracked as DEF-S1-003-12.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-10", "severity": "low", "status": "verified", "location": "concepts.md §1.2", "description": "OS edge-gesture conflict.", "required_correction": "Verified: 20 px edge dead zone.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S1-003-11", "severity": "low", "status": "verified", "location": "concepts.md §7, §3.12; research W2, §6", "description": "B/FOCAL overlap understated.", "required_correction": "Verified: B row now states the tap-to-focus overlap; S1-005-relevant references opened and labelled.", "responsible_agent": "motion-designer" },
+    {
+      "id": "DEF-S1-003-12",
+      "severity": "medium",
+      "status": "open",
+      "location": "concepts.md §4.6-§4.8, §4.8a (T1 vs T3 columns), §4.10, §4.12 bullets 1-2; PRODUCT-REQUIREMENTS P2",
+      "description": "After v2 removed the rest-state canvas and the tilt, Tier 1/2 differs from the 6 KB Tier 3 DOM path only by bevel, dynamic penumbra, grain and falloff during a 720 ms transition, all converging to the DOM in the last 120 ms. The 176 KB three.js chunk is downloaded on Indian 4G for detail the visitor sees for well under a second. No moment of the signature needs 3D, so the P2 'signature immersive 3D experience' and the art-direction case for Tier 1 are unsupported.",
+      "required_correction": "Either (a) define at least one Tier 1 moment that DOM cannot render and that serves the photograph, e.g. the enlarger lamp's light falling through the closing aperture onto the bevelled blades (R9, light defines the space), with its frame description at 390 px and desktop and its cost; or (b) state explicitly that C's WebGL layer is a desktop/T1 enhancement, recommend Tier 3 DOM as the mobile path (no three.js download on T2 mobile), and record the trade-off against P2 for the planner (S1-004). Either way, add a T1-vs-T3 'what the visitor perceives' table.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-13",
+      "severity": "medium",
+      "status": "open",
+      "location": "concepts.md §1.4 'Into the canvas' / 'Out of the canvas', §4.4 Handback, §4.4a; Tier 1/2 at 390 px on DPR 2.6-3",
+      "description": "The canvas draws the photograph itself (texture from the DOM image, canvas DPR ≤ 1.5 at T2 and ≤ 2 at T1). On a DPR 2.75 phone the canvas holds about 55 % of the DOM's linear resolution. When the canvas becomes visible the photo visibly softens, and at handback, after the 480 ms open (when the photo is static and being looked at), it snaps sharp. Every Tier 1/2 transition therefore ends with a perceptible 'focus snap' on the primary device class.",
+      "required_correction": "Keep the photograph in the DOM throughout: render only the blades, edge shadows, grain and falloff into a transparent (premultiplied-alpha) canvas layered over the DOM <img>, and swap the DOM image under closed blades as already specified. This also removes the photo textures (GPU memory, Q2 CORS dependency, reading X trivially 0). If the photo must stay in the canvas, raise the canvas DPR to match device DPR for the print region during the open phase and show the memory and frame-time impact. Update §1.4, §1.6a, §4.4, §4.7 and §4.10.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-14",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §1.5 token bucket, §1.5a rule 5, §4.4 exposure",
+      "description": "A normal C transition spends both tokens (blade cycle + falloff), so a deliberate second Next 400-1000 ms later waits up to ~0.6 s with no visible response except the counter. The corner-only −0.6 EV falloff may not meet the ≥ 10 % over ≥ 25 % event definition and may be over-counted.",
+      "required_correction": "Quantify the falloff's area and luminance change against the §1.5 event definition. If it is below threshold, do not count it. Otherwise give an immediate visual acknowledgement within 100 ms (e.g. blades begin a sub-threshold pre-close) and record the maximum input latency as an S1-006 measurement.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-15",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §1.5 (A counted as 1 event), §2.5, §2.11 (fallback Concept A)",
+      "description": "A's transition goes photo → surface.ink tray (dark) → surface.paper sheet (light) → developed photo. Over most of the stage this can contain two opposing luminance pairs, but it is counted as one event.",
+      "required_correction": "Count A's outgoing fade and the sheet appearance as separate events, or fade the outgoing print directly to the paper sheet so there is a single pair. Re-rate §2.11.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-16",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §1.3 'Tier 4 with JS' (dominant_color until decoded); §1.2 and §4.9 sketches",
+      "description": "The Tier 4 in-place swap replaces the photo with a flat dominant_color field until the new image decodes, which adds an avoidable blank and luminance change for reduced-motion users. Separately, the §1.2/§4.9 sketches show side baseboard (░) that §4.9a sets to 0 px below 600 px.",
+      "required_correction": "Decode the next image off-DOM (new Image + srcset/sizes, await decode()), then swap in one step so the old photo stays until the new one is ready. Use dominant_color only on decode failure or timeout. Align the sketches with §4.9a.",
+      "responsible_agent": "motion-designer"
+    }
+  ],
+  "re_review_requirements": "Submit S1-003-v3 as a new commit; the re-review binds to that hash. Resolve DEF-S1-003-13 (photo never drawn in the canvas, or a DPR-matched print region with costs) and DEF-S1-003-12 (one Tier 1 moment that needs 3D, or an explicit desktop-only WebGL / mobile-T3 recommendation with a T1-vs-T3 perception table). Both are medium and do not block on severity, but the score (89.4) cannot reach 90 without them. Resolve DEF-14 to DEF-16 or carry each into S1-005 with an owner. Update §9.2 with DEF-12 to DEF-16. The 11 prior defects are verified; any regression of them reopens the defect. Q1 (texture-transfer reading) remains a blocking planner decision for S1-005/ADR-0017, not for S1-003. No screenshots are required.",
+  "report": "evidence/reviews/REV-S1-003-02.md"
+}
