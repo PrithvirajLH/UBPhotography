@@ -1,9 +1,9 @@
 {
   "schema": "ubstudio.state/v1",
   "project": "UB Photography",
-  "phase": "bootstrap_complete",
+  "phase": "sprint_active",
   "current_sprint": "S0",
-  "active_tasks": [],
+  "active_tasks": ["S0-001"],
   "blocked_tasks": [],
   "gate_attempts": {},
   "last_checkpoint": "0a3162f",
@@ -29,5 +29,5 @@
     "Owner-supplied brand facts (logo, bio, services, contact numbers, social handles, city/region)"
   ],
   "notes": [],
-  "updated_at": "2026-12-12T00:00:00Z"
+  "updated_at": "2026-12-12T09:00:00Z"
 }

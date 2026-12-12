@@ -1,11 +1,11 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T09:00:00Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": { "status": "not_ready", "approval": null },
   "sprints": [
-    { "id": "S0", "name": "Discovery & architecture", "goal": "Product vision, IA hypothesis, architecture ADRs, content model and section registry contract, risk register, free-tier assessment, refined S1-S8 backlog.", "status": "planned", "mandatory": true, "plan": "planning/sprints/S0-plan.md", "retrospective": null, "checkpoint_commit": null },
+    { "id": "S0", "name": "Discovery & architecture", "goal": "Product vision, IA hypothesis, architecture ADRs, content model and section registry contract, risk register, free-tier assessment, refined S1-S8 backlog.", "status": "active", "mandatory": true, "plan": "planning/sprints/S0-plan.md", "retrospective": null, "checkpoint_commit": null },
     { "id": "S1", "name": "Creative direction & motion prototypes", "goal": "Three visual directions, three motion concepts, approved signature direction, design system tokens, mobile-first key screens, Tier 1-4 prototypes; creative approval.", "status": "planned", "mandatory": true, "plan": null, "retrospective": null, "checkpoint_commit": null },
     { "id": "S2", "name": "Foundation & cinematic homepage slice", "goal": "Application foundation, auth and content contracts (section registry), cinematic homepage vertical slice across all motion tiers.", "status": "planned", "mandatory": true, "plan": null, "retrospective": null, "checkpoint_commit": null },
     { "id": "S3", "name": "Portfolio, collections & cinematography", "goal": "Immersive portfolio, collections, project stories, mixed galleries, films.", "status": "planned", "mandatory": true, "plan": null, "retrospective": null, "checkpoint_commit": null },
@@ -36,7 +36,7 @@
       "scope": ["Vision statement", "Audience segments (Indian mobile-first clients, agencies, owner/editor)", "IA hypothesis covering all capabilities in docs/PRODUCT-REQUIREMENTS.md section 5", "Conversion journeys to form, WhatsApp, phone, email", "List of owner-supplied brand facts required (placeholders until supplied)"],
       "out_of_scope": ["Visual design", "Final copywriting"],
       "deliverables": ["planning/ROADMAP.md (vision section)", "planning/sprints/S0-ia-and-journeys.md"],
-      "acceptance_criteria": ["Every capability P1-P19 maps to at least one page or section in the IA", "Each journey reaches a contact action in <= 2 taps on mobile", "Brand facts list marks every unknown as PLACEHOLDER - owner to supply", "No fabricated clients, testimonials, awards or contact details"],
+      "acceptance_criteria": ["Every capability P1-P19 maps to at least one page or section in the IA (traceability table with no unmapped row)", "Each journey reaches a contact action (form, WhatsApp, tel:, mailto:) in <= 2 taps on mobile, counted tap-by-tap in the journey table", "Navigation depth: every public page reachable in <= 2 navigation steps from the homepage", "Brand facts list marks every unknown as PLACEHOLDER - owner to supply", "No fabricated clients, testimonials, awards or contact details", "Document ends with an explicit 'User decisions' list (IA approve/change, brand facts supplied or deferred) for the user-approval record"],
       "required_tests": ["Traceability table capability -> IA node reviewed by orchestrator"],
       "required_approvals": ["user"], "security": "n/a",
       "accessibility": "IA supports skip links, landmarks and shallow navigation depth.",
@@ -50,7 +50,7 @@
       "scope": ["Compare hosting, Postgres/auth/storage, image/video delivery, transactional email, spam protection, analytics options", "Cite current terms and limits with URL and access date", "Flag tiers that prohibit commercial use or pause inactive projects"],
       "out_of_scope": ["Creating accounts", "Purchases", "Deployment"],
       "deliverables": ["planning/sprints/S0-infrastructure-assessment.md"],
-      "acceptance_criteria": ["Each option lists free-tier limits, commercial-use permission, lock-in and failure modes with sources", "A recommended set with rationale and a fallback for each", "Any account creation is a separate user-approval task"],
+      "acceptance_criteria": ["Each option lists free-tier limits, commercial-use permission, inactivity pausing, lock-in and failure modes, each with a source URL and access date", "At least two options compared per category (hosting, database/auth/storage, image/video delivery, email, spam protection, analytics)", "A recommended set with rationale and a fallback for each", "Recommendations state whether local development needs Docker or ffmpeg (R-010, R-011)", "Any account creation is a separate user-approval task; no account is created in this task"],
       "required_tests": ["Sources accessible and dated"],
       "required_approvals": ["user"], "security": "Evaluate auth security features (MFA, RLS, signed URLs).",
       "accessibility": "n/a", "performance": "Evaluate image/video CDN capabilities for Indian users (edge locations in India).",
@@ -63,7 +63,7 @@
       "scope": ["Obtain fullstack-builder technical assessment of the candidate stack (compatibility, licences incl. GSAP, maintenance)", "ADRs for framework, styling, 3D/motion libraries, data/auth/storage, media pipeline, testing stack, repo layout", "Initial JS and asset budgets"],
       "out_of_scope": ["Writing application code", "Installing dependencies"],
       "deliverables": ["planning/DECISIONS.md (ADR-0002+)"],
-      "acceptance_criteria": ["Each ADR states context, options, decision, consequences, licence and cost", "Builder assessment referenced in each technical ADR", "No ADR conflicts with docs/ARCHITECTURE-PRINCIPLES.md"],
+      "acceptance_criteria": ["Each ADR states context, options, decision, consequences, licence and cost, with source URLs and access dates", "Builder assessment referenced in each technical ADR", "No ADR conflicts with docs/ARCHITECTURE-PRINCIPLES.md", "Initial-route JS budget (gzip, KB) and image/video budgets stated as numbers", "Development workflow ADR states whether Docker and ffmpeg are required; if so, a user-approval task exists (R-010, R-011)", "Selected dependencies are checked for Node.js v26 support (R-012)"],
       "required_tests": ["node scripts/validate-studio.mjs passes"],
       "required_approvals": [], "security": "Threat model summary for admin, uploads and public inquiry endpoint.",
       "accessibility": "Chosen UI primitives must support accessible patterns.",
@@ -91,7 +91,7 @@
       "scope": ["Risks with likelihood, impact, owner, mitigation, trigger, status"],
       "out_of_scope": [],
       "deliverables": ["planning/RISK-REGISTER.md"],
-      "acceptance_criteria": ["Covers WebGL on low-end Android, iOS Safari quirks, free-tier limits, content/licensing, missing brand facts, toolchain gaps", "Every high risk has a mitigation task or decision"],
+      "acceptance_criteria": ["Covers WebGL on low-end Android, iOS Safari quirks, free-tier limits, content/licensing, missing brand facts, toolchain gaps (R-009..R-013 from S0-001), security/privacy and motion accessibility", "Every risk has likelihood, impact, owner, mitigation, trigger and status", "Every high-impact risk has a mitigation task id, ADR id or user decision"],
       "required_tests": ["n/a"], "required_approvals": [], "security": "Include security and privacy risks.",
       "accessibility": "Include accessibility risks of immersive motion.", "performance": "Include performance risks.",
       "mandatory": true, "artifact_version": null, "evidence": {}, "status": "backlog", "blockers": [], "attempt_count": 0
@@ -100,7 +100,7 @@
       "id": "S0-007", "epic": "E00-DISCOVERY", "sprint": "S0", "title": "Refined release roadmap and S1-S8 backlog with acceptance criteria",
       "type": "planning", "business_objective": "Give every subsequent sprint ready, testable, correctly ordered work.",
       "priority": "P0", "complexity": "L", "recommended_agent": "product-planner", "dependencies": ["S0-002", "S0-004", "S0-005", "S0-006"],
-      "scope": ["Epics and tasks for S1-S8 (split/merge/reorder sprints if justified)", "Dependencies and critical path", "Parallel lanes with file ownership", "S1 sprint plan"],
+      "scope": ["Epics and tasks for S1-S8 (split/merge/reorder sprints if justified)", "Dependencies and critical path", "Parallel lanes with file ownership", "S1 sprint plan", "Tasks needing Playwright browsers or QA npm packages depend on S0-008 (or plan the labelled Chromium-only fallback if the user declines)"],
       "out_of_scope": ["Implementation"],
       "deliverables": ["planning/tasks.json", "planning/PRODUCT-BACKLOG.md", "planning/DEPENDENCIES.md", "planning/ROADMAP.md", "planning/sprints/S1-plan.md"],
       "acceptance_criteria": ["All tasks have every field in docs/EVIDENCE-SCHEMA.md", "Dependency graph acyclic (validate-studio passes)", "Every implementation task requires qa; every user-facing visual task requires creative", "Each implementation sprint ends with a runnable increment and a demo script"],
@@ -109,6 +109,19 @@
       "accessibility": "Accessibility acceptance criteria on every user-facing task.",
       "performance": "Performance acceptance criteria on every user-facing task.",
       "mandatory": true, "artifact_version": null, "evidence": {}, "status": "backlog", "blockers": [], "attempt_count": 0
+    },
+    {
+      "id": "S0-008", "epic": "E00-DISCOVERY", "sprint": "S0", "title": "User approval: QA browser binaries and project devDependency downloads; Claude Code restart for hooks",
+      "type": "ops", "business_objective": "Unblock screenshots for creative review (S1) and cross-browser, accessibility and performance QA (S2+) without installing anything without consent.",
+      "priority": "P0", "complexity": "XS", "recommended_agent": "user", "dependencies": ["S0-001"],
+      "scope": ["Ask the user to approve or decline: (a) Playwright browser binaries Chromium, Firefox and WebKit via `npx playwright install` (project-local cache, no admin rights, network download); (b) project-local npm devDependency downloads for QA tooling (Playwright test runner, axe-core, Lighthouse) once their licences are recorded in S0-004 ADRs; no global installs", "Ask the user to restart Claude Code from a new terminal so `node` is on the process PATH (R-013), then the orchestrator verifies a guarded out-of-scope write is blocked", "Record the user's answer as an approval record with date"],
+      "out_of_scope": ["Running any install before approval", "System-wide installs (Docker, ffmpeg, Firefox desktop, Python)", "Account creation", "Deployment"],
+      "deliverables": ["Approval record in this task's evidence.approvals (orchestrator)", "Hook enforcement check result noted in .studio/state.json notes (orchestrator)"],
+      "acceptance_criteria": ["An approval or decline from the user is recorded with date for item (a) and item (b) separately", "After restart, a test write by a restricted agent outside its owned paths is blocked by guard-paths (observed message recorded), or R-013 stays open with a blocker", "If (a) is declined, R-009 is updated and S0-007 plans the labelled Chromium-only fallback (Chrome/Edge channels) with Firefox/WebKit coverage reported as not performed"],
+      "required_tests": ["node scripts/validate-studio.mjs passes after state edits"],
+      "required_approvals": ["user"], "security": "Downloads only from the official npm registry and Playwright CDN; no global installs; no credentials involved.",
+      "accessibility": "n/a", "performance": "n/a", "mandatory": true, "artifact_version": null,
+      "evidence": {}, "status": "backlog", "blockers": [], "attempt_count": 0
     }
   ],
   "defects": []

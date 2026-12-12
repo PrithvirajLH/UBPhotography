@@ -26,5 +26,8 @@ Source of truth: `planning/tasks.json`. This file is regenerated/updated by prod
 | S0-005 | Content model & section registry contract | product-planner | S0-002, S0-004 | backlog |
 | S0-006 | Risk register | product-planner | S0-004 | backlog |
 | S0-007 | Refined roadmap and S1–S8 backlog | product-planner | S0-002, S0-004, S0-005, S0-006 | backlog |
+| S0-008 | User approval: QA browsers, devDependency downloads, Claude Code restart | user (via orchestrator) | S0-001 | backlog |
+
+Sprint plan: `planning/sprints/S0-plan.md`. Environment audit: `planning/sprints/S0-environment-audit.md`.
 
 Sprints S1–S8 tasks: to be created in S0-007.
