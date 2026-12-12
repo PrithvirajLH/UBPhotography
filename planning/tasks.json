@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T20:00:00Z",
+  "updated_at": "2026-12-12T16:33:57.580Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -341,7 +341,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "ready",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0
     },
@@ -525,7 +525,7 @@
       "accessibility": "n/a",
       "performance": "n/a",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "ebbf82b",
       "evidence": {
         "approvals": [
           {
@@ -533,25 +533,39 @@
             "item": "(a) Playwright browser binaries via npx playwright install",
             "decision": "approved",
             "approved_by": "user (in session)",
-            "date": "2026-12-12"
+            "date": "2026-12-12",
+            "artifact_version": "ebbf82b"
           },
           {
             "type": "user",
             "item": "(b) project-local QA devDependencies (Playwright test runner, axe-core, Lighthouse); no global installs",
             "decision": "approved",
             "approved_by": "user (in session)",
-            "date": "2026-12-12"
+            "date": "2026-12-12",
+            "artifact_version": "ebbf82b"
           }
         ],
         "tests": [
-          "npx -y playwright@1.66 install chromium firefox webkit -> exit 0; installed to %LOCALAPPDATA%\\ms-playwright: chromium-1259, chromium_headless_shell-1259, firefox-1586, webkit-2405 (WebKit 27.2), ffmpeg-1013, winldd-1007"
-        ]
+          "npx -y playwright@1.66 install chromium firefox webkit -> exit 0; installed to %LOCALAPPDATA%\\ms-playwright: chromium-1259, chromium_headless_shell-1259, firefox-1586, webkit-2405 (WebKit 27.2), ffmpeg-1013, winldd-1007",
+          "Hook enforcement check 2026-12-12 (new session, node on PATH, SessionStart hook ran): product-planner Write to design/ui/__guard_probe.txt BLOCKED. Observed: \"PreToolUse:Write hook error: [node ${CLAUDE_PROJECT_DIR}/scripts/hooks/guard-paths.mjs product-planner]: Blocked: product-planner may only write to planning/. \"design/ui/__guard_probe.txt\" belongs to another role. Return the request to the orchestrator instead of editing it.\" File not created (verified by orchestrator ls)."
+        ],
+        "commits": [
+          "ebbf82b"
+        ],
+        "artifacts": [
+          ".studio/state.json",
+          "planning/tasks.json"
+        ],
+        "acceptance": {
+          "approval/decline recorded with date for (a) and (b) separately": "PASS - evidence.approvals (2 records, 2026-12-12)",
+          "guarded out-of-scope write blocked after restart (message recorded)": "PASS - evidence.tests hook check; R-013 resolved",
+          "if (a) declined, Chromium-only fallback planned": "N/A - (a) approved"
+        }
       },
-      "status": "in_progress",
-      "blockers": [
-        "Hook enforcement check pending: user to restart Claude Code from a new terminal (R-013); (b) devDependency install deferred until package.json exists (S2 foundation scaffold)"
-      ],
-      "attempt_count": 0
+      "status": "done",
+      "blockers": [],
+      "attempt_count": 0,
+      "notes": "(b) install itself is deferred to the S2 foundation scaffold (package.json); tracked in state.next_actions for S0-007 planning."
     }
   ],
   "defects": []

@@ -24,18 +24,18 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "S0-004 architecture ADRs (product-planner + docs/technical/S0-stack-assessment.md), honouring UD-001/UD-002",
+    "S0-004 architecture ADRs in progress (product-planner)",
     "Then S0-005 + S0-006 in parallel, then S0-007",
-    "After user restarts Claude Code: verify guard-paths hook blocks an out-of-scope write (S0-008)"
+    "S0-007 must plan the approved project-local QA devDependency install (S0-008 b) in the S2 foundation scaffold task"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
-    "S0-008 remainder: restart Claude Code from a new terminal so hooks find node (R-013)",
     "Owner to supply brand facts B1-B26 and real testimonials when ready"
   ],
   "notes": [
     "2026-12-12: user approved S0-008 (a) and (b); Playwright 1.66 browsers installed (Chromium, Firefox, WebKit). R-009 browser part mitigated.",
-    "2026-12-12: user direction UD-001 — mobile users are the first priority (planning/DECISIONS.md)."
+    "2026-12-12: user direction UD-001 — mobile users are the first priority (planning/DECISIONS.md).",
+    "2026-12-12: S0-008 hook enforcement check PASSED — guard-paths blocked product-planner Write to design/ui/__guard_probe.txt (file not created). R-013 resolved: node on hook PATH."
   ],
-  "updated_at": "2026-12-12T20:00:00Z"
+  "updated_at": "2026-12-12T16:33:57.582Z"
 }
