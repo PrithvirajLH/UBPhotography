@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T17:01:45.510Z",
+  "updated_at": "2026-12-12T17:08:17.170Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -407,9 +407,25 @@
       "accessibility": "Alt text and captions are first-class fields; alt text required for publish.",
       "performance": "Media entity supports focal point, dimensions and derived renditions.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "2c2e1f7",
+      "evidence": {
+        "artifacts": [
+          "planning/sprints/S0-content-model.md"
+        ],
+        "commits": [
+          "2c2e1f7"
+        ],
+        "tests": [
+          "Orchestrator review 2026-12-12: §8.1 P1-P19 19/19 mapped (19 P-rows counted), §8.2 11/11 IA pages + 3 global rows, §9 77/77 admin capability rows mapped; §6 sanitisation classes, rich-text AST allowlist, URL allowlist, per-field rules; lint ban on set:html/dangerouslySetInnerHTML",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 every public capability expressible with section catalogue": "PASS - §8.1/§8.2, 24 section types §4.3",
+          "AC2 every admin capability maps to entities/operations": "PASS - §9.1-§9.7, 77/77",
+          "AC3 no field allows arbitrary HTML/JS": "PASS - §6.1-§6.4"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0
     },
@@ -517,7 +533,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0
     },
