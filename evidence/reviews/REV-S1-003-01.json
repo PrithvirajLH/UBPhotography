@@ -1,0 +1,167 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S1-003-01",
+  "type": "creative_review",
+  "task_id": "S1-003",
+  "artifact": "design/motion/concepts.md (recommended Concept C 'The Easel'; fallback A) + design/motion/research.md",
+  "artifact_version": "9be4d56",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-12T17:56:33Z",
+  "evidence_inspected": [
+    "design/motion/concepts.md@9be4d56 (git show, 572 lines, read in full)",
+    "design/motion/research.md@9be4d56 (git show, 100 lines, read in full)",
+    "planning/tasks.json#S1-003 (scope, acceptance criteria)",
+    "docs/QUALITY-STANDARDS.md §1-§2",
+    "docs/MOTION-STANDARDS.md §1-§6",
+    "docs/PRODUCT-REQUIREMENTS.md",
+    "planning/DECISIONS.md UD-001, ADR-0005, ADR-0014, PD-003",
+    "planning/sprints/S1-plan.md §4",
+    "docs/EVIDENCE-SCHEMA.md §Creative review record",
+    "Reference spot-check (fetched 2026-12-12): https://contra.com/p/M2gcQmEL-focal-a-lens-launch-site-you-can-focus-yourself",
+    "Reference spot-check (fetched 2026-12-12): https://www.framer.com/marketplace/components/rack-focus-scroll/",
+    "Reference spot-check (fetched 2026-12-12): https://www.awwwards.com/sites/felix-peault-photographer",
+    "Reference spot-check (fetched 2026-12-12): https://tympanus.net/codrops/2026/08/15/inside-haoqi-design-letting-dom-and-webgl-share-a-retro-futurist-stage/",
+    "Prior-art search (2026-12-12): masking/enlarger easel web interactions (none found)",
+    "Prior-art search (2026-12-12): clip-path inset() image reveal patterns (ubiquitous; e.g. https://www.framer.com/marketplace/components/clippathreveal , https://ishadeed.com/article/clip-path/ , https://emilkowal.ski/ui/the-magic-of-clip-path)"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "scores": {
+    "original_art_direction": {
+      "score": 17,
+      "max": 20,
+      "notes": "Concept C is genuinely photography-derived (projection printing, four-blade masking easel) and no prior web interaction was found for it; the matted-print end state is a strong, ownable motif. Deduction: at Tier 2/3 (the typical mid-range Android tiers under UD-001) the bevel, grain and penumbra are stripped and the blade close/open reduces to a rectangular inset wipe, a ubiquitous clip-path template pattern that the imitation check (§7) never considers (DEF-S1-003-03). Blade surface colour/luminance is unspecified."
+    },
+    "photographic_storytelling": {
+      "score": 17,
+      "max": 20,
+      "notes": "'Every frame is a decision' turns the owner's crop into authorship and the mat into an exhibition hang, which fits a curated exhibition for Indian wedding/portrait/editorial clients without needing darkroom literacy. Motion stays around the photograph. Deduction: the central promise 'pixel-exact at rest' is not true as specified on Tier 1/2 mobile, where the canvas (DPR cap, 640 w textures) shows a softer photo than the <img> it replaces (DEF-S1-003-01)."
+    },
+    "mobile_ux": {
+      "score": 15,
+      "max": 20,
+      "notes": "390 px storyboard leads each concept; pan-y, 24 px/1.5 ratio swipe threshold, 44 px button twins, no loader, no scroll-jacking, Contact before stage, Full frame solves landscape-in-portrait. Deductions: softer resting photo at Tier 2 on the reference device (DEF-01); photo area lost to mat + baseboard at 390 px unquantified (DEF-07); Tier 4/base layer contradictory (scroll row with #frame-n anchors vs single matted print) and fragment links jump the page and pollute history (DEF-05); press-and-hold conflicts with OS long-press (DEF-08); no edge dead-zone for OS back gestures (DEF-10)."
+    },
+    "motion_craftsmanship": {
+      "score": 12,
+      "max": 15,
+      "notes": "Render-on-demand, one progress value per transition, single owner per uniform, single-axis blades with no overshoot, analytic penumbra, context-loss and disposal rules, sensible durations (240/420/480 ms). Budget arithmetic checked and plausible (texture memory recomputed: 14.9/5.5/3.3 MB per texture, buffers 20/6.1/3.4 MB; three.js subset 160 KB planning value with range stated). Deductions: rapid-input coalescing unspecified (keyboard auto-repeat drives repeated blade cycles) (DEF-02); Q1 understates the strict-reading overrun, which also fails T1 and T3, not only T2 (DEF-04); Tier 3/4 -> Tier 1 upgrade changes the surround, so the 'invisible swap' holds only for the photo (DEF-09)."
+    },
+    "accessibility": {
+      "score": 7,
+      "max": 10,
+      "notes": "Thorough structure: reduced motion -> Tier 4 (CSS+JS, live), visible site control, aria-hidden canvas with <img> beneath, polite live region, focus never moves, SC 2.5.1/2.5.7 button twins, tilt decorative and disabled on touch/reduced motion. Deductions: C's flash analysis omits the blade close/open luminance sweep over >25 % of the stage and the rate limit only suppresses the exposure ramp, so held arrow keys or rapid taps can exceed 3 large luminance changes/s (DEF-02, high, SC 2.3.1); scope of ←/→ and single-character 'F' shortcut unstated (SC 2.1.4) (DEF-06)."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, rounded to 1 decimal",
+  "overall_score": 80.0,
+  "verdict": "REJECTED",
+  "defects": [
+    {
+      "id": "DEF-S1-003-01",
+      "severity": "high",
+      "status": "open",
+      "location": "concepts.md §1.3 (pixel-parity swap), §1.4 (colour fidelity), §1.6 (T2 640 w textures, DPR ≤ 1.5), §4.4 'At rest', §4.8 Tier 1/2 rows, §6.2 point 1; 390 px Tier 1/2",
+      "description": "The recommended concept promises the photograph at rest is the exact rendition, yet at Tier 2 the resting photo is drawn into a canvas capped at DPR 1.5 from a 640 w texture, and at Tier 1 mobile at DPR 2 from 828 w. On typical Indian mid-range Android (DPR 2.6-3) the <img> underneath would render from srcset at ~1080 w native DPR. The settled signature photo is therefore visibly softer than the plain HTML image it replaces: the motion layer degrades the photograph on the reference device class, contradicting PR-1, MOTION 'the image wins' and the 'invisible swap' claim.",
+      "required_correction": "Specify a resting-state resolution rule: at rest the print region is shown by the DOM <img> at native DPR (canvas hidden or transparent over the print, keeping only blades/shadow/baseboard if needed), or the canvas print texture and buffer match the <img> effective resolution. State the handover in §1.3/§1.4 and §4.4, give the 390 px Tier 2 rest-state frame description, and update §1.6 memory/transfer figures if texture sizes change.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-02",
+      "severity": "high",
+      "status": "open",
+      "location": "concepts.md §1.4 (interruption), §1.5 (flash rule), §4.3.1, §4.11 Flashing row; keyboard ←/→ auto-repeat, rapid Next taps/swipes, 390 px",
+      "description": "Concept C's flashing assessment counts only the exposure ramp. Each frame change also closes opaque blades over ~88 % of the stage and opens them again, a full cover/uncover luminance pair whose size depends on the unspecified blade colour versus the photograph (paper-tone blades over a dark photo are a large dark-light-dark change). The §1.5 rate limit only skips the exposure ramp and still runs the blade cycle; with interruption = 'complete in ≤ 120 ms then start the next', holding an arrow key (OS auto-repeat ~20-30/s) or tapping Next quickly yields more than 3 large-area luminance changes per second (WCAG 2.3.1, Level A; R-030). Blade luminance and input coalescing are not specified.",
+      "required_correction": "(a) Specify the blade top-surface and baseboard luminance relative to the mat and typical photo (role tokens plus a luminance-difference target), and count blade close/open as a luminance excursion under §1.5. (b) Define input coalescing for C: ignore KeyboardEvent.repeat (or throttle), retarget a running transition to the latest requested frame while blades stay closed, and when inputs arrive < 333 ms apart swap frames under held-closed blades or instantly (no extra blade cycles); state the maximum blade cycles per second (≤ 3, prefer ≤ 2). (c) Re-rate §4.11 Flashing with this analysis.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-03",
+      "severity": "medium",
+      "status": "open",
+      "location": "concepts.md §4.8 Tier 2/3 rows, §7 imitation check (Concept C rows), §4.12 risks",
+      "description": "At Tier 2 (flat blades, fixed soft edge, no grain) and Tier 3 (four divs translating) the signature reads as a rectangular inset reveal, the commodity clip-path: inset() pattern sold as ready-made Framer/Webflow components. The imitation check compares C only with brush/noise masks and does not name this nearest generic pattern, and nothing states what keeps C recognisable on the mobile tiers most visitors will see.",
+      "required_correction": "Add the clip-path inset reveal family to §7 with what differs, and specify the Tier 2/3 identity features that survive (e.g. visible opaque blade bodies with a static edge shadow on the mat, the mat border, the exposure ramp, stopping on the owner crop rather than inset(0), any blade asymmetry or sequencing), with a 390 px Tier 2/3 frame sketch.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-04",
+      "severity": "medium",
+      "status": "open",
+      "location": "concepts.md §8 Q1, §1.6 texture-transfer table",
+      "description": "Q1 says a stricter whole-session reading of the ADR-0014 texture-transfer budget makes only T2 fail and proposes an 8-frame cap. Under that reading the doc's own figures also fail T1 mobile (1.1 MB > 800 KB), T1 desktop (4.4 MB > 800 KB) and T3 (440 KB > 100 KB), and an 8-frame cap fixes only T2. Compliance therefore depends wholly on an unbound interpretation, and that dependency is understated.",
+      "required_correction": "Restate Q1 with the full strict-reading table for T1 mobile/desktop, T2 and T3 and the mitigation per tier (per-tier frame caps, smaller signature renditions, or the eager-only reading), and flag it to the planner as a blocking decision for S1-005/ADR-0017.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-05",
+      "severity": "medium",
+      "status": "open",
+      "location": "concepts.md §1.3 item 1 (base HTML row with #frame-n anchors) vs §4.9 Tier 4 still (single matted print, Prev/Next as anchor links)",
+      "description": "The Tier 4/base layer is described two ways: a native horizontally scrolling row and a single matted print. Fragment-link Prev/Next scrolls the page vertically to the target and adds history entries, so Back walks through frames, a jumpy mobile experience at the tier reduced-motion users get.",
+      "required_correction": "Define one Tier 4 composition at 390 px (with JS, and separately with no JS) and specify Prev/Next so the page does not move vertically and history is not polluted (JS-enhanced buttons at Tier 4; no-JS fallback behaviour stated and accepted).",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-06",
+      "severity": "medium",
+      "status": "open",
+      "location": "concepts.md §4.6 and §4.11 keyboard parity ('←/→ change frame, F ... toggles Full frame')",
+      "description": "For C the scope of the arrow keys and the single-character 'F' shortcut is not stated. Document-level handlers would hijack horizontal scrolling and conflict with speech-input and assistive-tech users (WCAG 2.1.4 Character Key Shortcuts, Level A). Concept A states focus scoping; C does not.",
+      "required_correction": "State that ←/→ and F are active only while focus is within the stage controls group (or offer a way to turn them off), and that they ignore modified keys and auto-repeat (ties to DEF-02).",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-07",
+      "severity": "medium",
+      "status": "open",
+      "location": "concepts.md §1.2 stage, §4.5 storyboard, §4.9 Tier 4 still at 390 px",
+      "description": "The baseboard margin plus paper mat take photo area on a 390 px phone and are left entirely to UI tokens. A landscape 3:2 frame in Full frame may drop to about 230 CSS px tall. On mobile-first (UD-001) the photo size is the experience, and the concept does not bound it.",
+      "required_correction": "State a minimum photograph coverage at 390 px (e.g. photo width ≥ 90 % of the viewport, and the combined mat + baseboard inset per side), give the resulting portrait, 4:5 and 3:2 Full-frame photo dimensions, and record it as a constraint for the UI lane.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-08",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §4.3.2 press-and-hold shortcut",
+      "description": "Press-and-hold on the print conflicts with OS long-press behaviour (iOS image callout and save, Android context menu and selection) and with a slow scroll start.",
+      "required_correction": "Either drop press-and-hold (the button already covers it) or specify the hold threshold, cancel-on-move tolerance and how native long-press is handled at Tiers 1-4.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-09",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §1.3 item 3 (150 ms fade at pixel parity) vs §4.7/§4.8 Tier 1 surround",
+      "description": "The Tier 1 rest state adds grain, an analytic penumbra and a slight perspective that the Tier 3/4 CSS rest state lacks, so the late canvas upgrade visibly changes the surround a few seconds after load.",
+      "required_correction": "Specify that the Tier 1/2 rest surround matches the CSS rest state within a stated tolerance, or that richer surround detail appears only with the first visitor-triggered transition.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-10",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §1.2 swipe recognition on the full-width 390 px stage",
+      "description": "A full-width stage receives horizontal swipes that start at the screen edge, where Android gesture navigation and iOS Safari claim back/forward.",
+      "required_correction": "Add an edge dead zone (e.g. ignore swipes starting within ~20 px of the viewport edges) and note it in the swipe rule.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-003-11",
+      "severity": "low",
+      "status": "open",
+      "location": "concepts.md §7 Concept B row; research.md W2",
+      "description": "FOCAL (verified by fetch) also offers tap-to-focus on phones and a tap-to-focus viewfinder, so B's 'tap the patch to focus' overlaps more than §7 states. B is not recommended, so this does not affect C. Most research rows are marked 'search' (not opened), which is honestly labelled.",
+      "required_correction": "Correct the B imitation row. Before S1-005 cites any 'search' row as a technical source, open and verify it (already noted in research §6).",
+      "responsible_agent": "motion-designer"
+    }
+  ],
+  "re_review_requirements": "Submit concepts.md v2 (and research.md if changed) as a new commit; re-review binds to that hash. Must resolve both high defects: DEF-S1-003-01 (resting-photo resolution parity / DOM <img> handover at rest, with a 390 px Tier 2 rest-state description) and DEF-S1-003-02 (blade luminance specified, blade cycles counted as excursions, input coalescing incl. key auto-repeat, max cycles per second, re-rated §4.11). Mediums DEF-03, 04, 05, 06 and 07 should be resolved in v2. They do not block on their own, but the score cannot reach 90 without them. Lows may be resolved or explicitly carried into S1-005 with an owner. Include an updated §9 AC map listing each defect id and the section that resolves it. No screenshots are needed (documents only, per S1-003 scope).",
+  "report": "evidence/reviews/REV-S1-003-01.md"
+}
