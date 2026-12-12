@@ -41,3 +41,715 @@ Consequences · Sources (URL + access date).
   I5 owner has NO domain yet — R2 custom domain and Resend sending domain depend on a future domain purchase decision;
   I6 Cloudflare Web Analytics + own anonymous counters.
 - **Not approved by this:** any account creation, purchase, domain registration or deployment (each a separate task).
+
+---
+
+# S0-004 — Architecture strategy ADRs (ADR-0002 … ADR-0015)
+
+- **Task:** S0-004 · **Author:** product-planner · **Date:** 2026-12-12 · **Repository state at writing:** `cf91c21`
+  (no `package.json`, no application code; nothing installed by this task).
+- **Builder technical assessment:** `docs/technical/S0-stack-assessment.md` (fullstack-builder, 2026-12-12), cited as
+  "BA §n". BA was written **before** the user approved the infrastructure set (UD-002), so it assumes Supabase and leaves
+  hosting open. Where these ADRs diverge from BA, the ADR says so and why. The orchestrator should relay each
+  "Divergence from BA" paragraph to fullstack-builder; an objection with evidence re-opens that ADR.
+- **Binding user decisions honoured:** UD-001 (mobile users first) and UD-002 (IA D1–D11; infrastructure I1–I6: Cloudflare
+  Workers hosting, Neon Postgres Singapore, Better Auth + TOTP, Cloudflare R2, Resend, Turnstile, Cloudflare Web
+  Analytics + own counters, Mux Free for films with badge and 10-asset cap, YouTube click-to-load facade as fallback,
+  **no domain yet**). No ADR creates an account, spends money or deploys. Each of those stays a separate user task.
+- **Evidence conventions:** "verified" means read from the cited primary source on 2026-12-12. "registry" means a read-only
+  `npm view <pkg> version license engines.node peerDependencies` run by product-planner on 2026-12-12 (Node v26.15.0,
+  npm 11.21.3), source https://registry.npmjs.org/. "bundlephobia" means https://bundlephobia.com/api/size?package=<pkg@ver>
+  (whole-entry gzip, not tree-shaken, so a ceiling rather than a measurement). **unverified** means it could not be
+  confirmed. Nothing is filled in from memory. Infrastructure facts carry the source ids `[S1]…[S63]` of
+  `planning/sprints/S0-infrastructure-assessment.md` §11.
+- **Statuses:** each ADR is `accepted` for planning purposes. ADRs with a "Re-open trigger" are provisional on a
+  measured spike. If a trigger fires, the ADR moves back to `proposed` and the fallback named in it is evaluated.
+
+### Sources used in ADR-0002 … ADR-0015 (all accessed 2026-12-12)
+
+| Id | URL | Used for |
+|---|---|---|
+| A1 | https://registry.npmjs.org/ (via `npm view`; package list in ADR-0002) | Versions, licences, `engines.node`, peer ranges |
+| A2 | https://nodejs.org/en/about/previous-releases | v26 "LTS" (first released 2026-05-05); v24 and v22 "LTS"; v25 and v20 "EOL" |
+| A3 | https://gsap.com/standard-license | GSAP Standard "no charge" licence, effective 2025-04-30, last modified 2025-05-30 |
+| A4 | https://docs.astro.build/en/guides/integrations-guide/cloudflare/ | Adapter v15 needs Astro ≥ 7.4; Workers only (no Pages); static assets matched first, then fallback to the Worker; per-page on-demand rendering; `cloudflare-binding`/`compile` image services; KV for sessions (`session: false` opt-out) |
+| A5 | https://www.cloudflare.com/press/press-releases/2026/cloudflare-acquires-astro-to-accelerate-the-future-of-high-performance-web-development/ | Cloudflare acquired the Astro team (2026-01-16) and states Astro stays open source (MIT per secondary report https://cybersecuritynews.com/cloudflare-acquired-astro/) |
+| A6 | https://developers.cloudflare.com/workers/platform/limits/ (dateModified 2026-11-25) | Free: 10 ms CPU/request, 100,000 requests/day, 64 MiB uncompressed size ("no compressed size limit"), 1 s startup, 128 MB memory, 50 subrequests |
+| A7 | https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/ (dateModified 2026-10-28) | Workers Builds Free: 3,000 build minutes/month, 1 concurrent build, 20 min timeout; Deploy Hooks 10/min per Worker |
+| A8 | https://developers.cloudflare.com/images/transform-images/bindings/ | Images binding: raw bytes in, `format` (AVIF/WebP/JPEG) required, input ≤ 20 MB, unique transformations billed once per month, `.info()` free |
+| A9 | https://developers.cloudflare.com/images/pricing/ | Free: 5,000 unique transformations/month; over the limit, error 9422 and no charge; transforms images stored outside Images (e.g. R2). Free-plan eligibility of the **binding** specifically: **unverified** (page silent) |
+| A10 | https://developers.cloudflare.com/r2/api/s3/presigned-urls/ | Presigned PUT supported; expiry 1 s to 7 days; S3 API domain only (not custom domains); CORS needed for browser use; Content-Type bound into the signature; maximum size enforcement **not addressed** |
+| A11 | https://www.better-auth.com/docs/authentication/email-password | Default hash is scrypt; custom `emailAndPassword.password.{hash,verify}` |
+| A12 | https://answeroverflow.com/m/1344293536778031144 and https://flaviocopes.com/native-email-password-authentication-cloudflare-workers/ (community, **not primary**) | Reports of Better Auth sign-in exceeding the Workers Free 10 ms CPU limit because of password hashing |
+| A13 | https://neon.com/docs/extensions/pg-extensions (last updated 2026-12-11) | `pgcrypto` supported (1.3 on PG14–17, 1.4 on PG18–19) |
+| A14 | https://www.mux.com/blog/free-plan | Free: ≤ 10 on-demand assets, 100,000 delivery minutes/month up to 1080p, no card, "Mux" badge in the corner of Mux Player, "MP4 support" listed; behaviour at limits not stated |
+| A15 | https://www.mux.com/docs/guides/enable-static-mp4-renditions | Static MP4 renditions (270p–2160p, or `highest`), URL `https://stream.mux.com/{PLAYBACK_ID}/{name}`; free-plan availability **unverified**; "additional storage fees" apply (on Free: **unverified**) |
+| A16 | https://www.mux.com/docs/guides/get-images-from-a-video | Poster URL `https://image.mux.com/{PLAYBACK_ID}/thumbnail.{png|jpg|webp}` with `time`, `width`, `height`, `fit_mode` |
+| A17 | https://www.mux.com/docs/guides/upload-files-directly | Direct uploads: server creates the upload, browser PUTs to the authenticated URL; `cors_origin`; resumable; UpChunk recommended; max size and expiry **not stated** |
+| A18 | https://www.videosdk.live/developer-hub/hls/native-hls-playback (secondary) | Chrome/Edge on Android lack native HLS, so an hls.js fallback is needed. Chrome desktop native HLS: **unverified** (sources conflict) |
+| A19 | https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md | Lighthouse mobile default: simulated "Slow 4G", 150 ms RTT, 1,638.4 Kbps down, 4x CPU slowdown |
+| A20 | https://react-aria.adobe.com/dnd | React Aria drag and drop: keyboard (Enter, Tab, Escape) and screen-reader support, touch screen-reader double-tap, `onReorder` in GridList/ListBox |
+| A21 | https://v5.docs.astro.build/en/reference/experimental-flags/csp/ (Astro 5 docs) | Hash-based CSP delivered via `<meta>`; not active in dev mode. Current Astro 7 status and config key: **unverified** |
+| A22 | https://bundlephobia.com/api/size?package=… | Whole-entry gzip: hls.js 1.7.5 178.7 KB; @mux/mux-player 3.14.1 313.5 KB; better-auth 1.7.30 208.8 KB; react-aria-components 1.23.0 283.2 KB; aws4fetch 1.0.20 3.0 KB |
+| A23 | https://registry.npmjs.org/tailwindcss, https://registry.npmjs.org/@tailwindcss/postcss, https://registry.npmjs.org/size-limit, https://registry.npmjs.org/happy-dom (via read-only `npm view … version license`, accessed 2026-12-12) | tailwindcss 4.3.5 MIT; @tailwindcss/postcss 4.3.5 MIT; size-limit 14.3.0 MIT; happy-dom 21.0.4 MIT |
+| A24 | https://docs.astro.build/en/basics/project-structure/ (accessed 2026-12-12) | "the only directory reserved by Astro is `src/pages/`", which is "a **required** sub-directory"; `src/components`, `src/layouts`, `src/styles` are conventions "not required"; `public/` holds files that "do not need to be processed during Astro's build process" |
+| A25 | https://registry.npmjs.org/eslint-plugin-jsx-a11y, https://registry.npmjs.org/eslint-plugin-jsx-a11y-x, https://registry.npmjs.org/eslint-plugin-astro, https://registry.npmjs.org/eslint, https://registry.npmjs.org/kysely, https://registry.npmjs.org/better-auth (via read-only `npm view <pkg>@<ver> version license peerDependencies peerDependenciesMeta engines.node`, accessed 2026-12-12) | eslint-plugin-jsx-a11y 6.10.2 MIT, peer `eslint ^3 \|\| ^4 \|\| ^5 \|\| ^6 \|\| ^7 \|\| ^8 \|\| ^9` (excludes 10); eslint-plugin-jsx-a11y-x 0.2.1 MIT, peer `eslint ^9.0.0 \|\| ^10.0.0`, engines `^20.9.0 \|\| >=21.1.0`; eslint-plugin-astro 3.2.3 MIT, peer `eslint >=10.0.0`, with `eslint-plugin-jsx-a11y >=6.10.2` and `eslint-plugin-jsx-a11y-x >=0.2.0` both optional; eslint 10.17.0 MIT; kysely 0.29.9 MIT, engines `>=22.0.0`; better-auth 1.7.30 depends on `kysely ^0.28.17 \|\| ^0.29.0` |
+| A26 | https://developers.cloudflare.com/workers/static-assets/headers/ (dateModified 2026-11-12; accessed 2026-12-12) | `_headers` rules "are not applied to responses generated by your Worker code"; for SSR set headers in the Worker script; the file lives in the static asset directory; up to 100 rules, 2,000 characters per line |
+
+---
+
+## ADR-0002 — Runtime, package manager and toolchain baseline (Node.js v26, R-012)
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** The dev machine runs Node v26.15.0 and npm 11.21.3, with no pnpm, yarn or corepack (S0-001). R-012:
+  dependencies may not declare Node 26. Production code runs on the Cloudflare **workerd** runtime (ADR-0003), not Node,
+  so Node only runs build, dev and test tooling. BA §1.
+- **Options:** (a) Node 26 LTS locally and in builds; (b) downgrade to Node 24 LTS (needs user consent to install);
+  (c) Node 26 locally and Node 24 in CI/build.
+- **Decision:** (a), with (c) allowed. `package.json` sets `engines.node: ">=22.23.4"`, the highest minimum among the
+  selected packages (astro and @astrojs/react). Package manager is **npm** with a committed `package-lock.json`, so nothing
+  extra is installed. **TypeScript is pinned to `~5.9.3`** with `strict: true` (BA §1 finding 3: the
+  `typescript-eslint@8.75.0` peer range is `>=4.8.4 <6.1.0`, so npm `latest` 7.0.2 is outside the lint stack's declared
+  range; registry A1 confirms both). The Node version used by Cloudflare Workers Builds is **unverified**. The S2 scaffold
+  pins it (`.node-version`) to a v24 or v26 LTS line that satisfies the engines below.
+- **Node 26 evidence (R-012), registry A1, 2026-12-12.** Every selected package either declares a range that admits
+  26.15.0 or declares none:
+
+  | Package | Version | Licence | `engines.node` | Node 26.15 OK? |
+  |---|---|---|---|---|
+  | astro | 7.5.1 | MIT | >=22.23.4 | yes (range) |
+  | @astrojs/cloudflare | 15.0.0 | MIT | none declared (peer astro ^7.5.0) | yes (no constraint) |
+  | @astrojs/react | 7.1.10 | MIT | >=22.23.4 | yes (range) |
+  | wrangler | 4.173.1 | MIT OR Apache-2.0 | >=22.19.0 | yes (range) |
+  | react, react-dom | 19.3.1 | MIT | >=0.10.0 / none | yes |
+  | typescript | ~5.9.3 (pinned; 7.0.2 is `latest`) | Apache-2.0 | >=16.20.0 (7.0.2 record) | yes |
+  | three | 0.187.0 | MIT | none declared | yes (browser library) |
+  | gsap | 3.15.1 | GSAP Standard "no charge" | none declared | yes (browser library) |
+  | zod | 4.6.7 | MIT | none declared | yes |
+  | better-auth | 1.7.30 | MIT | none declared | yes (no constraint) |
+  | @neondatabase/serverless | 1.2.2 | MIT | >=19.0.0 | yes (range) |
+  | @electric-sql/pglite | 0.6.3 | Apache-2.0 | none declared | yes (WASM) |
+  | sharp | 0.35.6 | Apache-2.0 (binaries bundle LGPL-3.0-or-later libvips, BA §1) | >=20.9.0 | yes (range); win32-x64 prebuilt per BA §1 |
+  | aws4fetch | 1.0.20 | MIT | none declared | yes (last published 2024-08; small and stable) |
+  | react-aria-components | 1.23.0 | Apache-2.0 | none declared | yes |
+  | @tiptap/react | 3.35.2 | MIT | none declared | yes |
+  | hls.js | 1.7.5 | Apache-2.0 | none declared | yes (browser library) |
+  | @mux/upchunk | 3.5.0 | MIT | none declared | yes (browser library) |
+  | vitest | 5.1.2 | MIT | ^22.12.0 \|\| ^24.0.0 \|\| >=26.0.0 | yes (names 26) |
+  | @playwright/test | 1.66.0 | Apache-2.0 | >=20 | yes (range); browsers installed under S0-008 |
+  | @axe-core/playwright | 4.14.1 | MPL-2.0 | >=22.12.0 | yes (range) |
+  | axe-core | 4.14.1 | MPL-2.0 | >=4 | yes |
+  | lighthouse | 13.8.0 | Apache-2.0 | >=22.19 | yes (range) |
+  | @lhci/cli | 0.17.0 | Apache-2.0 | >=22.19.0 | yes (range) |
+  | eslint | 10.17.0 | MIT | ^20.19.0 \|\| ^22.13.0 \|\| >=24 | yes (range) |
+  | typescript-eslint | 8.75.0 | MIT | ^18.18.0 \|\| ^20.9.0 \|\| >=21.1.0 | yes (range) |
+  | eslint-plugin-astro | 3.2.3 | MIT | ^22.22.3 \|\| ^24.16.0 \|\| >=26.3.0 | yes (names 26) |
+  | eslint-plugin-jsx-a11y-x | 0.2.1 (replaces eslint-plugin-jsx-a11y 6.10.2, whose peer range excludes ESLint 10; see ADR-0011) | MIT | ^20.9.0 \|\| >=21.1.0 | yes (range) [A25] |
+  | kysely (transitive, via better-auth `^0.28.17 \|\| ^0.29.0`) | 0.29.9 | MIT | >=22.0.0 | yes (range) [A25] |
+
+  A declared range proves compatibility on paper only. The practical evidence that closes R-012 is the exit codes of
+  `npm install`, `npm run build` and `npm test` in the S2 scaffold. nodejs.org lists Node v26 as "LTS" [A2].
+- **Consequences:** No Node downgrade is needed, so there is no user install task. Dependencies are pinned (`~` or exact)
+  and reviewed when added (R-007). Licence allowlist for npm dependencies: MIT, ISC, BSD-2/3, Apache-2.0,
+  MIT OR Apache-2.0, MPL-2.0 (unmodified, dev only), LGPL only for dynamically linked native binaries in build/dev
+  tooling (sharp/libvips), plus one named exception, the GSAP Standard licence (ADR-0005). **GPL and AGPL are rejected**
+  (e.g. `ffmpeg-static`, BA §6.2). Transitive dependencies are covered by the same allowlist. Kysely (MIT [A25]) is
+  bundled inside Better Auth, so "no ORM" in ADR-0006 means no ORM in our own code; Better Auth's internal query builder
+  is accepted.
+- **Re-open trigger:** an `npm install` or build failure attributable to Node 26. Then use Node 24 LTS, which needs user
+  consent to install.
+- **Licence / cost:** all tools are free. npm registry downloads are covered by S0-008(b) (QA tools) and by the S2
+  scaffold task.
+- **Sources:** A1, A2, A25, BA §1; builder concurrence `docs/technical/S0-adr-concurrence.md` (V8, V10, C-0002-3, C-0002-4).
+
+## ADR-0003 — Framework and rendering model: Astro 7 on Cloudflare Workers; React 19 only for UB Studio
+- **Status:** accepted (provisional; re-open triggers below) · **Date:** 2026-12-12
+- **Context:** UD-002 I1 fixes hosting to **Cloudflare Workers Free**: 10 ms CPU per request, 100,000 requests/day, and
+  static-asset requests free and unlimited [A6][S1]. UD-001 makes a mid/low-end Android phone on Indian 4G the primary
+  client, so client JS is the scarcest resource. Principle 3 requires meaningful HTML without client JS. The admin needs
+  a rich interactive UI (page builder, media library, bulk upload). BA §2 recommends Next.js 16, **but** it also says
+  "If only Cloudflare Workers or Pages qualifies, treat Astro-for-public (plus a small API) as a first-class option"
+  (BA §15 Q1) and "Astro (static-first …) is the safer fit if the host ends up being Workers" (BA §2.3).
+- **Options:**
+  1. **Next.js 16.5.1** (MIT) via `@opennextjs/cloudflare` (MIT, BA §2.3). Strong admin ecosystem. However, every page
+     request runs through the Worker (routing and ISR cache live in the Worker), which counts against the 10 ms CPU and
+     100k/day limits. The React + Next router baseline is estimated at about 100–110 KB gzip on every public page
+     (BA §2.1, unverified). ISR on Workers needs extra cache/queue bindings, and nonce CSP disables static optimisation
+     (BA §2.2).
+  2. **Astro 7.5.1** (MIT) + `@astrojs/cloudflare` 15.0.0 (MIT), with React 19 islands only inside `/studio`. Pages are
+     prerendered to static HTML by default. The adapter serves static assets first and falls back to the Worker only
+     for on-demand routes [A4]. Public pages carry no framework JS by default. Cloudflare has owned the Astro team since
+     2026-01-16 and states Astro stays open source [A5]. That is a maintenance signal and also a vendor-concentration
+     note (see consequences).
+  3. SvelteKit 3.5.2 or React Router 8.5.4 (MIT, BA §2.1). No JS-budget advantage over (2). SvelteKit has a weaker admin
+     ecosystem than React, and React Router has the same Worker-per-request cost as (1).
+- **Decision:** **Option 2.**
+  - **Public site:** Astro pages, **prerendered at build** (`output: 'static'` by default; on-demand only where marked).
+    Section renderers are `.astro` components with no client JS. The interactive public pieces (contact sheet, gallery
+    viewer, tier selector, inquiry form enhancement) are small vanilla-TS scripts or native HTML (`<dialog>`, `popover`),
+    never a framework runtime. Public pages never import React.
+  - **UB Studio (`/studio/**`):** a React 19.3.1 single-page app mounted with `client:only="react"` in a prerendered
+    shell page, talking to JSON API endpoints. Admin HTML is therefore static, and only `/api/**` and the draft-preview
+    route run on the Worker. Per-request CPU is then limited to validation and DB I/O, the work most likely to fit 10 ms.
+  - **On-demand (Worker) routes, and only these:** `/api/**` (inquiry POST, upload signing/finalize, admin CRUD, publish,
+    auth), `/studio/preview/**` (draft preview, auth-gated, `Cache-Control: private, no-store`), and `/media/**` (R2 proxy
+    while no custom domain exists; ADR-0007).
+  - **Publishing model:** publish writes an immutable published snapshot to Postgres, then calls a **Workers Builds
+    Deploy Hook**. The build reads published snapshots, prerenders every public page and deploys. Workers Builds Free
+    gives 3,000 build minutes/month, 1 concurrent build, a 20 min timeout and Deploy Hooks at 10/min per Worker [A7]. The
+    admin shows "Publishing — live in about N minutes" with the build status. Drafts never enter the build, which reads
+    only snapshots.
+  - **Fallback publishing model (if a trigger fires):** public routes switch to on-demand rendering from the published
+    snapshot with edge caching. Renderers stay the same; only the data adapter and the route `prerender` flags change.
+  - Astro sessions are off (`session: false`) unless a later ADR needs them. Better Auth manages its own session, and
+    this avoids a dependency on the KV write quota [A4].
+- **Divergence from BA:** BA's primary pick is Next.js 16. I diverge for three reasons. (i) The user has since fixed
+  hosting to Workers Free (UD-002), which is BA's own condition for preferring Astro (BA §2.3, §15 Q1). (ii) UD-001 makes
+  the public JS budget the dominant constraint, and BA itself calls Next's baseline "the largest single line item"
+  (BA §2.2). (iii) Prerendered static assets are served without a Worker invocation [A4][S1], which removes the per-view
+  CPU and 100k/day exposure that BA flags as unverified for Next on Workers. What BA valued in Next is kept: one React
+  codebase sharing the registry, Zod schemas and renderer map (principle 2). The registry and schemas are plain TypeScript
+  shared by the Astro renderers and the React admin. The admin previews drafts through the **same** `.astro` renderers via
+  the preview route, so there is one renderer per section type and no duplicate React renderers. BA's Next-specific items
+  (draftMode, revalidateTag, the `next/image` loaderFile and the Next CSP trade-off) are replaced by ADR-0003, ADR-0008 and
+  ADR-0015.
+- **Consequences:** Public pages are served as static files from the CDN. That gives the best TTFB at Cloudflare's 22
+  Indian cities [S13] and does not depend on Neon cold starts (R-017 then affects only admin and inquiry). Publish-to-live
+  latency becomes the build time (minutes, not seconds), a product behaviour the admin UI must state. Workers Builds
+  requires connecting a Git provider repository, so it needs account and deployment approvals (S0-007 UA tasks; UD-002
+  "not approved by this"). Vendor concentration on Cloudflare (host, framework steward, storage, captcha, analytics) is
+  accepted. Portability is kept through standard Postgres, S3-compatible storage and an MIT framework that also deploys
+  to other hosts (principle 7).
+- **Re-open triggers** (measured in the hosting spike that S0-007 must plan; it needs UA-1 and UA-8 approvals):
+  (a) a request for a static page is shown to invoke the Worker; (b) p95 CPU of `/api/**` or the preview route exceeds
+  10 ms on Workers Free; (c) build + deploy of the seed site takes over 10 min, or projected monthly build minutes exceed
+  50 % of 3,000; (d) a required feature cannot be built with Astro + React islands within 2 attempts. Fallback order:
+  on-demand rendering + edge cache (publishing), then the Netlify Free host ([S5], UD-002 fallback), then re-evaluate
+  Next.js.
+- **Licence / cost:** Astro, the adapter and React are MIT. Workers Free and Workers Builds Free cost $0 [A6][A7]. No
+  paid plan is assumed.
+- **Sources:** A4, A5, A6, A7, S1, S3, S13; BA §2.1–2.3, §15 Q1–Q2.
+
+## ADR-0004 — Styling: design tokens → CSS custom properties; Astro scoped CSS + cascade layers; no Tailwind
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** Art-directed exhibition pages, a strict CSS budget, and tokens owned by ui-ux-designer in
+  `design/design-system/tokens.json` (MOTION-STANDARDS §4, HANDOFF Design → Build). BA §3.
+- **Options:** (1) Tailwind CSS 4.3.5 (MIT [A23]) utilities + a token-generated `@theme` (BA recommendation); (2) tokens →
+  CSS custom properties, Astro component-scoped `<style>`, global `@layer` files, and CSS Modules for the React admin (no
+  framework); (3) a CSS-in-JS runtime (BA rejects it: runtime JS, poor SSR fit).
+- **Decision:** **Option 2.** `scripts/build-tokens.mjs` (Node, no dependency) generates `src/styles/tokens.css` from
+  `tokens.json`. Public components use Astro scoped styles. Shared layers are `reset, tokens, base, layout, components,
+  motion, utilities`. The admin uses CSS Modules (built into Vite) over the same tokens. Visual values are never
+  hard-coded outside tokens (lint/QA check). `prefers-reduced-motion` and Save-Data are handled in CSS where possible.
+- **Divergence from BA:** BA recommends Tailwind but says "The planner can pick the no-Tailwind alternative without
+  affecting any other area" (BA §3). My reasons: Astro already scopes CSS per component, which provides most of
+  Tailwind's benefit (no dead CSS, no naming collisions); it removes one build dependency with a native binary (BA §3:
+  Oxide on Windows unverified); and it keeps art-directed CSS readable (BA §3 risk). The cost is slower admin building,
+  mitigated by React Aria Components (ADR-0010), whose unstyled accessible primitives are styled with CSS Modules.
+- **Consequences:** The CSS budget of ≤ 30 KB gzip on the initial route (ADR-0014) is enforced by the budget script.
+  Designers' tokens reach both the public site and the admin from one file.
+- **Licence / cost:** none (no dependency); $0.
+- **Sources:** A23 (Tailwind version and licence, npm registry, accessed 2026-12-12); BA §3; MOTION-STANDARDS §4; HANDOFF-CONTRACTS.
+
+## ADR-0005 — 3D and motion libraries: raw Three.js + GLSL lazy chunk; GSAP core in that chunk; CSS/WAAPI for UI motion
+- **Status:** accepted (R3F option conditional on an S1 spike) · **Date:** 2026-12-12
+- **Context:** MOTION-STANDARDS §2–§5 (tiers; Tier 1/2 lazy chunk ≤ 250 KB gzip; Tier 3 ≤ 30 KB; no scroll hijacking;
+  disposal and context-loss rules); principle 3; UD-001; R-002, R-003. BA §4.
+- **Options:** (1) raw `three` 0.187.0 (MIT) + hand-written GLSL; (2) `@react-three/fiber` 9.8.2 (MIT), with or without
+  drei; (3) for motion: GSAP 3.15.1, Motion 15.0.2 (MIT), WAAPI/CSS; (4) smooth-scroll libraries (Lenis 1.3.30).
+- **Decision:**
+  - **3D:** raw Three.js + GLSL files in one lazy chunk under `src/motion/`. It is dynamically imported after first
+    contentful paint **and** idle, and only when the tier selector picks Tier 1/2 and the stage is near the viewport.
+    Tier 3 is CSS/2D (≤ 30 KB, never imports `three`). Tier 4 is a static art-directed composition with 0 KB of motion JS.
+    Required pieces: a pure, unit-tested `TierController` (capability signals → tier; measured rolling ~2 s frame time;
+    hysteresis); a GPU resource registry so disposal is one call; `webglcontextlost`/`webglcontextrestored` handling; a
+    render loop paused offscreen and on `document.hidden`; and a QA perf hook (`window.__ubPerf`, gated out of
+    production) exposing frame stats and `renderer.info` (BA §4.3).
+  - **R3F is not used by default.** Under Astro (ADR-0003), R3F would add React, ReactDOM and the R3F reconciler to the
+    public motion chunk. An S1 spike may adopt it only if the measured chunk stays ≤ 250 KB gzip with at least 15 %
+    margin and frame time meets Tier 2 on the mid-range Android emulation profile. **The drei barrel import and
+    `@react-three/postprocessing` are rejected** (BA §4.1: the drei barrel is 521 KB; post-processing conflicts with
+    Tier 3).
+  - **Motion:** CSS transitions/animations and WAAPI for UI micro-motion (0 KB). **GSAP core** is used only inside the
+    lazy motion chunk, for choreographed sequences, with `gsap.context()` cleanup on unmount and route change. No
+    ScrollTrigger pin or scrub that moves the page, and **no Lenis or any other smooth-scroll or scroll-jacking library**
+    (MOTION-STANDARDS §1.3).
+  - **GSAP licence (verified [A3]; effective 2025-04-30, last modified 2025-05-30):** Webflow's Standard "no charge"
+    licence. The FAQ says "Commercial usage is covered under the standard license", and the formerly members-only plugins
+    can be used commercially at no charge. Restrictions: no "Prohibited Use" without written consent, meaning tools that
+    let "users to build visual animations without code" and that "materially assists in creating a solution that
+    competes with Webflow's visual animation building capabilities"; no reverse engineering to create competitive
+    products; no removing proprietary notices. Webflow "may terminate this GSAP License … in its discretion".
+    **Assessment:** UB Studio offers only a closed enum of pre-built motion variants per section (ADMIN-REQUIREMENTS
+    §3/§6). The owner cannot author keyframes or timelines, so it is not a visual animation builder (BA §4.2 agrees; risk
+    low). **Guardrail:** any future feature letting CMS users compose animations (keyframes, easing, timelines) needs a
+    licence re-review ADR before it is planned. The npm licence string is non-OSI ("Standard 'no charge' license",
+    registry A1) and is a named exception in the licence allowlist (ADR-0002). Because Webflow can terminate the licence
+    at its discretion, motion code calls GSAP through a thin internal `animate()`/`timeline()` adapter so it can be
+    replaced by WAAPI or Motion (MIT) if needed.
+- **Agreement with BA:** matches BA §4.1–4.3 (raw Three by default, GSAP core lazy only, Lenis and the drei barrel
+  rejected). The additions are the swap adapter (termination risk) and the stricter R3F gate that follows from ADR-0003.
+- **Consequences:** 3D code is imperative (no React), so motion-designer specs target Three.js primitives. Bundle
+  measurements in S1 replace BA's bundlephobia ceilings (three is 185.7 KB whole-entry, BA §4.1).
+- **Re-open trigger:** the S1 spike chunk exceeds 250 KB gzip even with raw Three. Then motion-designer and builder reduce
+  scope or propose an ADR. Budgets are not raised without a user decision (QUALITY-STANDARDS preamble).
+- **Licence / cost:** three is MIT. GSAP uses the Standard no-charge licence (non-OSI, terminable; recorded above). $0.
+- **Sources:** A1, A3; BA §4.1–4.3; MOTION-STANDARDS §1–§5.
+
+## ADR-0006 — Data and authentication: Neon Postgres (Singapore) + Better Auth with mandatory TOTP; Zod contracts
+- **Status:** accepted (sign-in method provisional on the CPU spike) · **Date:** 2026-12-12
+- **Context:** UD-002 I1/I2: Neon Free Postgres in Singapore and Better Auth + TOTP. Neon Free gives 1 GB per project,
+  100 CU-hours and 5 GB egress, scales to zero after 5 min and does not pause [S16][S17]. Workers Free allows 10 ms CPU
+  [A6]. ADMIN-REQUIREMENTS §5 requires server-side checks, RLS as defence in depth, Zod and an audit trail. BA §5 (written
+  for Supabase), §7.
+- **Options:** (1) Neon + Better Auth (user-approved); (2) Supabase (BA default; UD-002 rejected it for 7-day pausing
+  [S22]); (3) Neon + Auth.js (BA fallback). Driver: `@neondatabase/serverless` 1.2.2 (MIT, HTTP/WebSocket, works on
+  Workers) or `pg` over Hyperdrive (Hyperdrive free-tier terms not assessed, **unverified**). ORM: none or Drizzle.
+- **Decision:**
+  - **Database:** Neon Postgres (region Singapore, account under UA-4), accessed **only server-side** from Workers via
+    `@neondatabase/serverless`. Plain SQL migrations in `db/migrations/*.sql` (portable, principle 7). **No ORM** for v1
+    (BA §5.2 agrees). Typed repository functions in `src/lib/data/` return Zod-parsed results.
+  - **Data access by phase:** in S2–S4, public pages read a **static-data adapter**: seed content in `src/content/`,
+    validated by the same Zod schemas (BA §5.1 option d). The Neon adapter arrives with the admin in S5. Public builds
+    always read **published snapshots** only. The public build role has no read path to draft tables.
+  - **Roles and RLS (defence in depth):** three DB roles.
+    - `ub_build`: SELECT on published snapshot tables/views only.
+    - `ub_app` (admin API): RLS-enabled tables. Each request runs in a transaction that first calls
+      `set_config('app.user_id', …, true)` and `set_config('app.role', …, true)`; policies check those settings and deny
+      by default.
+    - `ub_inquiry`: INSERT only on `inquiries` and the rate-limit counters; no SELECT.
+
+    The migration owner role is never used at runtime. Whether `set_config` works inside Neon HTTP transactions is
+    **unverified** and goes to the S5 spike.
+  - **Authentication:** Better Auth 1.7.30 (MIT) with email + password, **TOTP 2FA mandatory for every admin**, and backup
+    codes [S28]. Login errors are generic. Admin accounts are created only by invite or seed (no public sign-up route).
+    **CPU risk:** Better Auth hashes with scrypt by default [A11], and community reports say this exceeds the Workers
+    Free 10 ms CPU limit [A12, not primary]. **Hash strength will not be lowered to fit the limit.** A measured spike
+    decides the sign-in method, in this order:
+    (a) custom `password.hash/verify` [A11] that delegates bcrypt (cost ≥ 12) to Neon through `pgcrypto`
+    `crypt()`/`gen_salt('bf', 12)` [A13]. Hashing then runs on database compute, not Worker CPU. The plaintext travels
+    only over TLS inside one parameterised statement and is never logged.
+    (b) passkeys (WebAuthn) as the primary factor, with TOTP and backup codes for recovery.
+    (c) if neither fits 10 ms at p95, a **user decision** between Workers Paid (a purchase) and hosting the admin APIs on
+    the UD-002 fallback host. A new risk is proposed for S0-006 (see handoff).
+  - **Authorization chain for every mutation:** verify the session server-side → check the role against `admin_users`
+    → validate with a Zod `strictObject` → write in an RLS-scoped transaction → write an audit row for publish, restore
+    and delete (append-only table with an INSERT-only policy) (BA §5.2, adapted).
+  - **Contracts:** Zod 4.6.7 (MIT) for the section registry and entity schemas. BA §7's design is adopted: discriminated
+    union, `z.strictObject`, closed enums, typed renderer map, per-version upcasters. Zod runs in the build, the Worker
+    and the admin bundle, and **never in public client JS** (BA §7). The details are S0-005's deliverable.
+- **Divergence from BA:** BA §5 assumes Supabase (supabase-js, Supabase Auth, `auth.uid()` RLS, a service-role key). The
+  user chose Neon + Better Auth after BA was written (UD-002), so the role/`set_config` pattern above replaces BA's
+  Supabase-specific mechanics. BA's principles are kept: server-only access, RLS as the second layer, deny by default,
+  published snapshots, upcasters. BA §15 Q9 (mandatory MFA) is answered: TOTP is mandatory.
+- **Consequences:** Admin and inquiry latency includes the Singapore round trip plus any Neon cold start (R-017;
+  measure). Auth tables live in our own Postgres, so they are portable. PGlite 0.6.3 (Apache-2.0) runs migration and
+  repository tests in-process with no Docker. RLS behaviour is verified against a Neon dev branch in S5, because PGlite's
+  fidelity for roles and RLS is **unverified**.
+- **Re-open triggers:** the auth spike ends at outcome (c); or the `set_config` pattern does not work over the
+  serverless driver. In the second case, fall back to explicit per-request ownership checks plus RLS via `SET ROLE`,
+  recorded as a new ADR.
+- **Licence / cost:** Better Auth, the Neon driver and Zod are MIT; PGlite is Apache-2.0; Neon Free costs $0 [S16]. The
+  only possible future cost comes through user decision (c).
+- **Sources:** A1, A6, A11, A12, A13, S16, S17, S22, S25, S27, S28; BA §5.1–5.2, §7, §15 Q5/Q9.
+
+## ADR-0007 — Object storage and uploads: Cloudflare R2, presigned PUT, server-generated keys
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** UD-002 I1/I3/I5: R2 (a card may be added with a usage alert if required; account creation is separate) and
+  **no domain yet**. The R2 custom domain is therefore unavailable, and `r2.dev` is dev-only and rate-limited [S34]. R2
+  Free: 10 GB-month, 1M Class A and 10M Class B operations, free egress [S32]. ADMIN-REQUIREMENTS §1/§5 require validated
+  uploads and signed URLs scoped to session and role. BA §6.3, §13.2.
+- **Options:** uploads either browser → presigned S3 PUT (direct to R2) or browser → Worker → R2 binding (the Worker
+  streams the body). Public delivery via an R2 custom domain, a Worker `/media/**` proxy, or `r2.dev`.
+- **Decision:**
+  - **Uploads:** after the auth and role check, the admin API issues a **presigned PUT** URL on the R2 S3 endpoint. It is
+    signed in the Worker with `aws4fetch` 1.0.20 (MIT, 3.0 KB [A22]), expires in ≤ 15 min, binds `Content-Type` into the
+    signature [A10], and uses a server-generated object key (`uploads/tmp/<uuid>`). Bucket CORS is limited to the site
+    origin. Presigned URLs cannot enforce a maximum size ([A10] does not address it), so the server-side **finalize** step
+    checks the object size with `HEAD`, sniffs magic bytes from the first KB via a ranged GET, and enforces the allowlist
+    and limits (ADR-0008, ADR-0014) before handing off to the rendition pipeline. On failure it deletes the temp object.
+    Bulk upload uses a client queue with concurrency 3, per-file and overall progress, and retry with backoff (BA §6.3).
+  - **Public delivery:** until a domain exists, a Worker route `/media/<key>` streams immutable rendition objects from the
+    R2 **binding** with `Cache-Control: public, max-age=31536000, immutable`, the correct `Content-Type` and `nosniff`.
+    Seed/demo media ships as Workers static assets (no Worker invocation). When the owner approves a domain (I5, a
+    purchase decision), rendition URLs switch to the R2 custom domain. One `mediaUrl()` helper produces every URL, so the
+    switch is a config change. Originals are private and never served publicly.
+  - **Interface:** `put / signUpload / head / get / delete / publicUrl` (BA §5.1 consequence 2), with S3-compatible
+    semantics.
+- **Divergence from BA:** BA assumed Supabase Storage with signed upload URLs; UD-002 replaces it with R2. The
+  `/media/**` Worker proxy is new. Each proxied image costs one Worker request: about 10,000 views × ~15 images, roughly
+  5,000 requests/day at the S0-003 sizing assumption *(planner arithmetic)*, well under 100,000/day [A6]. The proxy is
+  removed once a custom domain exists.
+- **Consequences:** R2 activation may require a payment method (unverified [S33]). UD-002 I3 allows that with a usage
+  alert, so the UA-2 task must include the alert. Cloudflare's CDN terms on a "disproportionate percentage of pictures"
+  (proposed R-014 [S12]) also apply to the proxy. Video is never served from R2 (ADR-0009).
+- **Licence / cost:** aws4fetch is MIT. R2 Free costs $0 within the limits; over-limit billing has no confirmed hard cap
+  (proposed R-016).
+- **Sources:** A6, A10, A22, S12, S32, S33, S34; BA §5.1, §6.3, §13.2.
+
+## ADR-0008 — Image pipeline: pre-generated renditions (AVIF/WebP + JPEG OG), focal points, no runtime optimiser
+- **Status:** accepted (ingest engine provisional on a spike) · **Date:** 2026-12-12
+- **Context:** Principle 4; P17; ADMIN §1 (focal point per breakpoint, alt text required to publish); CLS ≤ 0.1; LCP
+  ≤ 2.5 s; UD-001. `sharp` is a native Node addon and cannot run inside a Workers request (BA §2.3, infra §8a 5c).
+  Supabase transforms are Pro-only (BA §6.1). Cloudflare Images Free gives 5,000 unique transformations/month; over the
+  limit it returns error 9422 and charges nothing [A9]. The Images binding accepts raw bytes ≤ 20 MB and outputs
+  AVIF/WebP/JPEG [A8].
+- **Options:** (1) sharp at build for seed assets; (2) the Cloudflare Images binding at upload-finalize, with results
+  persisted to R2; (3) browser-side WASM/canvas encoding in the admin; (4) on-the-fly transformations per request;
+  (5) Cloudinary.
+- **Decision:**
+  - **Seed/demo assets:** `scripts/process-seed-media.mjs` runs **sharp 0.35.6** locally at build time (BA §6.1), and the
+    output is committed or generated into static assets. sharp is a dev dependency only (LGPL libvips, dynamically
+    linked; ADR-0002).
+  - **Admin uploads (ingest):** the finalize step calls the **Cloudflare Images binding** once per rendition and **writes
+    the results to R2**. Public pages only reference stored renditions, so the 5,000/month quota is spent at ingest and
+    never per view. Ladder (widths in px): **320, 640, 828, 1080, 1440, 1920** × **AVIF + WebP** = 12 renditions, plus 1
+    JPEG 1200×630 OG crop = **13 unique transformations per photo**, or about 380 photos/month within 5,000 *(planner
+    arithmetic)*. Never upscale. On error 9422 the asset stays "processing — retry next cycle" in the admin with a visible
+    message (no silent failure), and it cannot be published until its renditions exist. Whether the free plan covers the
+    binding is **unverified** ([A9] is silent), so it is part of the hosting spike. Fallbacks: option (3) for WebP + JPEG
+    only (in-browser AVIF quality and speed on low-end phones are unverified), or option (5), which needs an account.
+  - **Metadata per asset (input to S0-005):** width, height, aspect ratio, focal point `{x,y}` in 0..1 with optional
+    per-breakpoint overrides, dominant colour, an inline placeholder of ≤ 300 bytes, alt text (required to publish),
+    caption, rendition manifest. Focal crops use CSS `object-position` + `aspect-ratio`, so they need no extra encodes; only
+    the OG image is pre-cropped (BA §6.1).
+  - **Rendering:** a `<Picture>` Astro component emits `<picture>` with AVIF/WebP `srcset` + `sizes`, explicit
+    `width`/`height`, and `loading="lazy"` for everything except the LCP image, which gets `fetchpriority="high"`, a
+    preload, and is never lazy. Astro's image service is set to `compile`/passthrough, so no runtime optimisation happens
+    [A4].
+  - **Ingest safety:** magic-byte allowlist of JPEG, PNG, WebP and AVIF. HEIC is excluded for v1 because binding support is
+    **unverified**; owner guidance is to export JPEG. **No SVG.** Limits are ≤ 20 MB per photo [A8] and ≤ 80 MP, checked
+    with the binding's free `.info()` call [A8]. Uploads are always re-encoded, and EXIF/GPS is stripped from renditions.
+    How the binding handles metadata is **unverified**, so QA checks a GPS-tagged fixture. Originals stay private.
+- **Divergence from BA:** BA ran sharp at upload-finalize in a Node runtime (BA §6.1). Workers (UD-002) cannot run sharp,
+  so ingest moves to the Images binding. BA's ladder of 8 widths is trimmed to 6 to fit the free quota. 2560 is dropped
+  because 1920 at DPR ≤ 2 covers the common case of 1440-px-wide layouts. 480 is dropped because 640 covers 360–414 CSS px
+  at DPR 1.5. The photo upload cap is 20 MB (the binding's input limit) instead of BA's 25 MB.
+- **Consequences:** Images are fully static at view time, with no per-view quota and no lock-in to a URL API. Changing a
+  focal point costs no encode; changing the ladder costs re-ingest quota.
+- **Licence / cost:** sharp is Apache-2.0 (with LGPL libvips binaries, build-only). Cloudflare Images Free costs $0 and
+  stops with 9422 at the limit, without charging [A9].
+- **Sources:** A4, A8, A9; S37, S40; BA §2.3, §6.1, §12.
+
+## ADR-0009 — Video pipeline: Mux Free (direct upload, hosted encoding), native playback first, click-to-load
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** UD-002 I4: Mux Free for films (≤ 10 assets, 100,000 delivery minutes/month, 1080p cap, badge in Mux Player
+  accepted) and a YouTube privacy-enhanced click-to-load facade beyond the cap [A14][S45]. P7 requires lazy video, poster
+  frames and no autoplay audio. There is no ffmpeg on the machine (R-011). Chrome/Edge on Android lack native HLS [A18].
+  hls.js is 178.7 KB gzip whole-entry and Mux Player is 313.5 KB [A22], both heavy for UD-001 devices.
+- **Options:** (1) the Mux Player web component; (2) native `<video>`: HLS where
+  `canPlayType('application/vnd.apple.mpegurl')` passes (iOS/Safari), a Mux static MP4 rendition elsewhere, and hls.js
+  only as a lazily loaded enhancement; (3) MP4 in R2 (rejected: CDN video clause risk [S12], no adaptive bitrate);
+  (4) transcoding ourselves with ffmpeg (rejected: R-011, GPL builds).
+- **Decision:** **Option 2.**
+  - **Upload:** the admin API creates a Mux **direct upload** server-side (`cors_origin` = site origin). The browser PUTs
+    the file straight to Mux, resumable via **@mux/upchunk** 3.5.0 (MIT) [A17]. Mux does all encoding, so **no ffmpeg is
+    used anywhere**. Each asset requests static MP4 renditions at **720p and 480p** (`static_renditions`) [A15].
+    Availability on the free plan is **unverified** (the blog lists "MP4 support" [A14]), so the hosting/video spike checks
+    it. If unavailable, mobile falls back to the hls.js light build, loaded lazily on tap.
+  - **Posters:** `https://image.mux.com/{PLAYBACK_ID}/thumbnail.webp?time=…&width=…` [A16], or an owner-uploaded poster
+    through ADR-0008. The poster is a normal `<img>` with explicit dimensions. It can be the LCP element; the video never
+    is.
+  - **Playback:** a tap-to-play facade with `preload="none"`. The `<video>` source is attached only on tap (films) or when
+    the element nears the viewport (ambient muted loops; tier rules in ADR-0014). No autoplay with sound. WebVTT captions
+    where there is speech (QUALITY §4). The mobile default source is the 480p or 720p MP4, chosen by viewport and
+    `navigator.connection` where present. On desktop, hls.js may be lazily loaded for adaptive bitrate at Tier 1 only.
+  - **Badge:** Mux documents the badge "in the corner of Mux Player" [A14]. Whether it appears without Mux Player is
+    **unverified**. Our own `<video>` must not be used to evade plan terms: before launch, read the Mux Free terms on
+    attribution, and if attribution is required, show it in our player. creative-reviewer assesses it, as S0-003 §4
+    requires.
+  - **Cap handling:** the admin shows "x / 10 films on Mux Free". Beyond 10, the owner chooses the YouTube facade:
+    thumbnail image plus a click-to-load `youtube-nocookie.com` iframe, with no third-party JS before the tap.
+- **Divergence from BA:** BA §6.2 proposed owner-uploaded pre-encoded MP4 in Supabase with a poster captured in the
+  browser. UD-002 chose Mux, which removes the 50 MB cap and the encoding burden. BA's playback rules are kept: preload
+  none, source attached late, no autoplay audio, captions, click-to-load facade.
+- **Consequences:** No video bytes come from R2, which avoids the [S12] video clause. A Mux account (UA-6) is needed before
+  the first video feature. Behaviour at the 10-asset and minute limits is not documented (proposed R-018). The player
+  chrome is ours, so its accessibility (keyboard, captions toggle, focus) is our responsibility and is QA-tested.
+- **Licence / cost:** @mux/upchunk is MIT; hls.js is Apache-2.0 (optional). Mux Free costs $0 with no card [A14].
+  Static-rendition storage fees on Free are **unverified**. With no card on file no charge can be taken, but the spike
+  confirms this.
+- **Sources:** A14, A15, A16, A17, A18, A22, S12, S41, S42, S45; BA §6.2.
+
+## ADR-0010 — Admin UI primitives, page-builder reordering and rich text
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** ADMIN §3 requires drag-and-drop **and** accessible move-up/move-down reordering. QUALITY §4 sets WCAG 2.2
+  AA. The S0-004 accessibility note says "chosen UI primitives must support accessible patterns". QUALITY §6 forbids
+  arbitrary HTML. BA §8, §9.
+- **Options:** (1) `@dnd-kit/core` 6.3.1 + `/sortable` 10.0.0 (MIT; last published Dec 2024, registry A1) plus
+  hand-built dialogs and menus; (2) **React Aria Components** 1.23.0 (Apache-2.0): accessible primitives including drag
+  and drop with keyboard and screen-reader support and `onReorder` [A20]; (3) Radix (not assessed). Rich text: Tiptap
+  3.35.2 (MIT) or a markdown-subset textarea.
+- **Decision:**
+  - **React Aria Components** for the admin primitives (dialogs, menus, listbox, combobox, grid list, toasts) and for
+    reordering (GridList + `useDragAndDrop`/`onReorder`). **Explicit Move up / Move down buttons are the primary, tested
+    control**, and drag is the enhancement (BA §9). Ordering logic is a pure, unit-tested `reorder(list, from, to)`.
+    Admin chunks import components individually; the bundlephobia whole-entry size of 283.2 KB [A22] is a ceiling.
+  - **Rich text:** a restricted JSON AST validated by Zod and rendered by our own renderer, which emits only known
+    elements, never uses `dangerouslySetInnerHTML` (lint rule), and limits `href` to `https:`, `mailto:`, `tel:` and
+    `https://wa.me/`. BA §8 is adopted in full. The editor is Tiptap 3 with a minimal extension set, in the admin chunk
+    only, mapped to the AST. If Tiptap's measured admin chunk breaks the admin budget (ADR-0014), the fallback is a
+    textarea with bold/italic/link buttons.
+  - The public site uses native HTML (`<dialog>`, `<details>`, `popover`, buttons and links) and no UI library.
+- **Divergence from BA:** BA picks dnd-kit classic. I prefer React Aria because dnd-kit has had no release for two years
+  (BA §9 notes this), while React Aria is maintained, Apache-2.0, and covers drag-and-drop accessibility and every other
+  admin primitive in one library [A20]. dnd-kit remains the fallback.
+- **Consequences:** Admin styling uses CSS Modules over the tokens (ADR-0004). Admin accessibility is reviewed by
+  creative-reviewer (admin rubric) and tested by QA; keyboard-only reordering is an ADMIN §7 acceptance test.
+- **Licence / cost:** Apache-2.0 and MIT; $0.
+- **Sources:** A1, A20, A22; BA §8, §9.
+
+## ADR-0011 — Testing stack and licences (unblocks S0-008(b))
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** QUALITY §3–§5, §7; principle 9. S0-008(b) approved the QA devDependencies "once licences are recorded in
+  these ADRs". Playwright 1.66 browsers are already installed (Chromium, Firefox, WebKit; S0-008). BA §10.
+- **Options** (only alternatives that were actually assessed are listed):
+  1. Component-test DOM: jsdom 31.2.0 vs happy-dom 21.0.4 (both MIT [A23]; BA §10). jsdom is chosen as BA's default; happy-dom stays a drop-in fallback if jsdom proves slow or incompatible.
+  2. Bundle-budget enforcement: `size-limit` 14.3.0 (MIT [A23]; BA §10) vs a ~40-line custom Node script. The custom script is chosen: no dependency and no per-package config (BA §10 preference).
+  3. Browser coverage: full Playwright browsers (Chromium, Firefox, WebKit) vs a Chromium-only `channel: 'chrome'/'msedge'` fallback (BA §10; R-009). Full browsers are chosen; the fallback is unnecessary because S0-008(a) installed them.
+  4. Lab performance profile: Lighthouse simulated mobile default vs the DevTools-throttling preset [A19]. The simulated default is chosen; the reasons are in ADR-0014.
+  5. JSX accessibility lint plugin (raised by the builder concurrence, OBJECT on ADR-0011): (a) `eslint-plugin-jsx-a11y` 6.10.2, rejected because its peer `eslint ^3 … ^9` excludes ESLint 10, while `eslint-plugin-astro` 3.2.3 requires `eslint >=10.0.0`, so the set fails with ERESOLVE [A25]; (b) pin ESLint 9 and drop `eslint-plugin-astro` 3.2.3, rejected because it loses `.astro` linting; (c) `eslint-plugin-jsx-a11y-x` 0.2.1 (MIT, peer `eslint ^9.0.0 || ^10.0.0`), chosen. `eslint-plugin-astro` 3.2.3 lists it as an optional peer (`>=0.2.0`) alongside jsx-a11y [A25]. Rule parity with jsx-a11y is **unverified**; the builder confirms coverage on the React admin in the S2 scaffold (C-0011-1).
+
+  Not assessed, so no comparison is claimed: Jest instead of Vitest, and Cypress instead of Playwright. Playwright, axe-core and Lighthouse are the candidates named in ARCHITECTURE-PRINCIPLES. Vitest is BA §10's pick and declares Node 26 support (ADR-0002). No requirement surfaced that would justify opening those comparisons.
+- **Decision (all dev dependencies; registry A1, 2026-12-12):**
+
+  | Layer | Package | Version | Licence | Notes |
+  |---|---|---|---|---|
+  | Unit/integration | vitest | 5.1.2 | MIT | Node ^22.12 \|\| ^24 \|\| >=26 |
+  | Admin component tests | @testing-library/react + jsdom | 16.3.3 / 31.2.0 (BA §10) | MIT | admin only |
+  | SQL/repository tests | @electric-sql/pglite | 0.6.3 | Apache-2.0 | in-process Postgres, no Docker; RLS fidelity unverified |
+  | E2E, cross-browser, screenshots | @playwright/test | 1.66.0 | Apache-2.0 | matches the installed browser builds |
+  | Accessibility | @axe-core/playwright, axe-core | 4.14.1 | **MPL-2.0** | file-level copyleft; used unmodified as dev tools, so no obligation on our code (BA §10); do not vendor or modify axe files |
+  | Performance (lab) | lighthouse, @lhci/cli | 13.8.0 / 0.17.0 | Apache-2.0 | mobile preset; run against `astro build` + `wrangler dev`/preview, never `astro dev` |
+  | Lint | eslint, typescript-eslint, eslint-plugin-astro, eslint-plugin-jsx-a11y-x | 10.17.0 / 8.75.0 / 3.2.3 / 0.2.1 | MIT | peer ranges checked pairwise [A25]: all accept ESLint 10. Install must exit without ERESOLVE and without `--legacy-peer-deps` (C-0002-3, C-0011-1) |
+  | Budgets | custom `scripts/check-budgets.mjs` (gzip of built assets per route) | — | — | no dependency (BA §10 preference) |
+
+  Independent QA tests live in `tests/qa/` (QA-owned). Builder tests live in `tests/unit`, `tests/integration` and beside
+  the code. Lab metrics are labelled lab, and TBT is never reported as INP (QUALITY §3).
+- **Agreement with BA:** the same tools as BA, except that the Next-specific run commands become Astro/wrangler and the
+  JSX a11y lint plugin becomes `eslint-plugin-jsx-a11y-x` (builder concurrence OBJECT resolved; option 5).
+- **Transitive licence note:** `kysely` 0.29.9 (MIT [A25]) arrives through better-auth and is on the allowlist (ADR-0002).
+- **Consequences:** With these licences recorded, the S0-008(b) condition is met. Installation happens in the S2
+  scaffold, because `package.json` must exist first. A Lighthouse temp-dir cleanup problem on Windows is **unverified**
+  (BA §10), so the QA harness tolerates cleanup failures.
+- **Licence / cost:** MIT / Apache-2.0 / MPL-2.0; $0. Lighthouse mobile reference profile: simulated Slow 4G, 150 ms RTT,
+  1,638.4 Kbps, 4x CPU [A19].
+- **Sources:** A1, A19, A23, A25; BA §10; builder concurrence `docs/technical/S0-adr-concurrence.md` (ADR-0011 OBJECT, V8).
+
+## ADR-0012 — Repository layout: single Astro project, no monorepo
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** ARCHITECTURE-PRINCIPLES "Repository layout conventions (to be confirmed by ADR)"; BA §11; ADR-0003.
+- **Options:**
+  1. A single Astro project with npm and no workspaces.
+  2. A monorepo with pnpm/npm workspaces, splitting the public site, admin and shared registry into packages. BA rejects this in its §0 summary ("pnpm workspaces (unnecessary)") and in §11 ("no monorepo (one deployable, one lockfile)").
+
+  Option 2 is rejected for four reasons: ADR-0003 deploys one Worker; pnpm and corepack are not installed (S0-001); the shared registry and schemas are reachable through path imports inside one project; and workspaces add configuration without removing any risk. Option 1 is chosen.
+- **Decision:** one deployable and one lockfile, using npm without workspaces:
+  ```
+  astro.config.mjs  wrangler.jsonc  tsconfig.json  package.json  package-lock.json  .env.example (names only)
+  public/                  files served as-is without build processing (favicon, robots fallback, processed seed media output)
+  src/
+    pages/                 Astro routes: index, work/, projects/[slug], films/, about, services, contact, legal/
+      studio/              prerendered admin shell (client:only React app); studio/preview/[...] (on-demand, auth, no-store)
+      api/                 on-demand endpoints: inquiry, auth, media (sign/finalize), video (mux upload), content, publish
+      media/[...key].ts    R2 proxy (until a custom domain exists, ADR-0007)
+    layouts/  components/  Astro, no client JS by default
+    sections/              registry: definitions/ (Zod), renderers/ (.astro), upcasters/, index.ts
+    content/               static seed content (validated by the same schemas)
+    studio/                React admin app (never imported by public pages)
+    lib/                   data/ (repository interfaces; adapters: static, neon), media/, video/, auth/, security/,
+                           richtext/, email/, analytics/
+    motion/                lazy chunk: tier-controller.ts (pure), scene/, shaders/*.glsl, gpu-registry.ts
+    scripts-client/        small public enhancements (contact sheet, gallery viewer, tier bootstrap, conversion beacons)
+    styles/                tokens.css (generated), layers
+  db/migrations/           plain SQL, including roles and RLS policies
+  scripts/                 existing validators + build-tokens.mjs, check-budgets.mjs, process-seed-media.mjs
+  tests/unit  tests/integration (builder)   tests/qa (QA-owned)
+  design/  evidence/  planning/  docs/technical/  .studio/   (unchanged)
+  ```
+  Import boundaries are enforced by lint (`no-restricted-imports`) and the budget script. Public pages, `src/components`
+  and `src/sections` must not import `src/studio` or `src/motion` (except through the lazy loader). Client scripts must
+  not import `zod` at runtime, `better-auth`, `@neondatabase/serverless` or any other server-only module. Astro reserves and requires only src/pages/; src/components, src/layouts and src/styles are conventions, and public/ holds files not processed by the build [A24].
+- **Divergence from BA:** BA §11's layout was Next-specific (`app/` route groups, `supabase/migrations/`). It is renamed to
+  Astro conventions and `db/migrations/` (provider-neutral). The rules themselves (single app, import boundaries,
+  `.env.example` with names only) are BA's.
+- **Consequences:** The owned paths in CLAUDE.md and the agent definitions (`src/`, `tests/`) stay valid. Root config
+  files are builder-owned.
+- **Licence / cost:** n/a.
+- **Sources:** A24 (Astro project structure, accessed 2026-12-12); BA §0, §11; ARCHITECTURE-PRINCIPLES layout section; S0-001 (pnpm/corepack absent).
+
+## ADR-0013 — Development workflow: Docker NOT required; ffmpeg NOT required (R-010, R-011)
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** There is no Docker and no WSL distribution (R-010), and no system ffmpeg (R-011) on the machine (S0-001).
+  S0-003 §8 found that neither is needed for the recommended set. BA §5.1 (Docker only needed for local Supabase), §6.2.
+- **Options:**
+  - Local database and tests (BA §5.1 consequence 4):
+    - (a) Docker Desktop with a local Supabase/Postgres stack. Rejected: a system install needing user consent (R-010), and Supabase is no longer the provider (UD-002).
+    - (b) A hosted dev database, now a Neon dev branch [S16]. Chosen from S5; needs UA-4.
+    - (c) PGlite 0.6.3 in-process (Apache-2.0 [A1]). Chosen for migration and repository tests; RLS fidelity unverified.
+    - (d) Defer the database until S5 using the static adapter. Chosen for S2–S4.
+  - Video processing (BA §6.2):
+    - (e) `ffmpeg-static` 5.3.0. Rejected: GPL-3.0-or-later.
+    - (f) `@ffmpeg-installer/ffmpeg` 1.1.0. Rejected: LGPL-2.1 but last published 2022 (stale).
+    - (g) `@ffmpeg/ffmpeg` 0.12.15 (WASM). Rejected: slow and memory-heavy, and the core codec licence is unverified.
+    - (h) A user-approved system ffmpeg install (R-011). Rejected as unnecessary.
+    - (i) Hosted encoding by Mux (UD-002 I4; [A14][A17]). Chosen.
+- **Decision:**
+  - **Docker is not required.** Local dev is `astro dev` (Vite), with Cloudflare bindings emulated locally by the
+    adapter and the workerd tooling from npm (`wrangler` 4.173.1, MIT OR Apache-2.0). Whether this version emulates R2/KV
+    locally without an account is **unverified**; the S2 scaffold confirms it. S2–S4 also have a static-adapter path that
+    needs no bindings at all. Database: S2–S4 need none (static adapter, ADR-0006). SQL tests use PGlite in-process. From
+    S5 on, development uses a Neon dev **branch**, which requires the UA-4 account approval (planned by S0-007).
+  - **ffmpeg is not required.** Video encoding, renditions and posters come from Mux (ADR-0009). Image renditions come
+    from sharp (seed assets, local) and the Cloudflare Images binding (ingest) (ADR-0008). Playwright bundles its own
+    ffmpeg (`ffmpeg-1013`, installed with the browsers under S0-008 consent) for its video recording only; the
+    application does not depend on it.
+  - **Scripts are Node (`.mjs`), not bash**, because of Windows and `.gitattributes` `eol=lf` (BA §1 finding 4).
+  - **Workflow:** feature branches/worktrees per lane (CLAUDE.md), local commits only. Before every BUILD HANDOFF the
+    builder runs `npm run lint`, `npm run check` (astro check / tsc), `npm test`, `npm run build` and `npm run budgets`.
+    QA runs Playwright, axe and Lighthouse against a production build of a commit hash.
+- **Consequence for AC5:** neither Docker nor ffmpeg is required, so **no user-approval install task is added**. S0-006
+  can close R-010 and R-011 by citing this ADR (planner recommendation; the status change belongs to S0-006). The account
+  tasks (Neon UA-4, Mux UA-6, Cloudflare UA-1/UA-2/UA-7) and deployments (UA-8/UA-9) remain for S0-007 to create.
+- **Licence / cost:** wrangler is MIT OR Apache-2.0; $0.
+- **Sources:** A1, A4, A14, A17, S16; S0-003 §8; BA §1, §5.1, §6.2.
+
+## ADR-0014 — Performance budgets (initial; mobile-first, UD-001)
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** QUALITY §3 leaves the initial-route JS budget to this ADR. MOTION-STANDARDS §3 gives the motion budgets,
+  which are inherited unchanged. UD-001 makes a mid/low-end Android phone on Indian 4G the reference. The reference lab
+  profile is the Lighthouse mobile default: simulated Slow 4G, 150 ms RTT, 1,638.4 Kbps (≈ 205 KB/s) and 4x CPU slowdown
+  [A19]. BA §12 proposed 170 KB of JS for a Next.js baseline. ADR-0003 removes that baseline, so this ADR sets a tighter
+  budget. It is stricter than BA, and nothing is lowered.
+- **Options:**
+  - Budget set:
+    - (1) BA §12's proposal: initial-route JS ≤ 170 KB gzip (hard fail > 190 KB), home page ≤ 1.0 MB, hero ≤ 120 KB, poster ≤ 100 KB, photo upload ≤ 25 MB. Rejected as the binding set. It was sized around a Next.js baseline of about 100–110 KB (BA §2.1, unverified), which ADR-0003 removes, and the feasibility check below shows it costs about 0.5 s more transfer on the reference profile, against UD-001.
+    - (2) The tighter set in the table below. Chosen. Tightening is allowed; loosening needs a user decision (QUALITY-STANDARDS preamble).
+  - Reference lab profile [A19]:
+    - (a) Lighthouse simulated mobile default: "Slow 4G", 150 ms RTT, 1,638.4 Kbps, 4x CPU. Chosen: it is the default of the tool QA runs and the mobile preset BA §12 also names.
+    - (b) Lighthouse DevTools-throttling preset: 562.5 ms HTTP RTT, 1,474.56 Kbps down, 4x CPU. Not the gate profile; QA may run it as an extra harsher diagnostic, labelled as such.
+- **Decision.** All sizes are compressed transfer size (gzip for JS/CSS/HTML; encoded bytes for images and fonts),
+  measured on the production build by `scripts/check-budgets.mjs` (which fails the build) and independently by QA with
+  Lighthouse:
+
+  | Budget | Number | Notes |
+  |---|---|---|
+  | **Initial-route JS, every public page** | **≤ 60 KB gzip** in total (first-party + third-party executed before or at `load`) | Includes the Cloudflare Web Analytics beacon (size **unverified**, to be measured) and the conversion counters. Excludes the lazy motion, video and Turnstile chunks. The build fails above 60 KB |
+  | Initial-route CSS | ≤ 30 KB gzip | as BA §12 |
+  | HTML document | ≤ 40 KB gzip | prerendered |
+  | Web fonts | ≤ 2 families, ≤ 80 KB woff2 total on the initial route, 1 preload ≤ 30 KB, self-hosted, subsetted, `font-display: swap` | |
+  | Third-party JS before interaction | 0 KB, except the analytics beacon (inside the 60 KB) | Turnstile loads on first form focus; YouTube only on tap |
+  | Motion chunk, Tier 1/2 | ≤ 250 KB gzip, lazy after FCP + idle, never on the critical path | MOTION-STANDARDS §3 (inherited) |
+  | Motion chunk, Tier 3 | ≤ 30 KB gzip | inherited |
+  | Motion JS, Tier 4 | 0 KB | inherited |
+  | 3D textures (transfer) | Tier 1 ≤ 800 KB, Tier 2 ≤ 300 KB, Tier 3 ≤ 100 KB | initial values; the S1 motion ADR may refine them but not loosen them without a user decision |
+  | Video player JS | 0 KB on iOS/Safari (native HLS) and for MP4 playback. hls.js enhancement ≤ 180 KB gzip, desktop Tier 1 only, after tap | [A22] whole-entry 178.7 KB; measure the light build |
+  | **LCP hero image** | **mobile ≤ 100 KB** (AVIF, 828 w); desktop ≤ 200 KB (1920 w) | `fetchpriority="high"`, preloaded, explicit dimensions |
+  | Gallery/grid thumbnail | ≤ 40 KB at 640 w (AVIF) | lazy below the fold |
+  | Full-view image (viewer) | mobile ≤ 180 KB at 1080 w; desktop ≤ 400 KB at 1920 w | |
+  | OG image | ≤ 300 KB, JPEG 1200×630 | not loaded by the page |
+  | Video poster | mobile ≤ 80 KB (828 w); desktop ≤ 150 KB (1920 w) | may be the LCP element; the video never is |
+  | Video bytes before interaction | **0 bytes** for films (tap to play). Ambient muted loops: never on Tier 3/4, with Save-Data, or when `effectiveType` is below 4g. On mobile, Tier 2 only, ≤ 480p MP4 and ≤ 1.5 MB per loop, after `load` and only in the viewport. On desktop, Tier 1, ≤ 720p | |
+  | **Page weight at load, home (mobile, no scroll or interaction)** | **≤ 700 KB** | other public templates ≤ 900 KB; the motion chunk and textures count against their own budgets |
+  | Admin (`/studio`) initial JS | ≤ 350 KB gzip; Tiptap and drag-and-drop split per screen | not a Lighthouse gate, but it must stay usable on mobile |
+  | Upload limits (admin) | photo ≤ 20 MB and ≤ 80 MP (JPEG/PNG/WebP/AVIF); video through Mux direct upload ≤ 4 GB per file (owner guidance; Mux maximum **unverified**); ≤ 10 Mux assets | ADR-0008, ADR-0009 |
+  | CLS | ≤ 0.1 (QUALITY §3) via explicit dimensions and reserved space for fonts and embeds | |
+  | Frame time, draw calls, texture memory | MOTION-STANDARDS §3, per tier | measured via `__ubPerf` (ADR-0005) |
+
+  **Feasibility check (planner arithmetic, mobile reference profile):** the critical bytes for LCP are about HTML 20 +
+  CSS 30 + one font 30 + hero 100 + JS 60 = 240 KB. At 205 KB/s that is about 1.2 s, plus about 4 round trips × 150 ms =
+  0.6 s, so about 1.8 s against the 2.5 s LCP target. That leaves about 0.7 s for CPU work (4x throttled) and server time.
+  A Next.js-sized 170 KB JS baseline would add about 0.5 s of transfer plus parse and execute time on a 4x-throttled CPU,
+  which is why this budget is tighter than BA §12.
+- **Consequences:** Budgets are architecture (principle 4). A task that exceeds them has a defect; that is not a reason
+  to re-plan the budget. Raising any number requires a user decision recorded as an ADR. Later ADRs may tighten numbers.
+- **Divergence from BA:** JS 60 KB (BA: 170 KB, framework-driven), home page weight 700 KB (BA: 1.0 MB), hero 100 KB
+  (BA: 120 KB), poster 80 KB (BA: 100 KB), photo cap 20 MB (BA: 25 MB; binding limit). All are stricter, for UD-001.
+- **Licence / cost:** n/a.
+- **Sources:** A19, A22; QUALITY-STANDARDS §3; MOTION-STANDARDS §3; BA §12.
+
+## ADR-0015 — Threat model summary and security controls (admin, uploads, public inquiry endpoint)
+- **Status:** accepted · **Date:** 2026-12-12
+- **Context:** QUALITY §6; ADMIN §5; principle 5; BA §13, adopted and re-mapped to the UD-002 stack. Assets: owner
+  credentials and sessions, the integrity of published content, media (originals private), inquiry PII (name, phone,
+  email, message), and secrets (Neon URLs, R2 keys, Mux tokens, Resend key, Turnstile secret, auth secret). Actors:
+  anonymous visitors and bots, a compromised admin session, a network attacker, a compromised dependency.
+- **Options:**
+  - Rate limiting (BA §13.3): an in-memory limiter, rejected because it does not work on serverless/Workers; `@upstash/ratelimit` 2.2.4 (MIT), rejected because Upstash free terms are unverified and it adds a vendor; a Postgres counter table, chosen.
+  - Spam protection (S0-003 §6): Turnstile, chosen (UD-002); hCaptcha Basic as fallback; reCAPTCHA, rejected (10k/month quota, extra Google account) [S51][S52][S53].
+  - Public-page CSP (BA §2.2): nonce CSP, rejected because it forces dynamic rendering; `unsafe-inline`, rejected by default; hash-based CSP, chosen [A21].
+  - Rich content: stored HTML plus a sanitiser (BA §8: `sanitize-html` or DOMPurify), rejected in favour of a restricted JSON AST.
+- **Decision — controls:**
+
+  | Surface | Threat | Control |
+  |---|---|---|
+  | Admin | Credential stuffing / brute force | Better Auth rate limiting (configuration to verify), strong hash that is never weakened (ADR-0006), **mandatory TOTP**, backup codes, generic errors, no public sign-up |
+  | Admin | Session theft / fixation / CSRF | `HttpOnly; Secure; SameSite=Lax` cookies; rotation on login; sign-out revokes; Origin/Host check on every mutating `/api/**`; no state change via GET; re-authentication for destructive actions |
+  | Admin | Missing authorization / IDOR | Server-side session and role check on every endpoint (deny by default); RLS roles (ADR-0006) as the second layer; tests call every mutation unauthenticated and as a non-admin and expect 401/403 |
+  | Admin | Secret leakage | Secrets only as Worker secrets or in `.env` (git-ignored); `.env.example` lists names only; server-only modules lint-guarded from client graphs; never `PUBLIC_*` |
+  | Admin | Stored XSS via content | Data-only sections, enum-only visual settings, restricted rich-text AST, no `dangerouslySetInnerHTML` or `set:html` with content, CSP |
+  | Admin | Draft leakage / caching | Builds read published snapshots only; preview is on-demand, auth-gated, `Cache-Control: private, no-store`, `noindex`; test: an anonymous request for a draft URL returns 404 with no shared-cache header |
+  | Admin | Audit tampering | Append-only `audit_log` (INSERT-only policy) for publish, restore and delete |
+  | Uploads | Polyglot / script-bearing files | Magic-byte allowlist (JPEG/PNG/WebP/AVIF; MP4/MOV only via Mux); no SVG; renditions always re-encoded; originals private and never served as uploaded |
+  | Uploads | Pixel flood / oversized files | ≤ 20 MB and ≤ 80 MP checked at finalize (`HEAD` + binding `.info()`); signed URL expiry ≤ 15 min; per-session concurrency and daily quota |
+  | Uploads | Path / name tricks | Server-generated UUID keys; filenames stored as escaped text only |
+  | Uploads | Cost exhaustion | Signed URLs only for authenticated admins; R2 usage alert (UA-2); Images quota shown in the admin; Mux 10-asset counter |
+  | Uploads | Privacy (EXIF GPS) | GPS/EXIF stripped from public renditions (QA fixture test) |
+  | Inquiry endpoint | Bots / spam | Honeypot + minimum fill time + **Turnstile** server-side `siteverify`. The token check fails closed while the page stays usable through WhatsApp/tel/mailto |
+  | Inquiry endpoint | Flooding / rate-limit evasion | Postgres counter table (hashed `CF-Connecting-IP` + time window, INSERT/UPSERT via the `ub_inquiry` role) with per-IP and global limits; payload ≤ 8 KB; Zod `strictObject` with length caps |
+  | Inquiry endpoint | Header / email injection | CR/LF stripped; Resend API with a templated plain-text body; recipient fixed to the owner; user input never in `From` |
+  | Inquiry endpoint | PII exposure | INSERT-only role, reads by admins only, minimum fields, privacy notice (owner-reviewed placeholder, D8), retention per owner policy (DPDP implications **unverified**; S0-006 risk) |
+  | Inquiry endpoint | Data loss | **Store first, then notify**; an email failure is logged and visible in the admin inbox (S0-003 §5) |
+  | Inquiry endpoint | Errors / DB cold start or outage | Generic message plus WhatsApp/tel/mailto alternatives, which have no DB dependency; details only in server logs, with PII redacted |
+  | All | Transport / framing / sniffing | HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, microphone, geolocation denied). **Framing:** CSP `frame-ancestors 'none'` (plus `X-Frame-Options: DENY`) on every route, including public pages, the `/studio` shell and `/api/**`, **except `/studio/preview/**`**. That route gets `frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN` so the `/studio` editor can show the draft in a same-origin iframe; it stays auth-gated, `Cache-Control: private, no-store` and `noindex`. **Header delivery:** Cloudflare `_headers` (in the static asset directory) applies only to static-asset responses and "not … to responses generated by your Worker code" [A26]. Prerendered public pages and the `/studio` shell get headers from `_headers`; `/api/**`, `/studio/preview/**` and `/media/**` (Worker responses) must set every header in code. Both paths draw on one shared header table and are tested (C-0015-1, C-0015-2) |
+  | All | Script injection | **CSP.** Public pages: hash-based CSP via Astro's built-in CSP in a `<meta>` tag [A21] (current Astro 7 config key **unverified**, S2 spike), with `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`. `frame-ancestors` must be sent as a **header** (it is not valid in `<meta>`), via Workers static-asset headers or the Worker (mechanism **unverified**, S2 spike). `/studio/**` and `/api/**` get a strict CSP header from the Worker. No `unsafe-inline` for scripts unless the spike proves hashes unworkable, and that fallback needs a recorded ADR |
+  | Supply chain | Compromised dependency | Lockfile committed, minimal dependencies, `npm audit` in CI, pinned versions, licence allowlist (ADR-0002) |
+
+- **Divergence from BA:** BA §13's controls are adopted. Its Supabase-specific items (service-role key, `getUser()`, anon
+  policies, Supabase Storage signed URLs) are replaced by Better Auth sessions, Postgres roles, R2 presigned URLs and Mux
+  direct uploads. BA's Next CSP trade-off (BA §2.2, §15 Q8) is resolved differently: static Astro pages can use hash-based
+  CSP without forcing dynamic rendering, so `unsafe-inline` is not accepted by default.
+- **Consequences:** Security tests are required in S2 (headers, CSP, inquiry endpoint), S5 (auth, uploads, authorization
+  matrix) and S8 (full review); S0-007 plans them.
+- **Licence / cost:** Turnstile Free (unlimited [S51]) and Resend Free (100/day [S46]); $0. Resend needs a verified
+  sending domain, and the owner has none (UD-002 I5). Until then, notification email is limited or unavailable (exact
+  behaviour **unverified**), and the admin inbox is the source of truth.
+- **Sources:** A10, A11, A13, A21, A26; S46, S51; BA §2.2, §13; builder concurrence `docs/technical/S0-adr-concurrence.md` (ADR-0015 OBJECT item 1, V2).
+
+---
+
+### Builder concurrence (2026-12-12)
+- `docs/technical/S0-adr-concurrence.md` (fullstack-builder) gives these verdicts:
+  - CONCUR: ADR-0004, ADR-0012.
+  - CONCUR-WITH-CONDITIONS: ADR-0002, 0003, 0005, 0006, 0007, 0008, 0009, 0010, 0013, 0014.
+  - OBJECT: ADR-0011 (lint row) and ADR-0015 (framing row). Both are resolved above: `eslint-plugin-jsx-a11y-x` 0.2.1 [A25], and the `/studio/preview/**` framing exception with Worker-set headers [A26].
+- The builder withdraws Next.js 16, dnd-kit and the 170 KB budget.
+- The builder's conditions C-xxxx-n are **not** acceptance criteria of S0-004. S0-007 lifts them into backlog acceptance criteria and spikes, and S0-006 lifts the related risks. This section only records them.
+
+### Conformance check: ADR-0002 … ADR-0015 vs `docs/ARCHITECTURE-PRINCIPLES.md`
+
+| # | Principle | Conforms? | Evidence |
+|---|---|---|---|
+| 1 | Simplest architecture; each technology has a reason, licence, maintenance and cost check | Yes | ADR-0002 table (licence, engines, last publish); no ORM, no Tailwind, no R3F, no Docker; every ADR has Licence / cost |
+| 2 | Content contracts first; seed and CMS content share schemas | Yes | ADR-0006 (Zod registry, static adapter, published snapshots); ADR-0003 (one renderer per section for public and preview); details in S0-005 |
+| 3 | Server-rendered, progressively enhanced; HTML without WebGL/JS | Yes | ADR-0003 prerendered Astro pages with no framework JS; ADR-0005 3D lazy after FCP; ADR-0009 poster-first |
+| 4 | Performance budgets are architecture; image pipeline; poster-first video | Yes | ADR-0008, ADR-0009, ADR-0014 (numbers, build-failing script) |
+| 5 | Security by default (least privilege, server authz, RLS, validation, env secrets) | Yes | ADR-0006 roles/RLS/authz chain; ADR-0007 presigned scope; ADR-0015 |
+| 6 | Free-tier commercial-use infra cited; no spend, accounts or deploy without the user | Yes | UD-002 set only; sources S1–S63, A6–A9, A14; accounts and deploys left to S0-007 user tasks; Workers Paid only via user decision (ADR-0006 c) |
+| 7 | Portable (standard Postgres, S3 semantics, framework features over vendor features) | Yes, with recorded concentration | Plain SQL migrations, S3 presigned URLs, MIT framework; Cloudflare concentration accepted and recorded (ADR-0003) |
+| 8 | Observable; helpful errors that do not leak internals | Yes | ADR-0015 error rows; ADR-0008 visible ingest states; ADR-0003 publish status |
+| 9 | Testable; pure logic separated; QA tests in `tests/qa/` | Yes | ADR-0005 pure TierController; ADR-0010 pure reorder; ADR-0011; ADR-0012 |
+| 10 | Incremental; runnable increment per sprint | Yes | ADR-0006 static adapter in S2–S4, Neon from S5; ADR-0003 fallback changes only the adapter |
+| 11 | Accessible by construction | Yes | Native HTML public UI (ADR-0010); React Aria admin with keyboard drag-and-drop and move buttons; axe + Lighthouse accessibility (ADR-0011) |
+| — | Candidate stack list ("not yet decided") | Deviations allowed (the list is candidates only) | Next.js → Astro (ADR-0003); Supabase → Neon/Better Auth/R2 (UD-002); R3F → raw Three (ADR-0005); dnd-kit → React Aria (ADR-0010); Tailwind → none (ADR-0004) |
+| — | Layout conventions ("to be confirmed by ADR") | Confirmed | ADR-0012, with additions (`db/migrations/`, root configs) |
+
+### S0-004 acceptance criterion → evidence map
+
+| Criterion | Evidence |
+|---|---|
+| Context, options, decision, consequences, licence and cost, with source URLs and access dates | Every ADR from 0002 to 0015 has these headings; source table A1–A22 (accessed 2026-12-12) plus the S-ids from S0-003 §11; unverified items are marked |
+| Builder assessment referenced in each technical ADR; disagreements explained | "BA §n" in every ADR; "Divergence from BA" paragraphs in ADR-0003, 0004, 0006, 0007, 0008, 0009, 0010, 0012, 0014 and 0015; agreement stated in 0005 and 0011 |
+| No conflict with ARCHITECTURE-PRINCIPLES | Conformance table above |
+| Initial-route JS budget and image/video budgets stated as numbers | ADR-0014 (JS ≤ 60 KB gzip; mobile hero ≤ 100 KB; mobile poster ≤ 80 KB; 0 video bytes before interaction; and the rest of the table) |
+| Development workflow ADR states the Docker/ffmpeg requirement, with a user task if required | ADR-0013: neither is required, so no install task is needed; R-010 and R-011 cross-referenced |
+| Node v26 support checked for selected dependencies (R-012) | ADR-0002 table (registry `engines.node`, 2026-12-12) + [A2] |
