@@ -4,7 +4,8 @@
   "phase": "sprint_active",
   "current_sprint": "S0",
   "active_tasks": [
-    "S0-004"
+    "S0-005",
+    "S0-006"
   ],
   "blocked_tasks": [],
   "gate_attempts": {},
@@ -24,9 +25,8 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "S0-004 architecture ADRs in progress (product-planner)",
-    "Then S0-005 + S0-006 in parallel, then S0-007",
-    "S0-007 must plan the approved project-local QA devDependency install (S0-008 b) in the S2 foundation scaffold task"
+    "S0-005 content model + S0-006 risk register in parallel (product-planner)",
+    "Then S0-007 backlog: lift builder conditions C-xxxx-n from docs/technical/S0-adr-concurrence.md into S1/S2/S5 ACs and spikes; plan S0-008(b) QA devDependency install in the S2 scaffold"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -38,5 +38,5 @@
     "2026-12-12: S0-008 hook enforcement check PASSED — guard-paths blocked product-planner Write to design/ui/__guard_probe.txt (file not created). R-013 resolved: node on hook PATH.",
     "2026-12-12: guard-paths path-resolution defect found and fixed (judged paths against tool cwd instead of project root: falsely blocked planner when cwd=planning/, and would falsely ALLOW denied roles). Regression tests scripts/tests/guard-paths.test.mjs (8); node --test scripts/tests/: 38 pass, 0 fail."
   ],
-  "updated_at": "2026-12-12T16:50:49.425Z"
+  "updated_at": "2026-12-12T16:56:46.650Z"
 }

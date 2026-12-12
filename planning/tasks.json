@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T16:33:57.580Z",
+  "updated_at": "2026-12-12T16:56:46.649Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -339,9 +339,32 @@
       "accessibility": "Chosen UI primitives must support accessible patterns.",
       "performance": "Budgets defined per docs/QUALITY-STANDARDS.md and docs/MOTION-STANDARDS.md.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "4d6782b",
+      "evidence": {
+        "artifacts": [
+          "planning/DECISIONS.md",
+          "docs/technical/S0-stack-assessment.md",
+          "docs/technical/S0-adr-concurrence.md",
+          "planning/RISK-REGISTER.md"
+        ],
+        "commits": [
+          "4d6782b"
+        ],
+        "tests": [
+          "node scripts/validate-studio.mjs: 52 passed, 0 warnings, 0 errors (2026-12-12)",
+          "Orchestrator AC review 2026-12-12: all 14 ADRs have Context/Options/Decision/Consequences/Licence-cost/Sources lines (first pass found Options missing in 0011-0015 and URLs missing in 0004/0012; routed back to planner and fixed)",
+          "fullstack-builder concurrence (docs/technical/S0-adr-concurrence.md): CONCUR 0004,0012; CONCUR-WITH-CONDITIONS 0002,0003,0005-0010,0013,0014; OBJECT 0011 (jsx-a11y vs ESLint 10 peer) and 0015 (preview frame-ancestors) - both resolved by planner with npm view / Cloudflare docs evidence (A25, A26)"
+        ],
+        "acceptance": {
+          "AC1 context/options/decision/consequences/licence/cost with dated source URLs": "PASS - ADR-0002..0015; sources A1-A26 + S0-003 S-ids, accessed 2026-12-12",
+          "AC2 builder assessment referenced in each technical ADR": "PASS - BA § refs in all 14; builder concurrence subsection",
+          "AC3 no conflict with ARCHITECTURE-PRINCIPLES": "PASS - conformance table in S0-004 section",
+          "AC4 numeric JS/image/video budgets": "PASS - ADR-0014 (JS <=60 KB gzip, hero <=100 KB mobile, 0 video bytes pre-interaction, etc.)",
+          "AC5 Docker/ffmpeg stated": "PASS - ADR-0013: neither required; no install task needed",
+          "AC6 Node 26 support checked": "PASS - ADR-0002 engines table (29 packages, npm registry A1/A25)"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0
     },
@@ -386,7 +409,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0
     },
@@ -425,7 +448,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0
     },
