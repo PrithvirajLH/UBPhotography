@@ -33,9 +33,12 @@
   "open_user_decisions": [
     "S0-002 IA decisions D1-D11 (planning/sprints/S0-ia-and-journeys.md §10)",
     "S0-003 infrastructure decisions D1-D6 (planning/sprints/S0-infrastructure-assessment.md §10)",
-    "S0-008: approve Playwright browser download and project-local QA devDependencies; restart Claude Code so hooks find node (R-013)",
-    "Owner-supplied brand facts B1-B26 (or accept placeholders)"
+    "Owner-supplied brand facts B1-B26 (or accept placeholders)",
+    "S0-008 remainder: restart Claude Code from a new terminal so hooks find node (R-013)"
   ],
-  "notes": [],
-  "updated_at": "2026-12-12T18:00:00Z"
+  "notes": [
+    "2026-12-12: user approved S0-008 (a) and (b); Playwright 1.66 browsers installed (Chromium, Firefox, WebKit). R-009 browser part mitigated.",
+    "2026-12-12: user direction UD-001 — mobile users are the first priority (planning/DECISIONS.md)."
+  ],
+  "updated_at": "2026-12-12T19:00:00Z"
 }

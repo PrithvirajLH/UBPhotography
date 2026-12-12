@@ -18,3 +18,10 @@ Consequences · Sources (URL + access date).
   Structural validation does not replace creative or functional verification.
 - **Sources:** https://code.claude.com/docs/en/sub-agents, https://code.claude.com/docs/en/skills,
   https://code.claude.com/docs/en/hooks, https://code.claude.com/docs/en/permissions (accessed 2026-12-12).
+
+## UD-001 — User direction: mobile users are the first priority (2026-12-12)
+- **Source:** user, in session (orchestrator recorded verbatim intent: "1st preference is mobile users").
+- **Decision:** In every trade-off (layout, contact pattern, motion tier, media weight, performance budget, review
+  scoring), the mobile visitor's experience wins over desktop. Desktop is designed as an enhancement of mobile.
+- **Consequences:** product-planner, ui-ux-designer, motion-designer, creative-reviewer and qa-performance treat mobile
+  results as the primary pass/fail signal; open S0-002 decisions (e.g. D2 contact pattern) are evaluated mobile-first.
