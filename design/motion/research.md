@@ -1,6 +1,10 @@
 # S1-003 — Motion research
 
-- **Task:** S1-003 · **Owner:** motion-designer · **Version:** S1-003-v2 · **Date:** 2026-12-12 (all URLs accessed this date)
+- **Task:** S1-003 · **Owner:** motion-designer · **Version:** S1-003-v3 · **Date:** 2026-12-12 (all URLs accessed this date)
+- **v3 delta (REV-S1-003-02):** no new references.
+  - Concept C now uses E1's advice directly: a transparent overlay canvas, no depth or stencil, no image textures.
+  - The R9 principle ("the light source defines the space") is now the explicit basis of C's Tier 1/2 3D moment
+    (`concepts.md` §4.3a).
 - **v2 delta (REV-S1-003-01):**
   - Opened and re-labelled the references S1-005 is likely to cite: R9, R10, W2–W4, E1, E2, E8, E11, plus the new E13.
   - Corrected E1: MDN has no "per-pixel VRAM budget" section. The section is "Budget VRAM conservatively".

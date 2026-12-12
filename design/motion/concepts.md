@@ -1,385 +1,352 @@
 # S1-003 — Three photography-derived motion concepts
 
-- **Task:** S1-003 · **Owner:** motion-designer · **Version:** **S1-003-v2** · **Date:** 2026-12-12 · **Status:** ready for
-  creative re-review (recommended concept: **C, "The Easel"**; fallback A)
-- **Supersedes:** S1-003-v1 (commit 9be4d56), rejected in REV-S1-003-01 (80.0). §0 lists every change. §9 maps every
-  defect id to the section that resolves it.
+- **Task:** S1-003 · **Owner:** motion-designer · **Version:** **S1-003-v3** · **Date:** 2026-12-12 · **Status:** ready for
+  creative re-review (gate attempt 3 of 4). Recommended concept: **C, "The Easel"**; fallback A.
+- **Supersedes:**
+  - S1-003-v2 (a8b8660, REV-S1-003-02, 89.4, rejected);
+  - S1-003-v1 (9be4d56, REV-S1-003-01, 80.0, rejected).
+  - §0 lists every change. §9.2 maps every defect id, DEF-01 to DEF-16, to the section that resolves it.
 - **Inputs:** MOTION-STANDARDS §1–§6; QUALITY-STANDARDS §1; PRODUCT-REQUIREMENTS §4–§5 (P1, P2); UD-001 (390 px touch on
-  mid/low-end Android on Indian 4G is the reference); UD-002 (Pattern A Contact button, no prices); ADR-0005 (raw Three.js
-  + GLSL lazy chunk, GSAP optional behind an adapter, no Lenis, no scroll-jacking); ADR-0014 (budgets); S0-002 §1, §5–§7;
-  S0-005 §3.1 and §4.2–§4.4 (`signature.experience`, motion variants); R-002, R-030, R-031; `research.md` (refs R*, W*, E*,
-  principles PR-1…PR-10).
-- **Dependency on the UI direction (S1-002, running in parallel):** every surface is named by role (`surface.ink`,
-  `surface.paper`, `surface.smoke`, `text.*`), and no colour, font or spacing value is set here. The concepts work with any
-  provisional surface. The **geometric constraints** that the UI lane must respect (mat inset, photo coverage at 390 px) are
-  stated as constraints in §4.9a.
-- **Brand copy:** none is invented. The labels are working UI labels; the wordmark is `PLACEHOLDER — owner to supply`;
-  captions and alt text come from the CMS (`media_asset.caption`, `alt_text`).
+  mid/low-end Android on Indian 4G is the reference); UD-002; ADR-0005 (raw Three.js + GLSL lazy chunk, GSAP optional, no
+  Lenis, no scroll-jacking); ADR-0014 (budgets); S0-002 §1, §5–§7; S0-005 §3.1, §4.2–§4.4; R-002, R-030, R-031;
+  `research.md` (refs R*, W*, E*, principles PR-1…PR-10).
+- **Dependency on the UI direction (S1-002):** surfaces are named by role (`surface.ink`, `surface.paper`,
+  `surface.smoke`, `text.*`), and no colour, font or spacing value is set here. The geometric constraints that the UI lane
+  must respect are in §4.9a.
+- **Brand copy:** none is invented. The wordmark is `PLACEHOLDER — owner to supply`; captions and alt text come from the
+  CMS.
 - **Out of scope:** final tokens, budgets and variant names (S1-005), prototypes (S1-006).
 
 ---
 
-## 0. Changes from v1 (REV-S1-003-01)
+## 0. Change log
 
-| Defect | Sev | Change in v2 | Sections |
+### 0.1 v2 → v3 (REV-S1-003-02)
+| Defect | Sev | Change in v3 | Sections |
 |---|---|---|---|
-| DEF-S1-003-01 | high | **The rest state is the DOM at native density.** At rest the visible photo is always the server-rendered `<img>` chosen by `srcset` at the device's real DPR, and the canvas is hidden. The canvas exists on screen only during a transition, then hands back. Textures are decoded from that same `<img>`, so no second download. Added a 390 px Tier 2 rest-state description. Memory and transfer recomputed. | §1.3, §1.4, §1.6, §4.4, §4.4a, §4.8, §6.2 |
-| DEF-S1-003-02 | high | Specified blade and baseboard luminance roles. Every blade cycle now counts as a luminance event. Added a shared **luminance-event budget of ≤ 2 per rolling second** (SC 2.3.1 allows 3) and an **input-coalescing** rule: ignore key repeat; retarget while the blades are closed; hold them closed while inputs keep arriving < 333 ms apart; queue only the latest input. Re-rated flashing in §4.11. | §1.5, §1.5a, §4.3, §4.11 |
-| DEF-S1-003-03 | medium | Added the `clip-path: inset()` reveal family to §7, and specified the identity features that survive at every tier, with a 390 px Tier 2/3 sketch. Tier 3 blades are opaque translated bodies, not a clip. | §4.8a, §7, research W11–W13 |
-| DEF-S1-003-04 | medium | Texture-transfer table under three readings for every tier, with a mitigation per tier. Flagged as a **blocking planner decision for S1-005/ADR-0017**; not decided here. | §1.6b, §8 Q1 |
-| DEF-S1-003-05 | medium | One Tier 4 composition at 390 px: a single matted print. Without JS: a native `<details>` "All n prints" list. With JS: in-place Prev/Next with no hash, no history entry and no page scroll. The horizontal anchor row is removed. | §1.3, §4.9 |
-| DEF-S1-003-06 | medium | ←/→ and F are active only while focus is in the stage controls group. Events with modifiers or `repeat` are ignored. | §1.4, §4.6, §4.11 |
-| DEF-S1-003-07 | medium | Mat inset, photo sizes and minimum coverage at 390 px, stated as a UI-lane constraint. | §1.2, §4.9a |
-| DEF-S1-003-08 | low | **Press-and-hold removed.** Full frame is a button (and F within the stage controls). | §4.3 |
-| DEF-S1-003-09 | low | The rest surround is DOM at every tier. Tier 1 extras exist only during transitions and converge to the DOM rest values within a stated tolerance before handing back. The desktop pointer tilt is **removed**: it needed the canvas at rest. | §1.4, §4.7, §4.8 |
-| DEF-S1-003-10 | low | Swipes starting within 20 px of either viewport edge are ignored. | §1.2 |
-| DEF-S1-003-11 | low | Corrected the B row in §7 (FOCAL also has tap-to-focus on phones). Opened every reference S1-005 is expected to cite (research §6). | §7, research |
+| DEF-S1-003-13 | medium | **C never draws the photograph in WebGL.** The photo is the DOM `<img>` at native density for the whole time, at rest and during transitions. The canvas is a **transparent overlay** above it that draws only the blades, the light, shadows (as darkening) and grain. There is no photo texture, no softening or sharpening snap, and no CORS dependency (Q2 now applies only to A/B). GPU memory and texture transfer recomputed: **0 bytes of 3D textures**. | §1.4, §1.6a, §1.6b, §4.4, §4.4a, §4.7, §4.10 |
+| DEF-S1-003-12 | medium | **Option (a) chosen:** one Tier 1/2 moment only 3D can render, **"The lamp through the aperture"**. A single enlarger lamp lights real bevelled blade geometry at two heights. The geometry gives contact-hardening penumbrae, cross-shadows between the blade pairs, lamp-facing rim highlights, and a slot of light that narrows and widens with the aperture. Frame descriptions at 390 px and desktop, cost, and a table of what the visitor perceives at T1/T2 vs T3. Q3 (raw WebGL2, ~23 KB instead of ~177 KB) is recorded as an option for S1-006 to measure, with a stated decision trigger. It is not decided. | §4.3a, §4.7, §4.8, §4.8b, §4.10, §6.2, §8 Q3 |
+| DEF-S1-003-14 | low | **Falloff quantified against SC 2.3.1:** v2's −0.6 EV counted as a flash, affecting up to 44 % of a mid-tone photo. v3 caps the falloff at **−0.14 EV**, so the largest possible change is 0.0925 of maximum luminance, under the 0.10 threshold for every pixel. It is no longer an event, and a normal transition uses one token. Added **visual acknowledgement ≤ 100 ms** and two S1-006 latency measurements. | §1.5, §1.5a, §4.4, §4.11, §8 Q7 |
+| DEF-S1-003-15 | low | A: the new paper sheet lies **under** the outgoing print, so the sequence is photo → paper → photo: one opposing pair, one event. The ink tray is no longer exposed between prints. §2.11 re-rated. | §2.3, §2.5, §2.11 |
+| DEF-S1-003-16 | low | Tier 4: the next image is **decoded off-screen**, then swapped in one step. `dominant_color` shows only on decode failure or after a 3 s timeout. All sketches redrawn with **0 px side baseboard** at 390 px. | §1.2, §1.3, §4.5, §4.8a, §4.9 |
 
-Also changed: Full frame is now a blade cycle (close, re-lay the print under cover, open), because showing the whole frame
-needs the photo re-scaled, and a visible zoom would be vestibular motion. Shared runtime JS rises from 4 to 5 KB (handoff
-and coalescing).
+Regression guard: DEF-01 to DEF-11 (verified in REV-S1-003-02) are unchanged in substance.
+- **DEF-01 is strengthened:** the photo no longer passes through the canvas at all.
+- **DEF-09 still holds:** the rest surround is DOM, and the canvas is hidden at rest.
+
+### 0.2 v1 → v2 (REV-S1-003-01), retained
+- DEF-01: native-density DOM rest state.
+- DEF-02: luminance roles, ≤ 2 events per second, input coalescing.
+- DEF-03: identity vs the inset reveal.
+- DEF-04: transfer under three readings.
+- DEF-05: single Tier 4 layout, in-place swaps.
+- DEF-06: scoped keys.
+- DEF-07: 390 px coverage constraint.
+- DEF-08: press-and-hold removed.
+- DEF-09: DOM rest surround; tilt removed.
+- DEF-10: 20 px edge dead zone.
+- DEF-11: B/FOCAL row corrected; references opened.
 
 ---
 
 ## 1. Ground rules shared by all three concepts
 
-### 1.1 Content contract (from S0-005 §4.3 `signature.experience`)
-- `fallback_media` (one image, lcpCandidate) is **frame 0** at every tier. It is server-rendered as a real `<img>` with
-  `fetchpriority="high"`, so the LCP is always a photograph and never depends on JS or WebGL (Q4).
-- `source_media` (3–12 images, alt text required) follows as frames 1…n. If `fallback_media` is also in `source_media`, it
-  appears once, as frame 0.
-- Per frame the concepts use only existing fields: renditions (AVIF/WebP ladder 320…1920), `width`/`height`,
-  `focal_point`, `crops[breakpoint]`, `dominant_color`, `lqip`, `alt_text`, `caption`. **No new asset type** (PR-4).
+### 1.1 Content contract (S0-005 §4.3 `signature.experience`)
+- `fallback_media` is **frame 0** at every tier: a server-rendered `<img>` with `fetchpriority="high"`, so the LCP is always
+  a photograph (Q4).
+- `source_media` (3–12, alt text required) follows as frames 1…n. A frame that duplicates `fallback_media` appears once.
+- Only existing fields are used: renditions, `width`/`height`, `focal_point`, `crops[breakpoint]`, `dominant_color`,
+  `lqip`, `alt_text`, `caption`. **No new asset type** (PR-4).
 
 ### 1.2 Stage placement at 390 × 844 (mobile first)
 ```
 ┌──────────────── 390 ────────────────┐
 │ PLACEHOLDER wordmark   [Contact] [≡]│  header 56 px, fixed, never covered by the stage
 ├─────────────────────────────────────┤
-│░┌─────────────────────────────────┐░│  stage: 390 × H, H = min(488, 78svh − 56) px (4:5 at 390 × 844)
-│░│  photo window ≤ 366 × (H − 24)  │░│  mat inset 12 px per side (constraint §4.9a)
-│░│  (DOM <img> at rest; canvas      │░│
-│░│   only during transitions)       │░│
-│░└─────────────────────────────────┘░│
-├─────────────────────────────────────┤
+│┌───────────────────────────────────┐│  easel spans the viewport: 0 px side baseboard (§4.9a)
+││ ┌───────────────────────────────┐ ││  mat 12 px per side
+││ │                               │ ││
+││ │ photo window ≤ 366 × (H − 24) │ ││  DOM <img>, native density, always
+││ │                               │ ││
+││ └───────────────────────────────┘ ││
+│└───────────────────────────────────┘│  stage 390 × H, H = min(488, 78svh − 56)
 │ caption (CMS) · 2 lines max         │
-│ [‹ Prev]     3 / 7     [Next ›] [*] │  stage controls group; 44 px targets; [*] = concept control
+│ [‹ Prev]     3 / 7     [Next ›] [*] │  stage controls group; 44 px targets
 └─────────────────────────────────────┘
 ```
-- The stage is a normal block in the page flow. The canvas is a child of the stage (`position: absolute` inside it), so
-  **native scroll moves it**. No fixed full-screen canvas, no scroll listener that moves anything, no smooth-scroll
-  library, no snap (PR-5, MOTION §1.3).
-- The stage never covers the header or the Contact button, and it has a fixed height for all frames (no layout shift,
-  CLS 0).
-- **Touch:** `touch-action: pan-y` on the stage, so vertical swipes always scroll the page natively. A horizontal swipe is
-  recognised only when it **starts more than 20 px from either viewport edge** (the OS back/forward gesture zone,
-  DEF-10), |dx| ≥ 24 px, and |dx| ≥ 1.5·|dy|. The image has no long-press behaviour of its own, so the OS long-press
-  (save image, context menu) is left untouched.
-- DOM order is header (skip link, wordmark, Contact, menu) → stage → stage controls → rest of page. The Contact button is
-  reached by keyboard **before** the stage and never passes through it (R-030 trigger).
+- The stage is a normal block in flow. The canvas is a child of the stage, so **native scroll moves it**. No fixed
+  full-screen canvas, no scroll listener that moves anything, no smooth-scroll library, no snap (PR-5, MOTION §1.3).
+- The stage never covers the header or the Contact button, and its height is fixed for all frames (CLS 0).
+- **Touch:** `touch-action: pan-y`. A horizontal swipe is recognised only if it starts more than 20 px from either
+  viewport edge, |dx| ≥ 24 px, and |dx| ≥ 1.5·|dy|. There is no long-press behaviour, so the OS long-press is untouched.
+- DOM order: header (skip link, wordmark, Contact, menu) → stage → stage controls → rest of page. Contact is reached
+  before the stage and never through it (R-030).
 
-### 1.3 Layers and the rest-state rule (PR-1, PR-10; DEF-01, DEF-05)
-**One DOM composition is the base and the rest state at every tier.** It is the Tier 4 composition (§4.9 for C), rendered
-by the server:
-- a stage `<section>` with a single `<figure>`: `<picture>` with AVIF/WebP `srcset` and `sizes` matching the photo window,
-  an `<img alt>`, and a `<figcaption>`;
-- the concept's surround (for C: baseboard, mat, four blade elements with a static edge shadow);
-- the stage controls group.
-
-Frame 0 is eager; nothing else is fetched up front.
-- **No JS:** the stage shows frame 0 only. Below the controls a native `<details>` (closed by default, summary
-  "All n prints", working label) lists frames 1…n as matted prints with `loading="lazy"`. Opening it expands in place: no
-  page jump, no history entry. The Prev/Next and Full-frame buttons are not rendered without JS. Every photograph and
-  caption is still reachable.
-- **Tier 4 with JS:** a stage controller of ≤ 1 KB gzip, part of the shell and not motion JS, so 0 KB motion JS. It hides
-  the `<details>` list, renders Prev/Next (and C's Full frame), and swaps the frame **in place**:
-  - `srcset`, `sizes`, `alt` and caption are replaced; the stage background shows `dominant_color` until the new image has
-    decoded; then it appears with no transition.
-  - No URL hash, no `pushState`, no history entry. Focus stays on the pressed button, the page does not scroll, and the
-    stage height is fixed.
+### 1.3 Layers and the rest-state rule (PR-1, PR-10)
+**One server-rendered DOM composition is the base and the rest state at every tier.** It is the Tier 4 composition
+(§4.9 for C): a stage `<section>` with a single `<figure>` (`<picture>` with AVIF/WebP `srcset` and `sizes` matching the
+photo window, `<img alt>`, `<figcaption>`), the concept's surround (for C: mat and four blade elements with a static edge
+shadow and a static lamp gradient), and the stage controls group. Frame 0 is eager; nothing else is fetched up front.
+- **No JS:** frame 0 only. Below the controls, a closed native `<details>` ("All n prints", working label) lists frames
+  1…n as matted prints with `loading="lazy"`. It expands in place, with no page jump and no history entry.
+- **Tier 4 with JS:** a ≤ 1 KB gzip shell controller (0 KB motion JS) hides the `<details>` and renders Prev/Next (and
+  C's Full frame).
+  - The counter "n / m" and the pressed state update at once (≤ 100 ms).
+  - The next image is **decoded off-screen**: a detached `Image` with the same `srcset`/`sizes`, then `decode()`. Then
+    `srcset`, `sizes`, `alt` and caption are swapped **in one step**, with no transition (DEF-16).
+  - `dominant_color` shows only if decoding fails or takes more than 3 s; the photo replaces it when ready.
+  - No URL hash, no `pushState`, no scroll. Focus stays on the pressed button.
   - A polite live region announces the settled frame: "Frame 3 of 7: <alt>".
-- **Tier 3 (CSS/2D, ≤ 30 KB motion JS):** the same DOM, animated with WAAPI on `transform` and `opacity` only.
-- **Tier 1/2 (lazy WebGL chunk):** imported only after FCP + idle, only when the tier is 1/2 and the stage is within one
-  viewport height (IntersectionObserver, `rootMargin: 100% 0px`). **The canvas is hidden at rest.** It appears only for
-  the duration of a transition and hands back to the DOM at the end (§1.4). Until the chunk has loaded, the Tier 3/4
-  behaviour is fully usable. **There is no loader at any point.**
-- The canvas is always `aria-hidden="true"`. The accessible content (images with alt, captions, controls) is HTML at every
-  tier.
+  - The §1.5 budget applies through coalescing.
+- **Tier 3 (CSS/2D, ≤ 30 KB motion JS):** the same DOM, animated with WAAPI on `transform`/`opacity` only.
+- **Tier 1/2 (lazy WebGL chunk):** imported after `load` + idle, only when the tier is 1/2 and the stage is within one
+  viewport height. Its role per concept is set in §1.4. **There is never a loader.**
+- The canvas is always `aria-hidden="true"`. All accessible content is HTML at every tier.
 
-### 1.4 Runtime rules (apply to A, B and C)
-- **Rest-state handoff (DEF-01).** At rest, what the visitor sees is the DOM `<img>` at **native device density**, the
-  rendition `srcset` picks for the real DPR. On a 390 px phone that is 640 w at DPR 1.5, 828 w at DPR 2, and 1080 w at
-  DPR 2.6–3. The canvas is `visibility: hidden` and its render loop is stopped.
-  - **Into the canvas:** on an input, the canvas draws its first frame matching the DOM rest state (same crop rectangle and
-    surround positions within ±0.5 CSS px), becomes visible in the same rAF, and the motion begins on that frame. Any
-    resolution difference (canvas DPR is capped at 2 / 1.5) exists only while the photo is moving or being covered.
-  - **Out of the canvas:** during the transition the DOM is updated underneath. The new `srcset` is set and `img.decode()`
-    is awaited before the reveal starts (§4.4). At the end of the transition the canvas draws the final state at the DOM
-    rest values, then is hidden in the next rAF. The handoff tolerance is ±0.5 CSS px for geometry and ΔE00 ≤ 1 for
-    surround colours. Tier 1-only detail (grain, bevel highlight, dynamic penumbra) is faded to the DOM rest values over
-    the last 120 ms of each transition (DEF-09).
-  - **Texture source:** `createImageBitmap(img)` from the decoded DOM image, resized to the tier's long-edge cap (§1.6).
-    The canvas therefore never downloads anything of its own. This requires the `<img>` to be CORS-clean (Q2).
-- **Render on demand (PR-8):** frames are drawn only during a transition. At rest, 0 frames per second. The loop also
-  stops when the stage is offscreen or `document.hidden`.
-- **Interruptible (PR-7):** one progress value per transition, one owner per uniform or property. Input handling follows
-  §1.5a.
-- **Keyboard scope (DEF-06, SC 2.1.4):**
-  - ←/→ (and F in C) are handled by a `keydown` listener on the **stage controls group** (`role="group"`, labelled), so they
-    act only while focus is inside that group. No document-level key handler exists.
-  - Events with `ctrlKey`, `altKey`, `metaKey` or `shiftKey`, and events with `repeat === true`, are ignored. A held arrow
-    key moves one frame.
-  - Buttons keep native Enter/Space activation.
-- **Context loss:** on `webglcontextlost`, call `preventDefault` and stop. If a transition was running, it completes on the
-  Tier 3 DOM path, because the DOM is always the truth. On `webglcontextrestored`, rebuild from the registry. After a
-  second loss, or a failed restore, the stage stays at Tier 3 for the session; on a failure at Tier 3 it falls to Tier 4.
-- **Disposal:** one GPU registry (ADR-0005). Unmount or route change disposes all textures, geometries, materials and
-  programs. Textures outside the window {previous, current, next} are disposed as the visitor moves.
-- **Colour fidelity:** sRGB textures, sRGB output, no tone mapping, so the canvas's last frame matches the DOM it hands
-  back to.
-- **Runtime tier changes:** a 2 s rolling frame time is sampled only while frames are being drawn. A downgrade applies at
-  the next rest state, never mid-transition. Thresholds are final in S1-005.
-- **Reduced motion:** `prefers-reduced-motion: reduce` (CSS and JS, live `change` listener) or the visible site
-  "Reduce motion" control → Tier 4. Frame changes are instant (§1.3).
-- **No autoplay:** no concept advances by itself. The only motion not directly requested is one optional ≤ 1.2 s entry
-  reveal when a stage **below the fold** first becomes ≥ 50 % visible (never for frame 0 at the top, the LCP). That is
-  well under SC 2.2.2's 5 s.
+### 1.4 Runtime rules
+- **Rendering mode per concept (DEF-01, DEF-13):**
+  - **C, overlay mode (recommended):**
+    - The photograph is **always** the DOM `<img>` at native density, at rest and during transitions. WebGL never
+      samples, uploads or draws it.
+    - The canvas is a transparent overlay (`alpha: true`, `premultipliedAlpha: true`, no depth or stencil buffer, no
+      MSAA; edges anti-aliased in the shader). It sits above the `<img>` and the DOM mat, and draws only the blades,
+      light, shadow and grain. On the photo and mat it can only **darken**, as black with alpha; it never lightens or
+      recolours the photo.
+    - At rest the canvas is `visibility: hidden` and the DOM blades show.
+    - At transition start, the canvas draws blades at the DOM blade positions (±0.5 CSS px), becomes visible, and the DOM
+      blades are hidden in the same rAF.
+    - At transition end, the canvas blades converge to the DOM rest look (geometry ±0.5 CSS px, ΔE00 ≤ 1) over the last
+      120 ms. Then the DOM blades show and the canvas is hidden in the same rAF.
+    - The photo is never touched by the handoff, so its sharpness never changes.
+  - **A and B, photo-in-canvas mode (not recommended):**
+    - Their effects are per-pixel functions of the photo (tone order; double image), so the canvas must draw the photo.
+    - To avoid the DEF-13 snap, the canvas renders **the print region at native device density** from the
+      native-density rendition (no texture cap below the DOM rendition). The cost is in §2.10/§3.10.
+    - This needs a CORS-clean `<img>` (Q2).
+- **Render on demand (PR-8):** frames are drawn only during a transition. At rest, 0 fps. The loop is paused offscreen and
+  on `document.hidden`.
+- **Interruptible (PR-7):** one progress value per transition, one owner per property. Input handling follows §1.5a.
+- **Keyboard scope (SC 2.1.4):**
+  - ←/→ (and F in C) are handled only by a `keydown` listener on the labelled stage controls group (`role="group"`).
+  - Events with Ctrl, Alt, Meta or Shift, or with `repeat === true`, are ignored.
+  - There is no document-level handler.
+- **Context loss:** on `webglcontextlost`, call `preventDefault` and stop, and the running transition finishes on the
+  Tier 3 DOM path. On `webglcontextrestored`, rebuild. After a second loss or a failed restore, stay at Tier 3 for the
+  session; if Tier 3 also fails, fall to Tier 4.
+- **Disposal:** one GPU registry (ADR-0005); unmount or route change disposes everything. For C there are no image
+  textures to manage.
+- **Runtime tier changes:** a 2 s rolling frame time sampled only while drawing; downgrades apply at the next rest.
+  Thresholds are finalised in S1-005.
+- **Reduced motion:** `prefers-reduced-motion: reduce` (CSS and JS, live `change`) or the visible "Reduce motion" control
+  → Tier 4.
+- **No autoplay:** nothing advances by itself. The only unrequested motion is an optional ≤ 1.2 s entry reveal for a
+  below-the-fold stage, once, never for frame 0 at the top (SC 2.2.2).
 
-### 1.5 Flash rule (SC 2.3.1, R-030; DEF-02)
-Definitions (research E11): a flash is a pair of opposing relative-luminance changes of ≥ 10 % of maximum luminance where
-the darker state is < 0.80. The area condition is 25 % of a 10° field (≈ 341 × 256 px at 1024 × 768). **A 390 px stage
-(390 × 488 ≈ 58 % of a 390 × 844 viewport) always exceeds the area condition, so every concept must comply by frequency.**
-- **Luminance event:** any transition step that changes luminance by ≥ 10 % over ≥ 25 % of the stage. For C, each blade
-  cycle (cover, then uncover) counts as **1 event**, and an exposure ramp counts as **1 more event**. For A, a
-  development counts as 1. For B, a cross-fade between two photos counts as 1. These are conservative: an event is counted
-  even when the actual photos would differ by less.
-- **Budget: at most 2 luminance events in any rolling 1000 ms** (SC 2.3.1 allows 3; 2 leaves a margin). It is enforced by
-  a token bucket in the shared runtime, at Tiers 1–3. Tier 4 has no animation, but a fast series of in-place swaps can
-  still change luminance, so the Tier 4 controller applies the same budget by coalescing (§1.5a).
-- When no token is available, the transition does not start. The input is coalesced (§1.5a).
-- No transition alternates light and dark more than once. No saturated-red full-field change at any tier.
+### 1.5 Flash rule (SC 2.3.1, R-030)
+- **Definitions (research E11):** a flash is a pair of opposing relative-luminance changes of ≥ 0.10 (10 % of maximum)
+  where the darker state is < 0.80. The area condition is 25 % of a 10° field (≈ 341 × 256 px at 1024 × 768). A 390 px
+  stage (390 × 488 ≈ 58 % of a 390 × 844 viewport) always exceeds the area condition, so every concept must comply **by
+  frequency**.
+- **Luminance event:** a transition step that changes luminance by ≥ 0.10 over ≥ 25 % of the stage. The events per
+  concept, counted conservatively (counted even when the actual photo would differ by less), are:
 
-### 1.5a Input coalescing (all concepts; DEF-02)
-1. `keydown` with `repeat === true` is ignored. Taps, swipes and key presses are all just "go to frame k" requests.
-2. The **target is always the latest request**. Skipped frames are not shown, not fetched and not announced; the counter
-   "n / m" updates immediately.
-3. A request that arrives while a transition is **covering** (C: blades closing or closed; A: outgoing print leaving; B:
-   cross-fade first half) only retargets it. No new event, no extra cycle.
-4. **Hold-closed (C):** while requests keep arriving < 333 ms apart, the blades stay closed. They open once, on the latest
-   frame, 333 ms after the last request (and only after that frame's `decode()` resolves, §4.4).
-5. A request that arrives while a transition is **revealing** (C: blades opening; A: developing; B: focusing) completes the
-   reveal in ≤ 120 ms if a token is free, then starts the next transition. If no token is free, it is queued; only the
-   latest queued request is kept and it starts when a token frees (≤ 1000 ms).
-6. A held key or a burst of 20 taps therefore produces at most 2 luminance events per second and one final settled frame.
+  | Concept | What counts as one event | Not an event (sub-threshold by construction) |
+  |---|---|---|
+  | **C** | One blade cycle (cover + uncover) | The falloff (§4.4), blade shadows on the photo, the blade-top lamp gradient |
+  | **A** | One development cycle (photo → paper → photo, §2.5) | — |
+  | **B** | One cross-fade | — |
 
-### 1.6 Budget accounting model and assumptions (used by every cost table)
-- **JS (gzip), Tier 1/2 chunk = three.js subset + shared runtime + concept scene/GLSL (+ GSAP core if used).**
-  - three.js subset (WebGLRenderer, Scene, Camera, Mesh, Plane/BoxGeometry, ShaderMaterial, Texture): **planning value
-    160 KB**, plausible range 140–175 KB, unmeasured. The 185.7 KB whole-entry figure is the upper bound. S1-006
-    pre-signals it; S2-009 gates it (PD-003).
-  - Shared runtime (TierController, GPU registry, context loss, gesture/keyboard input, rest handoff, luminance token
-    bucket and coalescing): **5 KB** (v1: 4 KB).
-  - Own tween helper: **1 KB**. **GSAP core:** 27.4 KB, optional (ADR-0005, C-0005-2). Both variants are shown.
-  - Limit: **≤ 250 KB gzip**, with a planning ceiling of **≤ 212 KB** for the 15 % margin (C-0005-1).
-  - Tier 4 stage controller: ≤ 1 KB gzip, counted in the 60 KB initial-route budget (Q5), not in motion JS.
-- **Rendition at rest (native density, 390 px, photo window 366 CSS px wide):** DPR 1.5 → 640 w (≤ 40 KB); DPR 2 → 828 w
-  (≤ 100 KB); DPR 2.6–3 → 1080 w (≤ 180 KB, the ADR-0014 mobile full-view budget). Desktop T1 → 1920 w (≤ 400 KB).
-  Worst-case mobile = **1080 w, ≤ 180 KB**.
+  - **Falloff:** capped at −0.14 EV, a factor of 0.9075. The largest change for any pixel is 0.0925·L ≤ 0.0925 < 0.10,
+    so it can never be half of a flash, at any area (DEF-14). For the record, v2's −0.6 EV (factor 0.66) changed a
+    mid-tone photo by up to 0.34 over as much as 44 % of the photo window, so it did count.
+  - **Blade shadows on the photo:** penumbra strips ≤ 6 px wide along ≤ 4 edges, ≤ 4 × 6 × 458 ≈ 11,000 CSS px², which
+    is ≈ 6.6 % of the photo window and below the area condition.
+  - **Blade-top lamp gradient:** ±0.05 of the mat luminance, below the 0.10 threshold.
+- **Budget: at most 2 luminance events in any rolling 1000 ms** (SC 2.3.1 allows 3). It is enforced by a token bucket in
+  the shared runtime at Tiers 1–3, and by coalescing in the Tier 4 controller.
+- No transition alternates light and dark more than once. No saturated-red full-field change.
+
+### 1.5a Input coalescing and latency (all concepts)
+1. `keydown` with `repeat === true` is ignored. Every input is a "go to frame k" request.
+2. **Acknowledgement within 100 ms (DEF-14):** on every accepted input, the counter "n / m" shows the new target and the
+   pressed control shows its active state in the next frame, even when the visual transition must wait.
+3. The **target is always the latest request**. Skipped frames are not shown, fetched or announced.
+4. A request during **covering** (C: blades closing or closed; A: outgoing print fading to paper; B: first half of the
+   cross-fade) retargets it. No new event.
+5. **Hold-closed (C):** while requests keep arriving < 333 ms apart, the blades stay closed, then open once on the latest
+   frame 333 ms after the last request.
+6. A request during **revealing** completes the reveal in ≤ 120 ms if a token is free, then starts the next transition.
+   Otherwise it is queued; only the latest is kept, and it starts when a token frees.
+7. **Worst-case wait for visible motion (C):** a C cycle is one event. A cycle shortened by rule 6 lasts ≥ 360 ms
+   (240 ms close + 120 ms completion), so two cycles can start within 360 ms. A third request in the same second waits
+   ≤ 1000 − 720 = 280 ms (estimate; S1-006 measures it, Q7). A single deliberate second tap never waits, because it uses
+   the second token.
+
+### 1.6 Budget accounting model and assumptions
+- **JS (gzip).**
+  - Tier 1/2 chunk = renderer runtime + shared runtime + concept scene/GLSL (+ GSAP if used).
+  - **three.js subset** (ADR-0005 default): planning value **160 KB**, range 140–175 KB, unmeasured.
+  - **Raw WebGL2 alternative** (Q3, not adopted): about **6 KB** for a minimal program/buffer/instancing/matrix layer
+    (estimate).
+  - **Shared runtime** (TierController, GPU registry, context loss, gestures/keys, handoff, token bucket, coalescing):
+    5 KB.
+  - **Own tween helper:** 1 KB. **GSAP core:** 27.4 KB, optional.
+  - **Limits:** ≤ 250 KB gzip, with a planning ceiling of 212 KB (15 % margin, C-0005-1). The Tier 4 controller (≤ 1 KB)
+    is in the 60 KB initial-route budget (Q5).
+- **Native-density DOM renditions at 390 px** (photo window 366 CSS px): DPR 1.5 → 640 w (≤ 40 KB); DPR 2 → 828 w
+  (≤ 100 KB); DPR 2.6–3 → 1080 w (≤ 180 KB). Desktop → 1920 w (≤ 400 KB). These are ADR-0014 **image** budgets and are
+  spent identically at every tier, including Tier 4.
 
 #### 1.6a GPU memory
-Assumptions: RGBA8 with mip chain = w·h·4·4/3; worst case a 2:3 portrait. The texture is decoded from the DOM image and
-resized to a long-edge cap: **T1 1600 px, T2 1280 px**. The cap only affects the canvas, which is on screen only during
-motion; the rest state is native (DEF-01). Window = 3 resident textures. Drawing buffer ≈ 8 B/px, with no stencil per E1.
-T3 holds decoded DOM bitmaps (no mips) for the current and next frame only; the previous frame's `src` is released after
-its transition.
+**C (overlay mode):** no image textures. Memory is the drawing buffer (RGBA8, no depth or stencil; ≈ 8 B/px including the
+compositor's copy), plus blade geometry (< 10 KB) and an optional 256² grain texture (0.35 MB if not procedural).
 
-| Tier (reference) | Texture (2:3 worst case) | Per texture | Resident | Drawing buffer | **Total** | With E2 2× texture overhead | Limit |
-|---|---|---|---|---|---|---|---|
-| T1 desktop (stage ≤ 1200 CSS px, DPR ≤ 2, buffer ≤ 2.5 Mpx) | 1920 w → 1067 × 1600 | 9.1 MB | 3 → 27.3 MB | 20.0 MB | **47.3 MB** | 74.6 MB | 128 MB |
-| T1 mobile (390 px, DPR ≤ 2) | 1080 w → 1067 × 1600 | 9.1 MB | 3 → 27.3 MB | 6.1 MB (780 × 976) | **33.4 MB** | 60.7 MB | 128 MB |
-| T2 mobile (390 px, DPR ≤ 1.5) | 1080 w → 853 × 1280 | 5.8 MB | 3 → 17.5 MB | 3.4 MB (585 × 732) | **20.9 MB** | 38.3 MB | 64 MB |
-| T3 mobile (DOM, no WebGL) | 1080 w decoded, 1080 × 1620 | 7.0 MB | 2 → 14.0 MB | — | **14.0 MB** | — | 16 MB |
+| Tier (reference) | Canvas size (device px) | Drawing buffer | Textures | **Total** | Limit |
+|---|---|---|---|---|---|
+| T1 desktop (stage ≤ 1200 CSS px, DPR ≤ 2, buffer ≤ 2.5 Mpx) | ≤ 2.5 Mpx | 20.0 MB | 0 (0.35 MB optional grain) | **≤ 20.4 MB** | 128 MB |
+| T1 mobile (390 × 488 CSS, DPR ≤ 2) | 780 × 976 | 6.1 MB | 0 (0.35) | **≤ 6.5 MB** | 128 MB |
+| T2 mobile (DPR ≤ 1.5) | 585 × 732 | 3.4 MB | 0 | **3.4 MB** | 64 MB |
+| T3 (DOM) | — | — | decoded DOM bitmaps: current + next 1080 × 1620 × 4 | **14.0 MB** | 16 MB |
 
-(v1's T1-desktop 2× case of 129 MB is gone, because the cap could drop to 1600 px once the canvas stopped being the rest
-state.)
+The canvas DPR cap does not soften the photo, because the photo is not in the canvas. Blade edges are drawn at a capped
+density only while moving, and the DOM blades carry the rest state.
 
-#### 1.6b Texture transfer under three readings (DEF-04)
-**This is a blocking planner decision for S1-005/ADR-0017.** The spec below works under readings E and X. It cannot meet
-reading S without either cutting owner content or giving up native-density rest (DEF-01). This document does not choose.
-- **Reading E (eager):** bytes the motion layer fetches without the visitor navigating, i.e. stage start plus a
-  prefetch of the next frame. Frame 0 is the LCP image and is already loaded.
-- **Reading X (canvas-exclusive):** bytes fetched *only* for the 3D layer. Under v2 this is **0 KB at every tier**, because
-  the canvas decodes the DOM images the page shows anyway, and those images fall under the ADR-0014 image budgets
-  (full-view ≤ 180 KB mobile, ≤ 400 KB desktop).
-- **Reading S (whole session):** all frames a visitor could view, frames 1–11 of a 12-frame signature, at native density.
+**A and B (photo-in-canvas at native density in the print region):** texture = the native rendition, uncapped (1080 ×
+1620, mips: 9.3 MB; 3 resident = 28.0 MB). Buffer at native DPR 2.75 for the stage = 1072 × 1342 ≈ 1.44 Mpx × 8 B =
+11.5 MB. **Total ≈ 39.5 MB on mobile at T1 and T2** (≤ 128 / ≤ 64 ✓; 2× texture overhead 67.5 MB, which exceeds T2 at
+the extreme).
+- **Desktop T1 at native density:** 1920 × 2880 with mips is 29.5 MB × 3 = 88.5 MB, plus 20 MB of buffer, ≈ 108.5 MB
+  (≤ 128 ✓; it fails with 2× overhead).
+- This is another reason A/B are not recommended.
 
-Prefetch rule (readings E and S): prefetch frame n+1 (`<link rel="preload" imagesrcset imagesizes>`) only if its expected
-rendition fits the tier's eager budget. T3 on DPR > 2 therefore does not prefetch, and T4 never prefetches.
+#### 1.6b Texture transfer under the three readings (Q1)
+- **Reading E (eager):** what the motion layer fetches without navigation.
+- **Reading X (canvas-exclusive):** what is fetched only for 3D.
+- **Reading S (whole session):** every frame a visitor could view, frames 1–11.
 
-| Tier | Limit | E: eager | X: canvas-only | S: 12-frame session (worst DPR) | S at DPR ≤ 2 | Max frames after frame 0 under S (worst DPR) | Mitigation if S is bound |
-|---|---|---|---|---|---|---|---|
-| T1 desktop | 800 KB | ≤ 400 KB ✓ | 0 ✓ | 11 × 400 = 4,400 KB ✗ | — | 2 | Cap at 3 frames, or 1440 w signature renditions (not in the ADR-0008 ladder) |
-| T1 mobile | 800 KB | ≤ 180 KB ✓ | 0 ✓ | 11 × 180 = 1,980 KB ✗ | 11 × 100 = 1,100 ✗ | 4 | Cap at 5 frames, or force 828 w (softer at DPR 3, reopening DEF-01) |
-| T2 mobile | 300 KB | ≤ 180 KB ✓ | 0 ✓ | 1,980 KB ✗ | 1,100 ✗ (DPR 1.5: 440 ✗) | 1 | Cap at 2 frames, or 640 w (softer, reopens DEF-01) |
-| T3 mobile | 100 KB | ≤ 100 KB ✓ (prefetch only at DPR ≤ 2) | 0 ✓ | 1,980 KB ✗ | 1,100 ✗ | 0 | Show only frame 0, which loses owner content (violates S0-005's 3–12 frames) |
-| T4 | — | 0 ✓ | 0 ✓ | as a gallery | — | — | — |
+| Tier | Limit | **C** under E / X / S | A, B under E / X / S (v2 table) |
+|---|---|---|---|
+| T1 desktop | 800 KB | **0 / 0 / 0 ✓** | ≤ 400 ✓ / 0 ✓ / 4,400 ✗ |
+| T1 mobile | 800 KB | **0 / 0 / 0 ✓** | ≤ 180 ✓ / 0 ✓ / 1,980 ✗ |
+| T2 mobile | 300 KB | **0 / 0 / 0 ✓** | ≤ 180 ✓ / 0 ✓ / 1,980 ✗ |
+| T3 mobile | 100 KB | **0 / 0 / 0 ✓** (DOM images only) | ≤ 100 ✓ / 0 ✓ / 1,980 ✗ |
 
-The same figures apply to any photo gallery on the site. That is why readings E or X look like the intent of ADR-0014's
-"3D textures" row, but the binding belongs to the planner (Q1).
-
-None of the three concepts adds a texture of its own; all extra surfaces are procedural. The tables apply to A, B and C
-alike, and each concept's cost table lists only its deltas.
+- **C fetches no 3D textures under any reading.** Its only image bytes are the DOM renditions every tier shows, and those
+  are governed by the ADR-0014 image budgets (full-view ≤ 180 KB mobile / ≤ 400 KB desktop per frame).
+- **DOM prefetch (all tiers except T4):** frame n+1 via `<link rel="preload" imagesrcset imagesizes>`. It is issued only
+  after `load` + idle and only while the stage is visible, so it never counts toward the 700 KB home weight at load. For
+  T3 it is issued only when the rendition is ≤ 100 KB (DPR ≤ 2).
+- Q1 (which reading ADR-0017 binds) is still a planner decision for ADR-0017, because it governs A/B and future 3D
+  features. **It no longer constrains the recommended concept.**
 
 ---
 
-## 2. Concept A — "Developing Tray"
+## 2. Concept A — "Developing Tray" (fallback)
 
 ### 2.1 Phenomenon
-**Latent image and print development** (R1–R3). An exposed print holds an invisible latent image. In the developer the
-most-exposed areas (the print's shadows) gain density first, mid-tones follow, highlights stay paper-white longest, and
-the stop bath fixes the result.
+**Latent image and print development** (R1–R3): the most-exposed areas (the print's shadows) gain density first, highlights
+last, and the stop bath fixes the result.
 
 ### 2.2 Narrative
-The stage is a darkroom tray on the `surface.ink` ground. Every photograph the visitor asks for is "printed for them": it
-arrives as a blank sheet in the page's paper tone and develops, **shadows first**, into the exact photograph. Then it stops
-and the DOM print takes over. The frames are one darkroom session, and the visitor sets its pace.
+Each photograph the visitor asks for is printed for them. It arrives as a blank sheet in the page's paper tone and develops,
+shadows first, into the exact photograph.
 
 ### 2.3 Signature interaction
-**Pull the next print.** A horizontal swipe (or Next, or → within the stage controls) slides the current print 24 px out of
-the tray with a fade, and a fresh sheet develops in its place. Requests are coalesced per §1.5a.
+Swipe, Next, or → within the stage controls. **The fresh paper sheet is placed under the outgoing print before it
+moves.** The outgoing print fades (and slides 24 px) to reveal the sheet, never the ink tray, and the sheet develops
+(DEF-15). Coalesced per §1.5a.
 
-### 2.4 How photographs are revealed
-- Tone-ordered shader (PR-3): for each pixel with final luminance L, `k = smoothstep(onset(L), onset(L) + 0.4, p)` with
-  `onset(L) = 0.6·L`; output = `mix(paperTone, photo, k)`. At p = 1 the canvas equals the texture, and it hands back to
-  the native-density DOM `<img>` (§1.4).
-- Frame 0 never develops. A develop on entry happens only for a below-the-fold stage, once.
+### 2.4 Reveal
+Tone-ordered shader: `k = smoothstep(0.6·L, 0.6·L + 0.4, p)`; output = `mix(paperTone, photo, k)`. Rendered in
+photo-in-canvas mode at native density (§1.4), so the handback is pixel-identical. Frame 0 never develops.
 
-### 2.5 390 px touch storyboard
+### 2.5 390 px storyboard
 | t (ms) | Frame |
 |---|---|
-| 0 | Frame 2 at rest (DOM). The visitor swipes left; the canvas takes over at parity. |
-| 0–280 | Frame 2 moves 24 px left and fades out. A sheet in `surface.paper` tone fades in (frame 3 aspect). |
-| 280–1380 | Development p 0→1 (1100 ms, ease-out): shadows around 330 ms, mid-tones around 700 ms, highlights settle at 1380 ms. |
-| 1380 | Stop. Handoff to the DOM `<img>` (native density). Caption fades in (150 ms). Loop stops. |
-```
-  t=300 ms              t=700 ms              t=1380 ms
-┌─────────────┐      ┌─────────────┐      ┌─────────────┐
-│   (paper)   │  →   │ ▓▓▓  ▒▒     │  →   │ ▓▓▓▒▒▒░░  · │
-│      ▓      │      │ ▓▓▓▓▒▒▒  ░  │      │ ▓▓▓▓▒▒▒░░ · │
-└─────────────┘      └─────────────┘      └─────────────┘
- shadows begin        mid-tones            final; DOM takes over
-```
+| 0 | Frame 2 at rest. Swipe; the canvas takes over at native density (no change visible). |
+| 0–280 | The paper sheet sits under frame 2; frame 2 fades out (and slides 24 px). The visible change is photo → paper (first half of the one event). |
+| 280–1380 | Development, paper → frame 3 (second half): shadows at ~330 ms, mid-tones at ~700 ms, highlights settle at 1380 ms. |
+| 1380 | Handback to the DOM; caption in; loop stops. |
 
-### 2.6 Desktop enhancement
-Wider tray margins. Tier 1 adds an uneven development front (amplitude ≤ 0.08 in `onset`) suggesting agitation. There is
-no pointer-follow effect.
+### 2.6–2.9 Desktop, scene, tiers, Tier 4 still
+- **Desktop:** wider tray margins; T1 agitation front (≤ 0.08).
+- **Scene:** sheet quad + outgoing quad.
+- **Tiers:**
+  - T1: full develop;
+  - T2: develop without agitation;
+  - T3: DOM `<img>` opacity over the paper sheet (600 ms);
+  - T4: instant swap with off-screen decode (§1.3).
+- **Tier 4 still:** the photograph as a print with an even paper border on `surface.ink` and a static soft shadow; the
+  caption is a print label.
 
-### 2.7 Scene and shader outline
-Orthographic camera; tray quad; outgoing and incoming print quads (2 textures during transitions). Only T1 adds a wet-edge
-band (16 px, ≤ 2 px refraction) on the outgoing print.
-
-### 2.8 Tiers
-| Tier | Rendering | DPR (canvas, transitions only) | Shader | Downgrade (provisional) |
-|---|---|---|---|---|
-| 1 | Tone-ordered develop + agitation + wet edge | ≤ 2 | `develop.full` | > 16.7 ms rolling → T2 at next rest |
-| 2 | Tone-ordered develop | ≤ 1.5 | `develop.lite` | > 20 ms → T3 |
-| 3 | DOM: incoming `<img>` opacity 0→1 over the paper sheet (600 ms); outgoing translate 24 px + fade | — | WAAPI | long task > 200 ms → T4 |
-| 4 | Static still (§2.9); instant swaps per §1.3 | — | none | — |
-
-### 2.9 Tier 4 art-directed still
-The photograph as a print with an even paper border (UI token, inside the §4.9a inset constraint) on the `surface.ink`
-tray ground, with a static soft shadow. The CMS caption sits beneath it as a print label with "n / m". Layout per §1.3.
-
-### 2.10 Cost estimate (assumptions §1.6; deltas only)
+### 2.10 Cost estimate
 | Item | T1 | T2 | T3 | Limit | OK |
 |---|---|---|---|---|---|
-| Chunk JS gzip, own tween | 160 + 5 + 7 + 1 = **173 KB** | same chunk | **4 KB** | 250 (212) / 30 | ✓ |
-| Chunk JS gzip, with GSAP | 160 + 5 + 7 + 27.4 = **199.4 KB** | same | — | 250 (212) | ✓ |
-| Draw calls (transition; 0 frames at rest) | 3 | 2 | 0 | 100 / 50 / 15 | ✓ |
-| Texture memory / transfer | §1.6a / §1.6b | §1.6a / §1.6b | §1.6a / §1.6b | | ✓ under E and X |
-| Build effort | ~4 builder-days | | | | |
+| JS gzip three.js / raw WebGL2 (Q3) | 173 / ~19 KB | same chunk | 4 KB | 250 (212) / 30 | ✓ |
+| Draw calls | 2 | 2 | 0 | 100 / 50 / 15 | ✓ |
+| GPU memory (native-density print, §1.6a) | ≈ 39.5 MB | ≈ 39.5 MB | 14.0 MB | 128 / 64 / 16 | ✓ (T2 at the edge with 2× overhead) |
+| Fill at native DPR 2.75 | 1.44 Mpx, 2 fetches + ~25 ALU per pixel | 1.44 Mpx, ~8 ALU | — | — | Tier 2 frame-time risk (R-002) |
+| Texture transfer | §1.6b (A/B column) | | | | ✓ E/X, ✗ S |
 
-### 2.11 Accessibility
+### 2.11 Accessibility (re-rated, DEF-15)
 | Risk | Rating | Mitigation |
 |---|---|---|
-| Vestibular | Low | Only a 24 px slide plus opacity. |
-| Flashing | Low (after §1.5) | Each development is 1 luminance event; ≤ 2 per second, coalesced per §1.5a. |
-| Focus | Low | Canvas `aria-hidden`; scoped keys (§1.4); focus never moves; live region. |
-| Viewing obstruction | Medium | The photo is incomplete for 1.1 s per requested frame. Any input completes it. Frame 0 never develops. |
-- **Reduced motion:** Tier 4. **Parity:** swipe ↔ Prev/Next ↔ ←/→ (scoped). No drag required.
+| Flashing | Low | photo → paper → photo is one opposing pair = 1 event; no ink-tray dip; ≤ 2 per second (§1.5). |
+| Vestibular | Low | 24 px slide + opacity. |
+| Focus | Low | Scoped keys; focus never moves; live region. |
+| Viewing obstruction | Medium | 1.1 s per requested frame; any input completes it. |
+- **Reduced motion:** Tier 4. **Parity:** swipe ↔ Prev/Next ↔ ←/→.
 
 ### 2.12 Risks
-Slower browsing than a plain gallery. Tone order is subtle on low-contrast images. Close to the generic reveal family (W8)
-if the tone order is not legible.
+Slower browsing; tone order is subtle on low-contrast images; native-density fill on Tier 2 devices (R-002); needs CORS
+(Q2).
 
 ---
 
-## 3. Concept B — "Coincidence"
+## 3. Concept B — "Coincidence" (not recommended)
 
-### 3.1 Phenomenon
-**The coincidence rangefinder** (R4, R5). A semi-silvered mirror overlays a second view of the scene in a central patch,
-and focus is found when the two images **coincide**.
+### 3.1–3.5 Summary
+- **Phenomenon:** the coincidence rangefinder (R4, R5).
+- **Narrative:** "look where I looked".
+- **Interaction:**
+  - A patch (30 % × 22 %, centred on `focal_point`) shows a 45 % ghost copy offset ≤ 12 px (390) / 20 px (desktop).
+  - Drag to align; or tap the patch, the "Focus" button or Enter; or wait 400 ms for auto-focus (600 ms).
+  - The patch fades at coincidence.
+  - Frame change: 200 ms cross-fade = 1 event.
+- **Rendering:** photo-in-canvas mode at native density (§1.4).
 
-### 3.2 Narrative
-The visitor focuses each photograph where the photographer's attention was (`focal_point`). When the ghost aligns, the patch
-dissolves and the photograph is whole: "look where I looked".
-
-### 3.3 Signature interaction
-On a new frame, a patch (30 % × 22 % of the stage, centred on `focal_point`, clamped inside the frame) shows the photo plus a
-45 %-weight copy offset horizontally by up to 12 px (390) or 20 px (desktop). Dragging horizontally turns the "focus
-ring". Tapping the patch, the "Focus" button, or waiting 400 ms auto-focuses (600 ms). At coincidence the patch fades
-out, and the canvas hands back to the DOM (§1.4).
-
-### 3.4 How photographs are revealed
-Frame change: 200 ms opacity cross-fade (1 luminance event, §1.5), then the patch appears unfocused and focus is found.
-Outside the patch the photograph is never altered. On desktop Tier 1 only, the offset may follow the stage's position in
-the viewport, read-only (W4). This is off on touch.
-
-### 3.5 390 px touch storyboard
-| t (ms) | Frame |
+| t (ms) | 390 px |
 |---|---|
-| 0–200 | Cross-fade to frame 4; patch outline in, ghost offset 12 px. |
-| 200–600 | Waiting; a drag moves the ghost (1:0.25 ratio, with friction). |
-| 600–1200 | Auto-focus 12 → 0 px. |
-| 1200–1500 | Patch fades out, caption in; DOM handoff. Loop stops. |
+| 0–200 | Cross-fade; patch in |
+| 200–600 | Drag window |
+| 600–1200 | Auto-focus |
+| 1200–1500 | Patch out; handback |
 
-### 3.6–3.8 Desktop, scene, tiers
-Desktop: scroll-observed focus (T1). Scene: one photo quad (2 fetches inside the patch), one outline quad, and a second
-photo quad during the cross-fade.
+### 3.6–3.9 Desktop, scene, tiers, Tier 4 still
+- **Desktop:** T1 scroll-observed focus, read-only and off on touch.
+- **Tiers:**
+  - T1: ghost + glow + 6 % outside dim;
+  - T2: ghost;
+  - T3: DOM patch box with a second `<img>`;
+  - T4: clean photo with bright-line corner marks in the mat.
 
-| Tier | Rendering |
-|---|---|
-| 1 | Ghost, glow, 6 % outside dim while unfocused (0 at lock), desktop scroll observation |
-| 2 | Ghost only |
-| 3 | DOM patch box with a second `<img>` copy at 45 %, `translateX` |
-| 4 | Clean photograph |
-
-Downgrade thresholds are as in A.
-
-### 3.9 Tier 4 art-directed still
-A clean photograph with **bright-line corner marks in the mat**, outside the image, like a viewfinder's frame lines. The
-caption is aligned to the left frame line. Layout per §1.3.
-
-### 3.10 Cost estimate (deltas only)
-| Item | T1 | T2 | T3 | Limit | OK |
-|---|---|---|---|---|---|
-| Chunk JS gzip, own tween / GSAP | 160 + 5 + 8 + 1 = **174 KB** / **200.4 KB** | same chunk | **5 KB** | 250 (212) / 30 | ✓ |
-| Draw calls (transition) | 3 | 3 | 0 | 100 / 50 / 15 | ✓ |
-| Texture memory / transfer | §1.6a / §1.6b | | | | ✓ under E and X |
-| Build effort | ~6 builder-days | | | | |
+### 3.10 Cost estimate
+JS 174 KB (three.js) / ~20 KB (raw WebGL2); T3 5 KB; 3 draw calls; GPU ≈ 39.5 MB (§1.6a); transfer per the A/B column of
+§1.6b.
 
 ### 3.11 Accessibility
-| Risk | Rating | Mitigation |
-|---|---|---|
-| Vestibular / visual discomfort | **Medium-high**: a double image where the visitor looks | Offset ≤ 12 px, ghost ≤ 45 %, auto-focus ≤ 1.2 s, no scroll-linked change on touch. |
-| Flashing | Low | Cross-fades only; §1.5 and §1.5a. |
-| Focus (keyboard) | Low-medium | "Focus" button (the SC 2.5.7 alternative to dragging); scoped keys. |
-| Viewing obstruction | **High**: the patch sits on the subject until focused | Auto-focus; conflicts with PR-2 by design. |
-- **Reduced motion:** Tier 4. **Parity:** drag ↔ Focus button / tap ↔ Enter; swipe ↔ Prev/Next ↔ ←/→.
+| Risk | Rating |
+|---|---|
+| Visual discomfort (double image at the point of regard) | Medium-high |
+| Obstruction (patch on the subject) | High |
+| Flashing | Low |
+| Focus | Low-medium |
+
+The "Focus" button is the SC 2.5.7 alternative to dragging. Reduced motion → Tier 4.
 
 ### 3.12 Risks
-The double image can read as a defective photograph, and the patch obstructs the subject. It is the **closest to prior
-art**: FOCAL has drag-to-turn and also tap-to-focus on phones (§7).
+The double image can read as a defective photograph. It is the **closest to prior art**: FOCAL has drag-to-turn and
+tap-to-focus on phones (§7).
 
 ---
 
@@ -387,320 +354,380 @@ art**: FOCAL has drag-to-turn and also tap-to-focus on phones (§7).
 
 ### 4.1 Phenomenon
 **Projection printing with an enlarger and a masking easel** (with R9's principle that the light source defines the
-space). The enlarger lamp projects the negative onto paper held flat by an easel. The easel's **four movable blades** set
-the print's borders, which is the framing and crop. The paper under the blades stays white and becomes the border. Light
-falls off toward the corners (cos⁴ law), and the blades' raised edges cast soft shadows because the lamp is not a point
-source.
+space). The lamp projects through the lens onto paper held by an easel. **Four movable blades** set the borders, which is
+the framing and crop, and the paper under them stays white as the border.
+- **Two levels:** on a real easel the two blade pairs sit at slightly different heights, so the upper pair overlaps the
+  lower at the corners.
+- **Area light:** the lamp is an area source above the lens. Blade edges therefore cast soft shadows whose penumbra
+  widens with height above the paper (contact hardening), and edges facing the lamp catch light.
 
 ### 4.2 Narrative
-"Every frame is a decision." The stage is the easel on the enlarger baseboard. For each photograph the visitor watches the
-two acts that make a print: the **blades set the photographer's framing**, and **light exposes the print**. The white
-border the blades leave is the exhibition mat, so each print arrives already hung. The 3–12 frames are the owner's
-selection, printed one at a time in the owner's order (PR-6, R10, R12).
+"Every frame is a decision." The visitor watches the two acts that make a print: **the blades set the photographer's
+framing**, and **the lamp's light passes through the aperture they leave**. The white border becomes the exhibition mat,
+so each print arrives already hung (PR-6, R10, R12).
 
 ### 4.3 Signature interaction
-1. **Next print.** Swipe, Prev/Next, or ←/→ within the stage controls. The blades close to a narrow centred aperture, the
-   print changes under cover, light exposes the new one, and the blades open to its framing. Coalesced per §1.5a.
-2. **Full frame.** On a phone, a landscape frame in the 4:5 stage is shown at the owner's mobile crop (`crops.mobile`, if
-   set) or whole.
-   - The **"Full frame"** toggle (a button with `aria-pressed`, also F within the stage controls) runs one blade cycle:
-     close, re-lay the print at its whole-frame scale under cover, open to the full aspect with mat above and below. No
-     exposure ramp. Toggling back is the same cycle to the owner's crop.
-   - The print is never zoomed visibly; any scale change happens under closed blades.
-   - If the owner set no mobile crop, the default is full frame and the toggle is hidden.
-   - **Press-and-hold is not used** (DEF-08), so the OS long-press keeps working.
-3. **No pointer-follow effect at any tier.** The v1 desktop tilt was removed (DEF-09): it needed the canvas at rest.
+1. **Next print:**
+   - Swipe, Prev/Next, or ←/→ within the stage controls.
+   - The blades close to a narrow centred aperture, the DOM print changes under cover, and the blades open to its framing.
+   - Coalesced per §1.5a; one luminance event per cycle.
+2. **Full frame:**
+   - A button with `aria-pressed`, also F within the stage controls.
+   - It runs one blade cycle: close, re-lay the DOM print at its whole-frame scale under cover, open to the full aspect,
+     with mat above and below. The print is never visibly zoomed.
+   - Hidden if the owner set no mobile crop (the default is then full frame).
+   - No press-and-hold.
+3. **No pointer-follow effect** at any tier.
 
-### 4.4 How photographs are revealed
-- **Close (240 ms, `ease.blade` in):** each blade moves along its own axis to an aperture ≤ 12 % of the stage width. The
-  long-edge pair leads the short-edge pair by 40 ms, as the two blade pairs of a real easel are moved separately. This
-  timing is part of the identity (§4.8a).
-- **Under cover:** the canvas swaps the texture. Underneath, the DOM's `srcset`/`sizes`/`alt`/caption are updated, the
-  DOM blades are set to the new crop, and `img.decode()` is awaited. If the decode has not resolved, the blades **stay
-  closed** (the aperture shows `dominant_color`) for up to 800 ms. After that they open onto the `lqip` and the photo
-  appears with a 150 ms opacity fade when decoded, a case limited to slow networks.
-- **Exposure (420 ms, `ease.exposure`, only if a luminance token is free, §1.5):** a lens-falloff vignette, −0.6 EV at the
-  corners and 0 at the centre, shrinks to exactly 0. There is no full-field brightness ramp.
-- **Open (480 ms, `ease.blade` out, no overshoot):** the blades open to the frame's crop rectangle (owner crop or full
-  frame).
-- **Handback:** the canvas's last frame equals the DOM rest state (§1.4 tolerance); the canvas is hidden; the DOM shows the
-  native-density photo.
+### 4.3a The Tier 1/2 3D moment: "The lamp through the aperture" (DEF-12, option a)
+**What only 3D can render here.** The blades are real geometry: thin bevelled boxes at two heights (the upper pair
+2.0 units above the paper, the lower pair 1.0) under one area lamp placed above and slightly left of the easel centre. As
+the blades move, the light they make **changes continuously and consistently with their geometry**:
+- **(i) Contact-hardening penumbrae.** Each blade's shadow on the paper and on the photo is sharp where the blade is low
+  and soft where it is high: penumbra width = lamp radius × height ÷ lamp distance. The upper pair throws about 6 px soft
+  edges and the lower pair about 3 px (at 390 px, Tier 1).
+- **(ii) Cross-shadows.** The upper pair casts shadows onto the tops of the lower pair where they overlap at the corners.
+  This occlusion only exists because the blades have depth.
+- **(iii) Lamp-facing rim light.** The bevels facing the lamp (left and top) carry a thin highlight; the far bevels stay
+  dark. The highlight slides along each bevel as the blade travels, because the angle to the lamp changes.
+- **(iv) The slot of light.** At the closed moment the remaining aperture is a narrow slot. Its four edges have four
+  *different* softnesses (two heights, different lamp distances), and the shadow offset points away from the lamp. As the
+  blades open, the slot widens into the frame and the light visibly comes from one place.
 
-### 4.4a Rest state at 390 px, Tier 2 (DEF-01)
+All four are **lighting on the blades and darkening around the photograph**. The photograph itself (DOM, native density)
+is never lit, tinted or sampled.
+
+**Why the DOM cannot render it:**
+- CSS `box-shadow` has one fixed blur per element. It cannot vary penumbra along an edge or with height, cannot cast one
+  element's shadow onto another element's top with the right overlap shape, and cannot move a specular highlight along a
+  bevel as a function of geometry.
+- Faking (i)–(iv) in DOM would need many layered gradients per blade, updated every frame: layout-free, but heavier than
+  2 draw calls and still not consistent.
+
+**Why it serves the photograph:** it is the R9 principle made visible: the light that will make the print comes through
+the aperture the photographer set. It happens only around the image and only while the visitor moves to the next print.
+
+**Frame descriptions, 390 px, Tier 1 (Tier 2: same geometry, DPR 1.5, no rim specular, no grain):**
+| t (ms) | What the visitor sees |
+|---|---|
+| 0 | Rest state: DOM print, DOM blades with a static edge shadow. Swipe. The canvas takes over the blades invisibly (§1.4); the photo is untouched. |
+| 0–240 | The long-edge (upper) blades slide in first, the short-edge (lower) pair 40 ms later. Their shadows sweep ahead of them across the photograph as soft darkened bands: wide and soft from the upper pair, tighter from the lower. Rim highlights glint along the top and left bevels. |
+| ~200 | The corners close: the upper blades pass over the lower ones and a cross-shadow forms on the lower blades' tops. |
+| 240 | **The slot:** a 12 %-wide aperture of photograph between four edges of differing softness, all shadows offset down-right, away from the lamp. The blade tops carry the lamp's gentle gradient (±0.05). Under cover, the DOM print is swapped. |
+| 240–720 | The blades open to frame 3's crop. The slot widens; the penumbrae travel with the edges; a falloff of ≤ −0.14 EV, centred under the lamp, fades to 0. |
+| 600–720 | Rim specular and the dynamic penumbra converge to the DOM's static shadow and gradient. |
+| 720 | The DOM blades show, the canvas hides, and the loop stops. |
+
+**Desktop (Tier 1):** the stage is larger, so the slot moment reads as an object on the baseboard. The baseboard around the
+easel (DOM) receives the easel's soft shadow, drawn by the canvas as darkening during the transition and then a static DOM
+shadow at rest. The lamp position is the same, so the lighting is consistent across breakpoints. There is no camera
+movement.
+
+### 4.4 How photographs are revealed (overlay mode)
+- **Close (240 ms, `ease.blade` in):** pairs staggered 40 ms, aperture ≤ 12 % of the stage width.
+- **Under cover:** the DOM `srcset`/`sizes`/`alt`/caption are replaced and `img.decode()` is awaited; the next frame was
+  prefetched after `load` + idle (§1.6b). If the decode is pending, the blades hold closed for up to 800 ms, then open onto
+  the `lqip`, and the photo appears (150 ms opacity) when decoded, which only happens on slow networks.
+- **Falloff (420 ms):** ≤ −0.14 EV at the corners, centred under the lamp, to 0. It is below the flash threshold (§1.5)
+  and is drawn as black-alpha darkening over the DOM photo, so it never lightens.
+- **Open (480 ms, `ease.blade` out, no overshoot)** to the owner crop or full frame.
+- **Handback:** the canvas blades converge to the DOM rest look; the DOM blades show; the canvas hides. **The photo never
+  changed layers, so its sharpness never changes.**
+
+### 4.4a Rest state at 390 px, Tier 2
 On a 390 × 844 Tier 2 phone at DPR 2.75, with a 4:5 frame at rest:
-- **The canvas is `visibility: hidden` and no WebGL pixel is on screen.** The render loop is stopped; the GPU keeps the
-  three window textures (§1.6a).
-- **The photo** is the DOM `<img>` showing the 1080 w AVIF that `srcset` picked for `sizes="366px"` at DPR 2.75. It is
-  366 × 458 CSS px, i.e. 1007 × 1260 device px, from a 1080 × 1350 source, so it is downsampled and never upscaled. It is
-  identical to what a plain HTML page would show.
-- **The surround** is DOM:
-  - baseboard: the page surface, visible only above and below the easel on 390 px;
-  - mat: `surface.paper`, 12 px inset;
-  - four blade elements at the crop, in the mat tone with a static edge shadow ≤ 6 px.
-- **The caption and controls** are HTML.
+- the canvas is hidden and the loop stopped, holding about 3.4 MB of drawing buffer and **no textures**;
+- the photo is the DOM `<img>` with the 1080 w AVIF that `srcset` picked for `sizes="366px"`: 366 × 458 CSS px =
+  1007 × 1260 device px, downsampled from 1080 × 1350;
+- the mat (12 px, `surface.paper`) and the four DOM blades sit at the crop with a static edge shadow and lamp gradient.
 
-The same is true at Tier 1, where only the transition canvas DPR differs (≤ 2), and at Tier 3, which has no canvas.
+During a transition the photo stays this same DOM element. Only the blades and their shadows move above it.
 
-### 4.5 390 px touch storyboard
+### 4.5 390 px touch storyboard (overlay mode, Tier 1/2)
 | t (ms) | Frame |
 |---|---|
-| 0 | Frame 2 (portrait) at rest (DOM). The visitor swipes left from mid-stage (more than 20 px from the edge). The canvas appears at parity. |
-| 0–240 | Long-edge blades close first, short-edge blades 40 ms later. Frame 2 is covered; the stage reads as a blank sheet of paper with a 12 % slot. *(luminance event 1)* |
-| 240 | Texture swap; DOM updated underneath; `decode()` already resolved (frame 3 was prefetched). |
-| 240–660 | Exposure falloff −0.6 EV → 0. *(event 2; skipped if no token)* |
-| 240–720 | Blades open to frame 3's mobile crop. |
-| 720 | Handback to the DOM (native 1080 w). Caption fades in (150 ms). Loop stops. |
-| (rapid) | Five taps on Next in 800 ms: the blades close once, stay closed while taps arrive < 333 ms apart, and open once on the 5th target, 333 ms after the last tap. That is 1 cycle and no ramp (no token free), so ≤ 2 events in any second. |
+| 0 | Frame 2 (portrait) at rest. Swipe from mid-stage. The canvas takes over the blades; the photo stays DOM. |
+| 0–240 | Pairs close (staggered 40 ms) with travelling penumbrae and rim light (§4.3a). *(event 1 of the bucket)* |
+| 240 | Slot of light; DOM print swapped to frame 3 under cover (already decoded). |
+| 240–720 | Blades open to the frame 3 crop; slot widens; falloff (≤ −0.14 EV) to 0; not an event. |
+| 720 | Handback; caption fades in (150 ms); loop stops. |
+| (rapid) | Five taps in 800 ms: the counter jumps to the 5th target at once; the blades close once, stay closed while taps arrive < 333 ms apart, and open once. One event. |
 ```
- t=0 (frame 2)          t=240 (closed)        t=720 (frame 3, crop)    Full frame (one blade cycle)
+ t=0 (frame 2, DOM)     t=240 (slot)          t=720 (frame 3)         Full frame (one cycle)
 ┌──────────────┐      ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
-│ ┌──────────┐ │      │▒▒▒▒▒▒▒▒▒▒▒▒▒▒│      │ ┌──────────┐ │      │              │
-│ │          │ │      │▒▒▒▒▒┌──┐▒▒▒▒▒│      │ │  ▒▒▓▓    │ │      │┌────────────┐│
-│ │   ▓▓▓    │ │  →   │▒▒▒▒▒│░░│▒▒▒▒▒│  →   │ │ ▒▓▓▓▓▒   │ │  ⇄   ││ ▒▒▓▓▓▓▒░░  ││
-│ │   ▓▓▓    │ │      │▒▒▒▒▒└──┘▒▒▒▒▒│      │ │  ▓▓▓▒    │ │      │└────────────┘│
-│ └──────────┘ │      │▒▒▒▒▒▒▒▒▒▒▒▒▒▒│      │ └──────────┘ │      │              │
+│┌────────────┐│      │▒▒▒▒▒▒▒▒▒▒▒▒▒▒│      │┌────────────┐│      │              │
+││            ││      │▒▒▒▒▒╭──╮▒▒▒▒▒│      ││  ▒▒▓▓      ││      │┌────────────┐│
+││   ▓▓▓      ││  →   │▒▒▒▒▒│░░│▒▒▒▒▒│  →   ││ ▒▓▓▓▓▒     ││  ⇄   ││ ▒▒▓▓▓▓▒░░  ││
+││   ▓▓▓      ││      │▒▒▒▒▒╰──╯▒▒▒▒▒│      ││  ▓▓▓▒      ││      │└────────────┘│
+│└────────────┘│      │▒▒▒▒▒▒▒▒▒▒▒▒▒▒│      │└────────────┘│      │              │
 └──────────────┘      └──────────────┘      └──────────────┘      └──────────────┘
- DOM rest               blades (mat tone)     DOM rest, owner crop    3:2 whole, 366 × 244
+ mat 12 px; easel       blades (mat tone),    DOM rest, owner crop    3:2 whole, 366 × 244
+ spans the viewport     four edge softnesses
 [‹ Prev]   2 / 7   [Next ›] [Full frame]
 ```
 
 ### 4.6 Desktop enhancement
-The stage widens (`stage-full`). More baseboard is visible around the easel, and the caption, "n / m" and controls sit on
-the baseboard like a print label. Landscape frames default to full frame. Keyboard: ←/→ and F only within the stage
-controls group, with no modifiers and no repeat (§1.4). Tier 1 transitions add bevelled blade edges, dynamic penumbra and
-paper grain on the baseboard (§4.8). There is no pointer effect.
+- The stage widens (`stage-full`). The DOM baseboard around the easel shows; the caption, "n / m" and controls sit on it
+  like a print label.
+- Landscape frames default to full frame.
+- Keys: ←/→/F only within the stage controls, with no modifiers and no repeat.
+- The §4.3a lamp moment plays at a larger scale. There is no pointer effect.
 
-### 4.7 Scene graph (Tier 1, during transitions only)
+### 4.7 Scene graph (Tier 1/2 overlay, during transitions only)
 ```
+Canvas: alpha, premultiplied, no depth/stencil, no MSAA, DPR ≤ 2 (T1) / ≤ 1.5 (T2)
 Scene
-├─ PerspectiveCamera (fov 18°, straight down; near-orthographic so the print is not distorted)
-├─ Baseboard   plane, page-surface tone, procedural grain (amplitude → 0 in the last 120 ms)       1 draw
-├─ EaselPlate  thin box in the mat tone                                                            1 draw
-├─ Print       plane, photo texture (sRGB, unlit), uFalloff, analytic blade shadow                1 draw
-└─ Blades ×4   InstancedMesh, bevelled thin box, mat-tone top, per-instance axis offset           1 draw (4 if not instanced)
-Uniforms: uCrop, uAperture, uFalloff(EV), uPenumbra (→ DOM shadow width at rest), uGrain (→ 0 at rest)
+├─ OrthographicCamera, or a near-orthographic perspective (fov 18°) looking straight down; static
+├─ ShadowLight  full-stage quad: black-alpha darkening = analytic penumbrae of the 4 blades (contact-hardening),
+│               the easel's shadow on the baseboard (desktop), falloff ≤ −0.14 EV                      1 draw
+└─ Blades ×4    InstancedMesh, bevelled thin box, upper/lower pair heights 2.0/1.0, mat-tone top with a
+                lamp gradient ±0.05, rim specular on lamp-facing bevels (T1), cross-shadow
+                from the upper pair (analytic)                                                       1 draw (4 if not instanced)
+Uniforms: uBlade[4] (offset, height), uLamp (position, radius), uFalloff (≤ 0.14 EV), uRim (T1), uGrain (T1, → 0 at rest)
 ```
-Blade shadows are analytic: distance to each blade edge over a penumbra width. There are no shadow maps and no
-post-processing.
+There are no photo textures, no shadow maps and no post-processing. The photo and mat underneath are DOM.
 
 ### 4.8 Tiers
-| Tier | Transition rendering | Canvas DPR | Textures (canvas, §1.6a) | Variant | Rest state | Downgrade (provisional) |
+| Tier | Transition rendering | Canvas DPR | Variant | Photo | Rest state | Downgrade (provisional) |
 |---|---|---|---|---|---|---|
-| 1 | Bevelled blades, dynamic penumbra, falloff, grain; all converge to DOM values in the last 120 ms | ≤ 2 (buffer ≤ 2.5 Mpx) | long edge ≤ 1600 | `easel.full` | DOM, native density | > 16.7 ms rolling while drawing → T2 at next rest |
-| 2 | Flat blades with fixed edge shadow (= DOM), falloff, no grain | ≤ 1.5 | ≤ 1280 | `easel.lite` | DOM, native density | > 20 ms (FPS < 50) → T3 at next rest |
-| 3 | DOM blades moved by `transform: translate` (WAAPI); static box-shadow edge; falloff as a radial-gradient layer whose opacity animates 1→0; the print is re-laid under closed blades | — | DOM bitmaps (2) | WAAPI transform/opacity | DOM | long task > 200 ms → T4 |
-| 4 | none (instant in-place swaps, §1.3) | — | DOM | none | DOM | — |
+| 1 | Lamp moment complete: two-level bevelled blades, contact-hardening penumbrae, cross-shadows, rim specular, grain, falloff | ≤ 2 (≤ 2.5 Mpx) | `easel.full` | DOM, native | DOM | > 16.7 ms rolling while drawing → T2 at next rest |
+| 2 | Lamp moment without rim specular and grain: geometry, two heights, contact-hardening penumbrae, cross-shadows, falloff | ≤ 1.5 | `easel.lite` | DOM, native | DOM | > 20 ms (FPS < 50) → T3 at next rest |
+| 3 | DOM blades by `transform: translate` (WAAPI), staggered pairs; static box-shadow per blade; static lamp gradient; falloff layer opacity (≤ −0.14 EV) | — | WAAPI | DOM, native | DOM | long task > 200 ms → T4 |
+| 4 | none: instant swap after off-screen decode (§1.3) | — | — | DOM, native | DOM | — |
 
-### 4.8a Identity that survives at every tier, and how it differs from an inset reveal (DEF-03)
-| Identity feature | T1 | T2 | T3 | T4 | A `clip-path: inset()` reveal (W11–W13) |
+### 4.8a Identity at every tier vs a `clip-path: inset()` reveal (DEF-03, retained)
+| Identity feature | T1 | T2 | T3 | T4 | Inset reveal (W11–W13) |
 |---|---|---|---|---|---|
-| Visible **opaque blade bodies** in the mat tone, which occlude rather than clip, with an edge shadow on the paper | ✓ bevel + dynamic penumbra | ✓ fixed edge shadow | ✓ divs with static box-shadow | ✓ static, at rest | no bodies; the image edge simply moves |
-| **Close then open** over the outgoing print (a two-act cycle) | ✓ | ✓ | ✓ | — (instant) | one act: hidden → shown |
-| **Staggered pairs:** long-edge blades lead short-edge blades by 40 ms, each on its own axis | ✓ | ✓ | ✓ | — | symmetric inset, single easing |
-| **Ends on the owner's crop**, different per frame (aspect changes between frames) | ✓ | ✓ | ✓ | ✓ | ends at `inset(0)`, the full element |
-| **Full frame** moves the blades *outward* beyond the crop | ✓ | ✓ | ✓ | ✓ instant | n/a |
-| **Paper mat** remains as the hang | ✓ | ✓ | ✓ | ✓ | none |
-| **Exposure falloff** (light, not mask) | ✓ | ✓ | ✓ (gradient opacity) | — | none |
-| **Trigger** | visitor request | visitor request | visitor request | visitor request | viewport entry, scroll |
-| Paper grain, bevel | ✓ (transitions only) | — | — | — | — |
+| Opaque blade bodies (mat tone) that occlude, with an edge shadow | ✓ 3D, lit | ✓ 3D | ✓ divs | ✓ static | none |
+| Close then open over the outgoing print | ✓ | ✓ | ✓ | — | one act |
+| Pairs staggered 40 ms, each on its own axis | ✓ | ✓ | ✓ | — | symmetric |
+| Ends on the owner crop; aspect varies per frame | ✓ | ✓ | ✓ | ✓ | `inset(0)` |
+| Full frame moves the blades outward | ✓ | ✓ | ✓ | ✓ instant | n/a |
+| Paper mat remains | ✓ | ✓ | ✓ | ✓ | none |
+| Light from one lamp (penumbrae, cross-shadow, slot) | ✓ | ✓ | static approximation | static | none |
+| Triggered by visitor request | ✓ | ✓ | ✓ | ✓ | viewport entry |
 
-390 px Tier 2/3 frame at t = 120 ms (mid-close), showing what keeps it recognisably an easel:
+390 px Tier 2/3 mid-close frame (t = 120 ms), easel spanning the viewport:
 ```
 ┌──────────────── 390 ────────────────┐
-│░┌─────────────────────────────────┐░│  ░ baseboard (page surface)
-│░│▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒│░│  ▒ top blade body, mat tone, edge shadow below it ▁
-│░│▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒│░│
-│░│▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁│░│
-│░│▒▒▒▒▒▒▏ ▓▓▒▒░░   ▓▓▓▒      ▕▒▒▒▒▒▒│░│  side blades lag 40 ms: still wider than the top/bottom gap
-│░│▒▒▒▒▒▒▏  ▓▓▓▒▒░  ▓▓▓▓▒     ▕▒▒▒▒▒▒│░│  photo visible only through the closing window; it never moves
-│░│▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔│░│
-│░│▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒│░│  bottom blade body
-│░└─────────────────────────────────┘░│  mat edge (12 px inset)
+│┌───────────────────────────────────┐│  mat edge; no side baseboard (§4.9a)
+││▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒││  upper (long-edge) blade body
+││▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒││
+││░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░││  its shadow band (T2: wide, soft; T3: fixed)
+││▒▒▒▒▒▒▏ ▓▓▒▒░░   ▓▓▓▒       ▕▒▒▒▒▒▒││  lower blades lag 40 ms; photo (DOM) only in the window
+││▒▒▒▒▒▒▏  ▓▓▓▒▒░  ▓▓▓▓▒      ▕▒▒▒▒▒▒││
+││▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒││  bottom (upper-pair) blade body
+│└───────────────────────────────────┘│
 │ caption                       2 / 7 │
 │ [‹ Prev]          [Next ›] [Full]   │
 └─────────────────────────────────────┘
 ```
 
-### 4.9 Tier 4 art-directed still (the single Tier 4 composition, DEF-05)
+### 4.8b What the visitor perceives: Tier 1/2 vs Tier 3 (DEF-12)
+| Moment | Tier 1 (WebGL) | Tier 2 (WebGL) | Tier 3 (DOM) |
+|---|---|---|---|
+| Photo at rest and in motion | native-density DOM | same | same |
+| Blade bodies | bevelled solids at two heights; upper overlaps lower | same, no specular | flat divs, z-order only |
+| Shadows | contact-hardening: ~6 px upper, ~3 px lower, varying along each edge; cross-shadow on the lower blades | same | one fixed blur per blade, the same on all |
+| Light | one lamp: rim highlights slide along the lamp-facing bevels; blade-top gradient follows the lamp | lamp gradient, no rim | static gradient |
+| The slot (closed) | four edges with four different softnesses, offset away from the lamp | same | four identical hard-ish edges |
+| Falloff | centred under the lamp, ≤ −0.14 EV | same | centred radial gradient, opacity |
+| Grain | on the blade tops while moving | — | — |
+| Duration of the difference | 720 ms per print change | same | — |
+| At rest | identical DOM | identical | identical |
+
+Plain reading of the table: Tiers 1/2 give the transition **physical light**: one consistent lamp, two heights, shadows
+that behave like shadows. Tier 3 gives the same choreography as a well-made but flat diagram of it. The difference is
+visible on every print change, and it is never on the photograph itself.
+
+### 4.9 Tier 4 art-directed still (the single Tier 4 layout)
 ```
 ┌──────────────── 390 ────────────────┐
 │ PLACEHOLDER wordmark   [Contact] [≡]│
-│░┌─────────────────────────────────┐░│  easel: mat 12 px per side (constraint §4.9a)
-│░│ ┌─────────────────────────────┐ │░│
-│░│ │                             │ │░│  frame photograph, native density, owner crop
-│░│ │  photo 366 × 458 (4:5)      │ │░│  or full frame
-│░│ │                             │ │░│
-│░│ └─────────────────────────────┘ │░│  static blade edge shadow on the mat
-│░└─────────────────────────────────┘░│
+│┌───────────────────────────────────┐│  easel spans the viewport; mat 12 px
+││ ┌───────────────────────────────┐ ││
+││ │                               │ ││  photo, native density, owner crop or full frame
+││ │   photo 366 × 458 (4:5)       │ ││
+││ │                               │ ││
+││ └───────────────────────────────┘ ││  static blade edge shadow + lamp gradient
+│└───────────────────────────────────┘│
 │  CMS caption                  1 / 7 │  print label
-│  [‹ Prev]       [Next ›]   [Full]   │  with JS: in-place swap; no hash, no history, no scroll
-│  ▸ All 7 prints                     │  without JS only: native <details>, expands in place
+│  [‹ Prev]       [Next ›]   [Full]   │  with JS: off-screen decode, then one-step swap
+│  ▸ All 7 prints                     │  without JS only: native <details>
 └─────────────────────────────────────┘
 ```
-The still is a print resting in an easel: a gallery-grade, matted photograph with a precise border, a single soft shadow
-and a typographic label. It is the same composition Tiers 1–3 come to rest on, so it is the end frame of the signature,
-not a degraded state.
+A print resting in an easel: a matted photograph with a precise border, one soft shadow, one consistent lamp gradient on
+the blades, and a typographic label. It is the composition every tier comes to rest on.
 
-### 4.9a Photo coverage constraint at 390 px (DEF-07, for the UI lane)
-The stage is 390 × H, with H = min(488, 78svh − 56); H = 488 at 390 × 844.
-- **Mat inset:** 12 px per side (UI token, allowed range 8–16 px).
-- **Baseboard:** 0 px at the sides below 600 px viewport width, so the easel spans the viewport.
-- **Photo window:** at most 366 × 464 CSS px.
+### 4.9a Photo coverage constraint at 390 px (for the UI lane)
+The stage is 390 × H (H = 488 at 390 × 844). The mat is 12 px per side (token range 8–16). The baseboard is 0 px at the
+sides below 600 px. The photo window is at most 366 × 464.
 
-| Frame (default state) | Photo size (CSS px) | Share of stage area | Photo width / viewport |
+| Frame (default state) | Photo (CSS px) | Share of stage area | Width / viewport |
 |---|---|---|---|
-| 4:5 portrait, or a landscape frame at a 4:5 owner crop | 366 × 458 | 88 % | 94 % |
+| 4:5, or a landscape frame at a 4:5 owner crop | 366 × 458 | 88 % | 94 % |
 | 2:3 portrait | 309 × 464 | 75 % | 79 % |
 | 1:1 | 366 × 366 | 70 % | 94 % |
-| 3:2 landscape, full frame | 366 × 244 | 47 % | 94 % (maximum possible) |
-| 16:9 landscape, full frame | 366 × 206 | 40 % | 94 % |
+| 3:2 full frame | 366 × 244 | 47 % | 94 % (maximum) |
+| 16:9 full frame | 366 × 206 | 40 % | 94 % |
 
 **Constraints:**
-- Any frame with a mobile crop, or a portrait or square frame, covers **≥ 70 % of the stage area**.
-- Every full-frame landscape uses **≥ 94 % of the viewport width**. Its height is fixed by its aspect, so it cannot be
-  larger at 390 px.
+- Any cropped, portrait or square frame covers ≥ 70 % of the stage area.
+- Every full-frame landscape uses ≥ 94 % of the viewport width.
 - Mat plus baseboard ≤ 16 px per side at 390 px.
 
-Two follow-ups:
-- **UI lane / planner (S1-007/S1-008):** consider a server-chosen `stage-inset` aspect (1:1 or 4:3, fixed per section, so
-  no layout shift) when most frames are landscape and uncropped.
-- **S4 admin:** prompt the owner to set a mobile crop for landscape signature frames.
+Follow-ups:
+- **UI lane / planner:** a server-chosen `stage-inset` aspect when most frames are landscape and uncropped.
+- **S4 admin:** prompt the owner to set a mobile crop for landscape frames.
 
-### 4.10 Cost estimate (deltas only)
+### 4.10 Cost estimate (overlay mode)
 | Item | T1 | T2 | T3 | Limit | OK |
 |---|---|---|---|---|---|
-| Chunk JS gzip, own tween | 160 + 5 + 10 + 1 = **176 KB** (top of three.js range: 191 KB) | same chunk | **6 KB** | 250 (212) / 30 | ✓ |
-| Chunk JS gzip, with GSAP | **202.4 KB** (top of range: 217.4 KB, over the 212 margin) | same | — | 250 (212) | ✓ at planning value; **recommend no GSAP** |
-| Draw calls (transition; 0 frames at rest) | 4 instanced (7 not) | 4 | 0 | 100 / 50 / 15 | ✓ |
-| Triangles | ≈ 110 | ≈ 60 | — | — | ✓ |
-| Texture memory | 47.3 MB desktop / 33.4 MB mobile (§1.6a) | 20.9 MB | 14.0 MB | 128 / 64 / 16 MB | ✓ |
-| Texture transfer | §1.6b: E ≤ 180 KB mobile / ≤ 400 KB desktop; X 0 | E ≤ 180; X 0 | E ≤ 100; X 0 | 800 / 300 / 100 KB | ✓ under E and X; ✗ under S (Q1) |
-| Build effort | ~5 builder-days (crop maths shared with `<Picture>`, handoff, coalescing) | | | | |
+| Chunk JS gzip, three.js (ADR-0005) + own tween | 160 + 5 + 11 + 1 = **177 KB** (top of range 192) | same chunk | **6 KB** | 250 (212) / 30 | ✓ |
+| Chunk JS gzip, three.js + GSAP | 203.4 KB (top of range 218.4: over 212) | same | — | 250 (212) | ✓ at planning value; **no GSAP** |
+| Chunk JS gzip, raw WebGL2 option (Q3) | 6 + 5 + 11 + 1 = **~23 KB** | same | 6 KB | 250 / 30 | ✓ (option, unmeasured) |
+| Draw calls (transition; 0 frames at rest) | **2** instanced (5 not) | 2 | 0 | 100 / 50 / 15 | ✓ |
+| Triangles | ≈ 100 (4 bevelled blades + 1 quad) | ≈ 100 | — | — | ✓ |
+| GPU memory | ≤ 20.4 MB desktop / ≤ 6.5 MB mobile | 3.4 MB | 14.0 MB | 128 / 64 / 16 | ✓ |
+| 3D texture transfer (E / X / S) | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 800 / 300 / 100 | ✓ under all readings |
+| Fragment cost (estimate) | ShadowLight: 4 analytic penumbrae + falloff ≈ 40 ALU, 0 fetches; blades: ≈ 20 ALU | ≈ 25 ALU, 0 fetches | — | — | — |
+| Compositing | one transparent canvas layer over the stage, only during transitions | same | — | — | — |
+| Build effort | ~5 builder-days | | | | |
 
-### 4.11 Accessibility (re-rated, DEF-02)
+### 4.11 Accessibility
 | Risk | Rating | Analysis and mitigation |
 |---|---|---|
-| Flashing | **Low** | **Luminance roles:** blade tops and the easel plate are the mat tone (`surface.paper`); the baseboard is the page surface; the edge shadow is ≤ 12 % darker than the mat over ≤ 6 px. **Magnitude:** a cycle changes about 88 % of the stage from the photo to paper and back. Against a dark photo (mean relative luminance well under 0.8) that is a general flash by definition (E11), and the stage is far above the area threshold, so C complies **by frequency**. Each cycle is 1 event and the falloff ramp 1 more. The token bucket caps all of them at **≤ 2 per rolling second** (SC 2.3.1 allows 3). Coalescing (§1.5a) means held keys (`repeat` ignored) and tap bursts produce one held-closed cycle. No saturated red. No alternation within a cycle. |
-| Vestibular | Low | Opaque blades translate along one axis each, at most half the stage width, in 240–480 ms. No zoom (Full frame re-lays the print under cover), no camera move, no tilt, no parallax. |
-| Focus / keyboard | Low | Canvas `aria-hidden`; controls in DOM order (Prev, Next, Full frame with `aria-pressed`). ←/→/F only within the stage controls group, no modifiers, no repeat (SC 2.1.4). Focus never moves on a frame change; the live region announces only the settled frame. The Contact button precedes the stage. |
-| Viewing obstruction | Low | The photo is covered only during a visitor-triggered close. At rest nothing overlays it, and it is the native-density DOM image. |
-| Gesture conflicts | Low | Edge dead zone of 20 px; `pan-y`; no press-and-hold; OS long-press untouched. |
-- **Reduced motion:** Tier 4, with instant in-place swaps (§1.3).
-- **Keyboard/touch parity:** swipe ↔ Prev/Next ↔ ←/→ (scoped); Full frame button ↔ F (scoped). No gesture-only action.
+| Flashing | **Low** | **Luminance roles:** the blade tops are the mat tone (`surface.paper`, lamp gradient ±0.05); the baseboard is the page surface; shadows only darken. **Events:** one per blade cycle; the falloff (≤ 0.0925 change), shadows on the photo (≈ 6.6 % area) and the blade-top gradient are below the thresholds (§1.5). **Budget:** ≤ 2 per rolling second (SC 2.3.1 allows 3); coalescing (§1.5a); key repeat ignored; no red; no alternation within a cycle. |
+| Vestibular | Low | Single-axis opaque blade translations (≤ half the stage width, 240–480 ms); no zoom, camera move, tilt or parallax; the lighting changes are on the blades only. |
+| Focus / keyboard | Low | Canvas `aria-hidden`; Prev, Next, Full frame (`aria-pressed`) in DOM order; keys only within the stage controls, no modifiers, no repeat (SC 2.1.4); focus never moves; the live region announces only the settled frame; Contact precedes the stage. |
+| Input latency | Low | Acknowledgement ≤ 100 ms (counter and pressed state); the visual wait is ≤ 280 ms only for a third request within a second (§1.5a rule 7); measured in S1-006 (Q7). |
+| Viewing obstruction | Low | The photo is covered only during a visitor-triggered close; it is never redrawn, tinted or resampled, and at rest nothing overlays it. |
+| Gesture conflicts | Low | 20 px edge dead zone; `pan-y`; no press-and-hold. |
+- **Reduced motion:** Tier 4, with instant one-step swaps after off-screen decode.
+- **Parity:** swipe ↔ Prev/Next ↔ ←/→ (scoped); Full frame button ↔ F (scoped).
 
 ### 4.12 Risks
-- **Less immediate "wow" than a shader effect.** Mitigated by craft during transitions (penumbra, falloff, bevel, grain),
-  the staggered blade timing, and the UI lane's typography. The reviewer should judge this directly.
-- **Rich Tier 1 detail is seen only in motion.** This is the accepted cost of a native-density rest state.
-- **Crop data quality:** the default without a crop is full frame, which is safe.
-- **Mat contrast vs a paper-dominant UI direction:** re-check in S1-005.
-- **Blade timing feel** needs prototype tuning (S1-006).
-- **The handoff tolerance** (±0.5 px, ΔE00 ≤ 1) must be measured in S1-006 at DPR 1.5, 2 and 3 (emulation).
+- **Cost/benefit of three.js for a two-draw-call overlay** (Q3): 177 KB on Indian 4G for a 720 ms lighting moment is
+  defensible only because it is lazy, idle-loaded and never on the critical path. A ~23 KB raw WebGL2 build would make the
+  case clear-cut. S1-006 measures both; any change to ADR-0005 is a planner decision.
+- **Transparent-canvas compositing** on low-end Android GPUs: one stage-sized layer, during transitions only. S1-006
+  measures it.
+- **The lamp moment must be legible in 720 ms.** S1-006 tunes the heights, lamp radius and stagger, and the reviewer
+  judges it on the prototype.
+- **Mat contrast** under a paper-dominant UI direction: re-check in S1-005. **Crop data quality:** the default is full
+  frame.
 
 ---
 
-## 5. Rejected sketches considered in this task
-See `research.md` §5: depth-map parallax, DoF/rack-focus blur, shutter iris, long-exposure accumulation, film-look effect
-stack, gyroscope tilt.
+## 5. Rejected sketches
+`research.md` §5: depth-map parallax, DoF/rack-focus blur, shutter iris, long-exposure accumulation, film-look stack,
+gyroscope tilt.
 
 ## 6. Comparison and recommendation
 
 ### 6.1 Matrix (5 = best)
-| Criterion | A Developing Tray | B Coincidence | C The Easel |
+| Criterion | A | B | C |
 |---|---|---|---|
-| Serves the photograph (PR-1, PR-2) | 3: 1.1 s incomplete per frame | 2: patch on the subject | **5**: covered only during a visitor-triggered close; native-density DOM at rest |
-| Original and photographic | 4: near the reveal family (W8) | 3: closest prior art (W2, W3) | **5**: no easel-blade interaction found; distinct from the inset reveal (§4.8a) |
+| Serves the photograph | 3 | 2 | **5**: never redrawn; native DOM throughout |
+| Original and photographic | 4 | 3 | **5** |
 | Storytelling | 4 | 4 | **5** |
-| 390 px touch usability | 4 | 2 | **5**: Full frame; coverage bounded (§4.9a) |
-| Accessibility risk (higher = safer) | 4 (after §1.5) | 2 | **5** |
+| 390 px touch usability | 4 | 2 | **5** |
+| Accessibility (higher = safer) | 4 | 2 | **5** |
 | Tier 3/4 quality | 4 | 3 | **5** |
-| Cost and Tier 2 frame-time risk (R-002) | **5** | 4 | 4 |
+| Cost / Tier 2 frame-time risk | 3 (native-density fill) | 3 | **5** (2 draw calls, 0 textures) |
 | Owner-run fit | 4 | 4 | **5** |
-| **Total / 40** | 32 | 24 | **39** |
+| **Total / 40** | 30 | 23 | **40** |
 
-(A's accessibility rose from 3 to 4 because the shared §1.5 budget now covers it.)
+v3 lowers A and B's cost scores because native-density rendering is now required (§1.4). C's cost score rises because it
+now has no textures and 2 draw calls.
 
 ### 6.2 Recommendation: Concept C, "The Easel"
-1. **The photograph at rest is the native-density DOM image, the same pixels a plain page would show.** Motion exists only
-   while the visitor asks for the next print, in the blades, the light and the paper around it (DEF-01).
-2. **Its story is authorship:** framing and exposing are the photographer's decisions, and the border becomes the hang.
-3. **It is mobile first by substance:** Full frame solves landscape-in-portrait, photo coverage is bounded (§4.9a), and
-   gestures are swipe and tap with button twins.
-4. **It has the lowest accessibility risk:** single-axis opaque translations, no zoom, no blur, no double image, and at
-   most 2 luminance events per second by construction (§1.5).
-5. **It fits the budgets with room:** about 176 KB gzip without GSAP, ≤ 7 draw calls, ≤ 33.4 MB GPU on mobile, and 0 frames
-   at rest. Texture transfer passes under readings E and X; reading S is a planner decision (Q1).
-6. **It gives S1-005 a motion vocabulary:** `reveal.exposure` (falloff over the mat), blade-framed entrances, and the print
-   border as a gallery-wide motif. The S0-005 §4.2 enum names are unchanged.
-- **GSAP:** not needed (C-0005-2).
-- **Fallback:** A, if the reviewer judges C too quiet.
+1. **The photograph is the native-density DOM image at every moment**, at rest and in motion. WebGL never touches it
+   (DEF-01, DEF-13).
+2. **Its 3D has a job only 3D can do:** one lamp lighting real blade geometry at two heights, giving travelling
+   contact-hardening shadows, cross-shadows, rim light and the slot of light. That is the R9 idea that the light making
+   the print defines the space, shown around the photograph (DEF-12, PRD P2).
+3. **Its story is authorship:** framing and exposing, with the border as the hang.
+4. **It is mobile first:** Full frame, bounded coverage, swipe and tap with button twins, and acknowledgement within
+   100 ms.
+5. **It has the lowest accessibility risk:** one event per cycle, ≤ 2 per second, sub-threshold falloff, no zoom or blur.
+6. **It has the lowest cost:** 2 draw calls, 0 textures, ≤ 6.5 MB GPU on mobile, 0 frames at rest. Its texture transfer
+   passes under every reading of Q1.
+- **GSAP:** not needed.
+- **Renderer:** ADR-0005's three.js (177 KB) fits. The raw WebGL2 option (~23 KB) is for S1-006 to measure (Q3).
+- **Fallback:** A.
 
 ## 7. Imitation check
-Method: each concept was compared with every reference in `research.md`, plus targeted prior-art searches (2026-12-12):
-darkroom enlarger/easel/masking-blade web interactions; rangefinder focus-patch interactions; darkroom-development WebGL
-effects; and (v2) `clip-path: inset()` image reveals. A search that finds nothing is not proof of absence.
+Method as in v2: each concept against every `research.md` reference, plus targeted prior-art searches (2026-12-12) for
+enlarger/easel web interactions, rangefinder patches, darkroom-development effects and `clip-path: inset()` reveals.
+Nothing found is not proof of absence.
 
-| Concept | Nearest known work | What is shared | What differs | Verdict |
+| Concept | Nearest known work | Shared | Differs | Verdict |
 |---|---|---|---|---|
-| A | W8 Codrops R3F reveal; W5; W7 | A shader progress reveal | Ordered by the photo's own luminance, not noise/radial/grid; triggered by the visitor, not scroll; no smooth-scroll, no full-screen canvas. No darkroom-development web effect found. | Original; tone order must stay legible |
-| B | **W2 FOCAL**: drag to turn a lens, point to focus, **and tap-to-focus on phones with a tap-to-focus viewfinder** (reviewer-opened); **W3** rack-focus | Focusing as the interaction, **including tap-to-focus**, which B's "tap the patch to focus" reproduces in function | B's mechanism is double-image coincidence in a patch, not lens turning or blur; no product or zoom. But both the drag-to-focus and the tap-to-focus inputs exist in FOCAL. | **Overlaps prior art in its inputs**; original only in its rendering. A main reason B is not recommended. |
-| C | **W11–W13 `clip-path: inset()` reveals** (Shadeed `inset(50%)`→`inset(0)` on scroll; Kowalski `inset(0 0 100% 0)`→`inset(0)` on entry; Framer ClipPathReveal component) | A rectangular region of the image becomes visible | See §4.8a. C has visible opaque bodies that occlude, a close-then-open cycle over the outgoing print, staggered pairs on separate axes, an end state at the owner's crop (not `inset(0)`), Full frame moving the blades outward, a persistent mat and exposure falloff, and it is triggered by visitor request rather than viewport entry. Tier 3 does not use clip. | Original. The identity is held at every tier by §4.8a. |
-| C | Shader Lab blade shapes (W10); cursor-brush reveal masks | Masks revealing an image | C's blades are rigid, opaque, axis-bound and data-driven, not brush or noise. No enlarger/easel interaction found. | Original |
-| C | R10/R11 Magnum contact sheets; R12 Singh | "Selection is authorship"; the exhibition as an object | No contact-sheet grid, marks, sprockets or teak structures. | Principle only |
-| C | R9 Sugimoto *Theaters* | Light defines the space | No white screen, theatre or long exposure. | Principle only |
-| All | W5/W6 Codrops scroll galleries | Planes aligned to DOM, disposal | They take over native scroll; all three concepts keep it. | Counter-reference |
+| A | W8, W5, W7 reveals | Shader progress reveal | Ordered by luminance (development); visitor-triggered; no smooth scroll | Original if the tone order stays legible |
+| B | **W2 FOCAL** (drag to turn, point to focus, **tap-to-focus on phones** with a tap-to-focus viewfinder; reviewer-opened); W3 | Focusing as the interaction, **including tap-to-focus** | Double-image coincidence rather than blur or lens turning | Overlaps prior art in its inputs; not recommended |
+| C | **W11–W13 inset reveals** | A rectangular area becomes visible | §4.8a: occluding lit bodies, close-then-open, staggered pairs, ends on the owner crop, Full frame outward, mat, lamp light; visitor-triggered; Tier 3 not clip | Original |
+| C | W10 blade shapes; brush-reveal masks | Masks | Rigid, axis-bound, data-driven, lit geometry | Original |
+| C | R10/R11, R12 | Selection as authorship; exhibition object | No grid, marks, sprockets or structures | Principle only |
+| C | R9 Sugimoto | Light defines the space | No screen, theatre or long exposure | Principle only |
+| All | W5/W6 | Planes aligned to DOM, disposal | They take over native scroll; ours keep it | Counter-reference |
 
 ## 8. Open questions
-- **Q1, BLOCKING planner decision for S1-005/ADR-0017 (DEF-04): which reading of ADR-0014's "3D textures (transfer)" row
-  binds?**
-  - Under reading E (eager) and reading X (canvas-exclusive), all concepts pass at every tier (§1.6b).
-  - Under reading S (whole session), **every tier fails** for a 12-frame signature. The only fixes are per-tier frame caps
-    (T1 desktop 3, T1 mobile 5, T2 2, T3 1, which breaks S0-005's 3–12 frames at T2/T3) or lower-resolution signature
-    renditions (which reopens DEF-01).
-  - This document does not decide. S1-005 must not finalise budgets until the planner records the reading.
-- **Q2, CORS-clean `<img>`.** `createImageBitmap(img)` and texture upload need the DOM image to be same-origin, or
-  `crossorigin="anonymous"` with CORS headers on R2. R2 is cross-origin until a custom domain exists (UD-002 I5). If it is
-  not CORS-clean, the canvas would need its own fetch, which puts reading X back above 0. The builder should confirm in S2.
-- **Q3, raw WebGL2 instead of three.js** (~15–25 KB, unmeasured). This is for S1-006 to measure; ADR-0005 stands.
-- **Q4, `fallback_media` is frame 0.** Planner to confirm this reading of S0-005 §4.3.
-- **Q5, the Tier 4 stage controller (≤ 1 KB gzip) counts in the 60 KB initial-route budget.** UI lane and planner to
-  confirm.
-- **Q6, token names and values** (`ease.blade`, `ease.exposure`, durations, the 40 ms pair stagger, the 333 ms hold, the
-  2/s budget) are provisional until `design/motion/motion-tokens.md` (S1-005).
+- **Q1 (planner, ADR-0017):** which reading of the ADR-0014 "3D textures (transfer)" row binds. **C passes under all three
+  readings (0 KB).** The decision still governs A/B and future 3D features, so ADR-0017 should record it. It no longer
+  blocks the recommended concept.
+- **Q2 (A/B only):** a CORS-clean `<img>` for photo textures. **Not needed for C**, whose canvas never reads image pixels.
+- **Q3 (S1-006 measures; planner decides):** raw WebGL2 (~23 KB) vs ADR-0005's three.js (~177 KB) for C's two-draw-call
+  overlay. Proposed trigger, for the planner to accept or change:
+  - if S1-006 shows the raw build reaches the same frame time and visual result at < 25 % of the three.js chunk size, the
+    planner considers an ADR-0005 amendment in S1-009;
+  - otherwise three.js stays.
+  - Not decided here.
+- **Q4:** `fallback_media` is frame 0. Planner to confirm.
+- **Q5:** the Tier 4 controller (≤ 1 KB) counts in the 60 KB initial-route budget. UI lane and planner to confirm.
+- **Q6:** provisional values (`ease.blade`, durations, 40 ms stagger, 333 ms hold, 2/s budget, −0.14 EV, blade heights 2.0/1.0,
+  lamp radius) are finalised in `design/motion/motion-tokens.md` (S1-005).
+- **Q7 (S1-006 measurement, DEF-14):** under burst input (held key, 10 taps/s, alternating Prev/Next), measure input →
+  visual acknowledgement (target ≤ 100 ms) and input → blade motion (target ≤ 300 ms), in desktop emulation.
 
-## 9. Acceptance-criteria and defect map (self-check, S1-plan §4, P-02)
+## 9. Acceptance criteria and defect map (self-check, P-02)
 
 ### 9.1 Acceptance criteria (tasks.json S1-003)
-| AC | Where it is satisfied |
+| AC | Where |
 |---|---|
-| ≥ 3 concepts from named photographic phenomena; no generic decorative 3D | §2.1, §3.1, §4.1; `research.md` §5 |
-| 390 px touch behaviour first, then desktop; Tier 4 still | A §2.5→§2.6, §2.9; B §3.5→§3.6, §3.9; C §4.5→§4.6, §4.9 (with §4.4a, §4.9a); shared §1.2, §1.3 |
-| Tier 1/2 JS gzip, draw calls and texture memory vs MOTION §3 and ADR-0014 | §1.6, §1.6a, §1.6b; §2.10, §3.10, §4.10 |
-| No scroll hijacking, scroll-jacked snapping or blocking loader | §1.2, §1.3, §3.4; `research.md` PR-5 |
+| ≥ 3 concepts from named photographic phenomena; no decorative 3D | §2.1, §3.1, §4.1; research §5 |
+| 390 px touch first, then desktop; Tier 4 still | A §2.5, §2.6–2.9; B §3.1–3.9; C §4.3a, §4.5 → §4.6, §4.9 (with §4.4a, §4.9a); §1.2, §1.3 |
+| T1/2 JS, draw calls, texture memory vs MOTION §3 / ADR-0014 | §1.6, §1.6a, §1.6b; §2.10, §3.10, §4.10 |
+| No scroll hijack, snapping or blocking loader | §1.2, §1.3; research PR-5 |
 | Accessibility risks (vestibular, flashing, focus) with mitigations | §1.4, §1.5, §1.5a; §2.11, §3.11, §4.11 |
-| References with URLs; imitation check | `research.md` §1–§3 (read status per row; v2 opened rows); §7 |
-| Recommended concept creative review ≥ 90 | Pending: re-review on S1-003-v2 |
-| Accessibility field: reduced motion, flashing, keyboard/touch parity per concept | §1.3, §1.4, §1.5; §2.11, §3.11, §4.11 |
-| Performance field: numeric cost per tier | §1.6–§1.6b, §2.10, §3.10, §4.10 |
+| References with URLs; imitation check | research §1–§3; §7 |
+| Recommended concept ≥ 90 | Pending re-review of S1-003-v3 |
+| Reduced motion, flashing, parity per concept | §1.3, §1.4, §1.5; §2.11, §3.11, §4.11 |
+| Numeric cost per tier | §1.6–§1.6b, §2.10, §3.10, §4.10 |
 
-### 9.2 Defect → resolving section (REV-S1-003-01)
-| Defect | Sev | Status in v2 | Resolving sections |
-|---|---|---|---|
-| DEF-S1-003-01 | high | Resolved: the rest state is the DOM `<img>` at native density at every tier; canvas only during transitions | §1.3, §1.4 (rest-state handoff), §1.6 (native renditions), §1.6a (memory recomputed), §4.4, **§4.4a (390 px Tier 2 rest state)**, §4.8, §6.2 pt 1; research PR-1 |
-| DEF-S1-003-02 | high | Resolved: luminance roles; blade cycles counted; ≤ 2 events per second; coalescing (repeat ignored, retarget, hold-closed, latest-only queue) | §1.5, §1.5a, §4.3, §4.4, §4.5 (rapid row), **§4.11 (re-rated)** |
-| DEF-S1-003-03 | medium | Resolved | **§4.8a** (identity table and 390 px Tier 2/3 sketch), §4.8 (Tier 3 not clip), §7 C/inset row; research W11–W13 |
-| DEF-S1-003-04 | medium | Resolved as specified: full table under three readings with mitigations; **flagged as a blocking planner decision**, not decided | **§1.6b**, §8 Q1 |
-| DEF-S1-003-05 | medium | Resolved: one Tier 4 composition; no-JS `<details>`; JS in-place swap with no hash, history or scroll | **§1.3**, §4.9 |
-| DEF-S1-003-06 | medium | Resolved | **§1.4 (keyboard scope)**, §4.6, §4.11; research E13 |
-| DEF-S1-003-07 | medium | Resolved: inset, sizes and coverage constraint recorded for the UI lane | §1.2, **§4.9a** |
-| DEF-S1-003-08 | low | Resolved: press-and-hold dropped | §4.3 item 2, §1.2, §4.11 |
-| DEF-S1-003-09 | low | Resolved: DOM rest surround at all tiers; Tier 1 extras converge within ±0.5 px / ΔE00 ≤ 1 before handback; tilt removed | §1.4, §4.3 item 3, §4.7, §4.8 |
-| DEF-S1-003-10 | low | Resolved: 20 px edge dead zone | §1.2 |
-| DEF-S1-003-11 | low | Resolved: B row corrected; S1-005-relevant references opened | §7 B row, §3.12; `research.md` W2, §6 |
+### 9.2 Defect → resolving section
+| Defect | Sev | Review | Status in v3 | Sections |
+|---|---|---|---|---|
+| DEF-S1-003-01 | high | 01 | Verified in 02; strengthened (photo never in the canvas for C) | §1.3, §1.4, §1.6a, §4.4, §4.4a, §6.2 pt 1 |
+| DEF-S1-003-02 | high | 01 | Verified in 02; falloff removed from the event count with proof | §1.5, §1.5a, §4.3, §4.5, §4.11 |
+| DEF-S1-003-03 | medium | 01 | Verified; retained | §4.8a, §7 |
+| DEF-S1-003-04 | medium | 01 | Verified; C is now 0 KB under all readings | §1.6b, §8 Q1 |
+| DEF-S1-003-05 | medium | 01 | Verified; retained (plus off-screen decode, DEF-16) | §1.3, §4.9 |
+| DEF-S1-003-06 | medium | 01 | Verified; retained | §1.4, §4.6, §4.11 |
+| DEF-S1-003-07 | medium | 01 | Verified; retained | §1.2, §4.9a |
+| DEF-S1-003-08 | low | 01 | Verified; retained | §4.3 |
+| DEF-S1-003-09 | low | 01 | Verified; retained (DOM rest blades; canvas hidden at rest) | §1.4, §4.4, §4.8 |
+| DEF-S1-003-10 | low | 01 | Verified; retained | §1.2 |
+| DEF-S1-003-11 | low | 01 | Verified; retained | §7, §3.12; research W2, §6 |
+| **DEF-S1-003-12** | medium | 02 | **Resolved, option (a):** "The lamp through the aperture", with frame descriptions at 390 px and desktop, cost, a T1/T2 vs T3 perception table, and the Q3 raw-WebGL2 option recorded with a trigger, not decided | **§4.3a**, §4.7, §4.8, **§4.8b**, §4.10, §4.12, §6.2 pt 2, §8 Q3 |
+| **DEF-S1-003-13** | medium | 02 | **Resolved:** overlay mode; photo always DOM; 0 textures; memory and transfer recomputed; Q2 removed for C | **§1.4**, **§1.6a**, §1.6b, **§4.4**, §4.4a, **§4.7**, **§4.10** |
+| **DEF-S1-003-14** | low | 02 | **Resolved:** falloff capped at −0.14 EV (max change 0.0925 < 0.10, no longer an event); ack ≤ 100 ms; worst wait ≤ 280 ms; S1-006 latency measurement | **§1.5**, **§1.5a** rules 2 and 7, §4.4, §4.11, §8 Q7 |
+| **DEF-S1-003-15** | low | 02 | **Resolved:** paper sheet under the outgoing print; photo → paper → photo = one event; re-rated | **§2.3**, **§2.5**, **§2.11** |
+| **DEF-S1-003-16** | low | 02 | **Resolved:** Tier 4 off-screen decode and one-step swap; `dominant_color` only on failure or a 3 s timeout; sketches show 0 px side baseboard | **§1.3**, §1.2, §4.5, §4.8a, **§4.9** sketches |
 
-### 9.3 Budget check (planning values; estimates, not measurements)
-| Concept | T1/2 JS no GSAP / GSAP (≤ 250; 212 margin) | T3 JS ≤ 30 | Draw calls T1 ≤ 100 / T2 ≤ 50 | GPU mem T1 desktop / T1 mobile / T2 / T3 (≤ 128 / 128 / 64 / 16 MB) | Texture transfer (§1.6b) |
+### 9.3 Budget check (estimates, not measurements)
+| Concept | T1/2 JS three.js, no GSAP / GSAP / raw WebGL2 (≤ 250; 212) | T3 JS ≤ 30 | Draw calls T1 / T2 | GPU T1 desktop / T1 mobile / T2 / T3 (≤ 128 / 128 / 64 / 16 MB) | 3D texture transfer E / X / S |
 |---|---|---|---|---|---|
-| A | 173 / 199.4 ✓ | 4 ✓ | 3 / 2 ✓ | 47.3 / 33.4 / 20.9 / 14.0 ✓ | ✓ under E and X; ✗ under S (Q1, blocking) |
-| B | 174 / 200.4 ✓ | 5 ✓ | 3 / 3 ✓ | 47.3 / 33.4 / 20.9 / 14.0 ✓ | same |
-| C | 176 / 202.4 ✓ (top of range 191 / 217.4: GSAP variant over 212, hence no GSAP) | 6 ✓ | 4 (7) / 4 ✓ | 47.3 / 33.4 / 20.9 / 14.0 ✓ | same |
+| A | 173 / 199.4 / ~19 ✓ | 4 ✓ | 2 / 2 ✓ | ≈ 108.5 (native 1920 w: 3 × 29.5 + 20) / 39.5 / 39.5 / 14.0 ✓ (2× overhead fails T1 desktop and T2) | ✓ / ✓ / ✗ |
+| B | 174 / 200.4 / ~20 ✓ | 5 ✓ | 3 / 3 ✓ | same as A | ✓ / ✓ / ✗ |
+| **C** | **177 / 203.4 / ~23 ✓** (top of range 192 / 218.4: the GSAP variant is over 212, hence no GSAP) | **6 ✓** | **2 (5) / 2 ✓** | **20.4 / 6.5 / 3.4 / 14.0 ✓** | **0 / 0 / 0 ✓** |
