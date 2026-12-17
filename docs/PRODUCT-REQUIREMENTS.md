@@ -50,6 +50,9 @@ The planner and designers decide the final information architecture. Expected ca
 | P17 | Responsive image viewing | srcset, AVIF/WebP, focal points, zoom where useful |
 | P18 | Fast mobile loading | See `QUALITY-STANDARDS.md` performance targets |
 | P19 | Legal pages | Privacy policy (inquiry data), image copyright notice — owner to confirm text |
+| P20 | Ceremony chapters | Wedding stories can be grouped into owner-named chapters (e.g. Haldi, Sangeet, Pheras) with a sticky chapter jump bar on mobile (UD-004) |
+| P21 | Viewer slideshow | Optional user-started, pausable slideshow in the photo viewer; never autoplays; respects reduced motion (UD-004) |
+| P22 | Optional watermark | Owner-controlled light watermark on public image renditions, off by default; originals stay clean (UD-004) |
 
 ## 6. Content rules
 - Use **properly licensed demonstration assets** (record source URL and licence per asset) until the owner supplies work.
@@ -66,6 +69,9 @@ The planner and designers decide the final information architecture. Expected ca
 ## 8. Non-goals (initial release)
 E-commerce/print sales, client proofing galleries, multi-language content (design should not preclude adding Hindi or
 regional languages later), multi-tenant admin.
+
+Possible later phase (recorded in UD-004, not scheduled): a private client-delivery portal (invite-only galleries,
+favourites, downloads, face/selfie search; face search needs explicit DPDP Act 2023 consent and a paid service).
 
 ## 9. Success measures
 - Inquiry conversion: inquiry actions (form submit, WhatsApp tap, call tap, email tap) are measurable via a privacy-

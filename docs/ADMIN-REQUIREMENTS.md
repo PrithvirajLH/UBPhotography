@@ -18,6 +18,7 @@ required for release unless the user explicitly defers one (recorded as an ADR).
 - Create/edit projects and collections; reorder projects; reorder media within projects (drag and keyboard).
 - Featured projects; project cover media; publish/unpublish; project metadata (title, slug, category, date, location,
   credits, description, SEO fields).
+- Edit, rename and order ceremony chapters on a project and assign story sections to them (UD-004).
 
 ## 3. Dynamic page builder
 - Add, remove, reorder (drag and drop **and** accessible move-up/move-down buttons), hide/show sections.
@@ -29,7 +30,8 @@ required for release unless the user explicitly defers one (recorded as an ADR).
 ## 4. Site management
 Navigation; branding (logo, wordmark text, favicon); contact information (phone, WhatsApp, email, address/region);
 social links; SEO metadata defaults; homepage, about and services content; inquiries inbox (status: new, contacted,
-booked, archived; notes; export); global theme settings within approved tokens.
+booked, archived; notes; export); global theme settings within approved tokens; watermark on/off for public images, with an estimate of the image-transformation
+quota it uses (UD-004).
 
 ## 5. Security
 - Protected admin routes; secure authentication (provider decided by ADR; MFA option preferred).
