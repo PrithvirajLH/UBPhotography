@@ -1,6 +1,6 @@
 # S1-005 — Motion budgets per tier (numeric)
 
-- **Version:** motion-spec-v1 · **Owner:** motion-designer · **Date:** 2026-12-17
+- **Version:** motion-spec-v2 · **Owner:** motion-designer · **Date:** 2026-12-18 · v2 deltas: the canvas box equals the stage (no E1 margin; DEF-S1-005-07); the erf shadow profile raises the T2 ShadowLight allocation from 32 to ≤ 40 ALU (a self-set allocation with no MOTION ceiling; T1 is unchanged at ≤ 48); latency ≤ 253 ms; sliding-window limiter. All memory, JS and transfer numbers are unchanged.
 - **Ceilings:** MOTION-STANDARDS §3 and ADR-0014. Nothing here raises a ceiling; every Easel allocation is at or below
   it. Loosening any number needs a user decision recorded as an ADR (QUALITY preamble).
 - **Status of the numbers:**
@@ -22,7 +22,7 @@
 | GPU time per frame (where timer queries exist) | — | ≤ 8 ms (390, DPR 2) | ≤ 4 ms (DPR 1.5) | — | — |
 | Draw calls per frame | ≤ 100 / ≤ 50 / ≤ 15 / — | **2** (≤ 3 with contingency) | **2** (≤ 3) | 0 WebGL | 0 |
 | Triangles | — | ≈ 42 (≤ 200) | ≈ 42 (≤ 200) | — | — |
-| Shader fragment cost | — | ShadowLight ≤ 48 ALU, blades ≤ 32 ALU, **0 texture fetches**, ≤ 2.0 fragments/px overdraw | ≤ 32 / ≤ 20 ALU, 0 fetches, ≤ 2.0 overdraw | — | — |
+| Shader fragment cost | — | ShadowLight ≤ 48 ALU (estimate 42), blades ≤ 32 ALU (estimate 30), **0 texture fetches**, ≤ 2.0 fragments/px overdraw | ≤ 40 / ≤ 20 ALU (v1: 32; erf edges, v2), 0 fetches, ≤ 2.0 overdraw | — | — |
 | Post-processing passes / render targets | — | 0 / 0 | 0 / 0 | — | — |
 | **Texture memory** (strict: GPU and decoded image memory caused by the motion layer, §3) | ≤ 128 / ≤ 64 / ≤ 16 MB / — | mobile ≤ 6.4 MB; desktop ≤ 20.4 MB | ≤ 3.4 MB (mobile); ≤ 9.6 MB (desktop) | ≤ 1.8 MB of layers (≤ 8.8 MB with the prefetched bitmap) | 0 |
 | Same, all-inclusive (plus current and next decoded DOM photos) | ≤ 128 / ≤ 64 / ≤ 16 MB | mobile 20.4; desktop 64.6 MB | 17.4 MB | **15.8 MB** (DPR 3, 2:3 worst case) | — |
@@ -34,8 +34,8 @@
 | Long tasks caused by motion | R-002 trigger: > 200 ms | each init task ≤ 50 ms at 4× CPU (target); **0 tasks > 200 ms** (hard) | same | same | same |
 | JS heap held by motion | — | ≤ 5 MB | ≤ 5 MB | ≤ 1 MB | ≤ 0.2 MB |
 | Input → acknowledgement | — | ≤ 100 ms (next frame) | same | same | same |
-| Input → blade close start | Q7 ≤ 300 ms | bound **≤ 233 ms** (spec §5.3) | same | same | ≤ 250 ms + decode |
-| Luminance events (flashes) | SC 2.3.1: ≤ 3 per s | **≤ 2 per rolling second** | same | same | ≤ 4 swaps/s (≤ 2 pairs) |
+| Input → blade close start | Q7 ≤ 300 ms | bound **≤ 253 ms** (220 ms + 2 frames; spec §5.4) | same | same | ≤ 250 ms + decode |
+| Luminance events (flashes) | SC 2.3.1: ≤ 3 per s | **≤ 2 per sliding 1000 ms window** (monotone aperture + ≤ 2 cycle starts in (t − 1000, t]; spec §5.2–§5.3) | same | same | ≤ 4 swaps/s (≤ 2 pairs) |
 | Frames at rest | — | **0** | 0 | 0 | 0 |
 | Bytes before `load` | ADR-0014 home ≤ 700 KB | 0 motion bytes (chunk after `load` + idle) | 0 | 0 | 0 |
 
@@ -43,7 +43,7 @@
 | Part | three.js path (ADR-0005 default) | raw WebGL2 path (Q3, open) | Notes |
 |---|---|---|---|
 | Renderer layer | three.js subset 160 (range 140–175) | ~6 (programs, buffers, instancing, uniforms) | concepts §1.6 |
-| Shared runtime (TierController, GPU registry, context loss, observers, AbortController, Hermite tween, token bucket, coalescer) | 5 | 5 | |
+| Shared runtime (TierController, GPU registry, context loss, observers, AbortController, Hermite tween, sliding-window flash limiter, coalescer) | 5 | 5 | |
 | Easel scene and GLSL (2 programs × 2 variants) | 11 | 11 | |
 | Own tween helper | 1 | 1 | Replaces GSAP (`motion-tokens.md` §6) |
 | GSAP core | **0 (not included)** | 0 | C-0005-2: no sequence requires it |
@@ -58,9 +58,9 @@ in this order: (1) drop three.js for the raw path (subject to ADR-0017); (2) dro
 The budget is never raised.
 
 ## 3. Memory derivation (the strict reading counts every byte the motion layer causes)
-| Item | T1 mobile (390 × 482, DPR 2) | T1 desktop (stage 1200 × 800 + 24 px E1 margin) | T2 mobile (DPR 1.5) | T3 (DPR 2.75 / 3) |
+| Item | T1 mobile (390 × 482, DPR 2) | T1 desktop (stage 1200 × 800; the canvas box equals the stage) | T2 mobile (DPR 1.5) | T3 (DPR 2.75 / 3) |
 |---|---|---|---|---|
-| Drawing buffer | 780 × 964 = 0.75 Mpx → **6.0 MB** | 1248 × 848 CSS at DPR 2 = 4.2 Mpx, over the cap, so scaled to 2.5 Mpx → **20.0 MB** | 585 × 723 = 0.42 Mpx → **3.4 MB** | — |
+| Drawing buffer | 780 × 964 = 0.75 Mpx → **6.0 MB** | 1200 × 800 CSS at DPR 2 = 3.84 Mpx, over the cap, so scaled to 2.5 Mpx → **20.0 MB** | 585 × 723 = 0.42 Mpx → **3.4 MB** | — |
 | Geometry, uniforms, programs | < 0.05 MB | < 0.05 MB | < 0.05 MB | — |
 | Textures | 0 (0.35 MB only if a 256² grain is adopted) | 0 (0.35) | 0 | 0 |
 | T3 compositor layers (bodies, edge strips, falloff; layout area × DPR² × 4 B; tile rounding excluded) | — | — | — | 50,112 CSS px² → **1.5 / 1.8 MB** |

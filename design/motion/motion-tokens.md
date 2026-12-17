@@ -1,7 +1,20 @@
 # S1-005 — Motion tokens (values for S1-007 to publish)
 
-- **Version:** motion-spec-v1 · **Owner of values:** motion-designer · **Publisher:** ui-ux-designer, in
+- **Version:** motion-spec-v2 · **Owner of values:** motion-designer · **Publisher:** ui-ux-designer, in
   `design/design-system/tokens.json` (S1-007; HANDOFF-CONTRACTS "Motion ↔ UI").
+- **v2 changes** (REV-S1-005-01):
+
+  | Change | Tokens | Defect |
+  |---|---|---|
+  | Added | `easel.hold.closed` 40; `easel.ramp.in` 80 | DEF-01, DEF-03 |
+  | Changed | `easel.open` 408 → 368; `easel.complete` 200 → 220 | DEF-01 |
+  | Changed | `easel.lamp` moved up-left, outside the stage | DEF-03 |
+  | Changed | `easel.alpha.shadow` 0.24 → 0.20, one value; `easel.alpha.cross` removed (uses the shadow value) | DEF-03 |
+  | Added | `easel.shadow.sigmaRatio` 0.266 | DEF-03 |
+  | Renamed | `flash.bucket` → `flash.window.maxStarts` / `flash.window.ms` (sliding window); `t4.swap.min` → `t4.swap.minSpacingMs` | DEF-02 |
+  | Changed | E1 values in `easel.rest.edge` | DEF-04 |
+
+  The cycle totals are unchanged: 768 ms (T1/T2) and 720 ms (T3).
 - **Rules:**
   - Names follow MOTION-STANDARDS §4 (`ease.*`, durations by class).
   - If the UI lane needs a different name, rename through S1-007 and record the alias here in the next version.
@@ -29,41 +42,46 @@
 | `dur.ack` | 0 (next frame) | instant | Counter "n of m", `aria-pressed`: no transition |
 | `easel.slot` | 72 | instant | Slot beat |
 | `easel.slot.dwell` | 48 (T1/T2) / 0 (T3) | instant | DEF-S1-003-19 legibility |
-| `easel.converge` | 120 | instant–quick (inside the open) | The canvas converges to the DOM rest |
+| `easel.hold.closed` | 40 | instant | Closed hold under full cover: the swap frame. Requests retarget here |
+| `easel.ramp.in` | 80 (linear) | instant | Rim and grain 0 → 1 at the start of a cycle (shadows need no ramp: they are continuous) |
+| `easel.converge` | 120 | instant–quick (inside the open) | Rim and grain → 0. Each edge's shadow reaches its rest value with its geometry |
 | `dur.quick.caption` | 150 | quick | Caption out at close start; caption in at handback; LQIP → photo fade |
-| `easel.complete` | 200 | quick | Completion of a reveal interrupted by a new request (DEF-S1-003-18) |
+| `easel.complete` | 220 | quick | Completion of a reveal interrupted by a new request. It never reverses the aperture (DEF-S1-003-18, DEF-S1-005-01) |
 | `dur.view` | 200 | quick | Route cross-fade |
 | `easel.close` | 240 (upper pair 0–200, lower pair 40–240) | quick | Easel close |
 | `dur.sheet` | 240 in / 200 out | quick | Contact sheet, menu |
 | `dur.reveal` | 360 | standard | `reveal.fade`, `reveal.stagger` items |
-| `easel.open` | 408 (lower pair 0–368, upper pair 40–408 after the dwell) | standard | Open, beat 2 |
+| `easel.open` | 368 (lower pair 0–328, upper pair 40–368, after the dwell) | standard | Open, beat 2 |
 | `easel.falloff` | 420 (from `closed`) | standard | Falloff decay |
 | `dur.reveal.exposure` | 600 | cinematic (non-blocking) | `reveal.exposure` |
-| `easel.cycle` (derived) | 768 T1/T2 · 720 T3 | — | Not a token to set. It is the sum of close, slot, dwell and open |
+| `easel.cycle` (derived) | 768 T1/T2 · 720 T3 | — | Not a token to set. It is close 240 + hold 40 + slot 72 + dwell 48/0 + open 368 |
 
 - **Cinematic durations** (≥ 600 ms) are used only for non-blocking entry reveals.
-- The Easel cycle hides the photo fully, or all but the slot, for **about 160 ms** (200–360 ms at T1/T2). It is longer
-  only during a decode or burst hold, and it runs only on request, while the counter acknowledges at once.
+- The Easel cycle hides the photo fully, or all but the slot, for **about 200 ms** (200–400 ms at T1/T2: upper pair
+  closed → dwell end). It is longer only during a decode or burst hold, and it runs only on request, while the counter
+  acknowledges at once.
 
 ## 3. Easel choreography tokens
 | Token | Value | Notes |
 |---|---|---|
 | `easel.stagger.pair` | 40 ms | The upper pair leads on close; the lower pair leads on open |
-| `easel.hold.burst` | 333 ms | Stay closed while requests arrive < 333 ms apart |
+| `easel.hold.burst` | 333 ms | Stay at aperture 0 while requests arrive < 333 ms apart **during covering**. Not applied once the slot has opened |
 | `easel.hold.decode` | 800 ms | Maximum closed hold for a pending decode, then LQIP |
 | `easel.slot.width` / `.height` | 12 % of W / 40 % of the photo-window height | Centred |
 | `easel.overlap` | 2 px | Blades overlap at the centre-line when closed |
 | `easel.unit` (u) | clamp(W / 97.5, 4, 8) px | Heights: upper 2u, lower 1u |
-| `easel.lamp` | x 0.42 W, y 0.40 H, z 160u, R 160u | Penumbra about 8.1 px upper and 4.0 px lower at 390 |
+| `easel.lamp` | x **−0.5 W**, y **−0.5 H** (from the stage's top-left; up-left, outside), z 160u, R 160u | One lamp for rest, motion, slot, E1 and falloff. Penumbra 8.10 px upper and 4.03 px lower at 390 |
+| `easel.shadow.sigmaRatio` | σ = 0.266 × penumbra width | Gaussian edge, shared by the GLSL and the CSS rest strips |
+| `easel.easelHeight` (h_e) | 1u | Drives E1 (offset 4.55 px, σ 1.07 at 390) |
 | `easel.alpha.falloff` | ≤ 10/255 (8-bit cap after dither) | Compositing space (DEF-S1-003-17) |
-| `easel.alpha.shadow` | 0.24 peak (legibility floor 0.20) | Area-bounded |
-| `easel.alpha.cross` | 0.14 (range 0.12–0.16) | Cross-shadow on the lower blades |
+| `easel.alpha.shadow` | **0.20** (S1-006 may tune 0.18–0.24, always as one value) | Every shadow: E1, E4, E4c and motion. Area-bounded on the photo |
 | `easel.alpha.gradient` (E5) | ≤ 6/255 | ΔL ≤ 0.05 on `#FBF9F4`; recompute if the mat changes |
 | `easel.rim` (T1) | Blinn–Phong exponent 32, output ≤ `#FFFFFF` | |
 | `easel.grain` (T1) | ±1.5 % encoded, moving blades only | → 0 in the convergence |
-| `easel.rest.edge` (E1–E4) | recommended values in `signature-spec.md` §1.2 | S1-007 publishes them as elevation tokens |
-| `flash.bucket` | capacity 2, refill 1 per 1000 ms | Tiers 1–3 |
-| `t4.swap.min` | 250 ms | Tier 4 swap spacing |
+| `easel.rest.edge` (E1–E5, E4c) | derived values in `signature-spec.md` §1.2. Computed at runtime from the lamp and geometry (§3.5) and written as CSS custom properties | S1-007 publishes the 390 defaults as elevation tokens: E1 `3.7px 4.6px 2.1px 0 rgba(0,0,0,.20)` |
+| `flash.window.maxStarts` | 2 | Sliding window: a cycle may start at t only if fewer than 2 starts lie in (t − `flash.window.ms`, t]. Wall clock, never paused (spec §5.2). Tiers 1–3 |
+| `flash.window.ms` | 1000 | — |
+| `t4.swap.minSpacingMs` | 250 ms | Tier 4 swap spacing |
 | `gesture.edge` / `.commit` / `.ratio` / `.time` / `.abort.dy` | 20 px / 32 px / 1.5 / 500 ms / 24 px | Swipe (spec §2.2) |
 
 ## 4. Sequencing, ownership and interruption rules
@@ -83,7 +101,7 @@
 
    | Sequence | On a new request or a cancel |
    |---|---|
-   | Easel cycle | Spec §5.1: retarget while covering; Hermite completion (200 ms) while revealing; instant finish when offscreen, hidden or reduced motion |
+   | Easel cycle | Spec §5.1: retarget only while covering (closing or aperture 0); while revealing, a Hermite completion (≤ 220 ms) that never reverses the aperture, then the next cycle under the sliding-window limiter; instant finish when offscreen, hidden or reduced motion |
    | Reveals | Once started they run to the end (≤ 600 ms). If the element leaves the viewport they stay at the end state, never reverse. Reduced motion → `finish()` |
    | Sheet and menu | Reverse from the current progress (`animation.reverse()` on the same animation; no second timeline) |
    | View transition | The browser skips it if a new navigation starts |
@@ -136,7 +154,7 @@
 | Easel counter / Full frame pressed | Next frame (`dur.ack`) | Next frame |
 | Chapter chip jump (F1) | `scrollIntoView({behavior: 'smooth'})`: user-initiated, native | `behavior: 'auto'` |
 | Viewer open from a plate | 240 ms opacity on the viewer layer. The thumbnail does not fly in (no FLIP over the photo) | Instant |
-| Viewer slide (slideshow or manual) | 200 ms cross-fade; manual steps share the Easel flash bucket (≤ 2 changes per s programmatically) | Instant |
+| Viewer slide (slideshow or manual) | 200 ms cross-fade; manual steps use the same sliding-window rule as the Easel (≤ 2 starts in any (t − 1000, t] window, programmatic changes only) | Instant |
 | Form error summary | No motion; focus moves (UI pattern) | Same |
 | Live-region announcements | Settled states only | Same |
 
@@ -148,10 +166,11 @@
                "open": "cubic-bezier(0.16,0.84,0.28,1.00)" }, "exposure": "cubic-bezier(0.12,0.60,0.24,1.00)",
                "fade": "cubic-bezier(0.25,0.10,0.25,1.00)", "rise": "cubic-bezier(0.20,0.70,0.20,1.00)" },
     "dur":   { "instant": 80, "quickCaption": 150, "view": 200, "sheet": 240, "reveal": 360, "revealExposure": 600 },
-    "easel": { "close": 240, "slot": 72, "slotDwell": { "t1": 48, "t2": 48, "t3": 0 }, "open": 408, "falloff": 420,
-               "converge": 120, "complete": 200, "staggerPair": 40, "holdBurst": 333, "holdDecode": 800,
-               "alpha": { "falloffMax255": 10, "shadow": 0.24, "cross": 0.14, "gradientMax255": 6 } },
-    "flash": { "bucketCapacity": 2, "bucketRefillMs": 1000, "t4SwapMinMs": 250 }
+    "easel": { "close": 240, "slot": 72, "slotDwell": { "t1": 48, "t2": 48, "t3": 0 }, "holdClosed": 40, "rampIn": 80, "open": 368, "falloff": 420,
+               "converge": 120, "complete": 220, "staggerPair": 40, "holdBurst": 333, "holdDecode": 800,
+               "lamp": { "xOfW": -0.5, "yOfH": -0.5, "zU": 160, "rU": 160 }, "sigmaRatio": 0.266, "easelHeightU": 1,
+               "alpha": { "falloffMax255": 10, "shadow": 0.20, "gradientMax255": 6 } },
+    "flash": { "windowMaxStarts": 2, "windowMs": 1000, "t4SwapMinSpacingMs": 250 }
   }
 }
 ```

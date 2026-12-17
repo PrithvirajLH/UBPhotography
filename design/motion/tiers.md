@@ -1,6 +1,6 @@
 # S1-005 — Adaptive rendering tiers 1–4: selection, runtime rule, Tier 4
 
-- **Version:** motion-spec-v1 · **Owner:** motion-designer · **Date:** 2026-12-17
+- **Version:** motion-spec-v2 · **Owner:** motion-designer · **Date:** 2026-12-18 · v2: rule "D1" renamed "DK1" (DEF-S1-005-06); limiter unit cases §7.1 (DEF-S1-005-02); §4 rows aligned with the one-lamp model (DEF-S1-005-03).
 - **Binding inputs:** MOTION-STANDARDS §2 (tiers, selection, runtime, user control) and §5; ADR-0005 (`TierController`:
   pure and unit-tested, with capability signals, a rolling ~2 s frame time and hysteresis); ADR-0014; UD-001.
 - **Companion:** `signature-spec.md` §7 gives the rendering per tier. `budgets.md` gives the numbers each tier must meet.
@@ -50,10 +50,10 @@ neither demote nor promote.
 | C1 | No WebGL2, or a major performance caveat | `canvas.getContext('webgl2', {failIfMajorPerformanceCaveat: true, alpha: true, premultipliedAlpha: true, depth: false, stencil: false, antialias: false})` returns null | **T3** |
 | C2 | Software renderer | `WEBGL_debug_renderer_info` (where exposed) matches /SwiftShader\|llvmpipe\|Software\|Basic Render/i | **T3** (renderer string, not UA) |
 | C3 | Small limits | `MAX_TEXTURE_SIZE` < 2048, or `MAX_RENDERBUFFER_SIZE` < 2048 | **T3** |
-| C4 | Viewport class | mobile = `min(innerWidth, innerHeight) < 600`, or `matchMedia('(pointer: coarse)')` | M1 / D1 below |
+| C4 | Viewport class | mobile = `min(innerWidth, innerHeight) < 600`, or `matchMedia('(pointer: coarse)')` | M1 / DK1 below |
 | **M1** | Mobile → T1? | `deviceMemory ≥ 8` **and** `hardwareConcurrency ≥ 8` **and** `MAX_TEXTURE_SIZE ≥ 8192` | **T1**; otherwise **T2** |
 | **M2** | Mobile T2 legibility route | planner flag `mobileT2Route = 't3'` (set only if S1-006 finds T2 and T3 indistinguishable, DEF-S1-003-19) | mobile T2 → **T3** |
-| **D1** | Desktop → T1? | (`deviceMemory` ?? 8) ≥ 4 **and** (`hardwareConcurrency` ?? 8) ≥ 4 **and** `MAX_TEXTURE_SIZE ≥ 4096` | **T1**; otherwise **T2** |
+| **DK1** | Desktop → T1? | (`deviceMemory` ?? 8) ≥ 4 **and** (`hardwareConcurrency` ?? 8) ≥ 4 **and** `MAX_TEXTURE_SIZE ≥ 4096` | **T1**; otherwise **T2** |
 
 - **Final tier** = min(rule result, session cap).
 - The chosen tier and its `reasons[]` go to `__ubPerf.tier` (non-production) so QA can assert why a tier was chosen.
@@ -111,7 +111,7 @@ neither demote nor promote.
 
 ### 3.4 Upgrade (cautious; only T2 → T1)
 All of these must hold:
-1. The initial tier was T2 by capability (rule M1 or D1). The device was not downgraded into T2.
+1. The initial tier was T2 by capability (rule M1 or DK1). The device was not downgraded into T2.
 2. `EXT_disjoint_timer_query_webgl2` is available. **Without GPU timing there is no upgrade**, because vsync-locked rAF
    Δt cannot show headroom.
 3. On **3 consecutive full windows** at T2:
@@ -144,8 +144,10 @@ The upgrade applies at the next rest, and the session counts it.
 | Post-processing passes | 0 | 0 | 0 | 0 |
 | Slot dwell | 48 ms | 48 ms | 0 | — |
 | Falloff | α ≤ 10/255 analytic | same | radial gradient element α ≤ 10/255 | none |
-| Shadows | analytic contact-hardening | same | static E4 per edge strip | static E4 |
+| Shadows | one-lamp Gaussian edges (contact-hardening), E4c cross-shadows | same | static rest profile on the translating edge strips | static rest profile (E4, E4c) |
+| Closed hold (swap under full cover) | 40 ms | 40 ms | 40 ms | — |
 | Cycle | 768 ms | 768 ms | 720 ms | instant swap, ≥ 250 ms apart |
+| Flash limiter | sliding window: ≤ 2 cycle starts in (t − 1000, t] | same | same | swaps ≥ 250 ms apart |
 | `reveal.*` / `entrance.hang` | full | full | reduced (`variants.md`) | none |
 | `drift.depth` | ✓ (CSS view timeline) | ✓ | — | — |
 
@@ -162,12 +164,12 @@ Tier 4 **is** the rest composition that every tier comes back to. It is not a re
 - **Composition (390 × 844):**
   - the D1 header with Contact;
   - the stage 390 × 482: a 12 px paper mat formed by the four blade tops, carrying the one-lamp E5 gradient;
-  - the E4 blade-edge shadows on the photo (top 4 px, left 2 px, bottom 2 px, right 1 px, falling away from the lamp);
-  - the E1 easel shadow and E2 contact line below the stage, and the E3 hairline above;
+  - the one-lamp E4 blade-edge shadows on the photo (a soft top edge, σ 2.15, about 7 px; a crisp left edge, σ 1.07, about 3 px; none at the bottom or right, which cast away from the photo) and the E4c corner cross-shadows;
+  - the E1 easel shadow below the stage (1.75:1 against the mat at the edge) and the E3 hairline above (E2 optional, recommended off);
   - the photo at native density;
   - the rail 12 px below the stage;
   - the museum wall label.
-- On desktop the easel rests on the baseboard with a four-side E1.
+- On desktop the easel rests on the baseboard. E1 falls on its bottom and right edges, from the same lamp.
 - **Behaviour:**
   - Prev, Next and Full frame swap in one step after off-screen decode.
   - The counter and pressed state update in ≤ 100 ms.
@@ -199,3 +201,20 @@ Tier 4 **is** the rest composition that every tier comes back to. It is not a re
 16. A long task of 250 ms during a transition at T1 → T2 at the next rest.
 17. Context lost twice → cap 4.
 18. A reduced-motion change mid-transition → finish, then 4.
+19. Easel phase rule (DEF-S1-005-01): a request during the slot, dwell or open never decreases the aperture. The next
+    cycle starts at max(completion end, limiter-allowed time).
+
+### 7.1 Flash limiter unit cases (DEF-S1-005-02; normative definition in `signature-spec.md` §5.2)
+The limiter is `allowStart(t, S)`, where S is the list of cycle-start timestamps (`performance.now()`, never paused).
+It returns `true` if and only if |{s ∈ S : t − 1000 < s ≤ t}| < 2. The function `nextAllowed(t, S)` returns
+max(t, S[n−2] + 1000).
+
+| Case | Start history S (ms) | Query | Expected (sliding window) | A refill bucket (cap 2, 1 per 1000 ms) would give | Purpose |
+|---|---|---|---|---|---|
+| L1 | [] | t = 0, then t = 1 | allow, allow; then t = 2 → deny until 1000 | same | capacity 2 |
+| L2 | [0, 512] | t = 1024 | allow | allow (1.024 tokens) | agreement case |
+| **L3** | [0, 512, 1024] | t = 1336 | **nextAllowed = 1512** (wait 176) | **2000** (wait 664) | **distinguishes the two models**; the bucket would break the §5.4 latency bound |
+| L4 | [0, 500] | t = 999.9 / t = 1000.0 | deny / allow | — | half-open window boundary |
+| L5 | [0, 100] | t = 5000, 5001, 5002 | allow, allow, deny until 6000 | same | recovery after idle (control) |
+| L6 | [0, 600] | t = 1200, while the document is hidden during 700–1100 | allow at 1200 (wall clock) | — | the clock is never paused |
+| L7 (T4) | last swap at 0 | t = 249.9 / 250.0 | deny / allow | — | swap spacing |
