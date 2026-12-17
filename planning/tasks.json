@@ -1207,15 +1207,16 @@
       "accessibility": "Specifies focus order, visible focus (>= 3:1), contrast (WCAG 2.2 AA, ratios listed), target sizes >= 24 CSS px (aim 44), reduced-motion and Tier 4 states, screen-reader text for imagery.",
       "performance": "Font and token choices respect ADR-0014 font and CSS budgets.",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "030c7ff",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
         "design/design-system/tokens.json",
         "design/design-system/tokens.md",
-        "design/design-system/components/"
+        "design/design-system/components/",
+        "design/design-system/tools/"
       ],
       "traceability": [
         "RN-07 -> R-040",
