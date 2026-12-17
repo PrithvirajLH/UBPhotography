@@ -1,7 +1,9 @@
 # Product Backlog (human-readable mirror)
 
 Source of truth: `planning/tasks.json` (owner of content: product-planner; status and evidence: orchestrator). This mirror was
-regenerated from tasks.json by S0-007 on 2026-12-12. Full scope, acceptance criteria, owned paths and traceability
+regenerated from tasks.json by S0-007 on 2026-12-12 and re-synced on 2026-12-17 after commits 463f584 (39 builder
+amendment conditions C-A-* folded into acceptance criteria on 19 tasks; S4-009 / S5-004 migration ordering) and 65ebaf5
+(S1-003 done). Full scope, acceptance criteria, owned paths and traceability
 (builder conditions C-xxxx-n, risks, S0-005 §11.3 items) are in each task record. Sprint goals and demos: `ROADMAP.md`;
 graph and lanes: `DEPENDENCIES.md`.
 
@@ -20,7 +22,7 @@ graph and lanes: `DEPENDENCIES.md`.
 | E09-RELEASE | Security verification, hardening, regression, release candidate | S5, S8 |
 | E10-PLATFORM | Platform spikes and user-approval tasks (accounts, deployment, device checks, owner decisions) | S2, S3, S4, S5, S8 |
 
-## S0 — Discovery & architecture (8 tasks, sprint active)
+## S0 — Discovery & architecture (8 tasks, sprint closed)
 
 Goal: Product vision, IA hypothesis, architecture ADRs, content model and section registry contract, risk register, free-tier assessment, refined S1-S8 backlog.
 
@@ -32,18 +34,18 @@ Goal: Product vision, IA hypothesis, architecture ADRs, content model and sectio
 | S0-004 | Architecture strategy ADRs (with fullstack-builder technical assessment) | planning | product-planner | — | S0-002, S0-003 | done |
 | S0-005 | Content model and section registry contract | planning | product-planner | — | S0-002, S0-004 | done |
 | S0-006 | Technical risk register and mitigations | planning | product-planner | — | S0-004 | done |
-| S0-007 | Refined release roadmap and S1-S8 backlog with acceptance criteria | planning | product-planner | — | S0-002, S0-004, S0-005, S0-006 | in_progress |
+| S0-007 | Refined release roadmap and S1-S8 backlog with acceptance criteria | planning | product-planner | — | S0-002, S0-004, S0-005, S0-006 | done |
 | S0-008 | User approval: QA browser binaries and project devDependency downloads; Claude Code restart for hooks | ops | user | user | S0-001 | done |
 
-## S1 — Creative direction & motion prototypes (10 tasks, sprint planned)
+## S1 — Creative direction & motion prototypes (10 tasks, sprint active)
 
 Goal: Three visual directions and three motion concepts, the selected signature direction (ADR-0016), signature motion spec with tiers/budgets/tokens (ADR-0017), design system tokens and components, mobile-first homepage and shell designs, Tier 1-4 motion prototypes; creative approval >= 90 on each.
 
 | ID | Title | Type | Agent | Approvals | Depends on | Status |
 |---|---|---|---|---|---|---|
-| S1-001 | Licensed demonstration asset set and licence log | research | ui-ux-designer | — | S0-002, S0-005 | ready |
+| S1-001 | Licensed demonstration asset set and licence log | research | ui-ux-designer | — | S0-002, S0-005 | in_progress |
 | S1-002 | Visual research and three visual directions (mobile 390 px first) | design | ui-ux-designer | creative | S0-002, S0-005, S0-008, S1-001 | backlog |
-| S1-003 | Motion research and three original photography-derived motion concepts | motion | motion-designer | creative | S0-002, S0-004, S0-005 | ready |
+| S1-003 | Motion research and three original photography-derived motion concepts | motion | motion-designer | creative | S0-002, S0-004, S0-005 | done |
 | S1-004 | ADR-0016: selected visual direction and signature motion concept | planning | product-planner | — | S1-002, S1-003 | backlog |
 | S1-005 | Signature motion specification, tiers 1-4, budgets and motion tokens (with motion-accessibility criteria) | motion | motion-designer | creative | S1-004 | backlog |
 | S1-006 | Signature motion prototypes for Tiers 1-4 with emulation measurements | motion | motion-designer | creative | S1-005, S1-001, S0-008 | backlog |
@@ -181,6 +183,48 @@ Goal: Performance, accessibility and security hardening, backup/exit runbook, te
 | S8-007 | User approval (B1-B26 final): confirm final brand facts and accept or replace every remaining placeholder before release | ops | user | user | S7-006, S4-001 | backlog |
 | S8-008 | Full regression and release-candidate verification (sprint demo) | qa | qa-performance | qa | S8-001, S8-002, S8-003, S8-004, S8-005, S8-007 | backlog |
 | S8-009 (optional) | User approval (UA-9): production deployment of the release candidate | ops | user | user | S8-008, S8-006, S4-003, S4-004, S4-005, S4-006, S5-002 | backlog |
+
+## Builder amendment conditions (C-A-*) in acceptance criteria
+
+Commit 463f584 added 39 builder conditions from the ADR amendment concurrence (`docs/technical/S0-adr-concurrence.md`,
+ids `C-A-<adr>-<n>`) to the acceptance criteria of 19 tasks. The full text of each condition is in the task's
+`acceptance_criteria` in `planning/tasks.json`; ADR amendment notes are in `planning/DECISIONS.md` (ADR-0003, -0006,
+-0007, -0008, -0009, -0010). Ids that appear on more than one task are applied first on the earlier task and re-run
+(independently or on the release set) on the later ones.
+
+| Task | C-A conditions | What they add (summary) |
+|---|---|---|
+| S2-004 | C-A-0010-4 | No free-text field for internal links/relative paths in any of the 24 section definitions; internal links are typed `ilink` references |
+| S2-005 | C-A-0010-1, C-A-0010-2, C-A-0010-3, C-A-0010-4 | Rich-text AST node allowlist; URL validation via `new URL()` (protocol, hostname, no credentials); AST size/depth/character limits; non-live `ilink` renders as non-link text |
+| S3-005 | C-A-0003-4, C-A-0007-3, C-A-0010-3 | Deployed-spike checks: one `_redirects` rule on a prerendered path; `/media`-shaped stub CPU; rich-text AST parse CPU at the size limit on a Free Worker |
+| S3-006 | C-A-0006-1 | Auth spike uses production wiring (Better Auth built per request on a per-request Neon client) |
+| S3-007 | C-A-0009-2 | Evidence on caption-track exposure of the 480p/720p static MP4 renditions |
+| S3-012 | C-A-0009-3 | Native MP4 films with a caption file show cues in Chromium (Android emulation) and WebKit |
+| S4-009 | C-A-0006-8, C-A-0006-9, C-A-0006-10, C-A-0006-11, C-A-0006-12, C-A-0006-13 | pg_proc catalog test for SECURITY DEFINER functions (fixed search_path); hostile search_path test (R-041); ub_inquiry privilege test; function NULL/over-length and rate-limit behaviour; INSERT RLS policy for ub_definer, not table owner; create/REVOKE/GRANT in one transaction in 0001 (first applied here) |
+| S4-011 | C-A-0003-1, C-A-0003-2, C-A-0003-3 | Redirect generator is a pure, unit-tested function; chain and loop safety; source/target validated by the slug validator and encoded or rejected |
+| S5-004 | C-A-0006-2, C-A-0006-3, C-A-0006-5, C-A-0006-13, C-A-0006-14 | Better Auth tables in schema `auth` with column-level grants; generated privilege-matrix test with golden file; no role password under `db/migrations/`; one-transaction REVOKE/GRANT across the full set (incl. 0001); `live_media_ids` view shape |
+| S5-005 | C-A-0006-4, C-A-0006-6, C-A-0006-7 | Only the Worker db factory reads the database URLs (no `DATABASE_URL_BUILD` at runtime); multi-statement transaction handling if the adapter needs it; RLS derives admin role from `admin_users` via `app.user_id` |
+| S5-007 | C-A-0008-1, C-A-0008-2, C-A-0008-3, C-A-0008-4 | Rendition key grammar `<assetId>/<hash16>/<profile>-<width>.<ext>`; rendition GC after the first publish that no longer references a set; favicon profile (four PNGs); `logo` profile (alpha-preserving, quota-counted) |
+| S5-008 | C-A-0009-1, C-A-0009-2, C-A-0009-3, C-A-0009-4 | Mux "n / 10" counter and 2-loop sub-cap enforced server-side; owner WebVTT in R2 is the primary caption path, a Mux text track for HLS only if the S3-007 spike (C-A-0009-2) shows it works; caption files stored under the live-set key grammar as `text/vtt`; WebVTT upload validation (UTF-8, header, 256 KB cap, cue text) |
+| S5-010 | C-A-0006-3, C-A-0006-4, C-A-0006-8, C-A-0007-2 | Independent re-runs: privilege matrix against the S5-004 golden file; runtime secret list; pg_proc catalog test; `/media` path-grammar checks |
+| S6-002 | C-A-0010-5 | Editor mapping test: pasted hostile HTML maps only to allowed AST nodes |
+| S6-003 | C-A-0007-5 | Preview-media route makes no database call on the hot path after the first authenticated request |
+| S6-004 | C-A-0003-2, C-A-0003-5, C-A-0006-14, C-A-0007-1, C-A-0008-2, C-A-0008-5, C-A-0010-4 | Redirect flattening at publish; redirect `created_at` and deletion path; live set read only from `live_media_ids`; compiled (assetId, hash16) live-set module; publish triggers rendition GC; favicon head fallback; publish blocked on non-live `ilink` targets |
+| S6-005 | C-A-0007-1, C-A-0007-2, C-A-0007-3, C-A-0007-4, C-A-0007-6, C-A-0008-2 | Proxy checks (assetId, hash16) pairs; path-grammar fuzz test; deployed `/media/**` CPU < 10 ms p95/max; no dependence on `caches.default`; no unpublished asset id leak, takedown runbook; renditions referenced by a recent deployment kept for the C-A-0008-2 grace period (rollback safety) |
+| S7-002 | C-A-0008-4, C-A-0008-5 | Logo setting accepts raster only via the `logo` profile; static favicon stays until the chosen favicon pair is live |
+| S8-003 | C-A-0006-3, C-A-0006-4, C-A-0006-8, C-A-0007-2 | Release-set re-runs: privilege matrix (zero diff), runtime secret list, pg_proc catalog test, `/media` fuzz test against the deployed release Worker |
+
+## Migration ordering: S4-009 first, S5-004 extends
+
+- **S4-009 ships the first migration**, `db/migrations/0001_inquiry.sql`: roles `ub_inquiry` and `ub_definer`, schema
+  `inq_api` with `ub_submit_inquiry` and `ub_rate_limit_hit`, and tables `inquiries` and `rate_limit_counters`. It must
+  apply cleanly to a fresh PGlite database and a fresh Neon test branch, with no role password in the file
+  (C-A-0006-13 first applied here).
+- **S5-004 extends and never redoes it** (S5-004 depends on S4-009): new migrations are numbered 0002 onward;
+  `git diff <S4-009 artifact_version> -- db/migrations/0001_inquiry.sql` must be empty; the full set applies in order on
+  fresh PGlite and Neon; privileges of `ub_inquiry` and `ub_definer` after the full set equal those after 0001 alone
+  (matrix diff test). C-A-0006-5 and C-A-0006-13 are re-verified over the full set, including 0001.
+- Source: ADR-0006 amendment in `planning/DECISIONS.md`; ordering ACs in the S4-009 and S5-004 records.
 
 ## Counts
 | Sprint | Tasks | of which user tasks |
