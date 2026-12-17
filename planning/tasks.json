@@ -3698,7 +3698,7 @@
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
         "No autoplay: after page load and after opening the viewer, the shown item does not change for 15 s without user action (Playwright, fake clock)",
         "WCAG 2.2.2: while playing, a visible Pause control is present in the same position as Play, reachable by Tab and operable by Enter/Space and touch; pausing stops advance immediately (Playwright, all 3 engines)",
-        "Keyboard: arrow keys still navigate while playing and restart the interval; Escape closes the viewer and stops the slideshow; focus returns to the originating gallery item (S3-011 rule)",
+        "Keyboard and manual steps: arrow keys still navigate while playing; a manual step (arrow key, Prev/Next control or swipe) finishes the running cross-fade, shows the requested item and stops the slideshow, so the toggle returns to Play and the paused-state rules of the screen-reader criterion apply, and the shown item then does not change for 15 s without user action (Playwright, fake clock; motion-tokens.md §4 at bff462f; S1-007 Q6 decided by REV-S1-007-01); Escape closes the viewer and stops the slideshow; focus returns to the originating gallery item (S3-011 rule)",
         "Screen reader: starting and pausing are announced (\"Slideshow playing\", \"Slideshow paused\") in a polite live region; while playing, the per-slide \"n of m\" region is aria-live=\"off\" and is restored to polite when paused (WAI-ARIA APG carousel pattern; DOM assertion test); reaching the last item stops and announces \"Slideshow ended\"",
         "prefers-reduced-motion: slide changes are instant cuts with no pan, zoom or crossfade (animation/computed-style test); the slideshow still starts only on explicit Play",
         "The slideshow pauses when the document is hidden (visibilitychange), when the user zooms an image, and on reaching a video item (video is never autoplayed)",
@@ -3726,7 +3726,8 @@
       "traceability": [
         "UD-004 (user scope additions, 2026-12-17) feature 4",
         "WCAG 2.2.2",
-        "R-048"
+        "R-048",
+        "S1-007 Q6 (manual step stops the slideshow): design side decided in evidence/reviews/REV-S1-007-01.md (designer-decision row Q6), keeping design/motion/motion-tokens.md §4 at bff462f; AC amended by S1-009 / ADR-0017 (2026-12-18)"
       ]
     },
     {

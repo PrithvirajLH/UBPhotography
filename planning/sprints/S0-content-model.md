@@ -1030,3 +1030,87 @@ owner-editable fields (interval fixed in code by the S2-015 motion spec).
   S3-014; S3-015 → S3-014 lengthens the S3-010 chain by one M task.
 - `docs/PRODUCT-REQUIREMENTS.md` / `docs/ADMIN-REQUIREMENTS.md` capability additions are proposed in UD-004 for the
   orchestrator to apply.
+
+---
+
+## 14. Addendum — ADR-0017 (S1-009, 2026-12-18): final motion-variant and theme-option names
+
+Applied by product-planner under S1-009. S0-005 remains done; this is a dated contract addendum for S2+ builders, not a
+change to its evidence. It binds the provisional names of §4.2 and the per-type lists of §4.3 (RN-07, R-040). Decision
+record: ADR-0017 part F in `planning/DECISIONS.md`. Approved sources: S1-005 motion spec at `bff462f`
+(`evidence/reviews/REV-S1-005-02.json`, APPROVED 95.3) and S1-007 design system at `030c7ff`
+(`evidence/reviews/REV-S1-007-01.json`, APPROVED 93.8). Where this section and §4.2 / §4.3 differ, this section wins.
+
+### 14.1 Rules
+- All vocabularies stay **closed enums**. An unknown value fails validation and is never silently mapped.
+- **Upcasters run on read** (§4.1 contract, R-039). Saving always writes final names. A round trip of an upcast document
+  contains final names only.
+- The owner still picks only from these lists. No keyframes, easing, timelines, colours, fonts or spacing are editable
+  (ADR-0005 guardrail; `motion-tokens.md` header).
+
+### 14.2 Motion variants (§4.2) — provisional → final
+| # | Provisional | **Final** | Upcaster | Tier 1–2 | Tier 3 | Tier 4 / reduced motion | Source @ `bff462f` |
+|---|---|---|---|---|---|---|---|
+| 1 | `none` | `none` | identity | static | static | static | `variants.md` §1, §2 |
+| 2 | `reveal.fade` | `reveal.fade` | identity | opacity 0 → 1, 360 ms | same | visible from first paint | same |
+| 3 | `reveal.exposure` | `reveal.exposure` | identity | mat and label visible; photo opacity 600 ms, label +120 ms | photo opacity 360 ms | print and label visible from first paint | same |
+| 4 | `reveal.stagger` | `reveal.stagger` | identity | opacity + translateY 12 px, 360 ms, stagger 60 ms, ≤ 6 | opacity only, stagger 40 ms, ≤ 4 | all items visible from first paint | same |
+| 5 | `drift.depth` | `drift.depth` | identity | CSS `animation-timeline: view()`, ±8 px at 390 (±16 px ≥ 1024), print wrapper only; no JS scroll listener | none (static) | static | same |
+| 6 | `transition.shutter` | **`entrance.hang`** | `transition.shutter` → `entrance.hang` | photo static (LCP); `elev.print.hero` fades 480 ms; label, H1, CTAs 360 ms, stagger 80 ms, ≤ 3; total ≤ 600 ms; CSS only | opacity 240 ms, no stagger, shadow present | everything at rest from first paint | same |
+| 7 | `signature.stage` | `signature.stage` | identity | `easel.full` (T1) / `easel.lite` (T2) | `easel.css` (WAAPI, ≤ 8 KB) | `easel.still` (rest composition, instant swaps) | same; `tiers.md` §1 |
+
+Parameters are defined in `variants.md` §2 and `motion-tokens.md`; this table is a summary, not a second source.
+
+### 14.3 `signature.experience.concept` (§4.3 row 2)
+| Provisional | **Final** | Upcaster | Source |
+|---|---|---|---|
+| `concept.s1` (placeholder) | **`easel`** | `concept.s1` → `easel` | `variants.md` §1 @ `bff462f`; ADR-0016 |
+| — | `tray` (reserved for fallback A; **disabled**, fails validation until a superseding ADR enables it) | — | ADR-0016 decision 2 |
+
+### 14.4 Theme options (§4.2) — provisional → final
+| Setting | Provisional | **Final** | Upcaster | Source @ `030c7ff` |
+|---|---|---|---|---|
+| Section `theme` | `surface.paper` | **`surface.wall`** (the gallery wall; renamed because `paper` is the mat colour) | `surface.paper` → `surface.wall` | `tokens.md` §3.1 |
+| Section `theme` | `surface.smoke` | `surface.smoke` | identity | `tokens.md` §3.1 |
+| Section `theme` | `surface.ink` | `surface.ink` | identity | `tokens.md` §3.1 |
+| `site_settings.theme.palette` | ≤ 3 S1-approved palettes (unnamed) | **`salon`** (default) · `salon.stone` — **owner option, pending decision; default salon/sindoor** | missing → `salon` | `tokens.md` §3.1, §17 Q1 |
+| `site_settings.theme.accent` | S1 token names (unnamed) | **`sindoor`** (default) · `neel` — **owner option, pending decision; default salon/sindoor** | missing → `sindoor` | `tokens.md` §3.1, §17 Q1 |
+| `site_settings.theme.grain` | `off` · `subtle` | `off` (default) · `subtle` (static tile, never animated, never on photos, mats or the Easel stage) | identity | `tokens.md` §3.1, §3.3 |
+
+If the owner declines `salon.stone` / `neel`, the enum loses that value (a tightening, recorded as a dated note in
+ADR-0017). Until the owner decides, both values stay in the enum and the defaults are `salon` / `sindoor`.
+
+### 14.5 Per-type lists after binding (replaces the Motion and Theme columns of §4.3)
+**Motion** (`variants.md` §3 @ `bff462f`): only row 1 changes.
+
+| Section type | Allowed motion variants (final) |
+|---|---|
+| `hero.cinematic` | `none`, **`entrance.hang`**, `reveal.exposure`, `drift.depth` |
+| every other type | unchanged from §4.3 (every list contains `none`) |
+
+**Theme** (`tokens.md` §3.2 @ `030c7ff`; default first):
+
+| Section type | Allowed (final) | Default | Change from §4.3 |
+|---|---|---|---|
+| `hero.cinematic`, `featured.work`, `collections.strip`, `work.index`, `collection.projects`, `text.block`, `story.media`, `gallery.grid`, `project.credits`, `project.next`, `teaser.link`, `about.profile`, `services.list`, `contact.channels`, `testimonials`, `recognition.list`, `social.links` | `surface.wall`, `surface.smoke`, `surface.ink` | `surface.wall` | rename only |
+| `signature.experience` | **`surface.wall`**, `surface.smoke`, `surface.ink` | **`surface.wall`** | **`surface.wall` added** (`tokens.md` §17 Q2): the Easel rest state sits on the wall in the approved D1 hero. §4.3 listed only ink and smoke. This is the only list change beyond renames |
+| `films.index`, `film.feature` | `surface.ink`, `surface.smoke` | `surface.ink` | none |
+| `contact.cta` | `surface.ink`, `surface.wall`, `surface.smoke` | `surface.ink` | rename only |
+| `inquiry.form`, `legal.document`, `notfound.recovery` | `surface.wall`, `surface.ink` | `surface.wall` | rename only |
+
+The header is always `surface.wall` of the active palette, and the mat never changes with the theme (`tokens.md` §3.2).
+
+### 14.6 Upcaster and registry test cases for S2-004
+From `variants.md` §4 and `tokens.md` §3.1, unchanged:
+1. `motion: 'transition.shutter'` reads as `entrance.hang`.
+2. `concept: 'concept.s1'` reads as `easel`; `concept: 'tray'` fails validation while disabled.
+3. `theme: 'surface.paper'` reads as `surface.wall`; `surface.smoke` and `surface.ink` read unchanged.
+4. Every other §4.2 value reads unchanged; any unknown value (for example `surface.mat`) fails.
+5. Site settings without `palette` or `accent` read as `salon` / `sindoor`.
+6. Round trip: an upcast document saves with final names only.
+7. `signature.experience` with `theme: 'surface.wall'` validates; every motion list contains `none` (G-04).
+
+### 14.7 Not bound here
+- Layout-variant enums are unchanged. Whether `caption_display: overlay` and `hero.cinematic` `full-bleed` stay (D1 renders
+  them as `below` and a viewport-wide matted print) is `tokens.md` §17 Q7, open for S1-008 / S2-004.
+- The renderer behind `signature.stage` T1/T2 (three.js or raw WebGL2) does not affect any name; it is ADR-0017 part E.

@@ -420,6 +420,10 @@ rework rounds on S0-004.
   scope or propose an ADR. Budgets are not raised without a user decision (QUALITY-STANDARDS preamble).
 - **Licence / cost:** three is MIT. GSAP uses the Standard no-charge licence (non-OSI, terminable; recorded above). $0.
 - **Sources:** A1, A3; BA §4.1–4.3; MOTION-STANDARDS §1–§5.
+- **Amendment (S1-009, 2026-12-18):** ADR-0017 part D recommends removing GSAP from the motion chunk (no sequence in the
+  approved S1-005 spec needs it, `motion-tokens.md` §6 at `bff462f`), conditional on the S2-009 measurement (C-0005-2).
+  The `animate()`/`timeline()` adapter stays. The renderer question (three.js vs raw WebGL2) is ADR-0017 part E,
+  pending S1-006. Until those are recorded, this ADR's text stands.
 
 ## ADR-0006 — Data and authentication: Neon Postgres (Singapore) + Better Auth with mandatory TOTP; Zod contracts
 - **Status:** accepted (sign-in method provisional on the CPU spike) · **Date:** 2026-12-12
@@ -964,6 +968,9 @@ rework rounds on S0-004.
   (BA: 120 KB), poster 80 KB (BA: 100 KB), photo cap 20 MB (BA: 25 MB; binding limit). All are stricter, for UD-001.
 - **Licence / cost:** n/a.
 - **Sources:** A19, A22; QUALITY-STANDARDS §3; MOTION-STANDARDS §3; BA §12.
+- **Amendment (S1-009, 2026-12-18):** ADR-0017 binds the per-tier motion budgets (part A, all at or below the rows
+  above), the strict reading of the "3D textures (transfer)" row for every motion feature (part B), and counts the
+  ≤ 1.8 KB of initial-route motion code inside the 60 KB budget (part C). No number in this ADR changed.
 
 ## ADR-0015 — Threat model summary and security controls (admin, uploads, public inquiry endpoint)
 - **Status:** accepted · **Date:** 2026-12-12
@@ -1216,3 +1223,171 @@ An objection backed by evidence re-opens the ADR.
   §7, `design/ui/directions/D1/README.md`, `D2/README.md` §9, `D3/README.md` §9, `design/motion/concepts.md` §1.4, §4,
   §6.1–§6.2, UD-003, `planning/tasks.json` (S1-004, `defects[]`), all read 2026-12-17. External references behind the
   directions and concepts are cited in `design/ui/research.md` and `design/motion/research.md`.
+
+---
+
+# S1-009 — Motion budget refinement and registry enum binding
+
+## ADR-0017 — Final per-tier motion budgets, texture-transfer reading, GSAP recommendation, and final motion/theme enum names
+- **Status:** accepted for parts A, B, C and F. Part D (GSAP) is accepted as a **recommendation** that takes effect only
+  once the builder confirms it by measurement in S2-009. Part E (renderer) is **pending S1-006 measurement**. Reversible:
+  a later ADR may tighten any number or supersede a name, with an upcaster. Loosening any number needs a user decision.
+- **Date:** 2026-12-18 · Recorded by product-planner under S1-009 (attempt 1). Repository state at writing: `32c3716`.
+- **Context:** MOTION-STANDARDS §3 says its budgets are "initial; refined by ADR in Sprint 1". ADR-0014 lets later ADRs
+  tighten numbers, and says only a user decision can loosen them. RN-07 / R-040 require motion and theme enum names to be
+  bound once, after S1 approval and before S2 code (S2-004 registry, S2-009 motion runtime). The two approved inputs are:
+  | Input | Record | Verdict | Score | artifact_version | Files used |
+  |---|---|---|---|---|---|
+  | S1-005 motion specification (motion-spec-v2) | `evidence/reviews/REV-S1-005-02.json` (+ `.md`) | APPROVED | **95.3** | `bff462f` | `design/motion/budgets.md`, `tiers.md`, `motion-tokens.md`, `variants.md`, `signature-spec.md` |
+  | S1-007 design system (ds-v1) | `evidence/reviews/REV-S1-007-01.json` (+ `.md`) | APPROVED | **93.8** | `030c7ff` | `design/design-system/tokens.md` §3.1–§3.3, §17 |
+  Questions from those inputs that are addressed to the planner: concepts §8 Q1 (texture-transfer reading), Q3 (renderer),
+  Q5 (initial-route motion bytes); `motion-tokens.md` §6 (C-0005-2, GSAP); `tokens.md` §17 Q2 (`surface.wall` for the
+  Easel section) and Q6 (slideshow manual step; design side decided in REV-S1-007-01).
+- **Options:**
+  - *Budgets:*
+    1. **Bind the approved S1-005 allocations as sub-budgets under unchanged MOTION §3 / ADR-0014 ceilings.** Chosen.
+       Trade-off: two levels of number (ceiling for every motion feature, allocation for the Easel) must both be checked.
+    2. *Status quo:* keep only the MOTION §3 initial values. Rejected: the builder would have no Easel allocations, no
+       212 KB gate tied to the spec and no texture-transfer reading, so S2-009 and S2-012 could pass a scene far looser
+       than the approved design.
+    3. Lower the tier ceilings themselves to the Easel allocations (for example T2 texture memory 64 → 17.4 MB).
+       Rejected for now: that would constrain every future motion feature on the evidence of one concept whose numbers
+       are still estimates. A later ADR can do it once S2-012 measures.
+    4. Loosen any ceiling. Not available to the planner (ADR-0014, QUALITY preamble). No looser number was proposed.
+  - *Texture-transfer reading (Q1):* the **strict reading** (`budgets.md` §5) **(chosen)** versus one of the partial
+    readings E, X or S (concepts §1.6b). The partial readings each leave a gap: X ignores speculative fetches, E is
+    per-view rather than session-cumulative, and S counts viewed frames that Tier 4 also fetches.
+  - *GSAP (C-0005-2):* (a) **remove GSAP from the chunk, keep the `animate()`/`timeline()` adapter** (recommended); (b)
+    keep GSAP core per ADR-0005 (status quo). Trade-off of (a): the adapter wraps the own tween and WAAPI instead, so a
+    later sequence that truly needs GSAP costs about 27 KB and a new measurement.
+  - *Enum names:* (a) **bind the S1-005 and S1-007 final names, with upcasters on read** (chosen); (b) keep the
+    provisional names. Rejected: `transition.shutter` promises a shutter iris that research rejected, and
+    `surface.paper` is the mat colour, so every mat in such a section would be invisible (1.00:1, `tokens.md` §3.1); (c)
+    rename without upcasters. Rejected: seed fixtures and any stored drafts written with provisional names would fail the
+    closed enums (R-039).
+- **Decision:**
+  - **A. Binding per-tier motion budgets.** Every number below is at or below its ceiling. All sizes are gzip transfer
+    size, MB = 10⁶ bytes. All numbers remain budgets or estimates until measured (S1-006 pre-signal, S2-009 and S2-012
+    gates; PD-003).
+
+    | Budget | Ceiling (source) T1 / T2 / T3 / T4 | **ADR-0017 T1** | **T2** | **T3** | **T4** | ≤ ceiling |
+    |---|---|---|---|---|---|---|
+    | Frame time (presented rAF Δt while drawing) | ≤ 16.7 / ≤ 16.7 with ≥ 50 FPS floor / ≤ 20 ms / — (MOTION §3) | mean ≤ 16.7 ms, ≤ 5 % of frames > 16.7 ms (S2-012 pass criterion) | mean ≤ 16.7 ms target; ≤ 20.0 ms hard (the 50 FPS floor) | mean ≤ 20 ms (main-thread proxy) | no animation | ✓ equal |
+    | Draw calls per frame | ≤ 100 / ≤ 50 / ≤ 15 / — (MOTION §3) | Easel **2** (≤ 3 with contingency) | **2** (≤ 3) | 0 WebGL | 0 | ✓ |
+    | Texture memory, motion-caused (strict, `budgets.md` §3) | ≤ 128 / ≤ 64 / ≤ 16 MB / — (MOTION §3) | mobile ≤ 6.4; desktop ≤ 20.4 MB | mobile ≤ 3.4; desktop ≤ 9.6 MB | ≤ 1.8 MB of layers | 0 | ✓ |
+    | Texture memory, all-inclusive (plus current and next decoded photo) | same | mobile 20.4; desktop 64.6 MB | 17.4 MB | **15.8 MB** (DPR 3, 2:3 worst case; T3 margin rule below) | — | ✓ |
+    | Max texture size | 4096 / 2048 / 1024 / — (MOTION §3) | 4096; 0 textures used (≤ 256² grain only if adopted) | 2048; 0 used | 1024; 0 used | — | ✓ equal |
+    | Canvas DPR / pixel cap | DPR ≤ 2 / ~1.5 / — (MOTION §2) | ≤ 2.0 / ≤ 2.5 Mpx; buffer side ≤ 4096 | ≤ 1.5 / ≤ 1.2 Mpx; side ≤ 2048 | no canvas | no canvas | ✓ |
+    | Motion JS, lazy | ≤ 250 / same chunk / ≤ 30 / 0 KB (MOTION §3, ADR-0014) | build gate **≤ 212 KB** (C-0005-1); planning 183 KB on the three.js path (range 163–198), ~29 KB on the raw WebGL2 path | same chunk | **≤ 8 KB** (planning 6) | **0 KB** | ✓ |
+    | Initial-route JS added by motion | inside the 60 KB total (ADR-0014) | **≤ 1.8 KB** (head bootstrap ≤ 0.8 + Tier 4 shell controller ≤ 1), counted inside the 60 KB (part C) | same | same | same | ✓ |
+    | 3D texture transfer (strict reading, part B) | ≤ 800 / ≤ 300 / ≤ 100 KB / — (ADR-0014) | 0 KB textures; speculative prefetch capped at 800 KB at runtime | 0; cap 300 KB | 0; cap 100 KB, renditions ≤ 100 KB only | 0 (never prefetches) | ✓ equal |
+    | Motion bytes before `load` | home ≤ 700 KB total (ADR-0014) | 0 (chunk after `load` + idle) | 0 | 0 | 0 | ✓ |
+    | Luminance events | ≤ 3 flashes per second (WCAG 2.2 SC 2.3.1) | ≤ 2 cycle starts in any sliding (t − 1000, t] window | same | same | swaps ≥ 250 ms apart (≤ 2 flash pairs/s) | ✓ |
+    | Long tasks caused by motion | > 200 ms is the R-002 trigger | **0 tasks > 200 ms** (hard); each init task ≤ 50 ms at 4× CPU (target) | same | same | same | ✓ |
+    | Frames at rest | — | 0 | 0 | 0 | 0 | — (new, tighter) |
+
+    Sub-allocations with no MOTION or ADR-0014 ceiling are bound as written in `budgets.md` §1 at `bff462f`, and may only
+    be tightened: CPU work per transition frame (≤ 2 ms unthrottled, ≤ 6 ms at 4× CPU; T3 ≤ 1 ms; T4 ≤ 50 ms per swap
+    task); GPU time (T1 ≤ 8 ms, T2 ≤ 4 ms where timer queries exist); fragment cost (T1 ShadowLight ≤ 48 ALU and blades
+    ≤ 32 ALU; T2 ≤ 40 / ≤ 20 ALU; 0 texture fetches; overdraw ≤ 2.0); triangles ≤ 200; 0 post-processing passes and
+    render targets; JS heap held by motion (T1/T2 ≤ 5 MB, T3 ≤ 1 MB, T4 ≤ 0.2 MB); input → acknowledgement ≤ 100 ms at
+    every tier; input → blade close start ≤ 253 ms at T1–T3 (inside the S1-003 target of ≤ 300 ms).
+
+    **Not budget numbers.** The `tiers.md` §3.2 downgrade triggers (T1 mean > 18.0 ms, T2 > 20.0 ms, T3 > 22.0 ms on the
+    main-thread proxy) and the §3.4 upgrade prediction (≤ 12.2 ms) are measurement tolerances for the runtime
+    `TierController`. They do not relax a budget. QA judges S2-012 against the budget rows above, never against a
+    trigger.
+
+    **T3 margin rule (bound):** if S1-006 or S2-012 measures T3 layers above 1.8 MB, T3 stops pre-decoding frame n + 1
+    and decodes on request behind the closed blades (hold ≤ 800 ms), as `budgets.md` §3 specifies.
+
+    **Re-open trigger (unchanged from ADR-0005 / PD-003):** if S2-009 measures the T1/T2 chunk above 212 KB, scope is
+    reduced in the `budgets.md` §2 order: (1) the raw WebGL2 path (subject to part E); (2) drop rim and grain code. No
+    budget is raised.
+  - **B. Texture-transfer reading (concepts Q1): the strict reading binds every motion feature, present and future.**
+    "3D textures (transfer)" in ADR-0014 means the cumulative encoded bytes over the whole page session of (a) every
+    resource the motion layer fetches or decodes in order to upload it to the GPU or draw it with WebGL (textures, image
+    data, LUTs, grain, models), plus (b) every speculative byte the motion layer fetches on the visitor's behalf that the
+    visitor has not viewed. Excluded: DOM photo renditions that the visitor requests and views; ADR-0014's image rows
+    govern those. Runtime enforcement follows `budgets.md` §5: count on issue at `transferSize` (or at the ADR-0014
+    rendition maximum if unknown), credit back on display, one outstanding prefetch, never exceed 800 / 300 / 100 KB
+    uncredited, Tier 4 never prefetches. Consequence: photo-in-canvas concepts (fallback A, rejected B) would count every
+    uploaded frame under (a); any future use of A must show its numbers under this reading.
+  - **C. Initial-route motion bytes (concepts Q5):** the ≤ 1.8 KB of motion code on the initial route (the inline tier
+    bootstrap ≤ 0.8 KB and the Tier 4 shell controller ≤ 1 KB) counts **inside** the ADR-0014 60 KB initial-route JS
+    budget. `scripts/check-budgets.mjs` (S2-002) attributes it to the route like any other first-party script.
+  - **D. GSAP (C-0005-2): recommendation to remove GSAP from the motion chunk.** `motion-tokens.md` §6 shows that no
+    sequence in the approved spec needs GSAP. The Easel uses an own tween (about 1 KB) at T1/T2 and WAAPI at T3; reveals,
+    entrance and drift are CSS. Removing it saves about 27 KB (chunk planning figure 177 KB instead of 203.4 KB).
+    **Condition:** the builder confirms by measurement. S2-009 builds the GSAP-free variant and the GSAP variant in the
+    same build (S2-009 AC C-0005-2) and records the sizes in `docs/technical/motion-budget.md`. If the GSAP-free variant
+    delivers every sequence of the approved spec, GSAP is not installed and the ADR-0005 GSAP licence exception becomes
+    unused. If a sequence cannot be delivered without GSAP, GSAP stays per ADR-0005, inside the 212 KB gate. Either way
+    the internal `animate()` / `timeline()` adapter is kept (R-007) and the outcome is recorded as a dated note on this
+    ADR and on ADR-0005. Until S2-009 reports, ADR-0005's text stands.
+  - **E. Renderer (concepts Q3: three.js versus raw WebGL2): pending S1-006 measurement; decided by an ADR-0017
+    amendment before S1-010.** Not decided here. Input for that amendment: the S1-006 measurements (frame time per tier,
+    prototype JS gzip for each path, visual parity at 390 and 1440 px) and the motion-designer's proposed trigger in
+    concepts §8 Q3 (raw WebGL2 if it reaches the same frame time and visual result at < 25 % of the three.js chunk
+    size; otherwise three.js stays), which the amendment will evaluate and either accept or change with reasons. The
+    same amendment records the `tiers.md` rule M2 flag (`mobileT2Route`), which stays unset (mobile T2 renders
+    `easel.lite`) unless S1-006 finds T2 and T3 indistinguishable at 390 px (DEF-S1-003-19). Until the amendment,
+    ADR-0005's raw three.js stands, and both paths fit every part A budget.
+  - **F. Final enum names (RN-07).** Closed enums; an unknown value fails validation and is never silently mapped;
+    upcasters run on read; saving writes final names only. Full contract, per-type lists and test cases:
+    `planning/sprints/S0-content-model.md` §14.
+
+    | Vocabulary | Provisional (content model §4.2 / §4.3) | **Final** | Upcaster | Approved source |
+    |---|---|---|---|---|
+    | Motion variant | `none` | `none` | identity | `variants.md` §1 row 1 @ `bff462f` |
+    | Motion variant | `reveal.fade` | `reveal.fade` | identity | row 2 @ `bff462f` |
+    | Motion variant | `reveal.exposure` | `reveal.exposure` | identity | row 3 @ `bff462f` |
+    | Motion variant | `reveal.stagger` | `reveal.stagger` | identity | row 4 @ `bff462f` |
+    | Motion variant | `drift.depth` | `drift.depth` | identity | row 5 @ `bff462f` |
+    | Motion variant | `transition.shutter` | **`entrance.hang`** | `transition.shutter` → `entrance.hang` | row 6 @ `bff462f` |
+    | Motion variant | `signature.stage` | `signature.stage` | identity | row 7 @ `bff462f` |
+    | `signature.experience.concept` | `concept.s1` (placeholder) | **`easel`** (`tray` reserved for fallback A, disabled) | `concept.s1` → `easel` | `variants.md` §1 @ `bff462f`; ADR-0016 |
+    | Section `theme` | `surface.paper` | **`surface.wall`** | `surface.paper` → `surface.wall` | `tokens.md` §3.1 @ `030c7ff` |
+    | Section `theme` | `surface.smoke` | `surface.smoke` | identity | `tokens.md` §3.1 @ `030c7ff` |
+    | Section `theme` | `surface.ink` | `surface.ink` | identity | `tokens.md` §3.1 @ `030c7ff` |
+    | `site_settings.theme.palette` | "≤ 3 S1-approved palettes" | **`salon`** (default); `salon.stone` = **owner option, pending decision; default salon/sindoor** | missing → `salon` | `tokens.md` §3.1, §17 Q1 @ `030c7ff` |
+    | `site_settings.theme.accent` | "S1 token names" | **`sindoor`** (default); `neel` = **owner option, pending decision; default salon/sindoor** | missing → `sindoor` | `tokens.md` §3.1, §17 Q1 @ `030c7ff` |
+    | `site_settings.theme.grain` | `off` · `subtle` | `off` (default) · `subtle` | identity | `tokens.md` §3.1, §3.3 @ `030c7ff` |
+
+    **Registry list changes (S2-004):** `hero.cinematic` motion list becomes `none`, `entrance.hang`, `reveal.exposure`,
+    `drift.depth` (rename only). `signature.experience` themes become **`surface.wall` (default)**, `surface.smoke`,
+    `surface.ink`: `surface.wall` is **added** (`tokens.md` §17 Q2; content model §4.3 listed only ink and smoke). Every
+    other change is a rename. Every motion list still contains `none`, and every final variant keeps a Tier 4 /
+    reduced-motion equivalent, so G-04 holds by construction.
+- **Consequences:**
+  - S2-004 and S2-009 have fixed contracts: S2-004 binds the part F enums and upcasters (test cases `variants.md` §4 and
+    `tokens.md` §3.1); S2-009 implements the `tiers.md` selection and runtime rules and gates the part A JS rows.
+  - If the owner declines `salon.stone` or `neel` (tokens Q1), the enums shrink to one value each. That is a tightening,
+    recorded as a dated note here. If any stored site settings already use a removed value by then, an upcaster maps it
+    to the default (`salon` / `sindoor`). If the owner keeps them, nothing changes.
+  - **Slideshow manual step (tokens §17 Q6), decided on the design side by REV-S1-007-01:** a manual step stops the
+    slideshow, keeping the approved `motion-tokens.md` §4 at `bff462f`, because it is more predictable and friendlier to
+    WCAG 2.2.2. The planner amended the S3-016 keyboard acceptance criterion to match (`planning/tasks.json`, S3-016).
+    The stale note in `design/design-system/components/viewer.md` §"Manual step while playing" (Q-V1) and `tokens.md`
+    §17 Q6 are design files; the designer should mark them resolved in the next ds version (DEF-S1-007-03 already lists
+    "Q-V1 vs Q6").
+  - Open and **not** decided by this ADR: part E (renderer, M2 flag); `easel.alpha.shadow` tuning within 0.18–0.24
+    (S1-006, by a motion-spec version bump); tokens Q1 (owner), Q3/Q4 (builder, owner), Q7 (whether `caption_display:
+    overlay` and `hero.cinematic` `full-bleed` stay in the layout enums; S1-008 / S2-004); concepts Q4 (`fallback_media`
+    = frame 0).
+  - R-040 likelihood falls from M to L (names bound); it stays `open` until S2-004's upcaster tests pass.
+  - Irreversibility: low. Names and budgets are documents until S2-004 and S2-009 build them; after that a rename needs a
+    registry version bump and an upcaster.
+- **Licence / cost:** no new dependency and no spend. Part D, if confirmed, removes the only non-OSI licence (GSAP
+  Standard "no charge", ADR-0005) from the public motion chunk.
+- **Builder concurrence:** pending — relayed with S2-009 (part A JS rows, part D measurement, part E inputs) and S2-004
+  (part F binding). An objection backed by evidence re-opens the affected part.
+- **Sources:** internal: `design/motion/budgets.md` §1–§6, `tiers.md` §2–§4, `motion-tokens.md` §4 and §6,
+  `variants.md` §1–§4, `concepts.md` §1.6b and §8 (all at `bff462f`); `design/design-system/tokens.md` §3.1–§3.3 and
+  §17 (at `030c7ff`); `evidence/reviews/REV-S1-005-02.json` / `.md`, `evidence/reviews/REV-S1-007-01.json` / `.md`
+  (designer-decision row "Q6"); `docs/MOTION-STANDARDS.md` §2–§3; ADR-0005, ADR-0014, ADR-0016, PD-003; all read
+  2026-12-18. External: WCAG 2.2 Understanding SC 2.3.1 "Three Flashes or Below Threshold" ("Web pages do not contain
+  anything that flashes more than three times in any one second period"),
+  https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html (accessed 2026-12-18); WCAG 2.2
+  Understanding SC 2.2.2 "Pause, Stop, Hide", https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+  (accessed 2026-12-18).
