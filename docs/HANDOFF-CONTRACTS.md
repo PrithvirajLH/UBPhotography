@@ -28,6 +28,11 @@ The full templates live in each agent definition. Required fields:
 | BUILD HANDOFF | fullstack-builder | task, defect_fixes, changed_files, new_dependencies (licence), commands_run (exit codes), how_to_run, spec_versions_implemented, deviations_from_spec, known_limitations, ready_for |
 | QA HANDOFF | qa-performance | task, artifact_version (commit), verdict, summary, record path, environment, performance_lab, field_data, defects, retest_requirements |
 
+**Common field: `ac_map`.** This is required in every handoff block that delivers work against a task: planner, motion,
+UI and build. It lists each acceptance criterion of the task with `met` / `partial` / `not_met` and the file path (with
+a section or line) that shows it. The orchestrator re-checks each row independently; a self-check is not a pass.
+This was added after the S0 retrospective (P-02).
+
 ## Cross-agent contracts
 - **Design → Build:** builder implements only spec versions with an APPROVED creative review; tokens come only from
   `design/design-system/tokens.json`; motion from `design/motion/*` at the approved version.
