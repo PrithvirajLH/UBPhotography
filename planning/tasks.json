@@ -692,9 +692,29 @@
       "accessibility": "Each asset row has a draft descriptive alt text for prototype use.",
       "performance": "Originals kept >= 1920 px on the long edge so the ADR-0008 ladder can be produced without upscaling.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "13a6633",
+      "evidence": {
+        "artifacts": [
+          "design/prototypes/_shared/LICENCES.md",
+          "design/prototypes/_shared/assets"
+        ],
+        "commits": [
+          "13a6633"
+        ],
+        "tests": [
+          "Orchestrator count 2026-12-17: 30 files in assets/, 30 licence rows, 0 duplicate rows, 0 files without row, 0 rows without file; all 30 JPEG magic bytes OK and SOF dimensions match rows; min long edge 3629 px",
+          "Orchestrator spot-check 2026-12-17 via Commons API (5 of 30: rows 1,8,15,22,30): all LicenseShortName CC0, AttributionRequired false, no Restrictions",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 one licence row per asset, 0 unmatched": "PASS - 30/30, 0 unmatched (orchestrator count)",
+          "AC2 row fields incl. quoted commercial use, release note, restrictions, access date": "PASS - LICENCES.md line 67 header: 15 columns, 0 empty cells",
+          "AC3 >=24 photos, >=4 categories, >=3 budget-test": "PASS - 30 photos, 5 categories, 5 budget-test rows",
+          "AC4 PLACEHOLDER header, not presented as owner/client work": "PASS - LICENCES.md line 1",
+          "AC5 total size + pixel dims; originals >=1920 px": "PASS - line 9 total 54.71 MB; Pixels column; min long edge 3629 px"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
