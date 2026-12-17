@@ -59,9 +59,9 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "Creative review S1-002 attempt 1 at cf6d43a",
-    "Then S1-004 (ADR-0016) once S1-002 APPROVED",
-    "Pending user answer: add Pic-Time-inspired features (chapters, cover story, WhatsApp share, slideshow, optional watermark) to backlog?"
+    "Creative review S1-002 attempt 1 at cf6d43a (running)",
+    "Planner recording UD-003 (owner prefers D1 Salon; input to S1-004, not a gate) and UD-004 (5 Pic-Time-inspired features approved; client portal deferred) and adding them to backlog (running)",
+    "Then S1-004 (ADR-0016) once S1-002 APPROVED"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -75,7 +75,8 @@
     "2026-12-12: Sprint S0 closed (checkpoint 8d3469a, retrospective planning/retrospectives/S0-retrospective.md). Retro P-04 applied retroactively: S0-004 attempt_count=2, DEF-S0-008-01 recorded. P-06: planning/.tmp/ git-ignored.",
     "2026-12-17: both background agents found dead (interrupted 2026-12-12); resumed. Planner C-A fold-in committed 463f584. S1-003 done at 8ed9a9e.",
     "2026-12-17: S1-001 done at 13a6633 (30 CC0 Commons photos, 54.71 MB committed; largest file 8.69 MB). Agent reported one refused Unsplash napi call (auto-mode check); not retried, Commons used instead.",
-    "2026-12-17: S1-002 committed cf6d43a; designer full-page captures (*-full-*.png, ~33 MB) git-ignored."
+    "2026-12-17: S1-002 committed cf6d43a; designer full-page captures (*-full-*.png, ~33 MB) git-ignored.",
+    "2026-12-17: user said \"D1\" and \"add those recommended features\" (chapters, cover story, WhatsApp share, slideshow, optional watermark)."
   ],
-  "updated_at": "2026-12-17T17:26:56.715Z"
+  "updated_at": "2026-12-17T17:36:21.985Z"
 }
