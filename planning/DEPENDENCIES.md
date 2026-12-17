@@ -1,8 +1,8 @@
 # Dependencies & Critical Path
 
 Owner: product-planner. The graph the machine checks is `tasks.json` (`dependencies`); `validate-studio` rejects unknown
-ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S0-007
-(2026-12-12). Per-task file ownership is in each task's `owned_paths`.
+ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S1-004
+(2026-12-17; UD-004 edges for S3-015..017 and S7-007). Previous: S0-007 (2026-12-12). Per-task file ownership is in each task's `owned_paths`.
 
 ## Rules used in the graph
 1. **Design before build.** Every build task that renders a design depends on the design task that produces the approved
@@ -75,8 +75,16 @@ home layout.
 - Ask at sprint start (user, in parallel): S3-001 (UA-1), S3-002 (UA-4), S3-004 (UA-6), S3-008 (consent); then S3-003 (UA-8, after S3-001).
 - Builder lane A (portfolio): S3-009 ∥ S3-010 → S3-011; S3-012 after S3-007.
 - Builder lane B (spikes, `spikes/**`, `docs/technical/spikes/**`): S3-005, S3-006, S3-007.
+- Builder lane C (UD-004 additions, 2026-12-17): S3-015 (chapters; after S3-010, S2-014, S2-015, S2-004, S2-007),
+  S3-016 (slideshow; after S3-011, S2-014, S2-015), S3-017 (seed watermark; after S2-006, S2-014, S2-007).
+  S3-015 and S3-016 touch the project-story and viewer files of lane A, so they run after or inside lane A, never in
+  parallel with S3-010/S3-011 on the same files; S3-017 is pipeline-only and can run in parallel with lane A.
 - Design lane: S3-013 (S4 pages).
-- Close: S3-014.
+- Close: S3-014. **Edges added 2026-12-17 (UD-004):** S3-015 → S3-014, S3-016 → S3-014, S3-017 → S3-014.
+- **Slack into S3-014 (longest-path depth in tasks.json, counted in tasks):** S3-012 (films chain S3-004 → S3-007 →
+  S3-012) 19, S3-005/S3-006 19, **S3-016 19 (S3-010 → S3-011 → S3-016): no slack; it ties with the films chain**, so a
+  slip in S3-011 or S3-016 now delays S3-014 as directly as a Mux (S3-004) delay. S3-015 18 (1 slack), S3-017 13.
+  The critical path itself is unchanged (43 tasks).
 
 ## Sprint 4 — public completion
 - User tasks at sprint start: S4-001 (brand facts/U4), S4-004 (UA-7), S4-005 (UA-5), S4-006 (UA-3); S4-002 (planner) → S4-003 (user).
@@ -93,6 +101,8 @@ S6-001 → {S6-002 ∥ S6-003 ∥ S6-004} → S6-005 (after S6-004), S6-006 (aft
 
 ## Sprint 7 — history, settings, inquiries
 {S7-001 ∥ S7-002 ∥ S7-003} → S7-004 → S7-005 (owner acceptance e2e) → S7-006.
+S7-002 → S7-007 (admin watermark + on/off setting, UD-004 F5; also after S5-007, S6-003, S6-004, S6-005, S6-007, S3-017)
+→ S7-006. **Edge added 2026-12-17 (UD-004):** S7-007 → S7-006. Slack: S7-007 depth 37 vs S7-005 38 (1 task).
 
 ## Sprint 8 — hardening and release
 {S8-001 ∥ S8-002 ∥ S8-003 ∥ S8-004 ∥ S8-005} + S8-007 (user) → S8-008 → S8-006 (owner device #3) → S8-009 (user: production

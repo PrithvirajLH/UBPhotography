@@ -1129,3 +1129,90 @@ An objection backed by evidence re-opens the ADR.
   CLI is listed by `npx playwright --help`; accessed 2026-12-12);
   https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-single-module-script (module scripts are fetched with
   CORS; accessed 2026-12-12). Applied to S1-002, S1-006, S1-008 in `planning/tasks.json`.
+
+---
+
+# S1-004 — Creative direction ADR
+
+## ADR-0016 — Visual direction D1 "Salon" and signature motion concept C "The Easel"
+- **Status:** accepted (2026-12-17). Reversible: a later ADR may supersede it, for example if S1-005/S1-007/S1-008
+  cannot pass their creative gates on this basis within 4 attempts, or the owner changes UD-003.
+- **Date:** 2026-12-17 · Recorded by product-planner under S1-004 (attempt 1).
+- **Context:** S1-005 (motion specification) and S1-007 (tokens and components) need one binding visual direction and one
+  signature motion concept. Both S1 creative gates have passed:
+  | Gate | Record | Verdict | Score | artifact_version | Spec |
+  |---|---|---|---|---|---|
+  | S1-002 visual directions (G-09, attempt 1) | `evidence/reviews/REV-S1-002-01.json` (+ `.md`) | APPROVED | **90.0** (72 / 80), 0 critical, 0 high, 2 medium, 7 low | `cf6d43a` | `design/ui/directions/D1/README.md`; recommendation `design/ui/directions/README.md` §4 |
+  | S1-003 motion concepts (attempt 3) | `evidence/reviews/REV-S1-003-03.json` (+ `.md`) | APPROVED | **94.1** (80 / 85), 0 critical, 0 high, 3 low | `8ed9a9e` | `design/motion/concepts.md` §4 (Concept C) and §6.2 (recommendation) |
+  Owner input: **UD-003** (this file, 2026-12-17) records that the owner prefers D1 "Salon".
+- **Options:**
+  - *Visual direction:*
+    1. **D1 "Salon"** (warm wall `#F2EEE6`, ink, sindoor vermilion `#A3241A` for action; matted prints, rooms, wall
+       labels). Trade-off: calmer and less dramatic for films and night events than D2. **Chosen.**
+    2. **D2 "Projection Room"** (projection black, safelight amber, full-bleed, condensed caps). Rejected as the base:
+       it is the commonest portfolio idiom (dark full-bleed) and is glare-prone on mid-range phones outdoors
+       (REV-S1-002-01.md "Judgement on D1 versus D2 and D3"; directions README §3). Its full-bleed habit conflicts with
+       the Easel's 12 px paper mat, so the hero and the rest of the page would speak two languages (D2 README §9).
+       Its strength (film weight) is kept through the `surface.ink` borrowing below.
+    3. **D3 "Almanac"** (cotton paper, neel indigo, turmeric; heavy grotesk with serif reading text, one-sided bleed).
+       Rejected as the base: its one-sided bleed fights the centred Easel stage, so the signature section would read as
+       an inserted plate (D3 README §9), and its voice depends on captions the owner may not write (REV-S1-002-01.md).
+       Its strength (scannable depth) is kept through the index-row borrowing below.
+    4. *Status quo (no selection):* rejected; S1-005 and S1-007 cannot start, and S1-004 is on the critical path
+       (`planning/DEPENDENCIES.md`).
+  - *Signature motion concept:*
+    1. **C "The Easel"**: the photograph stays the native-density DOM `<img>` at every moment; the 3D layer (one lamp
+       lighting bevelled blades at two heights, "the lamp through the aperture", §4.3a) acts only around the photo;
+       2 draw calls, 0 textures, ≤ 6.5 MB GPU on mobile, 0 frames at rest (concepts §6.2). Trade-off: the Tier 2 vs
+       Tier 3 difference at 390 px is small and still unproven (DEF-S1-003-19, S1-006). **Chosen.**
+    2. **A "Developing Tray"**: rejected as primary, **kept as the fallback**. Matrix 30 / 40 vs C's 40 / 40
+       (concepts §6.1). It uses photo-in-canvas mode, so native-density rendering costs texture memory and frame time
+       (concepts §1.4, §1.6; cost score 3), and it serves the photograph less directly (3 vs 5).
+    3. **B "Coincidence"**: rejected, **not recommended** (23 / 40). Photo-in-canvas mode with the same cost problem, plus
+       the weakest 390 px touch usability (2) and the highest accessibility risk (2) (concepts §3.11, §6.1).
+    4. *Status quo (no signature motion):* rejected; PRD P2 requires a signature experience, and C was approved at 94.1.
+- **Decision:**
+  1. **D1 "Salon"** is the base visual direction for S1-007 tokens, S1-008 page designs and all later UI work.
+  2. **Concept C "The Easel"** is the signature motion concept for S1-005 and S1-006; **Concept A** is the recorded
+     fallback (used only if C fails S1-006's measurements or the S1-005 gate within the attempt limit, via a superseding
+     ADR). B is not to be used.
+  3. **Borrowings, adopted provisionally** (designer recommendation, directions README §4): D2's dark **`surface.ink`**
+     theme option for `films.index`, `film.feature` and the contact band; D3's **numbered index row** as the `list` layout
+     of `work.index` / `featured.work`, using D1's typefaces. REV-S1-002-01 approved these **in principle only**; they
+     are not approved designs until reviewed as rendered in S1-007 and S1-008. Final theme names are an S1-007 output
+     (directions README §7 Q2).
+  4. **Matches UD-003: yes.** The selected direction (D1) is the owner's stated preference, and D1 passed the creative
+     gate independently (90.0, no critical/high), so the UD-003 condition for staying `proposed` does not apply and no
+     further user decision is needed before acceptance. UD-003 did not select the motion concept; C rests on
+     REV-S1-003-03 alone.
+  5. **Why D1 and C fit together:** D1's matted print is the Easel rest state (directions README §3 row "Fit with the
+     approved Easel motion concept", D1 5 vs D2 2 vs D3 3; REV-S1-002-01: D1's Tier 4 state "is the designed hero, not a
+     fallback"). The direction and the motion are one idea, the print as the hang, at every tier including Tier 4.
+- **Consequences:**
+  - S1-005 and S1-007 may become `ready` once the orchestrator closes S1-004 (S1-007 also needs S1-005).
+  - **Integration points carried as open defects (not resolved by this ADR):**
+    - **DEF-S1-002-01** (medium, → S1-008): at 390 px the 12 px mat `#FBF9F4` on the wall `#F2EEE6` is 1.10:1 with no
+      shadow, so the mat, which is the Easel rest state, is barely visible. S1-005 (rest-state/mat motion tokens) and
+      S1-007 (mat/wall tokens, elevation) must give S1-008 a visible mat; S1-008 must show it fixed.
+    - **DEF-S1-002-09** (low, → S1-008): the Easel stage controls (Prev, n of m, Next, 44 px) are not placed in D1's
+      390 × 844 layout. S1-005 defines the controls' behaviour; S1-007 specifies the component; S1-008 places them.
+    - DEF-S1-002-02, -04, -05, -06, -08 (→ S1-008) and DEF-S1-002-03, -07 (→ S1-007), per `planning/tasks.json`
+      `defects[]`; 2 medium and 7 low in total.
+    - **DEF-S1-003-17, -18** (low, → S1-005) and **DEF-S1-003-19** (low, → S1-006: Tier 2 lamp legibility at 390 px).
+  - The renderer choice (ADR-0005's three.js ~177 KB vs raw WebGL2 ~23 KB, concepts §8 Q3) is **not** decided here; it
+    is S1-006's measurement and ADR-0017's (S1-009) decision. The motion chunk budget is never raised (PD-003, ADR-0014).
+  - "What would change the recommendation" (directions README §4): if the owner later states that films and night events
+    are the core of the business, D2's base becomes stronger; travel/editorial would favour D3. Either would be a new
+    user decision and a superseding ADR, re-opening S1-007/S1-008.
+  - Irreversibility: low while in S1 (design documents only). Cost of reversal grows from S2-010 onwards, when the
+    tokens and the home layout are built.
+- **Licence / cost:** no spend. D1 fonts are SIL OFL 1.1 (2 families, 73,252 B; verified in REV-S1-002-01.md §1);
+  prototype photos are licensed per `design/prototypes/_shared/LICENCES.md`. Concept C adds no library
+  beyond ADR-0005 (GSAP not needed, concepts §6.2).
+- **Builder concurrence:** not required (design ADR, no technical stack change). Technical feasibility of C is measured
+  in S1-006 and decided in ADR-0017 (S1-009) with builder input.
+- **Sources:** internal only; this ADR makes no external claim. `evidence/reviews/REV-S1-002-01.json` / `.md`
+  (`cf6d43a`), `evidence/reviews/REV-S1-003-03.json` / `.md` (`8ed9a9e`), `design/ui/directions/README.md` §3–§4 and
+  §7, `design/ui/directions/D1/README.md`, `D2/README.md` §9, `D3/README.md` §9, `design/motion/concepts.md` §1.4, §4,
+  §6.1–§6.2, UD-003, `planning/tasks.json` (S1-004, `defects[]`), all read 2026-12-17. External references behind the
+  directions and concepts are cited in `design/ui/research.md` and `design/motion/research.md`.
