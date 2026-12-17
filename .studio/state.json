@@ -5,7 +5,8 @@
   "current_sprint": "S1",
   "active_tasks": [
     "S1-006",
-    "S1-007"
+    "S1-008",
+    "S1-009"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
@@ -72,7 +73,15 @@
     },
     "S1-007": {
       "creative": 1,
-      "history": []
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "030c7ff",
+          "verdict": "APPROVED",
+          "score": 93.8,
+          "record": "evidence/reviews/REV-S1-007-01.json"
+        }
+      ]
     }
   },
   "last_checkpoint": "8d3469a",
@@ -91,12 +100,10 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "S1-006 motion prototypes (motion-designer, lane B) in progress: DEF-S1-005-08, DEF-S1-003-19, P-slot/parity/E1/falloff/latency measurements",
-    "Creative review S1-007 attempt 1 at 030c7ff",
-    "Then S1-008 homepage designs (after S1-007) and S1-009 ADR-0017 (after S1-005, S1-007)",
-    "Owner question: placeholder testimonials in public builds too, or designs only (UD-005 default: designs only)",
-    "Planner: resolve S1-007 Q6 conflict (motion-tokens §4 manual step stops slideshow vs S3-016 AC arrow keys restart interval) before S3-016; Q2 registry surface.wall for signature.experience (S2-004)",
-    "Owner question: keep optional second palette salon.stone and second accent neel (both specified) or drop them?"
+    "S1-006 motion prototype (motion-designer) running",
+    "S1-008 homepage + shell designs (ui-ux-designer) incl. ds-v1.1 patch for DEF-S1-007-01/02/03; design-system re-review together with S1-008 review",
+    "S1-009 ADR-0017 (planner) incl. S3-016 AC amendment per S1-007 Q6 (manual step stops slideshow); renderer choice pending S1-006 measurements",
+    "Owner questions: (1) keep salon.stone palette + neel accent options? (2) placeholder testimonials in public builds or designs only (default designs only)"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -115,5 +122,5 @@
     "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
     "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json."
   ],
-  "updated_at": "2026-12-17T19:11:34.061Z"
+  "updated_at": "2026-12-17T19:22:27.838Z"
 }

@@ -1208,8 +1208,37 @@
       "performance": "Font and token choices respect ADR-0014 font and CSS budgets.",
       "mandatory": true,
       "artifact_version": "030c7ff",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "design/design-system/tokens.json",
+          "design/design-system/tokens.md",
+          "design/design-system/components/README.md",
+          "design/design-system/tools/check-tokens.mjs",
+          "evidence/screenshots/S1-007"
+        ],
+        "commits": [
+          "030c7ff"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S1-007-01.json"
+        ],
+        "tests": [
+          "Creative gate attempt 1 APPROVED 93.8 (75/80) at 030c7ff (REV-S1-007-01)",
+          "Orchestrator check 2026-12-18: tokens.json parses; node design/design-system/tools/check-tokens.mjs all checks passed (233 pairs, 0 failures); 20 component specs + README; score recomputed 93.8",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 valid JSON, documented, motion verbatim with version": "PASS - reviewer matched 51 motion tokens to motion-tokens.md @ bff462f",
+          "AC2 theme final names + RN-07 mapping": "PASS - tokens.md §3.1-3.3",
+          "AC3 9 breakpoints, mobile-first scales": "PASS - tokens.md §4.3, §5",
+          "AC4 contrast AA, focus >=3:1": "PASS - 233 pairs 0 failures; focus >=12.54:1 (chip-bar clipping DEF-S1-007-01 carried)",
+          "AC5 <=2 families, licences, <=80 KB, preload <=30 KB": "PASS - 73,252 B, preload 21,032 B, OFL 1.1",
+          "AC6 component specs complete, 390 first": "PASS - 20 specs; minor consistency DEF-S1-007-03",
+          "AC7 PLACEHOLDER label component": "PASS - components/placeholder-label.md",
+          "AC8 creative APPROVED >=90": "PASS - REV-S1-007-01 APPROVED 93.8"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1285,7 +1314,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1342,7 +1371,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -7502,13 +7531,16 @@
       "id": "DEF-S1-002-03",
       "task_id": "S1-002",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "The contact sheet title and channel names use the shared sans bold, so the most-used conversion surface looks like generic UI next to D1's serif display voice.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-007"
+      "carried_to": "S1-007",
+      "fixed_in": "030c7ff",
+      "verified_in": "030c7ff",
+      "verification_note": "Verified by creative-reviewer in REV-S1-007-01"
     },
     {
       "id": "DEF-S1-002-04",
@@ -7550,13 +7582,16 @@
       "id": "DEF-S1-002-07",
       "task_id": "S1-002",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "The table omits two non-text pairs: channel-row border vs night 1.83:1 and the vermilion primary row vs night 2.31:1 (reviewer computed). These are not WCAG 1.4.11 failures because each row is identified by its text label, but AC3 asks for the pairs to be listed.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-007"
+      "carried_to": "S1-007",
+      "fixed_in": "030c7ff",
+      "verified_in": "030c7ff",
+      "verification_note": "Verified by creative-reviewer in REV-S1-007-01"
     },
     {
       "id": "DEF-S1-002-08",
@@ -7684,6 +7719,42 @@
       "found_in": "bff462f",
       "status": "open",
       "carried_to": "S1-006"
+    },
+    {
+      "id": "DEF-S1-007-01",
+      "task_id": "S1-007",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-007-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "With a 3 px ring at a 2 px offset the ring needs 5 px outside the chip, but the scroller gives 2 px; overflow-x:auto makes overflow-y clip, so the ring's top and bottom bands are fully clipped (only the side bands render) and, with a 4 px gap, the side band touches the neighbouring chip's active underline. This contradicts focus-ring.md ('never clipped'; its chip-bar example arithmetic is wrong) a",
+      "report": "evidence/reviews/REV-S1-007-01.json",
+      "found_in": "030c7ff",
+      "carried_to": "S1-008 (ds-v1.1 patch)"
+    },
+    {
+      "id": "DEF-S1-007-02",
+      "task_id": "S1-007",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-007-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "The content model offers teaser.link layout `overlay` (text over media). ds-v1 states that no text is ever set on a photograph but gives no rendering rule for this layout and omits it from Q7, so S1-008/S2 could implement text-on-photo by default.",
+      "report": "evidence/reviews/REV-S1-007-01.json",
+      "found_in": "030c7ff",
+      "carried_to": "S1-008 (ds-v1.1 patch)"
+    },
+    {
+      "id": "DEF-S1-007-03",
+      "task_id": "S1-007",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-007-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Small consistency issues: type.fine is 14, not 16; the field error style has no type token; field label wording differs within one spec; the open question is named differently in two files; a 'disabled' colour token is reused for a decorative icon box (semantic misuse that a builder may theme wrongly); the side-panel translateX is a derivation not listed in motion-tokens §7; print.rest.lg 6/6/3 do",
+      "report": "evidence/reviews/REV-S1-007-01.json",
+      "found_in": "030c7ff",
+      "carried_to": "S1-008 (ds-v1.1 patch)"
     }
   ]
 }
