@@ -60,7 +60,7 @@
   ],
   "next_actions": [
     "Creative review S1-002 attempt 1 at cf6d43a (running)",
-    "Planner recording UD-003 (owner prefers D1 Salon; input to S1-004, not a gate) and UD-004 (5 Pic-Time-inspired features approved; client portal deferred) and adding them to backlog (running)",
+    "Planner recording UD-003 (owner prefers D1 Salon; input to S1-004) and UD-004 (features approved: ceremony chapters, viewer slideshow, optional watermark; cover story and WhatsApp share removed by owner; client portal deferred) (running)",
     "Then S1-004 (ADR-0016) once S1-002 APPROVED"
   ],
   "open_user_decisions": [
@@ -76,7 +76,8 @@
     "2026-12-17: both background agents found dead (interrupted 2026-12-12); resumed. Planner C-A fold-in committed 463f584. S1-003 done at 8ed9a9e.",
     "2026-12-17: S1-001 done at 13a6633 (30 CC0 Commons photos, 54.71 MB committed; largest file 8.69 MB). Agent reported one refused Unsplash napi call (auto-mode check); not retried, Commons used instead.",
     "2026-12-17: S1-002 committed cf6d43a; designer full-page captures (*-full-*.png, ~33 MB) git-ignored.",
-    "2026-12-17: user said \"D1\" and \"add those recommended features\" (chapters, cover story, WhatsApp share, slideshow, optional watermark)."
+    "2026-12-17: user said \"D1\" and \"add those recommended features\" (chapters, cover story, WhatsApp share, slideshow, optional watermark).",
+    "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected."
   ],
-  "updated_at": "2026-12-17T17:36:21.985Z"
+  "updated_at": "2026-12-17T17:38:22.868Z"
 }
