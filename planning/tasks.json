@@ -828,11 +828,36 @@
       "accessibility": "Each concept states reduced-motion behaviour, flashing risk and keyboard/touch parity (R-030).",
       "performance": "Each concept carries a numeric cost estimate per tier (R-002, R-031).",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "8ed9a9e",
+      "evidence": {
+        "artifacts": [
+          "design/motion/concepts.md",
+          "design/motion/research.md"
+        ],
+        "commits": [
+          "8ed9a9e"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S1-003-03.json"
+        ],
+        "tests": [
+          "Creative gate: attempt 1 REJECTED 80.0 at 9be4d56 (REV-S1-003-01), attempt 2 REJECTED 89.4 at a8b8660 (REV-S1-003-02), attempt 3 APPROVED 94.1 at 8ed9a9e (REV-S1-003-03)",
+          "Orchestrator check 2026-12-17: git diff 8ed9a9e HEAD -- design/motion/ empty; concepts §2-§4 three concepts, §6.2 recommendation C; 41 unique URLs in research.md; §1.2/§1.3 no scroll hijack",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 >=3 photography-derived concepts, no generic 3D": "PASS - concepts.md §2 A Developing Tray, §3 B Coincidence, §4 C The Easel",
+          "AC2 390 px touch first + Tier 4 still per concept": "PASS - per-concept 390 px and Tier 4 sections; REV-03 mobile_ux scored",
+          "AC3 Tier 1/2 JS, draw calls, texture memory vs budgets": "PASS - per-concept cost tables; texture strict-reading carried to S1-005 (DEF-17/18 low)",
+          "AC4 no scroll hijack/snapping/blocking loader": "PASS - concepts.md §1.2, §1.3 and checklist row",
+          "AC5 accessibility risks + mitigations": "PASS - vestibular/flash/focus per concept; flash limit <=2 blade cycles/s (DEF-02 verified)",
+          "AC6 references with URL, no reproduction": "PASS - research.md 41 URLs; imitation check, FOCAL overlap resolved (DEF-11 verified)",
+          "AC7 creative review APPROVED >=90": "PASS - REV-S1-003-03 APPROVED 94.1 at 8ed9a9e, no critical/high open"
+        }
+      },
+      "status": "done",
       "blockers": [],
-      "attempt_count": 0,
+      "attempt_count": 2,
       "owned_paths": [
         "design/motion/research.md",
         "design/motion/concepts.md"
@@ -6696,6 +6721,250 @@
       "fixed_in": "31c3b6e",
       "verified_in": "31c3b6e",
       "verification_note": "Verified by orchestrator-run regression suite (node --test scripts/tests/: 38 pass, 0 fail); old hook reproduced the bug. Tooling defect, not product code; no qa-performance run."
+    },
+    {
+      "id": "DEF-S1-003-01",
+      "task_id": "S1-003",
+      "severity": "high",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The recommended concept promises the photograph at rest is the exact rendition, yet at Tier 2 the resting photo is drawn into a canvas capped at DPR 1.5 from a 640 w texture, and at Tier 1 mobile at DPR 2 from 828 w. On typical Indian mid-range Android (DPR 2.6-3) the <img> underneath would render from srcset at ~1080 w native DPR. The settled signature photo is therefore visibly softer than the p",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-02",
+      "task_id": "S1-003",
+      "severity": "high",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Concept C's flashing assessment counts only the exposure ramp. Each frame change also closes opaque blades over ~88 % of the stage and opens them again, a full cover/uncover luminance pair whose size depends on the unspecified blade colour versus the photograph (paper-tone blades over a dark photo are a large dark-light-dark change). The §1.5 rate limit only skips the exposure ramp and still runs ",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-03",
+      "task_id": "S1-003",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "At Tier 2 (flat blades, fixed soft edge, no grain) and Tier 3 (four divs translating) the signature reads as a rectangular inset reveal, the commodity clip-path: inset() pattern sold as ready-made Framer/Webflow components. The imitation check compares C only with brush/noise masks and does not name this nearest generic pattern, and nothing states what keeps C recognisable on the mobile tiers most",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-04",
+      "task_id": "S1-003",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Q1 says a stricter whole-session reading of the ADR-0014 texture-transfer budget makes only T2 fail and proposes an 8-frame cap. Under that reading the doc's own figures also fail T1 mobile (1.1 MB > 800 KB), T1 desktop (4.4 MB > 800 KB) and T3 (440 KB > 100 KB), and an 8-frame cap fixes only T2. Compliance therefore depends wholly on an unbound interpretation, and that dependency is understated.",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-05",
+      "task_id": "S1-003",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The Tier 4/base layer is described two ways: a native horizontally scrolling row and a single matted print. Fragment-link Prev/Next scrolls the page vertically to the target and adds history entries, so Back walks through frames, a jumpy mobile experience at the tier reduced-motion users get.",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-06",
+      "task_id": "S1-003",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "For C the scope of the arrow keys and the single-character 'F' shortcut is not stated. Document-level handlers would hijack horizontal scrolling and conflict with speech-input and assistive-tech users (WCAG 2.1.4 Character Key Shortcuts, Level A). Concept A states focus scoping; C does not.",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-07",
+      "task_id": "S1-003",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The baseboard margin plus paper mat take photo area on a 390 px phone and are left entirely to UI tokens. A landscape 3:2 frame in Full frame may drop to about 230 CSS px tall. On mobile-first (UD-001) the photo size is the experience, and the concept does not bound it.",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-08",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Press-and-hold on the print conflicts with OS long-press behaviour (iOS image callout and save, Android context menu and selection) and with a slow scroll start.",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-09",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The Tier 1 rest state adds grain, an analytic penumbra and a slight perspective that the Tier 3/4 CSS rest state lacks, so the late canvas upgrade visibly changes the surround a few seconds after load.",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-10",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "A full-width stage receives horizontal swipes that start at the screen edge, where Android gesture navigation and iOS Safari claim back/forward.",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-11",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "FOCAL (verified by fetch) also offers tap-to-focus on phones and a tap-to-focus viewfinder, so B's 'tap the patch to focus' overlaps more than §7 states. B is not recommended, so this does not affect C. Most research rows are marked 'search' (not opened), which is honestly labelled.",
+      "report": "evidence/reviews/REV-S1-003-01.json",
+      "found_in": "9be4d56",
+      "status": "verified",
+      "fixed_in": "a8b8660",
+      "verified_in": "a8b8660"
+    },
+    {
+      "id": "DEF-S1-003-12",
+      "task_id": "S1-003",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-003-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "After v2 removed the rest-state canvas and the tilt, Tier 1/2 differs from the 6 KB Tier 3 DOM path only by bevel, dynamic penumbra, grain and falloff during a 720 ms transition, all converging to the DOM in the last 120 ms. The 176 KB three.js chunk is downloaded on Indian 4G for detail the visitor sees for well under a second. No moment of the signature needs 3D, so the P2 'signature immersive 3",
+      "report": "evidence/reviews/REV-S1-003-02.json",
+      "found_in": "a8b8660",
+      "status": "verified",
+      "fixed_in": "8ed9a9e",
+      "verified_in": "8ed9a9e"
+    },
+    {
+      "id": "DEF-S1-003-13",
+      "task_id": "S1-003",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-003-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "The canvas draws the photograph itself (texture from the DOM image, canvas DPR ≤ 1.5 at T2 and ≤ 2 at T1). On a DPR 2.75 phone the canvas holds about 55 % of the DOM's linear resolution. When the canvas becomes visible the photo visibly softens, and at handback, after the 480 ms open (when the photo is static and being looked at), it snaps sharp. Every Tier 1/2 transition therefore ends with a per",
+      "report": "evidence/reviews/REV-S1-003-02.json",
+      "found_in": "a8b8660",
+      "status": "verified",
+      "fixed_in": "8ed9a9e",
+      "verified_in": "8ed9a9e"
+    },
+    {
+      "id": "DEF-S1-003-14",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "A normal C transition spends both tokens (blade cycle + falloff), so a deliberate second Next 400-1000 ms later waits up to ~0.6 s with no visible response except the counter. The corner-only −0.6 EV falloff may not meet the ≥ 10 % over ≥ 25 % event definition and may be over-counted.",
+      "report": "evidence/reviews/REV-S1-003-02.json",
+      "found_in": "a8b8660",
+      "status": "verified",
+      "fixed_in": "8ed9a9e",
+      "verified_in": "8ed9a9e"
+    },
+    {
+      "id": "DEF-S1-003-15",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "A's transition goes photo → surface.ink tray (dark) → surface.paper sheet (light) → developed photo. Over most of the stage this can contain two opposing luminance pairs, but it is counted as one event.",
+      "report": "evidence/reviews/REV-S1-003-02.json",
+      "found_in": "a8b8660",
+      "status": "verified",
+      "fixed_in": "8ed9a9e",
+      "verified_in": "8ed9a9e"
+    },
+    {
+      "id": "DEF-S1-003-16",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "The Tier 4 in-place swap replaces the photo with a flat dominant_color field until the new image decodes, which adds an avoidable blank and luminance change for reduced-motion users. Separately, the §1.2/§4.9 sketches show side baseboard (░) that §4.9a sets to 0 px below 600 px.",
+      "report": "evidence/reviews/REV-S1-003-02.json",
+      "found_in": "a8b8660",
+      "status": "verified",
+      "fixed_in": "8ed9a9e",
+      "verified_in": "8ed9a9e"
+    },
+    {
+      "id": "DEF-S1-003-17",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-03)",
+      "responsible_agent": "motion-designer",
+      "summary": "The −0.14 EV bound (factor 0.9075, max change 0.0925 < 0.10) is a linear-light figure. A premultiplied black-alpha canvas is composited over the DOM on gamma-encoded sRGB values, so an alpha of 0.0925 would give a linear factor of ≈ 0.808 (≈ 19 % darkening of bright pixels), above the 0.10 threshold. The doc does not state the alpha in compositing space. The same applies to the stated shadow and g",
+      "report": "evidence/reviews/REV-S1-003-03.json",
+      "found_in": "8ed9a9e",
+      "status": "open",
+      "carried_to": "S1-005"
+    },
+    {
+      "id": "DEF-S1-003-18",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-03)",
+      "responsible_agent": "motion-designer",
+      "summary": "The worst-case wait is measured from the end of the 120 ms completion, not from the tap. Example: tap at 241 ms (cycle 1 reveal) → cycle 2 starts ≈ 361 ms; tap at ≈ 602 ms (cycle 2 reveal) → reveal completes ≈ 722 ms → next token at 1000 ms. That is ≈ 400 ms from tap to blade motion, above the Q7 target of ≤ 300 ms, not ≤ 280 ms.",
+      "report": "evidence/reviews/REV-S1-003-03.json",
+      "found_in": "8ed9a9e",
+      "status": "open",
+      "carried_to": "S1-005"
+    },
+    {
+      "id": "DEF-S1-003-19",
+      "task_id": "S1-003",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-003-03)",
+      "responsible_agent": "motion-designer",
+      "summary": "The lamp moment's legibility on a 390 px Tier 2 phone is asserted, not shown. At Tier 2 the difference from Tier 3 is penumbra variation (~6 vs ~3 px) and corner cross-shadows during a 240 ms close and 480 ms open, and the slot exists for an instant (no dwell). If it is not perceptible on mobile, the 3D download on mobile has no visible return (UD-001).",
+      "report": "evidence/reviews/REV-S1-003-03.json",
+      "found_in": "8ed9a9e",
+      "status": "open",
+      "carried_to": "S1-006"
     }
   ]
 }

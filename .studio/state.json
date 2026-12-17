@@ -4,14 +4,39 @@
   "phase": "sprint_active",
   "current_sprint": "S1",
   "active_tasks": [
-    "S1-001",
-    "S1-003"
+    "S1-001"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
     "S0-004": {
       "orchestrator_acceptance_review": 2,
       "note": "AC1 failed twice (Options/URLs missing; then ADR-0015 Options); passed on 3rd review"
+    },
+    "S1-003": {
+      "creative": 3,
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "9be4d56",
+          "verdict": "REJECTED",
+          "score": 80,
+          "record": "evidence/reviews/REV-S1-003-01.json"
+        },
+        {
+          "attempt": 2,
+          "artifact_version": "a8b8660",
+          "verdict": "REJECTED",
+          "score": 89.4,
+          "record": "evidence/reviews/REV-S1-003-02.json"
+        },
+        {
+          "attempt": 3,
+          "artifact_version": "8ed9a9e",
+          "verdict": "APPROVED",
+          "score": 94.1,
+          "record": "evidence/reviews/REV-S1-003-03.json"
+        }
+      ]
     }
   },
   "last_checkpoint": "8d3469a",
@@ -30,9 +55,10 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "S1-001 (ui-ux-designer) and S1-003 (motion-designer) in progress",
-    "P-07: builder concurrence on ADR-0003/0006/0007/0008/0009/0010 S0-007 amendments (non-blocking for S1)",
-    "Then S1-003 creative review; S1-002 after S1-001"
+    "S1-001 ui-ux-designer resumed 2026-12-17 after Dec-12 interruption; on handback verify licence log vs files, commit, mark done",
+    "Then dispatch S1-002 visual directions (depends S1-001)",
+    "S1-005 must resolve DEF-S1-003-17/18 and texture-budget strict reading; S1-006 must resolve DEF-S1-003-19",
+    "Optional: update planning/PRODUCT-BACKLOG.md summary for C-A ACs (planner)"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -43,7 +69,8 @@
     "2026-12-12: user direction UD-001 — mobile users are the first priority (planning/DECISIONS.md).",
     "2026-12-12: S0-008 hook enforcement check PASSED — guard-paths blocked product-planner Write to design/ui/__guard_probe.txt (file not created). R-013 resolved: node on hook PATH.",
     "2026-12-12: guard-paths path-resolution defect found and fixed (judged paths against tool cwd instead of project root: falsely blocked planner when cwd=planning/, and would falsely ALLOW denied roles). Regression tests scripts/tests/guard-paths.test.mjs (8); node --test scripts/tests/: 38 pass, 0 fail.",
-    "2026-12-12: Sprint S0 closed (checkpoint 8d3469a, retrospective planning/retrospectives/S0-retrospective.md). Retro P-04 applied retroactively: S0-004 attempt_count=2, DEF-S0-008-01 recorded. P-06: planning/.tmp/ git-ignored."
+    "2026-12-12: Sprint S0 closed (checkpoint 8d3469a, retrospective planning/retrospectives/S0-retrospective.md). Retro P-04 applied retroactively: S0-004 attempt_count=2, DEF-S0-008-01 recorded. P-06: planning/.tmp/ git-ignored.",
+    "2026-12-17: both background agents found dead (interrupted 2026-12-12); resumed. Planner C-A fold-in committed 463f584. S1-003 done at 8ed9a9e."
   ],
-  "updated_at": "2026-12-12T17:42:15.001Z"
+  "updated_at": "2026-12-17T16:01:06.020Z"
 }
