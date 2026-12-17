@@ -1042,9 +1042,9 @@
       "accessibility": "Motion-accessibility criteria above (R-030; WCAG 2.2 SC 2.2.2, 2.3.1, 2.4.3).",
       "performance": "Numeric per-tier budgets above (R-002, R-031).",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "6dbbddd",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
