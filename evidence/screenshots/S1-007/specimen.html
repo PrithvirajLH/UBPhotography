@@ -1,0 +1,82 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REV-S1-007-01 reviewer specimen (throwaway)</title><style>
+@font-face{font-family:"Instrument Serif";src:url(/design/prototypes/ui-directions/assets/fonts/instrument-serif-400.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url(/design/prototypes/ui-directions/assets/fonts/instrument-serif-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Instrument Sans";src:url(/design/prototypes/ui-directions/assets/fonts/instrument-sans-var.woff2) format("woff2");font-weight:400 700}
+*{box-sizing:border-box}body{margin:0;font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:17px;line-height:1.55;font-weight:400;}
+.wall{--bg:#F2EEE6;--text:#1D1B17;--muted:#57514A;--rule:#D6CFC0;--line:#6E6656;--focus:#1D1B17;--error:#8F1A12;--error-border:#8F1A12;--placeholder:#A3241A;--accent-fill:#A3241A;--accent-fill-hover:#8A1E16;--accent-fill-active:#741911;--on-accent:#FFFFFF;--accent-text:#A3241A;background:var(--bg);color:var(--text);} .smoke{--bg:#E6E0D5;--text:#1D1B17;--muted:#57514A;--rule:#CFC7B7;--line:#6E6656;--focus:#1D1B17;--error:#8F1A12;--error-border:#8F1A12;--placeholder:#A3241A;--accent-fill:#A3241A;--accent-fill-hover:#8A1E16;--accent-fill-active:#741911;--on-accent:#FFFFFF;--accent-text:#A3241A;background:var(--bg);color:var(--text);} .ink{--bg:#1D1B17;--text:#F2EEE6;--muted:#B8B0A2;--rule:#3A3630;--line:#7A7366;--focus:#F2EEE6;--error:#FFB4A8;--error-border:#FF8F7E;--placeholder:#FFB4A8;--accent-fill:#C93A2B;--accent-fill-hover:#D5422F;--accent-fill-active:#C23426;--on-accent:#FFFFFF;--accent-text:#EE7A66;background:var(--bg);color:var(--text);}
+.stone{--bg:#ECEBE7;--text:#1D1B17;--muted:#57514A;--rule:#D3D1CB;--line:#6E6656;--focus:#1D1B17;--error:#8F1A12;--error-border:#8F1A12;--placeholder:#A3241A;--accent-fill:#2E3F8F;--accent-fill-hover:#24337A;--accent-fill-active:#1C2966;--on-accent:#FFFFFF;--accent-text:#2E3F8F;background:var(--bg);color:var(--text);} .inkneel{--bg:#1D1B17;--text:#F2EEE6;--muted:#B8B0A2;--rule:#3A3630;--line:#7A7366;--focus:#F2EEE6;--error:#FFB4A8;--error-border:#FF8F7E;--placeholder:#FFB4A8;--accent-fill:#5266CD;--accent-fill-hover:#586CD2;--accent-fill-active:#4D61C6;--on-accent:#FFFFFF;--accent-text:#A9B6F5;background:var(--bg);color:var(--text);}
+:focus-visible,.f{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+.sec{padding:64px 20px}
+.room{font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;;color:var(--accent-text);margin:0 0 4px}
+h2{font-family:"Instrument Serif", "Iowan Old Style", Georgia, serif;font-size:38px;line-height:1.05;font-weight:400;;margin:0 0 12px}
+h1{font-family:"Instrument Serif", "Iowan Old Style", Georgia, serif;font-size:44px;line-height:1.02;font-weight:400;letter-spacing:-0.01em;;margin:0 0 12px;text-wrap:balance}
+.lede{font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:18px;line-height:1.5;font-weight:400;;margin:0 0 20px}
+header{--bg:#F2EEE6;--text:#1D1B17;--muted:#57514A;--rule:#D6CFC0;--line:#6E6656;--focus:#1D1B17;--error:#8F1A12;--error-border:#8F1A12;--placeholder:#A3241A;--accent-fill:#A3241A;--accent-fill-hover:#8A1E16;--accent-fill-active:#741911;--on-accent:#FFFFFF;--accent-text:#A3241A;background:var(--bg);color:var(--text);;height:56px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid #D6CFC0}
+.wm{display:flex;align-items:center;gap:8px;margin-right:auto;color:var(--text);text-decoration:none;min-height:44px}
+.wm b{font-family:"Instrument Serif", "Iowan Old Style", Georgia, serif;font-size:30px;line-height:1;font-weight:400;letter-spacing:0.02em;} .wm i{width:1px;height:22px;background:currentColor} .wm span{font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:12px;line-height:1;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border:0;border-radius:0;font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:16px;line-height:1.25;font-weight:600;;background:var(--accent-fill);color:var(--on-accent);text-decoration:none}
+.btn.h{height:44px;padding:0 14px}.btn.hover{background:var(--accent-fill-hover)}
+.line{background:transparent;color:var(--text);border:1.5px solid var(--text)}
+.txt{background:none;color:var(--accent-text);text-decoration:underline;text-underline-offset:5px;padding:0}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;background:none;border:0;color:var(--text)}
+.ph{font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:12px;line-height:1;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;;border:1px solid currentColor;color:var(--placeholder);padding:2px 6px;display:inline-block;line-height:1;vertical-align:.1em;white-space:nowrap}
+.stage{background:#FBF9F4;padding:12px;box-shadow:0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,.20);position:relative}
+.stage img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.rail{display:flex;align-items:center;gap:8px;margin:12px 20px 0}
+.rail .cnt{min-width:64px;text-align:center;font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:16px;line-height:1.25;font-weight:600;;font-variant-numeric:tabular-nums}
+.print{background:#FBF9F4;padding:12px;box-shadow:-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,.20);margin:0}
+.print img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.lbl{padding-top:12px}.lbl .no{font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;}.lbl .no em{font-style:normal;color:var(--accent-text)}
+.lbl h3{font-family:"Instrument Serif", "Iowan Old Style", Georgia, serif;font-size:28px;line-height:1.1;font-weight:400;;margin:4px 0}.fine{font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:14px;line-height:1.45;font-weight:400;;color:var(--muted);margin:4px 0}
+.sheet{background:#FBF9F4;color:#1D1B17;padding:8px 16px 16px;--focus:#1D1B17;--placeholder:#A3241A}
+.sheet h2{font-family:"Instrument Serif", "Iowan Old Style", Georgia, serif;font-size:30px;line-height:1.1;font-weight:400;;margin:8px 0 12px}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;min-height:64px;margin-bottom:8px;text-decoration:none;color:inherit;background:#F2EEE6}
+.row .ib{width:44px;height:44px;background:#FBF9F4;display:grid;place-items:center}
+.row .nm{font-family:"Instrument Serif", "Iowan Old Style", Georgia, serif;font-size:22px;line-height:1.2;font-weight:400;}.row .dt{font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:14px;line-height:1.45;font-weight:400;;color:#57514A}
+.row.p{background:var(--accent-fill);color:var(--on-accent)}.row.p .dt{color:var(--on-accent)}.row.p .ib{background:rgba(255,255,255,.16)}
+.band .row{background:transparent;border:1px solid #7A7366;color:var(--text)}.band .row .dt{color:var(--muted)}.band .row .ib{background:#2E2B25}
+.band .row.p{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}.band .row.p .dt{color:#fff}
+.bar{height:48px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.bar ul{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 20px;margin:0;list-style:none}
+.bar a{display:flex;align-items:center;height:44px;padding:0 12px;font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:15px;line-height:1.2;font-weight:600;;color:var(--muted);text-decoration:none;white-space:nowrap}
+.bar a.on{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent-text)}
+.field label{display:block;font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:16px;line-height:1.25;font-weight:600;;margin-bottom:6px}.field .err{color:var(--error);font:600 15px/1.3 "Instrument Sans",sans-serif;margin:4px 0}
+.field input{width:100%;height:48px;padding:12px 14px;font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:17px;line-height:1.4;font-weight:400;;background:#fff;color:#1D1B17;border:1.5px solid #6E6656;border-radius:0}
+.field input.bad{border:2px solid var(--error-border)}
+.cap{font:600 11px/1.3 ui-monospace,monospace;color:#000;background:#ff0;padding:2px 4px;display:inline-block;margin:6px 0}
+</style></head><body>
+<p class="cap">Reviewer specimen built from tokens.json@030c7ff values (throwaway; not an artifact)</p>
+<header><a class="wm" href="#"><b>UB</b><i></i><span>PHOTOGRAPHY</span></a><a class="btn h" href="#">Contact</a><button class="ico" aria-label="Menu">&#9776;</button></header>
+<section class="wall" style="padding-bottom:24px">
+ <div class="stage"><img src="/design/prototypes/ui-directions/assets/img/wedding-mehndi-hands-ritual-plate-4x5-828.jpg" alt=""></div>
+ <div class="rail"><button class="btn line" style="width:104px;height:44px;padding:0 10px">Full frame</button><span style="margin-left:auto"></span><button class="ico">&#8249;</button><span class="cnt">3 of 7</span><button class="ico">&#8250;</button></div>
+ <div class="sec" style="padding-top:20px;padding-bottom:0"><p class="room">ROOM I</p><h1>Hands, henna and the hour before</h1><p class="lede">Photography and films · city, India&nbsp;<span class="ph">PLACEHOLDER</span></p>
+ <a class="btn" href="#">Plan a shoot</a> &nbsp; <a class="btn txt" href="#">See the work</a></div>
+</section>
+<section class="wall sec"><p class="room">ROOM II</p><h2>On the wall</h2>
+ <figure class="print"><img src="/design/prototypes/ui-directions/assets/img/event-lamp-flame-dark-4x5-828.jpg" alt=""></figure>
+ <div class="lbl"><div class="no"><em>NO. 02</em> · EVENTS</div><h3>A night of small flames</h3><p class="fine">Photo · credit&nbsp;<span class="ph">PLACEHOLDER</span> Demo image</p></div>
+</section>
+<section class="smoke sec"><p class="room">ROOM III</p><h2>On smoke</h2>
+ <figure class="print"><img src="/design/prototypes/ui-directions/assets/img/landscape-tea-hill-munnar-4x5-828.jpg" alt=""></figure>
+ <p class="fine">Mat on smoke + print.rest</p>
+ <div class="bar" style="margin:24px -20px 0"><ul><li><a href="#" class="on">Haldi</a></li><li><a href="#" class="f">Mehendi</a></li><li><a href="#">Sangeet</a></li><li><a href="#">Baraat</a></li><li><a href="#">Pheras</a></li><li><a href="#">Reception</a></li></ul></div>
+ <p class="fine">Chip bar per chapter-bar.md (48 bar, padding-block 2, overflow-x auto); "Mehendi" carries the focus ring</p>
+</section>
+<section class="sheet" style="border-top:8px solid #888"><h2>Start a conversation</h2>
+ <a class="row p" href="#"><span class="ib">&#9711;</span><span><span class="nm">WhatsApp</span><br><span class="dt">Usually the quickest reply · +91 XXXXX XXXXX</span></span><span>&#8250;</span></a>
+ <a class="row f" href="#"><span class="ib">&#9711;</span><span><span class="nm">Call</span><br><span class="dt">+91 XXXXX XXXXX · hours <span class="ph">PLACEHOLDER</span></span></span><span>&#8250;</span></a>
+ <a class="row" href="#"><span class="ib">&#9711;</span><span><span class="nm">Send an inquiry</span><br><span class="dt">A short form, about a minute</span></span><span>&#8250;</span></a>
+ <a class="row" href="#"><span class="ib">&#9711;</span><span><span class="nm">Email</span><br><span class="dt">owner email <span class="ph">PLACEHOLDER</span></span></span><span>&#8250;</span></a>
+</section>
+<section class="ink sec band"><p class="room" style="color:var(--muted)">VISITORS' DESK</p><h2>Planning something like this?</h2><p>WhatsApp is usually quickest.&nbsp;<span class="ph">PLACEHOLDER</span></p>
+ <a class="row p" href="#"><span class="ib" style="background:rgba(255,255,255,.16)">&#9711;</span><span><span class="nm">WhatsApp</span><br><span class="dt">Usually the quickest reply</span></span><span>&#8250;</span></a>
+ <a class="row f" href="#"><span class="ib">&#9711;</span><span><span class="nm">Call</span><br><span class="dt">+91 XXXXX XXXXX</span></span><span>&#8250;</span></a>
+ <a class="row" href="#"><span class="ib">&#9711;</span><span><span class="nm">Email</span><br><span class="dt">owner email</span></span><span>&#8250;</span></a>
+ <div class="field" style="margin-top:20px"><label>Event date (optional)</label><p class="fine" style="margin:0 0 4px">Day / month / year, for example 25/03/2027</p><p class="err">! Enter a real date. 31/02/2027 does not exist.</p><input class="bad" value="31/02/2027"></div>
+ <p style="margin-top:20px"><a class="btn" href="#">Plan a shoot</a> <a class="btn hover" href="#">Hover</a></p>
+</section>
+<section class="wall sec"><div class="field"><label>Your name</label><p class="err">! Enter your name.</p><input class="bad"></div><div class="field" style="margin-top:20px"><label>Email</label><input class="f"></div></section>
+<section class="stone sec"><p class="room">ROOM IV · salon.stone + neel</p><h2>Stone wall, indigo</h2><a class="btn" href="#">Contact</a> <a class="btn txt" href="#">View the story</a> <span class="ph">PLACEHOLDER</span></section>
+<section class="inkneel sec"><h2>Ink with neel</h2><a class="btn" href="#">Plan a shoot</a> <a class="btn txt" href="#">View the story</a></section>
+</body></html>

@@ -1,0 +1,124 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S1-007-01",
+  "type": "creative_review",
+  "task_id": "S1-007",
+  "artifact": "design/design-system/tokens.json, design/design-system/tokens.md, design/design-system/components/*.md (20 specs + README), design/design-system/tools/check-tokens.mjs (ds-v1)",
+  "artifact_version": "030c7ff",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-17T19:19:38Z",
+  "evidence_inspected": [
+    "`git diff --quiet 030c7ff -- design/design-system/` clean before review",
+    "design/design-system/tokens.md@030c7ff read in full (1,111 lines, incl. generated contrast table and 353-token inventory)",
+    "design/design-system/components/*.md@030c7ff: all 20 specs and README read in full",
+    "Reviewer contrast recomputation (own script, scratchpad, not committed): parsed tokens.json, resolved references, recomputed every palette x surface x accent role pair, onFill/fill/hover/active pairs, grain worst pixel with black AND white noise, and specials (E1, E3, E2, smoke hairline, input on ink, error border on white, focus vs fills). All figures match tokens.md §12 to 2 decimals; minimum text pair 4.52:1 (white on #D5422F), minimum UI pair 3.12:1 (#C23426 vs ink)",
+    "E3 settlement: black α 0.10 composited in encoded sRGB over wall #F2EEE6 = #DAD6CF; vs mat #FBF9F4 = 1.376:1 (1.38). Linear-light compositing gives 1.22; 1.34 corresponds to α ≈ 0.09 or to rule-vs-wall. Designer's 1.38 is correct under signature-spec §1.2's stated method",
+    "Motion verbatim check (own script): 51 table-backed motion tokens compared with motion-tokens.md table rows at bff462f (git show) — every specKey row found, every spec cell present verbatim, every $value agrees with its cell; no §1-§3 row unmapped; 16 rule quotes inspected",
+    "git show bff462f:design/motion/signature-spec.md §1.1-§2.1 (E1-E5 table, E1 profile, PC-1..PC-9, Tab order); motion-tokens.md §4, §7 at bff462f",
+    "E4 stop recomputation: o + σ·{-2.5,-1.5,-0.75,0,0.75,1.5,2.5} and 0.20·Φ values reproduce tokens exactly (e.g. top −2.175 px α 0.1988; 1.588 px α 0.1547)",
+    "node design/design-system/tools/check-tokens.mjs — all checks passed, exit 0 (run by reviewer)",
+    "Font files measured: design/prototypes/ui-directions/assets/fonts/ 21,032 + 22,128 + 30,092 = 73,252 B; ADR-0014 row in planning/DECISIONS.md",
+    "planning/sprints/S0-content-model.md §4.3 section table and §13 field table (limits spot-checked against 25+ component limit rows); §4.2/§4.3 theme lists vs tokens.md §3.2",
+    "design/ui/directions/D1/README.md §2-§4; evidence/reviews/REV-S1-002-01.json/.md (DEF-01/-03/-07/-08 definitions); REV-S1-005-02.json",
+    "Reviewer specimen rendered from tokens.json values: evidence/screenshots/S1-007/specimen.html captured in Chromium (Playwright 1.66) — specimen-390-firstview-chromium.png, specimen-390-chromium.png, specimen-375-chromium.png, specimen-1440-chromium.png",
+    "Chip-bar focus test: evidence/screenshots/S1-007/chipbar-zoom.html → chipbar-focus-zoom3x-chromium.png (chapter-bar.md geometry, 3x zoom)"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "accessibility",
+    "client_conversion"
+  ],
+  "excluded_categories_reason": "motion_craftsmanship: the motion group is copied verbatim from the approved S1-005 spec and the system adds no motion of its own (motion is reviewed in S1-005/S1-006). admin_usability: admin components are out of scope (S4-013). Per QUALITY-STANDARDS §1 typical applicability for a design system.",
+  "scores": {
+    "original_art_direction": {
+      "score": 19,
+      "max": 20,
+      "notes": "A coherent, ownable D1 language: square-cornered 'printed and hung' geometry, one lamp for every print (the featured print now visibly shares the Easel's down-right shadow and lamp-side hairline), a single sindoor action hue lifted to a red safelight on ink rather than a second hue, a boxed PLACEHOLDER tag that cannot be confused with a link, chapter chips as text tabs, testimonials as a visitors' book with no SaaS card tropes. The serif sheet title and channel names (DEF-S1-002-03) render well in the specimen. Deduction: the optional salon.stone + neel pair is competent but dilutes the warm sindoor identity; it is rightly an owner question (Q1)."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "Photographs are protected throughout: no text, scrim or icon on any photo; tiles with no zoom or overlay on hover (outline outside the edge); whole-frame landscapes never cropped; viewer `contain` on ink with chrome above and below; dominant_color waits with CLS 0; no CSS filters; the wall label always below or beside. The 390 hero mat is now perceptible (specimen first viewport: E1 band visible under the stage). Deduction: content-model `teaser.link` layout `overlay` (text over media) has no D1 rendering rule and is missing from Q7 (DEF-S1-007-02)."
+    },
+    "mobile_ux": {
+      "score": 18,
+      "max": 20,
+      "notes": "Genuinely 390-first: every responsive token has a 390 base with min-width enhancements; every control designed at ≥ 44 px; Contact under the right thumb; rail PC-5 at 320 = 280 verified; sheet fits 320 × 568 (≈ 520 ≤ 522) with internal scroll fallback; no swipe-only paths; pinch zoom never disabled; sticky offsets tokenised for SC 2.4.11. Deductions: the chapter-bar geometry clips the focus ring and puts chips 4 px apart against the system's own ≥ 8 px rule (DEF-S1-007-01); desktop compositions are described, not rendered (expected in S1-008)."
+    },
+    "accessibility": {
+      "score": 9,
+      "max": 10,
+      "notes": "Contrast independently recomputed: every required pair passes on 2 palettes × 3 surfaces × 2 accents, including grain worst pixels (black and white noise) and the raised night-band pairs (3.66:1, 3.38:1). One focus ring, never animated, forced-colors safe; skip link first; native dialogs with focus return; placeholder rows operable and self-explaining; errors with '!' and words; the date field avoids the native picker. Deduction: the chip bar's own spec makes the 3 px ring clip at top and bottom inside the 48 px scroller (rendered: only the side bands remain, and they touch the neighbour's active underline), contradicting focus-ring.md's 'never clipped' rule (DEF-S1-007-01, medium; the side bands keep 2.4.7 met)."
+    },
+    "client_conversion": {
+      "score": 10,
+      "max": 10,
+      "notes": "Contact is always visible, never disabled, the 3rd Tab stop, ≤ 2 taps to any channel, with a no-JS path; WhatsApp is the primary row on every surface; channel names in the display voice; the send-failed and 429 states keep the visitor's text and offer WhatsApp/phone; placeholder contact details are non-dialable and explain themselves instead of failing silently; the contact band works on ink with ≥ 3:1 rows."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 93.8,
+  "verdict": "APPROVED",
+  "acceptance_criteria_check": {
+    "AC1_json_documented_motion_verbatim": "met: JSON parses; 353 tokens, all in tokens.md §13; motion group verbatim from motion-tokens.md motion-spec-v2 at bff462f (cited), independently verified 51/51 cells and no unmapped row",
+    "AC2_theme_final_names_mapping": "met: surface.wall/smoke/ink, palettes salon + salon.stone (≤ 3), accents sindoor + neel, grain off/subtle; provisional → final table and upcaster cases in §3.1; per-type allowed lists in §3.2 match content-model §4.3 after the rename (one addition: wall on signature.experience, flagged Q2)",
+    "AC3_breakpoints_mobile_first": "met: 320, 360, 375, 390, 414, 768, 1024, 1440, 1920; type and space bases at 390 with min-width steps",
+    "AC4_contrast_focus": "met: recomputed by reviewer, 0 failures; focus ring ≥ 12.54:1 against the gap surface everywhere. Note DEF-S1-007-01 (ring clipping in one component) is a geometry, not a contrast, issue",
+    "AC5_fonts": "met: 2 families, OFL URLs, subset plan with exclusions, measured 73,252 B ≤ 80 KB, one preload 21,032 B ≤ 30 KB",
+    "AC6_component_specs": "met: all 20 specs have anatomy, variants, the 6 states (n/a with reasons), keyboard, touch, ARIA, content limits (spot-checked against content model: alt 250, caption 300, credit 120, headline 90, quote 600/8, chapters ≤ 12 × 1-40, nav 1-7 × 30, footer ≤ 12, social ≤ 10, message 2000/40, submit 30, success 300/4, hours/region/note 80/120/160, prefill 200, page_size 12-48, project_ids 1-12, licence 120/200 — all match) and 390 rules first. Medium craft defect in chapter-bar.md (DEF-S1-007-01)",
+    "AC7_placeholder_label": "met: placeholder-label.md — always visible word, fixed colour independent of accent, boxed shape, 6 variants (banner, inline, media credit, non-dialable contact, legal draft, testimonial), ARIA and limits",
+    "AC8_creative_review": "APPROVED 93.8 (this review), bound to 030c7ff"
+  },
+  "prior_defect_status": {
+    "DEF-S1-002-03": "verified: type.sheet.title Instrument Serif 400 30/1.1 (32 from 768) and type.channel.name Serif 22/1.2 in tokens.json; contact-sheet.md §2 and cta-band.md use them; rendered in the reviewer specimen at 390 and reads as D1's display voice",
+    "DEF-S1-002-07": "verified (raised, not merely listed): color.line.ink #7A7366 = 3.66:1 vs ink; color.sindoor.safelight #C93A2B = 3.38:1 vs ink with white text 5.09:1 (hover 4.52:1, active 5.51:1); both listed in §12 for both palettes; reviewer recomputed",
+    "DEF-S1-002-01": "values supplied and verified (rendering remains S1-008): E1 3.7px 4.6px 2.1px rgba(0,0,0,.20) matches signature-spec §1.2 at bff462f exactly (o 3.68/4.55, σ 1.07), 1.758:1 vs mat recomputed; E2 off; E3 α 0.10 = 1.38:1 (the designer's recomputation is right, see E3 settlement); E4 top/left/E4c stops reproduced; E5 cap 0.0235; lgReference 11.3/7.5/4.2 matches the desktop line; constraints (a)-(d) kept. The specimen shows the 390 hero mat now visible. Stays open for S1-008 rendering",
+    "DEF-S1-002-08": "specification verified (rendering in S1-008): text input, inputmode numeric, dd/mm/yyyy hint with a day > 12 example, lenient parse, no auto-slashes, server parses same rules, en-IN and en-US QA note"
+  },
+  "designer_decisions": {
+    "surface.paper_to_surface.wall": "endorsed: a section on paper would make every mat 1.00:1; the closed-enum upcaster with 5 test cases is correct",
+    "surface.ink_safelight": "endorsed: keeps one action hue per site, meets ≥ 3:1 boundaries and 4.5:1 labels; renders as the same sindoor family, not a second (amber) hue",
+    "one_lamp_print_shadow": "endorsed: makes the whole site physically consistent with the Easel and solves DEF-S1-002-01; print.rest.lg (6px 6px 3px) is an interpolation that should state its lamp derivation (in DEF-S1-007-03)",
+    "salon.stone_and_neel": "acceptable as optional, all pairs pass; placeholders stay sindoor under neel (correct). Owner decision Q1; recommend shipping sindoor/salon as default and keeping the others behind the closed enum",
+    "Q6_slideshow_manual_step": "design side: viewer.md correctly follows the approved motion spec (manual step stops the slideshow). That is the more predictable and SC 2.2.2-friendly behaviour; recommend the planner amends the S3-016 AC rather than the spec",
+    "Q7_overlay_full_bleed": "agree with rendering caption_display overlay as below and hero full-bleed as a viewport-wide matted print; recommend the S2 registry removes or relabels those values, and adds teaser.link overlay to the same decision (DEF-S1-007-02)",
+    "Q1_Q5": "no objection; Q3/Q5 are correctly deferred to S2-003/S1-006"
+  },
+  "observations_not_defects": [
+    "signature-spec.md §1.2 at bff462f quotes E3 α 0.10 as 1.34:1 and E2 α 0.14 as 1.46:1; under its own method (encoded compositing over the wall, vs the mat) the values are 1.38:1 and 1.51:1. Both are under-statements; no design consequence. motion-designer may correct them in the next motion-spec version (no S1-007 change needed; ds-v1 already publishes 1.38).",
+    "Reviewer specimen limitation: the sheet's WhatsApp row in specimen-390-chromium.png lacks its fill because the reviewer page did not scope accent variables on the sheet; this is a specimen artefact, not an artifact defect. The specimen does not render desktop compositions (S1-008 scope)."
+  ],
+  "defects": [
+    {
+      "id": "DEF-S1-007-01",
+      "severity": "medium",
+      "status": "open",
+      "location": "design/design-system/components/chapter-bar.md §1 (Scroller: overflow-x auto, padding-block 2px, gap 4; chip 44 in a 48 bar) and §3 focus-visible; components/focus-ring.md §4 'Never clipped' example; tokens.md §6 '≥ 8 px between adjacent targets (… chips …)'; README §2.2. Rendered: evidence/screenshots/S1-007/chipbar-focus-zoom3x-chromium.png",
+      "description": "With a 3 px ring at a 2 px offset the ring needs 5 px outside the chip, but the scroller gives 2 px; overflow-x:auto makes overflow-y clip, so the ring's top and bottom bands are fully clipped (only the side bands render) and, with a 4 px gap, the side band touches the neighbouring chip's active underline. This contradicts focus-ring.md ('never clipped'; its chip-bar example arithmetic is wrong) and the ≥ 8 px target-spacing rule stated in tokens.md §6 and README §2.2.",
+      "required_correction": "Choose and specify one: (a) scroller padding-block ≥ 5 px with chip 44 → bar 54, updating layout.chapterBar.height and layout.scrollPadding.chapters.* (126/142) and the 56–104 geometry; or (b) an inset ring for chips only (outline-offset −5px or equivalent, ring against the bar surface ≥ 3:1, documented as the one exception in focus-ring.md). Raise the chip gap to ≥ 8 px or amend the spacing rule to say chips are separated by their 12 px internal padding. Fix the focus-ring.md example so its arithmetic matches.",
+      "responsible_agent": "ui-ux-designer"
+    },
+    {
+      "id": "DEF-S1-007-02",
+      "severity": "low",
+      "status": "open",
+      "location": "design/design-system/tokens.md §9 and §17 Q7; planning/sprints/S0-content-model.md §4.3 #14 teaser.link layouts (`overlay`)",
+      "description": "The content model offers teaser.link layout `overlay` (text over media). ds-v1 states that no text is ever set on a photograph but gives no rendering rule for this layout and omits it from Q7, so S1-008/S2 could implement text-on-photo by default.",
+      "required_correction": "Add teaser.link `overlay` to §9 and Q7 with the D1 rendering (for example, render as media-left/media-right with text on the wall) and the registry recommendation.",
+      "responsible_agent": "ui-ux-designer"
+    },
+    {
+      "id": "DEF-S1-007-03",
+      "severity": "low",
+      "status": "open",
+      "location": "components/section-heading.md §1 ('fine 16'); components/form-field.md §1 (error '600 15', label 'Name' vs §2 'Your name'); components/viewer.md §5 ('Q-V1' vs tokens.md Q6); components/cta-band.md §1 (icon box uses color.disabled.fill.ink); components/contact-sheet.md §10 (≥ 768 panel on translateX); tokens.md §8.3 elevation.print.rest.lg",
+      "description": "Small consistency issues: type.fine is 14, not 16; the field error style has no type token; field label wording differs within one spec; the open question is named differently in two files; a 'disabled' colour token is reused for a decorative icon box (semantic misuse that a builder may theme wrongly); the side-panel translateX is a derivation not listed in motion-tokens §7; print.rest.lg 6/6/3 does not state its lamp derivation.",
+      "required_correction": "Correct the intro size reference; add a type.error token (or use type.ui); align the label copy; rename Q-V1 to Q6; add a component.row.iconBg.ink token with the same value; note the translateX panel variant for motion-designer acknowledgement (or use opacity on the panel); state the lamp-formula derivation for print.rest.lg.",
+      "responsible_agent": "ui-ux-designer"
+    }
+  ],
+  "re_review_requirements": "Approval binds only to 030c7ff. Any change to design/design-system/** requires re-review. DEF-S1-007-01 (medium) must be scheduled and fixed before S3-015 builds the chapter bar (ideally in a ds-v1.1 patch alongside S1-008); its re-review needs the revised chapter-bar.md/focus-ring.md/tokens plus a rendered focus capture of a chip at 390 showing a complete ring. DEF-02/-03 (low) can ride in the same patch. DEF-S1-002-01 and -08 remain open until S1-008 renders them at 390 (hero mat edge visible in a capture; date field under en-IN and en-US).",
+  "report": "evidence/reviews/REV-S1-007-01.md"
+}
