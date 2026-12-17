@@ -786,8 +786,40 @@
       "performance": "States the LCP element and its rendition budget (ADR-0014), image counts per view at 390 px, font budget and motion cost per tier.",
       "mandatory": true,
       "artifact_version": "cf6d43a",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "design/ui/research.md",
+          "design/ui/directions/README.md",
+          "design/ui/directions/D1/README.md",
+          "design/ui/directions/D2/README.md",
+          "design/ui/directions/D3/README.md",
+          "design/prototypes/ui-directions/README.md",
+          "evidence/screenshots/S1-002"
+        ],
+        "commits": [
+          "cf6d43a"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S1-002-01.json"
+        ],
+        "tests": [
+          "Creative gate attempt 1 APPROVED 90.0 (72/80; 5 applicable categories) at cf6d43a, 0 critical/high (REV-S1-002-01)",
+          "Orchestrator check 2026-12-17: score recomputed 72/80=90.0; git diff cf6d43a -- design/ clean; all 7 prototype URLs HTTP 200 via serve.mjs; contrast.mjs 0 failures; 14 research references",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 directions differ in type/colour/grid; 390 before 1440": "PASS - directions/README.md §2; reviewer verified",
+          "AC2 real photo + Contact above fold at 390x844; sheet WhatsApp, Call, Form, Email": "PASS - reviewer DOM + captures, 9 widths/3 engines",
+          "AC3 contrast pairs listed, body >=16 px": "PASS - 61 pairs 0 failures, body 17 px; two decorative night-band pairs unlisted (DEF-S1-002-07 low, carried to S1-007)",
+          "AC4 fonts with licence/URL, <=2 families <=80 KB": "PASS - D1 73,252 B, D2 66,512 B, D3 65,328 B, OFL 1.1",
+          "AC5 references cited, no imitation": "PASS - research.md 14 refs; reviewer imitation check found none",
+          "AC6 PLACEHOLDER labelling, no invented clients/testimonials/awards": "PASS - banner every page, 29/20 tags D1 home/story",
+          "AC7 screenshots 320/390/1440 per direction": "PASS - design/prototypes/ui-directions/screenshots (working) + evidence/screenshots/S1-002",
+          "AC8 creative APPROVED >=90": "PASS - REV-S1-002-01 APPROVED 90.0 at cf6d43a",
+          "AC9 reviewer-captured evidence": "PASS - evidence/screenshots/S1-002 (35 captures + clips)"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -928,7 +960,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -7392,6 +7424,114 @@
       "found_in": "8ed9a9e",
       "status": "open",
       "carried_to": "S1-006"
+    },
+    {
+      "id": "DEF-S1-002-01",
+      "task_id": "S1-002",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "On the 390 hero the 12 px paper mat (#FBF9F4) sits on the wall (#F2EEE6) at 1.10:1 with no shadow, so the matted print, D1's core idea and its Tier 4 Easel still, is barely perceptible in the primary first viewport. Featured prints below have the shadow and read correctly.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-008"
+    },
+    {
+      "id": "DEF-S1-002-02",
+      "task_id": "S1-002",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "The same photograph carries two different numbers, and the featured card's image is not the cover of the story it opens. In a wall-label system the number is the identity, and the Easel and future card-to-story transitions depend on image continuity.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-008"
+    },
+    {
+      "id": "DEF-S1-002-03",
+      "task_id": "S1-002",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "The contact sheet title and channel names use the shared sans bold, so the most-used conversion surface looks like generic UI next to D1's serif display voice.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-007"
+    },
+    {
+      "id": "DEF-S1-002-04",
+      "task_id": "S1-002",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Seven photographs are shown as 6 thumbnails plus a '+1' tile in the 7th cell, which has room for the 7th photo.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-008"
+    },
+    {
+      "id": "DEF-S1-002-05",
+      "task_id": "S1-002",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "About 1.4 viewports of text-only content between the film poster and the Visitors' desk on a photography-first home page. Commissions carry no visual proof.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-008"
+    },
+    {
+      "id": "DEF-S1-002-06",
+      "task_id": "S1-002",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "At 1440 the collection mats, drawn as a 10 px spread shadow, overrun the 48 px page margin (start near x 38) and cut the gap between prints to about 4 px, so the five prints read as a strip rather than hung prints.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-008"
+    },
+    {
+      "id": "DEF-S1-002-07",
+      "task_id": "S1-002",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "The table omits two non-text pairs: channel-row border vs night 1.83:1 and the vermilion primary row vs night 2.31:1 (reviewer computed). These are not WCAG 1.4.11 failures because each row is identified by its text label, but AC3 asks for the pairs to be listed.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-007"
+    },
+    {
+      "id": "DEF-S1-002-08",
+      "task_id": "S1-002",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "The native date field renders mm/dd/yyyy under the capture engine's en-US locale. Indian visitors expect dd/mm/yyyy, and lang='en-IN' does not control the native picker format.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-008"
+    },
+    {
+      "id": "DEF-S1-002-09",
+      "task_id": "S1-002",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-002-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "The Easel stage controls group (Prev, n of m, Next, 44 px) is not placed in D1's 390 x 844 layout. The wall label occupies that slot. The direction leaves room, but the coexistence is not shown.",
+      "report": "evidence/reviews/REV-S1-002-01.json",
+      "found_in": "cf6d43a",
+      "carried_to": "S1-008"
     }
   ]
 }
