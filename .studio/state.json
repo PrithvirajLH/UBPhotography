@@ -52,7 +52,15 @@
     },
     "S1-005": {
       "creative": 1,
-      "history": []
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "6dbbddd",
+          "verdict": "REJECTED",
+          "score": 87.1,
+          "record": "evidence/reviews/REV-S1-005-01.json"
+        }
+      ]
     }
   },
   "last_checkpoint": "8d3469a",
@@ -71,7 +79,7 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "Creative review S1-005 attempt 1 at 6dbbddd",
+    "S1-005 rework v2 (motion-designer): DEF-S1-005-01 high, -02..04 medium, -05..07 low; then creative attempt 2",
     "Then S1-006 motion prototypes and S1-007 design system (both after S1-005)",
     "Owner question for morning: placeholder testimonials in public builds too, or designs only (UD-005 default: designs only)"
   ],
@@ -92,5 +100,5 @@
     "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
     "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json."
   ],
-  "updated_at": "2026-12-17T18:12:27.223Z"
+  "updated_at": "2026-12-17T18:22:14.675Z"
 }

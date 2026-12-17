@@ -1044,9 +1044,9 @@
       "mandatory": true,
       "artifact_version": "6dbbddd",
       "evidence": {},
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
-      "attempt_count": 0,
+      "attempt_count": 1,
       "owned_paths": [
         "design/motion/signature-spec.md",
         "design/motion/tiers.md",
