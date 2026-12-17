@@ -1,0 +1,4 @@
+T1 three: n=46 (retargets 19, dropped 2) to close start median 36.4 p95 220.0 max 220.0 | to first drawn frame median 48.4 p95 232.8 max 233.1 ms | > 253 ms: 0
+T2 three: n=44 (retargets 19, dropped 2) to close start median 39.6 p95 220.0 max 220.0 | to first drawn frame median 48.9 p95 233.3 max 234.2 ms | > 253 ms: 0
+T2 raw: n=47 (retargets 18, dropped 2) to close start median 46.3 p95 220.0 max 220.0 | to first drawn frame median 52.9 p95 233.8 max 235.1 ms | > 253 ms: 0
+T3 three: n=45 (retargets 16, dropped 2) to close start median 0.0 p95 220.0 max 220.0 | to first drawn frame median 16.8 p95 232.5 max 233.7 ms | > 253 ms: 0

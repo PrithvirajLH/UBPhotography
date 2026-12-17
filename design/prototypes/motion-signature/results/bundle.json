@@ -1,0 +1,117 @@
+{
+ "label": "prototype measurement (gzip -9; KB = 1024 B); pre-signal for C-0005-1 / C-0005-2, not the build gate",
+ "measuredAt": "2026-12-17T19:16:28.505Z",
+ "servedUnbundled": {
+  "shell": {
+   "files": [
+    {
+     "file": "js/shell.js",
+     "raw": 30669,
+     "gzip": 10853
+    },
+    {
+     "file": "js/core.js",
+     "raw": 24337,
+     "gzip": 8584
+    }
+   ],
+   "gzipKB": 18.98
+  },
+  "t3": {
+   "files": [
+    {
+     "file": "js/t3.js",
+     "raw": 4692,
+     "gzip": 2044
+    }
+   ],
+   "gzipKB": 2
+  },
+  "t12raw": {
+   "files": [
+    {
+     "file": "js/t12-raw.js",
+     "raw": 7198,
+     "gzip": 2620
+    },
+    {
+     "file": "js/t12-common.js",
+     "raw": 2967,
+     "gzip": 1497
+    },
+    {
+     "file": "js/glsl.js",
+     "raw": 5130,
+     "gzip": 2284
+    }
+   ],
+   "gzipKB": 6.25
+  },
+  "t12three": {
+   "files": [
+    {
+     "file": "js/t12-three.js",
+     "raw": 5924,
+     "gzip": 2341
+    },
+    {
+     "file": "js/t12-common.js",
+     "raw": 2967,
+     "gzip": 1497
+    },
+    {
+     "file": "js/glsl.js",
+     "raw": 5130,
+     "gzip": 2284
+    },
+    {
+     "file": "vendor/three-0.187.0/three.module.min.js",
+     "raw": 749165,
+     "gzip": 191216
+    }
+   ],
+   "gzipKB": 192.71
+  }
+ },
+ "esbuildBundled": {
+  "t4-shell (shell.js + core.js; includes the prototype panel and __ubPerf, which production gates out)": {
+   "minBytes": 18355,
+   "gzipKB": 7.77,
+   "brotliKB": 7
+  },
+  "core.js alone (shared runtime: geometry, lamp, machine, limiter, selectTier, FrameWindow)": {
+   "minBytes": 13364,
+   "gzipKB": 5.41,
+   "brotliKB": 4.98
+  },
+  "t3 chunk (t3.js, core external)": {
+   "minBytes": 2527,
+   "gzipKB": 1.22,
+   "brotliKB": 1.07
+  },
+  "t1/2 raw WebGL2 chunk (t12-raw + common + glsl, core external)": {
+   "minBytes": 10359,
+   "gzipKB": 4.38,
+   "brotliKB": 3.93
+  },
+  "t1/2 three.js chunk (t12-three + common + glsl + tree-shaken three 0.187.0, core external)": {
+   "minBytes": 597312,
+   "gzipKB": 150.15,
+   "brotliKB": 123.9
+  },
+  "three 0.187.0 full module (reference)": {
+   "minBytes": 748652,
+   "gzipKB": 186.94,
+   "brotliKB": 152.46
+  }
+ },
+ "totals": {
+  "T4 motion JS (spec: 0 KB motion; shell controller <= 1 KB in production)": "no T3/T1/2 module is fetched; only the shell (see the t4-shell row)",
+  "T3 total = t3 chunk (core counted in the shell)": 1.22,
+  "T1/2 total, raw WebGL2 = t3 + t12 raw (spec: T3 module also loaded at T1/2)": 5.6,
+  "T1/2 total, three.js = t3 + t12 three": 151.37,
+  "T1/2 total incl. core.js, raw": 11.01,
+  "T1/2 total incl. core.js, three.js": 156.78,
+  "with GSAP": "not measured: GSAP not used and not tried (motion-tokens.md 6)"
+ }
+}

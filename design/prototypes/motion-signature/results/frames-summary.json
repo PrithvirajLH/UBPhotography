@@ -1,0 +1,526 @@
+{
+ "measuredAt": "2026-12-17T19:51:59.495Z",
+ "method": "tools/frames.mjs",
+ "t1-three-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 35.486,
+  "transitions": 21,
+  "samples": 1259,
+  "drawingSeconds": 20.982,
+  "frameMs": {
+   "median": 16.69999999999891,
+   "p95": 16.799999999999272,
+   "mean": 16.665607625099344,
+   "p90": 16.700000000000728,
+   "p99": 16.800000000000182,
+   "max": 16.80000000000291
+  },
+  "fpsFromMedian": 59.880239520962,
+  "fpsFromMean": 60.003812791916666,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 1259,
+   "mean": 0.3627482126921865,
+   "median": 0.29999999701976776,
+   "p90": 0.6999999955296516,
+   "p95": 1,
+   "p99": 1.541999997496612,
+   "max": 4.799999997019768
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.42714285722800666,
+   "median": 0.3999999985098839,
+   "p90": 0.810000003874302,
+   "p95": 1,
+   "p99": 1.2929999969154604,
+   "max": 1.5
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 1 · (forced by URL) · renderer three r187 · buffer 780×964 @2.00 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "geometries": 2,
+   "textures": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "buildMs": 1.7000000029802322
+  }
+ },
+ "t1-raw-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 30.578,
+  "transitions": 21,
+  "samples": 1266,
+  "drawingSeconds": 21.09940000000001,
+  "frameMs": {
+   "median": 16.69999999999891,
+   "p95": 16.700000000004366,
+   "mean": 16.666192733017443,
+   "p90": 16.700000000000728,
+   "p99": 16.80000000000109,
+   "max": 16.80000000000291
+  },
+  "fpsFromMedian": 59.880239520962,
+  "fpsFromMean": 60.00170620965502,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 1266,
+   "mean": 0.3279620855575866,
+   "median": 0.20000000298023224,
+   "p90": 0.6000000014901161,
+   "p95": 1,
+   "p99": 1.4350000038742927,
+   "max": 2.5
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.46857142863529067,
+   "median": 0.3999999985098839,
+   "p90": 0.7000000029802322,
+   "p95": 0.9549999993294475,
+   "p99": 2.0619999986141924,
+   "max": 2.1999999955296516
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 1 · (forced by URL) · renderer raw · buffer 780×964 @2.00 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "shaders": 0,
+   "geometries": 3,
+   "buffers": 3,
+   "vaos": 2,
+   "textures": 0,
+   "renderTargets": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "created": {
+    "programs": 2,
+    "buffers": 3,
+    "vaos": 2
+   },
+   "buildMs": 20.5
+  }
+ },
+ "t2-three-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 32.243,
+  "transitions": 21,
+  "samples": 1260,
+  "drawingSeconds": 20.999300000000005,
+  "frameMs": {
+   "median": 16.699999999999818,
+   "p95": 16.700000000000728,
+   "mean": 16.666111111111196,
+   "p90": 16.700000000000728,
+   "p99": 16.800000000000182,
+   "max": 16.80000000000291
+  },
+  "fpsFromMedian": 59.88023952095874,
+  "fpsFromMean": 60.002000066668586,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 1260,
+   "mean": 0.3946825398102639,
+   "median": 0.30000000447034836,
+   "p90": 0.7000000029802322,
+   "p95": 1,
+   "p99": 1.5819999981671735,
+   "max": 8
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.4328571430274418,
+   "median": 0.3999999985098839,
+   "p90": 0.7100000031292439,
+   "p95": 1.1550000023096798,
+   "p99": 1.4619999994337562,
+   "max": 1.6000000014901161
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "geometries": 2,
+   "textures": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "buildMs": 1.7000000029802322
+  }
+ },
+ "t2-raw-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 32.176,
+  "transitions": 21,
+  "samples": 1258,
+  "drawingSeconds": 21.015600000000006,
+  "frameMs": {
+   "median": 16.69999999999891,
+   "p95": 16.700000000004366,
+   "mean": 16.70556438791739,
+   "p90": 16.700000000000728,
+   "p99": 16.800000000000182,
+   "max": 66.60000000000036
+  },
+  "fpsFromMedian": 59.880239520962,
+  "fpsFromMean": 59.860294257598895,
+  "share_over_33_4ms": 0.000794912559618442,
+  "share_over_20ms": 0.000794912559618442,
+  "cpuMsPerFrame": {
+   "n": 1258,
+   "mean": 0.26661367226978366,
+   "median": 0.20000000298023224,
+   "p90": 0.5,
+   "p95": 0.7150000020861489,
+   "p99": 1.2430000004172388,
+   "max": 2.7000000029802322
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.4414285716201578,
+   "median": 0.3999999985098839,
+   "p90": 0.8099999971687795,
+   "p95": 1,
+   "p99": 1.2170000009238735,
+   "max": 1.7000000029802322
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 2 · (forced by URL) · renderer raw · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "shaders": 0,
+   "geometries": 3,
+   "buffers": 3,
+   "vaos": 2,
+   "textures": 0,
+   "renderTargets": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "created": {
+    "programs": 2,
+    "buffers": 3,
+    "vaos": 2
+   },
+   "buildMs": 22.799999997019768
+  }
+ },
+ "t3-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 35.112,
+  "transitions": 21,
+  "samples": 1202,
+  "drawingSeconds": 20.04949999999999,
+  "frameMs": {
+   "median": 16.69999999999891,
+   "p95": 16.700000000004366,
+   "mean": 16.680116472545816,
+   "p90": 16.700000000000728,
+   "p99": 16.80000000000108,
+   "max": 33.39999999999782
+  },
+  "fpsFromMedian": 59.880239520962,
+  "fpsFromMean": 59.95161974114047,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0.0008319467554076539,
+  "cpuMsPerFrame": {
+   "n": 1202,
+   "mean": 0.5083194674549008,
+   "median": 0,
+   "p90": 0.20000000298023224,
+   "p95": 0.7999999970197678,
+   "p99": 11.597000001445416,
+   "max": 20.19999999552965
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.464285714498588,
+   "median": 0.3999999985098839,
+   "p90": 0.8999999992549419,
+   "p95": 1.0550000008195637,
+   "p99": 1.330999999791384,
+   "max": 1.4000000059604645
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 3 · (forced by URL) · WAAPI DOM blades",
+  "renderer": null
+ },
+ "t4-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 92.649,
+  "transitions": 0,
+  "samples": 0,
+  "drawingSeconds": 0,
+  "frameMs": {
+   "median": null,
+   "p95": null,
+   "mean": null,
+   "p90": null,
+   "p99": null,
+   "max": null
+  },
+  "fpsFromMedian": null,
+  "fpsFromMean": null,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 0,
+   "mean": null,
+   "median": null,
+   "p90": null,
+   "p95": null,
+   "p99": null,
+   "max": null
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 1.0085714282734053,
+   "median": 1,
+   "p90": 1.5100000001490117,
+   "p95": 1.9650000028312198,
+   "p99": 2.8719999986141946,
+   "max": 3.6999999955296516
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 4 · (forced by URL) · WebGL off, 0 motion JS",
+  "renderer": null
+ },
+ "t2-three-6x": {
+  "label": "desktop emulation, 6x CPU, 390x844 @DPR 2.75 (diagnostic)",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 41.686,
+  "transitions": 21,
+  "samples": 1260,
+  "drawingSeconds": 20.99880000000001,
+  "frameMs": {
+   "median": 16.69999999999709,
+   "p95": 16.700000000004366,
+   "mean": 16.66571428571436,
+   "p90": 16.700000000004366,
+   "p99": 16.80000000000109,
+   "max": 16.80000000000291
+  },
+  "fpsFromMedian": 59.880239520968516,
+  "fpsFromMean": 60.003428767357875,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 1260,
+   "mean": 0.6963492063894159,
+   "median": 0.6000000014901161,
+   "p90": 1.2000000029802322,
+   "p95": 1.6000000014901161,
+   "p99": 2.2999999970197678,
+   "max": 4
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.6614285712795598,
+   "median": 0.6000000014901161,
+   "p90": 1.0100000001490117,
+   "p95": 1.4549999993294476,
+   "p99": 1.7859999945014728,
+   "max": 2.1999999955296516
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "geometries": 2,
+   "textures": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "buildMs": 1.8999999985098839
+  }
+ },
+ "t2-raw-6x": {
+  "label": "desktop emulation, 6x CPU, 390x844 @DPR 2.75 (diagnostic)",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 38.393,
+  "transitions": 21,
+  "samples": 1267,
+  "drawingSeconds": 21.115599999999997,
+  "frameMs": {
+   "median": 16.69999999999709,
+   "p95": 16.700000000004366,
+   "mean": 16.66582478295193,
+   "p90": 16.700000000004366,
+   "p99": 16.80000000000109,
+   "max": 16.80000000000291
+  },
+  "fpsFromMedian": 59.880239520968516,
+  "fpsFromMean": 60.003030934474715,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 1267,
+   "mean": 0.4876874505462097,
+   "median": 0.3999999985098839,
+   "p90": 0.7999999970197678,
+   "p95": 1.2999999970197678,
+   "p99": 2.033999997973434,
+   "max": 3.2000000029802322
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.6328571429210049,
+   "median": 0.5999999940395355,
+   "p90": 1.0199999995529654,
+   "p95": 1.3999999985098839,
+   "p99": 1.6310000019520523,
+   "max": 1.7000000029802322
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 2 · (forced by URL) · renderer raw · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "shaders": 0,
+   "geometries": 3,
+   "buffers": 3,
+   "vaos": 2,
+   "textures": 0,
+   "renderTargets": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "created": {
+    "programs": 2,
+    "buffers": 3,
+    "vaos": 2
+   },
+   "buildMs": 1.6999999955296516
+  }
+ },
+ "t1-three-desktop-1x": {
+  "label": "desktop emulation, 1x CPU, 1440x900 @DPR 2",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 26.87,
+  "transitions": 21,
+  "samples": 1246,
+  "drawingSeconds": 20.766299999999998,
+  "frameMs": {
+   "median": 16.699999999999818,
+   "p95": 16.700000000000728,
+   "mean": 16.666372391653415,
+   "p90": 16.700000000000728,
+   "p99": 16.80000000000109,
+   "max": 16.80000000000291
+  },
+  "fpsFromMedian": 59.88023952095874,
+  "fpsFromMean": 60.00105940875316,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 1246,
+   "mean": 0.14879614764145824,
+   "median": 0.10000000149011612,
+   "p90": 0.29999999701976776,
+   "p95": 0.3999999985098839,
+   "p99": 0.5,
+   "max": 1.2999999970197678
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.15000000042574746,
+   "median": 0.10000000149011612,
+   "p90": 0.31000000387430204,
+   "p95": 0.5,
+   "p99": 0.6930000005662448,
+   "max": 0.8999999985098839
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 1 · (forced by URL) · renderer three r187 · buffer 2236×1118 @1.86 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "geometries": 2,
+   "textures": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "buildMs": 1.7999999970197678
+  }
+ },
+ "t1-raw-desktop-1x": {
+  "label": "desktop emulation, 1x CPU, 1440x900 @DPR 2",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 26.872,
+  "transitions": 21,
+  "samples": 1249,
+  "drawingSeconds": 20.81580000000001,
+  "frameMs": {
+   "median": 16.69999999999891,
+   "p95": 16.799999999999272,
+   "mean": 16.66597277822268,
+   "p90": 16.700000000000728,
+   "p99": 16.80000000000109,
+   "max": 16.80000000000291
+  },
+  "fpsFromMedian": 59.880239520962,
+  "fpsFromMean": 60.00249810240261,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 1249,
+   "mean": 0.1288230584038077,
+   "median": 0.10000000149011612,
+   "p90": 0.20000000298023224,
+   "p95": 0.30000000447034836,
+   "p99": 0.9000000059604645,
+   "max": 1.2000000029802322
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.19285714296357973,
+   "median": 0.19999999552965164,
+   "p90": 0.3999999985098839,
+   "p95": 0.45500000268220875,
+   "p99": 0.7999999970197678,
+   "max": 0.7999999970197678
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 1 · (forced by URL) · renderer raw · buffer 2236×1118 @1.86 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "shaders": 0,
+   "geometries": 3,
+   "buffers": 3,
+   "vaos": 2,
+   "textures": 0,
+   "renderTargets": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "created": {
+    "programs": 2,
+    "buffers": 3,
+    "vaos": 2
+   },
+   "buildMs": 4.700000002980232
+  }
+ }
+}

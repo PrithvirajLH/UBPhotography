@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-IN" data-motion="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>PLACEHOLDER · The Easel, signature motion prototype (S1-006)</title>
+<script>
+/* Stage A bootstrap (tiers.md 2.1), inline and synchronous: reduced motion / site switch / Save-Data -> Tier 4 before first paint.
+   Prototype addition: ?reduced=1 forces it (the Playwright CLI has no reduced-motion flag; PD-005). */
+(function(){var d=document.documentElement,r=0,q=location.search;try{
+if(/[?&]reduced=1/.test(q))r=1;else if(matchMedia('(prefers-reduced-motion: reduce)').matches)r=1;
+else if(localStorage.getItem('ub.motion')==='reduce')r=1;else if(navigator.connection&&navigator.connection.saveData)r=1;
+}catch(e){}if(r)d.setAttribute('data-motion','reduce');})();
+</script>
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/easel.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="ph-banner"><b>PLACEHOLDER</b> Easel prototype (S1-006) · wordmark, copy and CC0 demo photos are not UB Photography’s</p>
+<header class="site-header">
+  <a class="wordmark" href="./" aria-label="UB Photography (placeholder wordmark), home"><span class="wm-ub">UB</span><span class="wm-rule" aria-hidden="true"></span><span class="wm-sub">Photography</span></a>
+  <a class="btn-contact" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5l1.3-3.6A7.9 7.9 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></svg><span>Contact</span></a>
+  <button class="btn-menu" type="button" id="menu-btn" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span class="vh">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h17M3.5 16h17"/></svg></button>
+</header>
+<main id="main">
+<section class="hero" aria-label="Selected prints">
+  <figure class="easel-figure" id="figure">
+    <div class="easel" id="stage">
+      <img class="photo" id="photo" style="--img-wait:#6b2a1f" src="assets/img/wedding-hands-held-ceremony-4x5-828.jpg" srcset="assets/img/wedding-hands-held-ceremony-4x5-480.jpg 480w, assets/img/wedding-hands-held-ceremony-4x5-828.jpg 828w" sizes="366px" width="828" height="1035" fetchpriority="high" decoding="async" alt="Close crop of a couple in Indian wedding clothes holding hands: the bride’s hennaed hand and red-and-gold bangles over the groom’s hand against his ivory sherwani; faces out of frame.">
+      <div class="rest" id="rest" aria-hidden="true">
+        <div class="strip-T"></div><div class="strip-L"></div>
+        <div class="blade blade-L"></div><div class="blade blade-R"></div>
+        <div class="ch-L"></div><div class="ch-R"></div><div class="cross-L"></div><div class="cross-R"></div>
+        <div class="blade blade-T"></div><div class="blade blade-B"></div>
+        <div class="ch-T"></div><div class="ch-B"></div>
+      </div>
+    </div>
+    <div class="rail" role="group" aria-label="Print controls" id="rail" hidden>
+      <button type="button" id="btn-full" aria-pressed="false">Full frame</button>
+      <span class="cluster">
+        <button type="button" class="nav" id="btn-prev" aria-label="Previous print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="count" id="count">1 of 7</span>
+        <button type="button" class="nav" id="btn-next" aria-label="Next print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </span>
+    </div>
+    <figcaption class="label" id="label"><span class="no">No. 01 · Weddings</span><span class="cap">Hands held at the ceremony</span><span class="credit">PLACEHOLDER photo · Saad · CC0</span></figcaption>
+  </figure>
+  <p class="vh" role="status" aria-live="polite" id="live"></p>
+  <noscript><details class="all-prints"><summary>All 7 prints</summary><p>Without JavaScript the stage shows print 1; the full list is a native disclosure in production (spec PC-8).</p></details></noscript>
+</section>
+
+<div class="hero-text">
+  <p class="kicker">Photography and films · city, India <span class="ph">placeholder</span></p>
+  <h1>Photographs that keep the feeling of the day.</h1>
+  <p class="lede">Weddings, celebrations, places and objects, hung like an exhibition. <span class="ph">placeholder copy</span></p>
+</div>
+
+<section class="panel" aria-labelledby="pp-h" id="panel">
+  <h2 id="pp-h">Prototype panel · not part of the design</h2>
+  <p class="links" id="tier-links">Tier:</p>
+  <p class="links" id="reduced-links">Reduced motion:</p>
+  <p class="links" id="renderer-links">Tier 1/2 renderer:</p>
+  <p>FPS readout (last transition, rAF): <output id="hud">no transition yet · 0 frames at rest</output></p>
+  <p>Status: <output id="tierinfo">Tier 4 until the controller runs</output></p>
+  <p>Every state is a URL: <code id="url"></code></p>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <p class="kicker">Visitors’ desk</p>
+  <h2 id="contact-h">Planning something like this?</h2>
+  <p>WhatsApp, phone, email and the inquiry form live here in D1. <span class="ph">placeholder</span></p>
+</section>
+</main>
+<footer class="site-footer">
+  <button type="button" class="switch" role="switch" aria-checked="false" data-reduce-switch><span class="track" aria-hidden="true"></span>Reduce motion</button>
+  <p>Demo photographs (CC0 1.0, via Wikimedia Commons / Unsplash; resized working copies of the S1-001 set): Saad · Pablo Heimplatz · Igor Ovsyannykov · Bhushan Sadani · Aditya Siva · Hans Vivek · Bhupesh Talwar. None is UB Photography’s work.</p>
+  <p>Fonts: Instrument Serif and Instrument Sans (SIL OFL 1.1). Tier 1/2 renderer: three.js 0.187.0 (MIT) or raw WebGL2.</p>
+</footer>
+<dialog class="menu" id="site-menu" aria-label="Menu">
+  <div class="menu-head"><span class="wm-sub">Menu</span><button type="button" class="menu-close" id="menu-close" aria-label="Close menu">×</button></div>
+  <nav aria-label="Primary"><a href="#main">Work</a><a href="#contact">Contact</a></nav>
+  <p style="margin-top:16px"><button type="button" class="switch" role="switch" aria-checked="false" data-reduce-switch><span class="track" aria-hidden="true"></span>Reduce motion</button></p>
+</dialog>
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>
