@@ -40,3 +40,6 @@ desktop.ini
 
 # planner scratch workspace (P-06, S0 retrospective); never evidence
 planning/.tmp/
+
+# Designer full-page working captures (large; regenerable via README capture command; not review evidence)
+design/prototypes/*/screenshots/*-full-*.png
