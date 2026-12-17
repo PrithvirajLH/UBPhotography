@@ -1,0 +1,132 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S1-005-02",
+  "type": "creative_review",
+  "task_id": "S1-005",
+  "artifact": "design/motion/signature-spec.md, design/motion/tiers.md, design/motion/budgets.md, design/motion/motion-tokens.md, design/motion/variants.md (motion-spec-v2)",
+  "artifact_version": "bff462f",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-17T18:37:10Z",
+  "evidence_inspected": [
+    "design/motion/signature-spec.md@bff462f (read in full; `git diff --quiet bff462f -- design/motion/` clean)",
+    "git diff 6dbbddd..bff462f for tiers.md, budgets.md, motion-tokens.md, variants.md (every hunk read); unchanged sections confirmed against REV-S1-005-01",
+    "evidence/reviews/REV-S1-005-01.json/.md (defects and re-review requirements)",
+    "design/motion/concepts.md@8ed9a9e (lamp and rim passages), planning/sprints/S0-content-model.md §4.2/§4.3, docs/MOTION-STANDARDS.md, ADR-0014",
+    "Reviewer recomputation script (scratchpad, not committed): lamp offsets at rest, slot and mid-travel; penumbra and σ; edge α; E1 profile and contrast against mat and wall (black α over #F2EEE6 vs #FBF9F4); v1-recommendation check; shadow and cross-shadow ΔL; Gaussian-to-7-stop gradient error; cubic Hermite completion overshoot",
+    "Hand re-derivation of the flash count, the latency bound, the §5.5 worked examples (T3 350 ms, T1/T2 334 ms), the limiter unit cases L1-L7, the per-field area table, and the stage/rail geometry at 390x664, 768x1024 and 320x568 with and without the banner"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "excluded_categories_reason": "client_conversion and admin_usability are not applicable to a motion specification document (same as REV-S1-005-01 and S1-003).",
+  "scores": {
+    "original_art_direction": {
+      "score": 19,
+      "max": 20,
+      "notes": "The one-lamp fix makes the concept's core claim true. A single up-left source drives the rest look, motion, the slot, E1 and the falloff: soft top shadow, crisp left shadow, and lit bottom and right chamfers (consistent with the concept's 'lamp-facing bevels left and top'). Light versus shadow at the slot is arguably more legible than four softnesses. Deduction: phone legibility of the lamp moment is still unproven until the S1-006 T2/T3 captures (DEF-S1-003-19 remains with S1-006)."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "Unchanged strengths: the native DOM photo at every moment, the swap under full cover (now with a 40 ms closed hold that guarantees the new image paints before uncover), and the slot reveals the new print. The static E4 top edge on the photo is a little longer (about 7 px, peak α 0.19), which reads as a real mat bevel. The landscape default is still a UI-lane follow-up."
+    },
+    "mobile_ux": {
+      "score": 19,
+      "max": 20,
+      "notes": "Latency bound re-derived: 220 ms from the tap (≤ 253 ms quantised) ≤ 300. The rail geometry was re-verified (390x664 now H 462, rail 530-574). W is defined for 600-1023 (768x1024: 688/743 verified). The banner cases at 320x568 were verified, with (a) normative. E1 now gives the 390 mat a perceptible, lamp-consistent bottom edge (1.75:1). Deduction: on-device feel is unproven until S1-006/S2-016."
+    },
+    "motion_craftsmanship": {
+      "score": 14,
+      "max": 15,
+      "notes": "Shared shadowEdge Φ function for GLSL and the CSS rest strips (7-stop error ≤ 0.016 CDF / 0.0033 α, verified). Rest values computed at runtime, so no breakpoint table can drift. Continuous shadows make the start handoff seamless by construction; rim and grain ramp in over 80 ms; convergence is per edge; P0/P1 parity captures have numeric pass criteria. The canvas box equals the stage and never draws E1. Deduction (new, low): with ease.blade.open's initial slope 5.25, the 220 ms velocity-matched Hermite completion overshoots by about 0.9 % of the remaining travel (about 1.4 px at 390) for taps early in the open. That contradicts 'no overshoot' and 'the aperture only grows', and would fail the spec's own P-slot 'zero aperture decreases' criterion (DEF-S1-005-08)."
+    },
+    "accessibility": {
+      "score": 10,
+      "max": 10,
+      "notes": "DEF-S1-005-01 is fully resolved. The aperture is monotone within a cycle; I re-derived the spacings myself (cover→uncover ≥ 280, uncover→next cover ≥ 220, so C-to-C ≥ 500), giving ≤ 4 transition starts in any half-open 1000 ms window and ≤ 2 flashes. Even a closed window gives ≤ 5 changes, under the 6 that 3 flashes need. The sliding-window limiter is normative. The per-10°-field area proof names a conservative viewport-proportional scaling (12,663 px²; the slot is 36.2 % but part of the uncover; moving bands 13.7 %; E4 10.0 %; all verified). The P-slot test covers 334-400 ms intervals with a dwell phase offset and logs re-closures. All other v1-verified items are unchanged: reduced motion at the CSS and JS levels, the SC 2.2.2 controls, aria-hidden canvas, Contact as the 3rd Tab stop, no trap, no scroll hijacking."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 95.3,
+  "verdict": "APPROVED",
+  "acceptance_criteria_check": {
+    "AC1_touch_first_parity": "met (unchanged §2; verified in REV-S1-005-01)",
+    "AC2_tier_signals_runtime": "met (only the D1 → DK1 rename; numbers unchanged)",
+    "AC3_numeric_budgets": "met: memory, JS and transfer unchanged; desktop buffer 1200x800 at DPR 2 = 3.84 Mpx → capped 2.5 Mpx = 20.0 MB (verified); T2 ShadowLight ≤ 40 ALU is a self-set allocation with no MOTION ceiling; latency ≤ 253 ms; flash budget restated for the sliding window",
+    "AC4_motion_accessibility": "met: the DEF-01 flash model and check method are corrected and verified; all other items unchanged",
+    "AC5_no_scroll_hijacking": "met (unchanged)",
+    "AC6_disposal_pause_context_loss": "met (unchanged; the limiter clock is wall-clock, which is stricter; the T3 takeover keeps the aperture monotone)",
+    "AC7_gsap_per_sequence": "met (unchanged)",
+    "AC8_variants": "met: mapping unchanged; shared rules scoped (DEF-05 verified)",
+    "AC9_creative_review": "APPROVED (this review), bound to bff462f"
+  },
+  "prior_defect_status": {
+    "DEF-S1-005-01": "verified: monotone aperture (§5.1), flash count re-derived independently, worked examples re-walked (T3 350 ms: S = {0, 570, 1270, 1970}, densest window 4 starts; T1/T2 334 ms: S = {0, 554, 1222, 1890}), per-field area table recomputed, P-slot test adequate",
+    "DEF-S1-005-02": "verified: normative half-open sliding window on a never-paused wall clock; tokens renamed (flash.window.maxStarts/ms, t4.swap.minSpacingMs); L1-L7 checked, including L3 (1512 vs bucket 2000) and the L4 boundary",
+    "DEF-S1-005-03": "verified: lamp (−0.5W, −0.5H) offsets at rest 3.20/1.30/9.00 away/3.60 away, slot 4.94/2.31, mid-travel 6.10/2.45, cross 1.60, σ 2.155/1.071, edge α 0.186/0.178, all reproduced; shared Φ function; start ramp; per-edge convergence; P0/P1 pass criteria",
+    "DEF-S1-005-04": "verified: E1 o 4.55, σ 1.07, α0 0.20; profile and contrasts reproduced exactly (1.75/1.75/1.75/1.69/1.51/1.28/1.14/1.10 against the mat); v1 recommendation 1.30:1 at 0.5 px confirmed",
+    "DEF-S1-005-05": "verified (variants.md §2 scoped; elev.print.hero split from E1)",
+    "DEF-S1-005-06": "verified: E4 4,266 px² = 2.3 %; slot 5.1 %; H 462 at 390x664; W bands defined; PC-1b banner cases (323 / rail 455-499; 519-563) verified; DK1",
+    "DEF-S1-005-07": "verified (canvas box = stage box; E1 DOM-only on .easel; memory row updated)"
+  },
+  "reverified_changed_values": {
+    "latency": "220 ms worst case from the tap = max(r 220, 1000 − 2·280 − 220 = 220); ≤ 253 ms with 2-frame quantisation ≤ 300 ✓",
+    "shadow_alpha_0.20": "linear factor lin(0.8) = 0.604, ΔL ≤ 0.396 ✓, area-bounded",
+    "cross_shadow_alpha_0.20": "ΔL 0.375 on #FBF9F4 ✓; corner area 2 x 12 x 4 px",
+    "T2_ALU_40": "self-set allocation, no MOTION ceiling; the GPU-time budget (≤ 4 ms) is unchanged and is the binding measure",
+    "stage_390x664": "0.78 x 664 − 56 = 461.92 → 462; rail 530-574 ✓",
+    "regressions": "none found in the unchanged sections (tier signals and runtime, budgets table, texture reading, rail geometry, accessibility contract, lifecycle, variants mapping)"
+  },
+  "defects": [
+    {
+      "id": "DEF-S1-005-01", "severity": "high", "status": "verified",
+      "location": "signature-spec.md §5.1-§5.5, §6.3, §8.3", "description": "Slot re-close outside the flash budget (v1).",
+      "required_correction": "Done in v2 (monotone aperture).", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-02", "severity": "medium", "status": "verified",
+      "location": "signature-spec.md §5.2; tiers.md §7.1; motion-tokens.md §3", "description": "Limiter semantics ambiguous (v1).",
+      "required_correction": "Done in v2 (normative sliding window, L1-L7).", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-03", "severity": "medium", "status": "verified",
+      "location": "signature-spec.md §1.2, §3.3-§3.5, §4.1, §6.4", "description": "Lamp inconsistent with the rest light; start pop; scalar convergence (v1).",
+      "required_correction": "Done in v2 (one lamp, shared Φ, ramp, per-edge convergence, P0/P1).", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-04", "severity": "medium", "status": "verified",
+      "location": "signature-spec.md §1.2 E1 table", "description": "E1 contrast overstated (v1).",
+      "required_correction": "Done in v2 (method stated; 1.75:1 reproduced).", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-05", "severity": "low", "status": "verified",
+      "location": "variants.md §2", "description": "Shared rule contradicted entrance.hang (v1).",
+      "required_correction": "Done in v2.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-06", "severity": "low", "status": "verified",
+      "location": "signature-spec.md §1.1, §1.3, §6.3; tiers.md §2.3", "description": "Numeric slips (v1).",
+      "required_correction": "Done in v2.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-07", "severity": "low", "status": "verified",
+      "location": "signature-spec.md §1.1, §3.1, §3.5", "description": "Desktop E1 double-draw and canvas margin over the rail (v1).",
+      "required_correction": "Done in v2.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-08",
+      "severity": "low",
+      "status": "open",
+      "location": "signature-spec.md §5.1 Revealing row ('re-timed to min(remaining, 220 ms) with a velocity-matched cubic Hermite'); motion-tokens.md §1 retarget.hermite and ease.blade.open ('no overshoot'); §8.3 P-slot criterion ('zero slot re-closures')",
+      "description": "A cubic Hermite from (p0, v0) to (1, 0) over D is monotone only if D·v0 ≤ 3(1 − p0). ease.blade.open (0.16, 0.84, 0.28, 1.00) starts with slope 5.25. For the lower pair (328 ms open), a tap at the start of the open gives m0 = 220 × 5.25 / 328 ≈ 3.52 × (1 − p0) > 3 × (1 − p0). The completion therefore overshoots by about 0.9 % of the remaining travel (about 1.4 px at 390) and comes back: the aperture briefly decreases. This contradicts 'no overshoot' and 'the aperture only grows', and would fail the spec's own P-slot pass condition. No flash impact (sub-2 px).",
+      "required_correction": "Make the completion monotone, e.g. clamp the Hermite start tangent to min(D·v0, 3(1 − p0)) (Fritsch-Carlson) or use a monotone curve. Add a TierController/tween unit case: a tap at open start never yields p > 1 or dp < 0. Apply this in the S1-006 prototype. Record it in the next spec revision, which needs re-review like any other change.",
+      "responsible_agent": "motion-designer"
+    }
+  ],
+  "re_review_requirements": "None for this gate: APPROVED at bff462f only. Any later edit to design/motion/{signature-spec,tiers,budgets,motion-tokens,variants}.md, including the DEF-S1-005-08 correction, requires a new creative review. Downstream: S1-006 must (1) apply the monotone completion (DEF-08) and show zero aperture decreases in P-slot; (2) provide the DEF-S1-003-19 390 px T2/T3 captures; (3) run the §6.4 falloff calibration, the P0/P1 parity captures and the E1 profile sampling; (4) run the §8.3 patterns, including P-slot, with ≤ 2 flashes per window; (5) report the latency distribution against the ≤ 253 ms bound.",
+  "report": "evidence/reviews/REV-S1-005-02.md"
+}
