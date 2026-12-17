@@ -1043,8 +1043,38 @@
       "performance": "Numeric per-tier budgets above (R-002, R-031).",
       "mandatory": true,
       "artifact_version": "bff462f",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "design/motion/signature-spec.md",
+          "design/motion/tiers.md",
+          "design/motion/budgets.md",
+          "design/motion/motion-tokens.md",
+          "design/motion/variants.md"
+        ],
+        "commits": [
+          "bff462f"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S1-005-02.json"
+        ],
+        "tests": [
+          "Creative gate: attempt 1 REJECTED 87.1 at 6dbbddd (REV-S1-005-01); attempt 2 APPROVED 95.3 (81/85) at bff462f (REV-S1-005-02)",
+          "Orchestrator check 2026-12-18: score recomputed 81/85=95.3; git diff bff462f -- design/motion/ clean; concepts.md/research.md unchanged since 8ed9a9e",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 390 touch first + parity": "PASS - signature-spec §1.3, §2.1-2.3 (REV-02 verified)",
+          "AC2 tier signals + runtime numbers": "PASS - tiers.md §2-3",
+          "AC3 numeric budgets within MOTION §3/ADR-0014": "PASS - budgets.md §1-6",
+          "AC4 motion accessibility": "PASS - spec §5, §6.3, §8; DEF-S1-005-01 verified",
+          "AC5 no scroll hijacking": "PASS - spec §2.4",
+          "AC6 disposal/pause/context loss": "PASS - spec §9",
+          "AC7 GSAP vs WAAPI per sequence": "PASS - motion-tokens §6 (GSAP not required)",
+          "AC8 variants mapping + Tier 4": "PASS - variants.md §1-3",
+          "AC9 creative APPROVED >=90": "PASS - REV-S1-005-02 APPROVED 95.3 at bff462f"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
@@ -1117,7 +1147,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1179,7 +1209,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -7550,6 +7580,109 @@
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
       "carried_to": "S1-008"
+    },
+    {
+      "id": "DEF-S1-005-01",
+      "task_id": "S1-005",
+      "severity": "high",
+      "found_by": "creative-reviewer (REV-S1-005-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The flash model counts one luminance event per token-consuming cycle, but a retarget during the slot re-closes it without a token, and the burst-hold (or post-retarget) reopen shows a new slot. With taps just over 333 ms apart alternating Prev/Next (both frames decoded), the 47 x 183 px slot alternates photo↔mat about every 333 ms: about 3 flashes per second plus the cycle's own close, with no tok",
+      "report": "evidence/reviews/REV-S1-005-01.json",
+      "found_in": "6dbbddd",
+      "status": "verified",
+      "fixed_in": "bff462f",
+      "verified_in": "bff462f"
+    },
+    {
+      "id": "DEF-S1-005-02",
+      "task_id": "S1-005",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-005-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The latency proof assumes sliding-window semantics (cycle n allowed at s(n-2) + 1000), but the token is named and parameterised as a rate-refill token bucket. With a standard continuous-refill bucket (sustained 1 cycle/s), a T3 run of cycles at 0, 512 and 1024 followed by a tap at 1336 (the first instant of cycle 3's reveal) waits until about 2000 ms: about 660 ms from the tap. That breaks the ≤ 2",
+      "report": "evidence/reviews/REV-S1-005-01.json",
+      "found_in": "6dbbddd",
+      "status": "verified",
+      "fixed_in": "bff462f",
+      "verified_in": "bff462f"
+    },
+    {
+      "id": "DEF-S1-005-03",
+      "task_id": "S1-005",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-005-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "With the lamp's xy inside the photo window, each edge shadow is displaced radially outward: at 390 rest, top ≈ 2.3 px up (under the blade), bottom ≈ 3.5 px down (under the blade; not ≤ 2 px as claimed), left ≈ 1 px left, right ≈ 1.35 px right. So the analytic look at rest positions does not resemble E4 (a 4 px down-falling top shadow) or the concept's down-right light, and the light direction diff",
+      "report": "evidence/reviews/REV-S1-005-01.json",
+      "found_in": "6dbbddd",
+      "status": "verified",
+      "fixed_in": "bff462f",
+      "verified_in": "bff462f"
+    },
+    {
+      "id": "DEF-S1-005-04",
+      "task_id": "S1-005",
+      "severity": "medium",
+      "found_by": "creative-reviewer (REV-S1-005-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The figure applies the full peak α 0.22 to a wall pixel. With the recommended `0 4px 12px -6px`, the shadow rectangle ends 2 px inside the stage, and the blur is a Gaussian with σ = 6 px clipped under the element. The darkest visible wall pixel is therefore α ≈ 0.081 (L ≈ 0.724, about 1.29:1 against the mat), falling to 1.18:1 4 px below. This is the input to DEF-S1-002-01 (mat barely perceptible ",
+      "report": "evidence/reviews/REV-S1-005-01.json",
+      "found_in": "6dbbddd",
+      "status": "verified",
+      "fixed_in": "bff462f",
+      "verified_in": "bff462f"
+    },
+    {
+      "id": "DEF-S1-005-05",
+      "task_id": "S1-005",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-005-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The shared rule, stated for every variant, forbids exactly what entrance.hang is for. The E1 name is reused for a hero.cinematic print shadow that entrance.hang animates, while §1.2 declares E1 static at every tier. (motion-tokens.md §5 scopes the rule correctly, to reveal.* only.)",
+      "report": "evidence/reviews/REV-S1-005-01.json",
+      "found_in": "6dbbddd",
+      "status": "verified",
+      "fixed_in": "bff462f",
+      "verified_in": "bff462f"
+    },
+    {
+      "id": "DEF-S1-005-06",
+      "task_id": "S1-005",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-005-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Numeric slips. E4 at the recommended values is 1464 + 732 + 916 + 458 = 3,570 px² (1.9 %), not 6,592. The slot is 46.8 x 183.2 = 5.1 % of the 366 x 458 window, not 4.8 %. 0.78 x 664 − 56 = 461.9, which rounds to 462. W is not defined between 600 and 1023 px, although m is. PC-1 ignores the D1 PLACEHOLDER banner (44 px; 3 lines at 320): if it ships, the 320 x 568 rail bottom lands about 3 px from t",
+      "report": "evidence/reviews/REV-S1-005-01.json",
+      "found_in": "6dbbddd",
+      "status": "verified",
+      "fixed_in": "bff462f",
+      "verified_in": "bff462f"
+    },
+    {
+      "id": "DEF-S1-005-07",
+      "task_id": "S1-005",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-005-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "On desktop the canvas redraws E1 while only the DOM blades are hidden. If the DOM E1 lives on the stage or easel element, it doubles (α 0.28 → about 0.48) for 768 ms. The 24 px canvas margin can also overlap a rail placed 12 px below the stage and darken its buttons or focus ring during transitions.",
+      "report": "evidence/reviews/REV-S1-005-01.json",
+      "found_in": "6dbbddd",
+      "status": "verified",
+      "fixed_in": "bff462f",
+      "verified_in": "bff462f"
+    },
+    {
+      "id": "DEF-S1-005-08",
+      "task_id": "S1-005",
+      "severity": "low",
+      "found_by": "creative-reviewer (REV-S1-005-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "A cubic Hermite from (p0, v0) to (1, 0) over D is monotone only if D·v0 ≤ 3(1 − p0). ease.blade.open (0.16, 0.84, 0.28, 1.00) starts with slope 5.25. For the lower pair (328 ms open), a tap at the start of the open gives m0 = 220 × 5.25 / 328 ≈ 3.52 × (1 − p0) > 3 × (1 − p0). The completion therefore overshoots by about 0.9 % of the remaining travel (about 1.4 px at 390) and comes back: the apertu",
+      "report": "evidence/reviews/REV-S1-005-02.json",
+      "found_in": "bff462f",
+      "status": "open",
+      "carried_to": "S1-006"
     }
   ]
 }

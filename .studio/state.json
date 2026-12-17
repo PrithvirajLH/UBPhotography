@@ -4,7 +4,8 @@
   "phase": "sprint_active",
   "current_sprint": "S1",
   "active_tasks": [
-    "S1-005"
+    "S1-006",
+    "S1-007"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
@@ -59,6 +60,13 @@
           "verdict": "REJECTED",
           "score": 87.1,
           "record": "evidence/reviews/REV-S1-005-01.json"
+        },
+        {
+          "attempt": 2,
+          "artifact_version": "bff462f",
+          "verdict": "APPROVED",
+          "score": 95.3,
+          "record": "evidence/reviews/REV-S1-005-02.json"
         }
       ]
     }
@@ -79,9 +87,10 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "Creative review S1-005 attempt 2 at bff462f",
-    "Then S1-006 motion prototypes and S1-007 design system (both after S1-005)",
-    "Owner question for morning: placeholder testimonials in public builds too, or designs only (UD-005 default: designs only)"
+    "S1-006 motion prototypes (motion-designer, lane B) in progress: DEF-S1-005-08, DEF-S1-003-19, P-slot/parity/E1/falloff/latency measurements",
+    "S1-007 design system tokens + components (ui-ux-designer, lane A) in progress: DEF-S1-002-03/-07, E1/E3/E4 rest tokens from spec §1.2",
+    "Then S1-008 homepage designs (after S1-007) and S1-009 ADR-0017 (after S1-005, S1-007)",
+    "Owner question: placeholder testimonials in public builds too, or designs only (UD-005 default: designs only)"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -100,5 +109,5 @@
     "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
     "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json."
   ],
-  "updated_at": "2026-12-17T18:34:17.173Z"
+  "updated_at": "2026-12-17T18:39:18.624Z"
 }
