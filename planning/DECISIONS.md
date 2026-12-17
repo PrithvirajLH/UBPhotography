@@ -253,6 +253,19 @@ rework rounds on S0-004.
      Workers Builds. That is now user task **S5-002**, which chooses either (a) Git provider + push + Workers Builds or
      (b) the fallback publishing model already named above. S6-004 implements whichever the user picks (R-021).
   - Sources: A28; S0-005 §3.13, §11.1; RISK-REGISTER R-021.
+- **2026-12-12 — Builder concurrence on S0-007 amendment: CONCUR-WITH-CONDITIONS, conditions C-A-0003-1 … C-A-0003-5,
+  see `docs/technical/S0-adr-concurrence.md`** (section "S0-007 amendments", ADR-0003). Added to S3-005, S4-011, S6-004.
+- **Amendment note (P-07, 2026-12-12; from the builder concurrence, decision and status unchanged).** The amendment covered
+  only the rule *count*. Cloudflare follows a `_redirects` rule "whether or not an asset matches" and silently ignores
+  malformed lines [W1], so the generator also (a) flattens chains (`a->b`, `b->c` becomes `a->c`, `b->c`), (b) on a revert
+  (`a->b`, then `b->a`) keeps the **later rule and drops the earlier** (planner choice between the two options the builder
+  offered: it keeps the newest owner intent and never fails a publish for a revert), (c) drops, with a build warning, any
+  rule whose source is a currently published route, (d) validates slugs with the content-model validator and fails rather
+  than emitting a line that would be ignored, and (e) warns at 1,500 and fails above 2,000 static rules, counting rules
+  emitted by Astro `redirects` config and the adapter into the same file. A 301 cached by a browser cannot be recalled; a
+  wrong rename is corrected with a new rule (known limitation).
+  - Sources: W1 = https://developers.cloudflare.com/workers/static-assets/redirects/ (accessed 2026-12-12);
+    `docs/technical/S0-adr-concurrence.md` "S0-007 amendments" ADR-0003.
 
 ## ADR-0004 — Styling: design tokens → CSS custom properties; Astro scoped CSS + cascade layers; no Tailwind
 - **Status:** accepted · **Date:** 2026-12-12
@@ -396,7 +409,43 @@ rework rounds on S0-004.
   - Tasks: S4-009 (functions, first migration), S5-004 (full migration set, privilege matrix), S5-005 (auth).
   - Sources: A25, A27; S0-005 §3.15, §7.1, §11.1; RISK-REGISTER R-025, R-041; `docs/technical/S0-adr-concurrence.md` C-0006-4.
   - Builder concurrence on this amendment has not been obtained yet. The orchestrator relays it to fullstack-builder with
-    S4-009; an objection with evidence re-opens this ADR.
+    S4-009; an objection with evidence re-opens this ADR. *(Superseded by the dated concurrence line below.)*
+- **2026-12-12 — Builder concurrence on S0-007 amendment: CONCUR-WITH-CONDITIONS, conditions C-A-0006-1 … C-A-0006-14,
+  see `docs/technical/S0-adr-concurrence.md`** (section "S0-007 amendments", ADR-0006; sub-verdicts: `ub_auth` and
+  `ub_inquiry` function-only CONCUR-WITH-CONDITIONS, `ub_build` exact reads CONCUR, roles in `admin_users`
+  CONCUR-WITH-CONDITIONS). Added to S3-006, S4-009, S5-004, S5-005, S6-004 and re-run in S5-010, S8-003.
+- **Amendment note (P-07, 2026-12-12; from the builder concurrence, decision and status unchanged).**
+  1. **Per-role connection strings.** Neon connection strings are per role and per branch [W4], so the Worker holds three
+     runtime secrets, each read only by the `db/` factory (`src/lib/data/neon/`): `DATABASE_URL_APP` (HTTP `neon()`,
+     batched `set_config` + RLS statements), `DATABASE_URL_AUTH` (WebSocket `Pool`, Better Auth only) and
+     `DATABASE_URL_INQUIRY` (HTTP `neon()`, single statement). `DATABASE_URL_BUILD` is **not** a runtime secret; it exists
+     only as a Workers Builds build variable. The Neon project owner role (which has `BYPASSRLS`) is a migration-only
+     credential. Roles and passwords are per Neon branch [W4]; passwords are set out of band, never in a migration
+     (C-A-0006-4, C-A-0006-5).
+  2. **Limitation, stated explicitly.** All runtime secrets sit in one Worker environment. The role split protects against
+     SQL-level bugs, a mis-routed query, an injection in one endpoint and a compromised read path; it does **not** protect
+     against arbitrary code execution inside the Worker (for example a compromised dependency), which can read every runtime
+     secret. Controls for that case are dependency hygiene, CSP and the single-module credential boundary (RISK-REGISTER
+     R-044).
+  3. **Better Auth wiring.** Better Auth runs on a per-request Neon WebSocket `Pool` as `ub_auth` (not an HTTP dialect;
+     HTTP has no interactive transactions [W2][W3]), constructed inside the handler and closed with
+     `ctx.waitUntil(pool.end())`; its tables live in schema `auth` (`database.schemaName`), on which only `ub_app` has
+     `USAGE` with column `SELECT` on `auth."user"(id, name, email)`. The S3-006 spike measures this exact wiring
+     (C-A-0006-1, C-A-0006-2).
+  4. **SECURITY DEFINER specifics.** The two inquiry functions are owned by a dedicated `ub_definer` (`NOLOGIN`, no
+     `BYPASSRLS`/`CREATEROLE`/`CREATEDB`, owns only the functions, not the tables), live in schema `inq_api` (the only schema
+     `ub_inquiry` can use), pin `search_path` with `pg_temp` last and never `public`, and are created, revoked from `PUBLIC`
+     and granted in one transaction, with `ALTER DEFAULT PRIVILEGES` revoking function `EXECUTE` from `PUBLIC` [W5]. Because
+     `ub_definer` is not the table owner, an RLS `FOR INSERT TO ub_definer` policy and `CHECK` constraints apply. **Ordering:**
+     this first migration set ships in **S4-009**; S5-004 extends it with new migrations and never redoes it (C-A-0006-8 …
+     C-A-0006-13).
+  5. **RLS role source (planner choice for C-A-0006-7).** `ub_app` policies derive the caller's admin role from
+     `admin_users` joined on `app.user_id`; `app.role` is a hint only. This adds defence against a Worker bug setting the
+     wrong role. Reversible.
+  - Sources (all accessed 2026-12-12): W2 = https://better-auth.com/docs/adapters/postgresql ; W3 =
+    https://neon.com/docs/serverless/serverless-driver ; W4 = https://neon.com/docs/manage/roles ; W5 =
+    https://www.postgresql.org/docs/current/sql-createfunction.html ; `docs/technical/S0-adr-concurrence.md` "S0-007
+    amendments" ADR-0006; RISK-REGISTER R-025, R-041, R-044.
 
 ## ADR-0007 — Object storage and uploads: Cloudflare R2, presigned PUT, server-generated keys
 - **Status:** accepted · **Date:** 2026-12-12
@@ -440,6 +489,34 @@ rework rounds on S0-004.
      **`/studio/preview/media/**`** route (`Cache-Control: private, no-store`, `noindex`), added to ADR-0003's on-demand list.
   - Tasks: S6-003 (preview media), S6-005 (proxy, C-0007-3, C-0007-4).
   - Sources: S0-005 §5.6, §7.3, §11.1; ADR-0015 controls table.
+- **2026-12-12 — Builder concurrence on S0-007 amendment: CONCUR-WITH-CONDITIONS, conditions C-A-0007-1 … C-A-0007-6,
+  see `docs/technical/S0-adr-concurrence.md`** (section "S0-007 amendments", ADR-0007). Added to S3-005, S6-003, S6-004,
+  S6-005 and re-run in S8-003.
+- **Amendment note (P-07, 2026-12-12; corrections from the builder concurrence, decision and status unchanged).**
+  1. **Live set = `(assetId, hash16)` pairs, not asset ids** (corrects item 1 above). With ids only, a replaced or
+     taken-down rendition at `/media/<assetId>/<oldHash16>/…` stays reachable while the id is live, and random `hash16`
+     probes each cost an R2 miss (most likely billed as Class B [W7], inference). With pairs, the old URL returns 404 from
+     the Worker with zero R2 calls after the next build. `live_media_ids` exposes `(asset_id, hash16)` derived from the live
+     snapshots. The proxy uses one anchored path regex and a closed file allowlist, and no URL can map to originals or
+     `uploads/tmp/` (C-A-0007-1, C-A-0007-2).
+  2. **`caches.default` only on custom domains.** Cloudflare documents functional Cache API operations for Workers on
+     custom domains [W6], so on `workers.dev` (the launch default, no domain) it must not be relied on. This **corrects
+     builder condition C-0007-3** and the earlier `caches.default` suggestion (also RISK-REGISTER R-024): browser caching
+     (`Cache-Control: public, max-age=31536000, immutable` + ETag/304) is the only promised mechanism until a domain exists;
+     the Cache API is an optional, separately measured enhancement afterwards (C-A-0007-4).
+  3. **Preview media auth approach (to confirm).** `/studio/preview/media/**` must not run a full Better Auth session lookup
+     per image (30 images = 30 Pool constructions and DB round trips against the 10 ms CPU limit). S6-003 records one of:
+     (a) Better Auth's cookie cache (signed cookie verified without a DB call; **to confirm** from Better Auth's
+     documentation, which the builder did not read), with revocation lag up to its `maxAge`; or (b) a short-lived
+     (≤ 10 min), path-scoped, HMAC-signed preview token in an `HttpOnly; Secure; SameSite=Strict` cookie set by the fully
+     checked preview page route and verified with WebCrypto. The preview HTML route keeps the full session check
+     (C-A-0007-5).
+  4. **Takedown semantics.** Removing a pair takes effect at the next successful deploy; browser copies remain; a dashboard
+     rollback restores the previous live set, so renditions it references are kept for the ADR-0008 GC grace period
+     (C-A-0007-6).
+  - Sources (all accessed 2026-12-12): W6 = https://developers.cloudflare.com/workers/runtime-apis/cache/ ; W7 =
+    https://developers.cloudflare.com/r2/pricing/ ; W9 = https://developers.cloudflare.com/workers/platform/limits/ ;
+    `docs/technical/S0-adr-concurrence.md` "S0-007 amendments" ADR-0007; RISK-REGISTER R-015, R-016, R-024, R-043.
 
 ## ADR-0008 — Image pipeline: pre-generated renditions (AVIF/WebP + JPEG OG), focal points, no runtime optimiser
 - **Status:** accepted (ingest engine provisional on a spike) · **Date:** 2026-12-12
@@ -495,6 +572,24 @@ rework rounds on S0-004.
      is user decision U2 (task S5-003), with that default.
   - Tasks: S5-007 (keys, favicon profile), S7-002 (branding settings).
   - Sources: A8; S0-005 §3.1, §11.1, §11.4 (U2); ADMIN-REQUIREMENTS §1, §4.
+- **2026-12-12 — Builder concurrence on S0-007 amendment: CONCUR-WITH-CONDITIONS, conditions C-A-0008-1 … C-A-0008-5,
+  see `docs/technical/S0-adr-concurrence.md`** (section "S0-007 amendments", ADR-0008). Added to S5-007, S6-004, S7-002.
+- **Amendment note (P-07, 2026-12-12; from the builder concurrence, decision and status unchanged).**
+  1. **Key and hash.** Key = `<assetId>/<hash16>/<profile>-<width>.<ext>`; `hash16` = first 16 hex characters of the
+     SHA-256 of the validated **source** bytes (same upload twice gives the same key); `assetId` is a random UUID, not a
+     counter. `hash16` is a cache discriminator, not a security boundary (C-A-0008-1).
+  2. **Rendition GC.** Replacement leaves the old rendition set in R2 (10 GB-month free [W7]). A GC routine (S5-007), run
+     on publish completion (S6-004), deletes a superseded set only after the first successful deploy that no longer
+     references it **plus a documented grace period covering the rollback window**; the current set is never deleted
+     (C-A-0008-2).
+  3. **Logo rendition profile.** A `logo` profile is added: alpha-preserving formats only (AVIF/WebP; no JPEG), a small
+     width ladder (1x/2x/3x of the header logo height), counted in the quota ledger. SVG stays rejected at ingest; an SVG
+     logo is developer-committed (U2 default) (C-A-0008-4).
+  4. **Favicon.** The 4-PNG profile is unchanged; no `favicon.ico`; the head falls back to the committed static favicon
+     until a chosen favicon pair is live after the next build. Favicon requests via `/media` count toward the R-024 traffic
+     ceiling (C-A-0008-3, C-A-0008-5).
+  - Sources (accessed 2026-12-12): W7 = https://developers.cloudflare.com/r2/pricing/ ;
+    `docs/technical/S0-adr-concurrence.md` "S0-007 amendments" ADR-0008; RISK-REGISTER R-016, R-043.
 
 ## ADR-0009 — Video pipeline: Mux Free (direct upload, hosted encoding), native playback first, click-to-load
 - **Status:** accepted · **Date:** 2026-12-12
@@ -544,6 +639,22 @@ rework rounds on S0-004.
      static MP4 exposes them is checked in the S3-007 video spike.
   - Tasks: S3-007 (spike), S3-012 (player), S5-008 (counter and allocation rule).
   - Sources: A14; S0-005 §11.1; `docs/technical/S0-adr-concurrence.md` C-0009-2; RISK-REGISTER R-018.
+- **2026-12-12 — Builder concurrence on S0-007 amendment: CONCUR-WITH-CONDITIONS, conditions C-A-0009-1 … C-A-0009-4,
+  see `docs/technical/S0-adr-concurrence.md`** (section "S0-007 amendments", ADR-0009). Added to S3-007, S3-012, S5-008.
+- **Amendment note (P-07, 2026-12-12; corrections from the builder concurrence, decision and status unchanged).**
+  1. **Captions need a self-hosted WebVTT for the MP4 path** (corrects item 2 above). Mux documents text tracks as enabled
+     "in the stream URL" (HLS) and does not say static MP4 renditions carry them [W8]. Since the native MP4 path is the
+     Android default, Mux tracks alone would leave it without captions (WCAG 2.2 AA prerecorded captions). The **primary**
+     caption path is an owner-uploaded WebVTT file stored in R2, validated as data (UTF-8, `WEBVTT` header, size cap,
+     WebVTT cue subset), served as `text/vtt` with `nosniff` through the `/media` proxy as a live-set pair, and referenced by
+     `<track kind="captions">`. A Mux text track (created from a short-expiry presigned URL once the asset is `ready` [W8])
+     is an optional addition for the HLS path. S3-007 decides "primary" vs "only" path (C-A-0009-2 … C-A-0009-4).
+  2. **Server-side Mux slot counter.** "n / 10" and the ≤ 2-loop sub-cap are enforced server-side in one database
+     transaction (or a counter row with a `CHECK`), so two concurrent uploads cannot both pass at 9 / 10; a slot is freed
+     only after the Mux delete API call succeeds (C-A-0009-1).
+  - Sources (accessed 2026-12-12): W8 = https://www.mux.com/docs/changelog/video-free-plan and
+    https://www.mux.com/docs/guides/add-subtitles-to-your-videos ; `docs/technical/S0-adr-concurrence.md` "S0-007
+    amendments" ADR-0009; RISK-REGISTER R-018, R-042.
 
 ## ADR-0010 — Admin UI primitives, page-builder reordering and rich text
 - **Status:** accepted · **Date:** 2026-12-12
@@ -580,6 +691,22 @@ rework rounds on S0-004.
   - **Marks:** `b` and `i` only.
   - Anything else is rejected by the Zod schema (tests in S2-005; editor mapping in S6-002).
   - Sources: S0-005 §6.2, §11.1; BA §8.
+- **2026-12-12 — Builder concurrence on S0-007 amendment: CONCUR-WITH-CONDITIONS, conditions C-A-0010-1 … C-A-0010-5,
+  see `docs/technical/S0-adr-concurrence.md`** (section "S0-007 amendments", ADR-0010). Added to S2-004, S2-005, S3-005,
+  S6-002, S6-004.
+- **Amendment note (P-07, 2026-12-12; from the builder concurrence, decision and status unchanged).**
+  1. **`wa.me` URL parsing.** "`https://wa.me/`" is **not** a string prefix check (bypassable by
+     `https://wa.me@evil.example/`, `https://wa.me.evil.example/`, backslash, userinfo, mixed-case and control-character
+     tricks). Every href is parsed with `new URL()` and `protocol`, `hostname` and empty `username`/`password` are compared;
+     `tel:` and `mailto:` use strict character sets; external links render `rel="noopener noreferrer"` with no stored
+     `target` (C-A-0010-2).
+  2. **AST limits.** The schema caps node count, depth and characters so a crafted document cannot exhaust the 10 ms
+     Worker CPU during parse; measured locally (S2-005) and on a deployed Worker (S3-005) (C-A-0010-3).
+  3. **Dangling `ilink`.** Publishing a document whose `ilink` target is not live is blocked with an error naming the link
+     (S6-004); the renderer outputs a non-link `<span>` as a backstop (S2-005) (C-A-0010-4). The server Zod schema, not the
+     editor, is the contract (C-A-0010-5).
+  - Sources: `docs/technical/S0-adr-concurrence.md` "S0-007 amendments" ADR-0010 (internal review; no new external claim);
+    RISK-REGISTER R-046.
 
 ## ADR-0011 — Testing stack and licences (unblocks S0-008(b))
 - **Status:** accepted · **Date:** 2026-12-12

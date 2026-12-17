@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T17:42:14.998Z",
+  "updated_at": "2026-12-12T17:55:21.264Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -1535,7 +1535,8 @@
         "Every motionVariants list contains `none`; every variant value exists in the ADR-0017 global lists; allowedIn/pinnedIn consistent with content-model §4.4 (unit tests)",
         "Schemas use z.strictObject; unknown keys rejected (test)",
         "Upcaster harness: a v1 -> v2 fixture is upcast on read and validated; fixture tests per version exist (R-039)",
-        "Zod is absent from every public client-script graph (budget/graph check)"
+        "Zod is absent from every public client-script graph (budget/graph check)",
+        "C-A-0010-4 (registry part): no section definition among the 24 declares a free-text field for internal links or relative paths; internal links are declared only as entity-id references, and a unit test over all definitions fails on a fixture definition with a path-string link field"
       ],
       "required_tests": [
         "Vitest registry invariants suite",
@@ -1563,7 +1564,8 @@
       "traceability": [
         "§11.3 S2 registry core",
         "RN-06 -> R-039",
-        "RN-07 -> R-040"
+        "RN-07 -> R-040",
+        "C-A-0010-4"
       ]
     },
     {
@@ -1601,7 +1603,11 @@
         "Unknown AST node or mark (e.g. h1, h4, img, script, u) is rejected by the schema (tests); `ilink` resolves by entity id, never a raw relative path",
         "JSON-LD serialiser escapes `</script` and U+2028/2029 (tests)",
         "Lint fails on a fixture using set:html or dangerouslySetInnerHTML with content",
-        "Phone normaliser outputs E.164 +91 numbers for tel: and wa.me; invalid numbers rejected (tests)"
+        "Phone normaliser outputs E.164 +91 numbers for tel: and wa.me; invalid numbers rejected (tests)",
+        "C-A-0010-1: Zod schema tests accept exactly paragraph, heading (levels 2-3), bulleted and numbered lists, quote, link, ilink and marks b, i; and reject heading levels 1 and 4-6, code, strike, underline, image, html, unknown node types and marks, extra properties on any node (strict objects), and any link href beginning with `/` or `#`",
+        "C-A-0010-2: the URL validator parses with `new URL()` and compares protocol, hostname and empty username/password, never a string prefix; tests cover javascript:, data:, vbscript:, whitespace/newline/tab-obfuscated and uppercase schemes, `https://wa.me@evil.example/`, `https://wa.me.evil.example/`, backslash and userinfo forms, over-long URLs and malformed tel:/mailto:, and only the allowlisted forms (https:, mailto:, tel:, https://wa.me/) pass; rendered external https: links carry rel=\"noopener noreferrer\" and no target is stored",
+        "C-A-0010-3: the AST schema enforces stated maximums for node count, nesting depth and total characters (values recorded in src/lib/richtext/ and docs); tests parse a document exactly at each limit (accepted) and one over (rejected); the local parse time of a limit-sized document is benchmarked and reported (deployed re-measure under S3-005)",
+        "C-A-0010-4 (renderer backstop): when the renderer meets an `ilink` whose target id is not in the supplied live set, it outputs a non-link `<span>` with the link text and no href (unit test); no relative path string from user input is ever stored in or emitted from the AST (test)"
       ],
       "required_tests": [
         "Vitest sanitisation suite incl. an XSS vector list",
@@ -1626,7 +1632,11 @@
       ],
       "traceability": [
         "§11.3 S2 sanitisation library",
-        "ADR-0010 amendment (S0-007)"
+        "ADR-0010 amendment (S0-007)",
+        "C-A-0010-1",
+        "C-A-0010-2",
+        "C-A-0010-3",
+        "C-A-0010-4"
       ]
     },
     {
@@ -2674,7 +2684,8 @@
       "scope": [
         "Deploy the S2 build plus stub on-demand routes: 12-section draft-preview stub (registry renderers), inquiry POST stub (Zod + Neon insert), finalize stub calling env.IMAGES",
         "Measure from Workers observability, not wrangler dev",
-        "Tear down after measurement"
+        "Tear down after measurement",
+        "Builder concurrence (S0-007 amendments): a `_redirects` probe, a `/media`-shaped stub and a limit-sized AST parse stub are added to the deployed spike (C-A-0003-4, C-A-0007-3, C-A-0010-3)"
       ],
       "out_of_scope": [
         "Production routes",
@@ -2692,7 +2703,10 @@
         "C-0008-4 (binding path): renditions of a GPS-tagged fixture carry zero EXIF GPS tags",
         "R-017: inquiry-stub wall time p50/p95 (method stated) and Neon cold-start latency recorded",
         "ADR-0003 triggers (a)/(b) and the ADR-0008 binding assumption each marked HOLDS or FIRED with evidence; a FIRED trigger is handed to product-planner for an ADR update",
-        "Spike Workers torn down, or left noindex with no real data (recorded)"
+        "Spike Workers torn down, or left noindex with no real data (recorded)",
+        "C-A-0003-4: on the deployed spike, one `_redirects` rule for a prerendered path returns the expected status and Location and does not appear as a Worker invocation in Workers observability; a `_redirects` rule whose source is a Worker-handled path (a `/media/**` or `/studio/**` stub) is shown not to apply (the Worker response is served); both recorded with evidence",
+        "C-A-0007-3 (first measurement): a `/media`-shaped stub (one anchored path regex, an in-module live set of (assetId, hash16) pairs, one storage get) on the deployed Free Worker has p95 and max CPU < 10 ms for a hit, a 304, a HEAD and a Range request (>= 50 requests each, Workers observability); storage subrequests per request = 1 for hits and 0 for rejected keys; cold-start startup time of the full bundle recorded against the 1 s limit. If the R2 binding is not yet available (S5-001 / UA-2 not approved), the storage call is stubbed, the report says \"R2 not measured\", and the R2 part is carried to S6-005",
+        "C-A-0010-3 (deployed re-measure): parsing a limit-sized rich-text AST with the S2-005 schema inside the deployed Free Worker has p95 and max CPU < 10 ms over >= 50 requests (Workers observability); the value is reported next to the S2-005 local benchmark"
       ],
       "required_tests": [
         "Observability exports attached",
@@ -2722,7 +2736,10 @@
         "C-0008-4 (binding path)",
         "R-015",
         "R-017",
-        "R-022"
+        "R-022",
+        "C-A-0003-4",
+        "C-A-0007-3",
+        "C-A-0010-3"
       ]
     },
     {
@@ -2745,7 +2762,8 @@
         "Option (a): custom password.hash/verify delegating bcrypt cost >= 12 to Neon pgcrypto",
         "Option (b): passkeys primary with TOTP + backup codes",
         "Measured in the same session",
-        "Rate-limit-before-hash prototype"
+        "Rate-limit-before-hash prototype",
+        "Production DB wiring for both options: per-request Neon WebSocket Pool as ub_auth, then ub_app over HTTP (C-A-0006-1)"
       ],
       "out_of_scope": [
         "Production auth (S5-005)",
@@ -2759,7 +2777,8 @@
         "C-0006-1: sign-in (password + TOTP) p95 CPU < 10 ms and zero Error 1102 over 50 sequential attempts with bcrypt cost >= 12; cost, measured ms and method reported; the passkey option measured in the same session",
         "C-0006-2 (spike level): a test shows passwords > 72 bytes are rejected or pre-hashed before crypt(), and log capture shows the plaintext is never logged",
         "C-0006-3 (spike level): 20 wrong logins return 429 without the hash function being called (call counter), using DB-backed limits keyed on CF-Connecting-IP",
-        "Outcome recorded as (a) PASS, (b) PASS or (c) NEITHER; outcome (c) creates a user decision (Workers Paid purchase vs admin APIs on the fallback host) via product-planner before S5 starts; hash strength is never lowered"
+        "Outcome recorded as (a) PASS, (b) PASS or (c) NEITHER; outcome (c) creates a user decision (Workers Paid purchase vs admin APIs on the fallback host) via product-planner before S5 starts; hash strength is never lowered",
+        "C-A-0006-1: the spike uses the production wiring: Better Auth constructed inside the request handler on a per-request `@neondatabase/serverless` WebSocket `Pool` with the `ub_auth` connection string (pool closed with ctx.waitUntil(pool.end())), followed by the `ub_app` HTTP `neon()` lookup; it reports p95 and max CPU for (i) sign-in and (ii) one authenticated request (session check + ub_app batch), >= 50 requests each, on a deployed Free Worker from Workers observability; HTTP-only or in-process measurements are not accepted"
       ],
       "required_tests": [
         "Observability export",
@@ -2787,7 +2806,8 @@
         "C-0006-2 (spike)",
         "C-0006-3 (spike)",
         "C-0003-2 (sign-in)",
-        "R-020"
+        "R-020",
+        "C-A-0006-1"
       ]
     },
     {
@@ -2809,7 +2829,8 @@
         "Request static_renditions 480p and 720p",
         "Play the MP4 URL in Playwright Chromium (Android emulation) and WebKit",
         "Read the Mux Free attribution/badge terms",
-        "Measure the hls.js light build"
+        "Measure the hls.js light build",
+        "Caption path check: MP4 rendition caption exposure and Mux text track creation from a presigned URL (C-A-0009-2)"
       ],
       "out_of_scope": [
         "Film player UI (S3-012)"
@@ -2821,7 +2842,8 @@
         "C-0009-1: static_renditions 480p and 720p requested on a Free account without a card; the MP4 URL plays in Chrome Android emulation and in WebKit without hls.js; any \"additional storage fee\" notice recorded verbatim",
         "C-0009-5 (measurement): the hls.js light-build gzip size measured and recorded (needed only if MP4 renditions are unavailable)",
         "Mux Free attribution/badge terms read and quoted with URL and access date; the requirement for our own <video> recorded for creative review (R-018)",
-        "Result marks R-033 mitigated, or keeps it open with the chosen fallback"
+        "Result marks R-033 mitigated, or keeps it open with the chosen fallback",
+        "C-A-0009-2: the spike records with evidence (a) whether the 480p/720p static MP4 renditions expose any caption track to a native `<video>` (expected: no), (b) whether a Mux text track can be created from a short-expiry presigned URL on the Free account (an R2 presigned GET if S5-001 is approved by then; otherwise another short-lived HTTPS URL, with the difference stated), and (c) the asset state in which tracks can be added; the result states whether the self-hosted WebVTT `<track>` is the primary or the only caption path for the MP4 path and is handed to product-planner"
       ],
       "required_tests": [
         "Playwright playback check in two engines"
@@ -2847,7 +2869,8 @@
         "C-0009-1",
         "C-0009-5 (measurement)",
         "R-018",
-        "R-033"
+        "R-033",
+        "C-A-0009-2"
       ]
     },
     {
@@ -3168,7 +3191,8 @@
         "C-0009-3: the CSP lists Mux and YouTube hosts only on page types that need them; a Playwright test plays a film under the production CSP with zero console violations",
         "C-0009-5: if hls.js is used it loads only after tap, outside the initial route (budget script shows it absent from initial graphs)",
         "No autoplay with sound; player controls keyboard-operable; captions toggle when a track exists",
-        "Mux attribution handled per the S3-007 findings (creative review checks it)"
+        "Mux attribution handled per the S3-007 findings (creative review checks it)",
+        "C-A-0009-3: a film on the native MP4 path with a caption file shows cues in Playwright Chromium (Android emulation) and WebKit via a self-hosted `<track kind=\"captions\" srclang>`; the caption toggle is reachable and operable by keyboard; the track is served as `text/vtt` with `X-Content-Type-Options: nosniff` (static asset for seed films in S3; the /media proxy path for CMS films is verified in S5-008/S6-005); iOS Safari cue display is listed as an owner-device check (R-006) and recorded as pending until performed"
       ],
       "required_tests": [
         "QA film suite incl. network-log assertion",
@@ -3199,7 +3223,8 @@
         "C-0009-3",
         "C-0009-4",
         "C-0009-5",
-        "R-033"
+        "R-033",
+        "C-A-0009-3"
       ]
     },
     {
@@ -3832,17 +3857,21 @@
       ],
       "scope": [
         "Zod strictObject with length caps, payload <= 8 KB, honeypot, minimum fill time, Turnstile siteverify (fail closed)",
-        "Migration: inquiries, rate-limit counters, ub_inquiry role with zero table privileges, functions ub_submit_inquiry and ub_rate_limit_hit (SECURITY DEFINER, fixed search_path)",
+        "First migration set, db/migrations/0001_inquiry.sql (S4-009 precedes S5-004, which extends it): roles ub_inquiry (zero table, column, sequence and view privileges; USAGE on schema inq_api only; created without a password) and ub_definer (NOLOGIN, not superuser, no BYPASSRLS/CREATEROLE/CREATEDB; owns only the two functions, not the tables); schema inq_api holding the functions; the inquiry data schema (name fixed in the migration, never public) with tables inquiries and rate_limit_counters, RLS enabled, a FOR INSERT policy TO ub_definer and CHECK constraints on length and format; functions ub_submit_inquiry and ub_rate_limit_hit: SECURITY DEFINER, SET search_path = pg_catalog[, data schema], pg_temp (pg_temp last, never public), schema-qualified bodies, no dynamic SQL, raise on NULL or over-length arguments (no STRICT), return a UUID or (allowed, retry_after) only, the rate-limit function prunes expired buckets with a row cap; CREATE FUNCTION + REVOKE ALL ... FROM PUBLIC + GRANT EXECUTE TO ub_inquiry in one transaction with full signatures; ALTER DEFAULT PRIVILEGES ... REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC; GRANT ub_definer TO the migration role; REVOKE TEMPORARY ON DATABASE FROM PUBLIC (builder concurrence ADR-0006 amendment part 2)",
         "HMAC-SHA-256 IP key with a rotated secret",
         "Store first, then notify via a Resend adapter (fake offline)",
         "retention_until on every inquiry"
       ],
       "out_of_scope": [
         "Admin inbox (S7-003)",
-        "Real email delivery verification (S8-008, after S4-005)"
+        "Real email delivery verification (S8-008, after S4-005)",
+        "Roles ub_app, ub_build, ub_auth, the auth schema and the full privilege matrix (S5-004 extends this migration set)"
       ],
       "deliverables": [
-        "Endpoint, migration, adapters, tests"
+        "Endpoint (src/pages/api/inquiry.ts), Turnstile/Resend/rate-limit adapters, tests",
+        "db/migrations/0001_inquiry.sql: the first migration set (ub_inquiry, ub_definer, inq_api schema, both functions, inquiries and rate_limit_counters tables) that S5-004 extends without modifying",
+        "Catalog (pg_proc), hostile-search_path, ub_inquiry privilege and function-behaviour tests; PGlite plus one Neon-branch run",
+        "docs/technical/db-runbook.md (first version): GRANT ub_definer TO the migration role, role passwords set out of band per Neon branch, project owner role is migration-only"
       ],
       "acceptance_criteria": [
         "Content-model §11.3 / ADR-0006 amendment: an integration test proves ub_inquiry has zero table privileges (SELECT, INSERT, UPDATE, DELETE all denied) and can only EXECUTE the two functions",
@@ -3855,7 +3884,14 @@
         "PII redacted in logs (log-capture test); retention_until set from the S4-003 policy, or null when not set",
         "C-0013-2: Turnstile, Resend and Neon have in-process fakes; the suite passes offline",
         "C-0015-2 (/api part): the endpoint returns the full header set from the shared table incl. Cache-Control: private, no-store",
-        "C-0003-2 (inquiry, real endpoint): p95 CPU < 10 ms on a deployed Free Worker if S3-003 covers it; otherwise recorded \"not measured\" and carried to S8-003"
+        "C-0003-2 (inquiry, real endpoint): p95 CPU < 10 ms on a deployed Free Worker if S3-003 covers it; otherwise recorded \"not measured\" and carried to S8-003",
+        "Ordering (builder note, S0-007 amendments): db/migrations/0001_inquiry.sql creates exactly roles ub_inquiry and ub_definer, schema inq_api with ub_submit_inquiry and ub_rate_limit_hit, and the inquiry data schema with tables inquiries and rate_limit_counters; it applies cleanly to a fresh PGlite database and to a fresh Neon branch (test); no role password appears in the file",
+        "C-A-0006-8: a catalog test over pg_proc for every prosecdef function in the app schemas asserts: proconfig has a search_path ending in pg_temp and not containing public; proacl has no PUBLIC entry; the owner is ub_definer; ub_definer is not superuser, rolbypassrls = false and rolcanlogin = false; the only EXECUTE grantee besides the owner is ub_inquiry",
+        "C-A-0006-9: hostile-search_path test (R-041 control): as a role that can create objects in a scratch schema and in pg_temp, shadow tables, functions and operators with the names used in the function bodies are created, a hostile search_path is set, the function is called as ub_inquiry, and the row lands in the real table while the shadow objects are untouched; run on PGlite and once on a Neon branch",
+        "C-A-0006-10: ub_inquiry privilege test: has_table_privilege, has_column_privilege and has_sequence_privilege are false for every table, view and sequence in the database; direct SELECT, INSERT and UPDATE fail with SQLSTATE 42501; ub_inquiry cannot CREATE in any schema; a fixture role with no grant (standing in for ub_app and ub_build, which S5-004 creates) calling either function fails with 42501, and S5-004 repeats this for the real roles",
+        "C-A-0006-11: function behaviour: NULL and over-length arguments raise an error; the rate-limit function returns (allowed, retry_after) only; 100 calls with one key and limit 5 allow exactly 5; in a flood test (10,000 distinct keys, then the window passes) expired buckets are pruned and rate_limit_counters stays within the stated row cap",
+        "C-A-0006-12: the RLS policy FOR INSERT TO ub_definer on inquiries exists and ub_definer is not the table owner (pg_class.relowner); an insert via ub_submit_inquiry succeeds and a row violating a CHECK constraint is rejected (test)",
+        "C-A-0006-13 (first applied here): in 0001_inquiry.sql each function is created, REVOKEd from PUBLIC and GRANTed to ub_inquiry in one transaction with the full signature (a migration-parse test, or a test polling has_function_privilege('public', ...) during apply that is never true), and ALTER DEFAULT PRIVILEGES ... REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC is present; S5-004 re-verifies over the full migration set"
       ],
       "required_tests": [
         "Vitest integration with PGlite",
@@ -3880,7 +3916,8 @@
         "src/lib/email/",
         "src/lib/security/ratelimit/",
         "db/migrations/0001_inquiry.sql",
-        "tests/integration/inquiry/"
+        "tests/integration/inquiry/",
+        "docs/technical/db-runbook.md"
       ],
       "traceability": [
         "§11.3 S4 inquiry pipeline",
@@ -3891,7 +3928,14 @@
         "C-0003-2 (inquiry, real)",
         "RN-08 -> R-041",
         "R-028",
-        "ADR-0006 amendment (S0-007)"
+        "ADR-0006 amendment (S0-007)",
+        "Builder ordering note S4-009 -> S5-004 (S0-007 amendments)",
+        "C-A-0006-8",
+        "C-A-0006-9",
+        "C-A-0006-10",
+        "C-A-0006-11",
+        "C-A-0006-12",
+        "C-A-0006-13"
       ]
     },
     {
@@ -4010,7 +4054,10 @@
         "JSON-LD validates against the schema.org types (structured-data test) and contains no placeholder presented as fact (placeholder values omitted)",
         "sitemap lists every published public URL and none of /studio, /studio/preview, /api, /media",
         "`_redirects` is generated within the 2,000 static-rule limit [CF-REDIR]; a test fails above the limit; redirects apply only to public static routes",
-        "OG image <= 300 KB JPEG 1200x630 per page/project"
+        "OG image <= 300 KB JPEG 1200x630 per page/project",
+        "C-A-0003-1: the redirect generator is a pure function with unit tests proving it (a) fails the build with a clear message when static rules exceed 2,000 and warns at 1,500, (b) never emits a dynamic rule (no `:name`, no `*`), and (c) emits only lines of <= 1,000 characters; the budget counts rules emitted by Astro `redirects` config and the adapter into the same file",
+        "C-A-0003-2: chain and loop safety: input a->b, b->c yields a->c, b->c; input a->b then b->a keeps only the later rule (b->a) and drops the earlier (planner choice, DECISIONS ADR-0003 note), never both; a rule whose source equals a currently published route is dropped and a build warning is printed (unit tests)",
+        "C-A-0003-3: source and target are validated by the content-model slug validator and percent-encoded or rejected; a fixture containing a space, `#`, `*`, `:` and a non-ASCII character yields a correct rule or a build failure, never a silently ignored line; the test re-parses the generated file with the documented line grammar and asserts the rule count equals the expected count"
       ],
       "required_tests": [
         "QA SEO suite",
@@ -4038,7 +4085,10 @@
       "traceability": [
         "§11.3 S4 JSON-LD, sitemap, robots, _redirects",
         "ADR-0003 amendment (S0-007)",
-        "R-032"
+        "R-032",
+        "C-A-0003-1",
+        "C-A-0003-2",
+        "C-A-0003-3"
       ]
     },
     {
@@ -4474,20 +4524,24 @@
       ],
       "scope": [
         "All content-model §3 tables incl. drafts, versions, live_snapshots, live_media_ids, redirects, publish_jobs, audit_log, studio_settings",
-        "Better Auth tables (user, session, account, verification, twoFactor, rateLimit)",
-        "Roles ub_build, ub_app, ub_inquiry, ub_auth (ADR-0006 amendment)",
+        "Better Auth tables (user, session, account, verification, twoFactor, rateLimit) in schema auth (database.schemaName \"auth\"); ub_app gets USAGE on auth and column SELECT on auth.\"user\"(id, name, email) only; SQL generated by the Better Auth CLI is reviewed and committed",
+        "Extends the S4-009 first migration set: adds roles ub_build, ub_app and ub_auth in new migrations 0002+ (ub_inquiry, ub_definer, schema inq_api, both functions, inquiries and rate_limit_counters already exist from S4-009 and are not redone); four runtime roles in total plus the NOLOGIN ub_definer (ADR-0006 amendment, builder concurrence)",
         "RLS policies deny-by-default with set_config(app.user_id/app.role)",
-        "admin_users (owner, editor) and invitations"
+        "admin_users (owner, editor) and invitations",
+        "Privilege-matrix golden file generated from content-model §7.1, covering ub_build, ub_app, ub_inquiry, ub_auth and ub_definer"
       ],
       "out_of_scope": [
         "Admin UI",
-        "Auth flows (S5-005)"
+        "Auth flows (S5-005)",
+        "Editing or recreating db/migrations/0001_inquiry.sql or the objects it creates (S4-009); a defect there is raised against S4-009 and fixed with a new forward migration"
       ],
       "deliverables": [
         "db/migrations/*.sql",
         "Neon repository adapter",
         "Integration tests",
-        "docs/technical/db-roles.md (privilege matrix)"
+        "docs/technical/db-roles.md (privilege matrix)",
+        "tests/integration/db/privilege-matrix.golden.json (generated from content-model §7.1)",
+        "docs/technical/db-runbook.md extended: out-of-band role passwords, per-Neon-branch role setup, migration-only owner role"
       ],
       "acceptance_criteria": [
         "C-0006-4: migrations include the Better Auth tables; an integration test proves ub_app cannot SELECT account.password or twoFactor secrets, ub_auth is the only runtime role that can, and ub_inquiry cannot SELECT anything",
@@ -4497,7 +4551,13 @@
         "Content-model §7.1 privilege matrix tests pass for every role x table x operation (generated from docs/technical/db-roles.md)",
         "audit_log is append-only (UPDATE/DELETE denied to every runtime role)",
         "The migration owner role is never used at runtime (config test)",
-        "RN-05 -> R-038: the version size cap (PR-16, 512 KB) is enforced by a CHECK or trigger (test)"
+        "RN-05 -> R-038: the version size cap (PR-16, 512 KB) is enforced by a CHECK or trigger (test)",
+        "Ordering (extends S4-009): new migrations are numbered 0002 onward; `git diff <S4-009 artifact_version> -- db/migrations/0001_inquiry.sql` is empty; the full set applies in order on a fresh PGlite database and a fresh Neon branch; the privileges of ub_inquiry and ub_definer after the full set equal those after 0001 alone (matrix diff test)",
+        "C-A-0006-2: Better Auth tables live in schema auth; an integration test asserts ub_app has USAGE on auth and column SELECT on auth.\"user\"(id, name, email) only; has_column_privilege('ub_app','auth.account','password','SELECT') is false and the same holds for the twoFactor secret and backup-code columns; ub_inquiry, ub_definer and ub_build have no USAGE on auth",
+        "C-A-0006-3: a generated privilege-matrix test loops over every role in {ub_build, ub_app, ub_inquiry, ub_auth} (plus ub_definer) and every table, column, sequence, view and function in the app schemas (including inq_api and the S4-009 data schema) and compares has_*_privilege results with the golden file generated from content-model §7.1; any difference fails; it includes ub_app and ub_build calling ub_submit_inquiry and ub_rate_limit_hit -> 42501",
+        "C-A-0006-5: no role password appears under db/migrations/ (including 0001): roles are created NOLOGIN or without a password, a grep test for PASSWORD over db/migrations/ fails the build, and the runbook step sets passwords out of band per Neon branch",
+        "C-A-0006-13: across the full migration set (including 0001), every SECURITY DEFINER function is created, REVOKEd from PUBLIC and GRANTed in one transaction with its full signature (migration-parse test, or a polling test showing has_function_privilege('public', ...) was never true), and ALTER DEFAULT PRIVILEGES ... REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC is present for the migration role",
+        "C-A-0006-14: live_media_ids is defined over live_snapshots content, has columns (asset_id, hash16) only and does not set security_invoker; a test flips a media_asset to archived/draft without republishing and shows the view output is unchanged"
       ],
       "required_tests": [
         "PGlite integration suite",
@@ -4520,7 +4580,8 @@
         "db/migrations/",
         "src/lib/data/neon/",
         "tests/integration/db/",
-        "docs/technical/db-roles.md"
+        "docs/technical/db-roles.md",
+        "docs/technical/db-runbook.md"
       ],
       "traceability": [
         "§3 item 6",
@@ -4531,7 +4592,13 @@
         "C-0011-3 (re-check)",
         "R-025",
         "RN-05 -> R-038",
-        "ADR-0006 amendment (S0-007)"
+        "ADR-0006 amendment (S0-007)",
+        "Builder ordering note S4-009 -> S5-004 (S0-007 amendments)",
+        "C-A-0006-2",
+        "C-A-0006-3",
+        "C-A-0006-5",
+        "C-A-0006-13",
+        "C-A-0006-14"
       ]
     },
     {
@@ -4570,7 +4637,10 @@
         "TOTP is required for every admin; an account without TOTP cannot reach any admin API (test); invitations are single-use, SHA-256 hashed and expire <= 72 h",
         "Login errors are generic; sessions are HttpOnly, Secure, SameSite=Lax, rotated on login and revoked on sign-out",
         "The U1 outcome is applied: editor inquiry access per S5-003 (default none)",
-        "C-0003-2 (sign-in, real implementation): p95 CPU < 10 ms on a deployed Free Worker under S3-003, or recorded \"not measured\" and carried to S8-003"
+        "C-0003-2 (sign-in, real implementation): p95 CPU < 10 ms on a deployed Free Worker under S3-003, or recorded \"not measured\" and carried to S8-003",
+        "C-A-0006-4: only the Worker db factory module (src/lib/data/neon/) reads DATABASE_URL_APP, DATABASE_URL_AUTH and DATABASE_URL_INQUIRY; a lint rule or unit test fails when any other module references DATABASE_URL_*; DATABASE_URL_BUILD appears only in the build-variable section of .env.example and in docs/technical/, never as a runtime secret (test)",
+        "C-A-0006-6: if S3-006 or Better Auth's documentation shows its adapter issues multi-statement transactions, the suite runs one such operation (for example enabling 2FA) end to end on the Pool path and proves it commits atomically (a forced mid-way failure leaves no partial rows); otherwise docs/technical/ records \"no transactions used\" with the evidence",
+        "C-A-0006-7: ub_app RLS policies derive the caller's admin role from admin_users joined on current_setting('app.user_id', true) and treat app.role only as a hint (planner choice, DECISIONS ADR-0006 note); a test with an editor's app.user_id and app.role = 'owner' gets editor-level access only, and a user with no active admin_users row gets no rows"
       ],
       "required_tests": [
         "Auth integration suite",
@@ -4595,7 +4665,8 @@
         "src/lib/security/authz/",
         "tests/integration/auth/",
         "tests/integration/authz-matrix/",
-        "docs/technical/route-table.md"
+        "docs/technical/route-table.md",
+        "db/migrations/ (new forward migration files only, numbered after S5-004; existing files read-only)"
       ],
       "traceability": [
         "§3 item 7",
@@ -4606,7 +4677,10 @@
         "R-020",
         "R-027",
         "§11.3 S5-S7 authorization matrix",
-        "U1"
+        "U1",
+        "C-A-0006-4",
+        "C-A-0006-6",
+        "C-A-0006-7"
       ]
     },
     {
@@ -4709,7 +4783,8 @@
         "Finalize: HEAD size, ranged magic-byte sniff, allowlist JPEG/PNG/WebP/AVIF, <= 20 MB, <= 80 MP via .info()",
         "Batched, idempotent, resumable finalize with a per-asset state machine",
         "Rendition keys with content hash; favicon profile (4 PNG) for the favicon asset only (ADR-0008 amendment)",
-        "EXIF/GPS stripping verified"
+        "EXIF/GPS stripping verified",
+        "Logo profile (alpha-preserving, small ladder) and superseded-rendition GC with a rollback grace period (builder concurrence C-A-0008-2, C-A-0008-4)"
       ],
       "out_of_scope": [
         "Media library UI (S5-008)",
@@ -4727,7 +4802,11 @@
         "C-0008-4: every stored rendition of a GPS-tagged fixture has zero EXIF GPS tags (EXIF parser in the test); ICC/orientation applied",
         "SVG, HEIC, polyglot and oversize fixtures are rejected at finalize with a clear error; originals stay private",
         "Rendition keys include the content hash; replacing an asset yields new keys and keeps references (ADR-0008 amendment)",
-        "A-01: every media mutation is rejected for anonymous and non-admin requests (matrix)"
+        "A-01: every media mutation is rejected for anonymous and non-admin requests (matrix)",
+        "C-A-0008-1: rendition key = `<assetId>/<hash16>/<profile>-<width>.<ext>` where hash16 is the first 16 hex characters of the SHA-256 of the validated source bytes and assetId is a random UUID (not a counter); uploading the same bytes twice gives identical keys and no duplicate R2 objects; a replacement with different bytes gives a different hash16 while assetId and all entity references are unchanged (tests)",
+        "C-A-0008-2: a rendition GC routine deletes a superseded rendition set only after the first successful publish that no longer references it plus a documented grace period covering the rollback window (S6-004 wires it to publish completion); a fake-R2 test shows no orphaned prefix remains after the grace period and the current set is never deleted, including after a rollback to the previous snapshot inside the grace period",
+        "C-A-0008-3: the favicon profile produces exactly four PNGs (32, 180, 192, 512) for the favicon asset only, counted as 4 in the quota ledger; choosing another asset does not re-transform the previous one; a GPS-tagged favicon source yields stripped output; no favicon.ico is generated",
+        "C-A-0008-4: a `logo` profile is defined and counted in the quota ledger: alpha-preserving formats only (no JPEG), a small width ladder (1x/2x/3x of the header logo height, widths recorded in docs/technical/); a test with a transparent PNG shows the stored renditions keep an alpha channel; an SVG upload (any MIME type or extension) is rejected at ingest with a message pointing to the developer-committed SVG route"
       ],
       "required_tests": [
         "Integration suite with R2/Images fakes (C-0013-2)",
@@ -4761,7 +4840,11 @@
         "C-0008-4",
         "C-0013-2 (R2/Images)",
         "R-026",
-        "ADR-0008 amendment (S0-007)"
+        "ADR-0008 amendment (S0-007)",
+        "C-A-0008-1",
+        "C-A-0008-2",
+        "C-A-0008-3",
+        "C-A-0008-4"
       ]
     },
     {
@@ -4783,7 +4866,8 @@
         "Operations M1-M18 from content-model §9.1",
         "Upload queue with concurrency 3 and retry/backoff",
         "Focal point per breakpoint with live preview",
-        "Mux direct upload via @mux/upchunk; allocation rule <= 10 assets, <= 2 ambient loops (ADR-0009 amendment)"
+        "Mux direct upload via @mux/upchunk; allocation rule <= 10 assets, <= 2 ambient loops (ADR-0009 amendment)",
+        "Server-side Mux slot counter (n / 10, <= 2 loops) and WebVTT caption upload with validation (C-A-0009-1, C-A-0009-4)"
       ],
       "out_of_scope": [
         "Projects (S5-009)"
@@ -4808,7 +4892,10 @@
         "C-0008-6: changing a focal point triggers zero new encodes (transformation counter unchanged) and is previewed live with object-position + aspect-ratio",
         "C-0009-2: the admin shows \"n / 10 Mux assets used\" including ambient loops and blocks creating an 11th; the allocation split (<= 2 loops) is enforced (test)",
         "Hard delete blocked while an asset is in use; the usage list shows every page/section/project referencing it",
-        "Captions (WebVTT) uploaded as Mux text tracks (ADR-0009 amendment)"
+        "Captions: an owner-uploaded WebVTT file stored in R2 is the primary caption path for the native MP4 `<track>`; a Mux text track (created from a short-expiry presigned URL, temp object deleted afterwards) is added for the HLS path only if S3-007 (C-A-0009-2) shows it works (ADR-0009 amendment as corrected by builder concurrence)",
+        "C-A-0009-1: the \"n / 10\" counter and the 2-loop sub-cap are enforced server-side in one database transaction (or a counter row with a CHECK constraint); a concurrency test with two simultaneous 11th-asset (or 3rd-loop) requests lets exactly one through; a slot is released only after the Mux delete API call succeeds (a fake Mux that fails the delete leaves the slot taken)",
+        "C-A-0009-3: a CMS film's caption file is stored under the live-set key grammar with Content-Type text/vtt so the /media proxy serves it with nosniff (public delivery verified in S6-005); a film without a caption file shows a visible \"no captions\" warning in the admin before publish (test); the admin preview player's caption toggle is keyboard reachable",
+        "C-A-0009-4: WebVTT upload validation: non-UTF-8 files, a missing WEBVTT header, files over the stated cap (256 KB), cue text with HTML outside the WebVTT subset and script-like payloads are rejected or reduced to plain text; tests use hostile fixture files; the VTT is never injected as HTML"
       ],
       "required_tests": [
         "QA media e2e incl. 50-file batch",
@@ -4839,7 +4926,10 @@
         "§3 item 9 (slot rule part)",
         "C-0008-6",
         "C-0009-2",
-        "R-018"
+        "R-018",
+        "C-A-0009-1",
+        "C-A-0009-3",
+        "C-A-0009-4"
       ]
     },
     {
@@ -4946,7 +5036,10 @@
         "Cross-origin POSTs are rejected; no GET mutates state",
         "SVG/polyglot/oversize/expired-URL fixtures are rejected",
         "C-0015-2 header set verified for the /studio shell and /api/** on the production build",
-        "The generated matrix (C-0015-5) passes and covers 100 % of the route table"
+        "The generated matrix (C-0015-5) passes and covers 100 % of the route table",
+        "C-A-0006-3 (independent re-run): the privilege-matrix test is re-run independently against the S5-004 golden file on a Neon branch and passes with zero differences",
+        "C-A-0006-8 (independent re-run): the pg_proc catalog test for SECURITY DEFINER functions is re-run independently and passes",
+        "C-A-0006-4 (independent check): the runtime secret list of the Worker (wrangler config and secret names) contains no DATABASE_URL_BUILD, and no module outside the db factory references DATABASE_URL_* (C-A-0007-2 path fuzz is not available until S6-005 and is re-run in S8-003)"
       ],
       "required_tests": [
         "QA security suite"
@@ -4971,7 +5064,10 @@
         "§3 item 7 (verification)",
         "R-027",
         "C-0015-2 (/studio, /api)",
-        "C-0015-5"
+        "C-0015-5",
+        "C-A-0006-3",
+        "C-A-0006-8",
+        "C-A-0006-4"
       ]
     },
     {
@@ -5197,7 +5293,8 @@
         "C-0010-2: a Playwright keyboard-only test reorders a 5-section list using only Move up/down, and separately with the drag keyboard flow, with the result announced in an aria-live region; axe 0 serious/critical",
         "C-0010-3: at 390 px touch emulation, sections reorder via buttons without horizontal scroll",
         "The editor never offers free colour, font, spacing, HTML, CSS or JS input (closed-enum test)",
-        "If Tiptap breaks the admin budget, the textarea fallback (ADR-0010) is used and recorded"
+        "If Tiptap breaks the admin budget, the textarea fallback (ADR-0010) is used and recorded",
+        "C-A-0010-5: editor mapping test: pasting hostile HTML (scripts, styles, javascript: anchors, images, tables, Word markup) into the editor yields only allowlisted nodes in the saved AST; Tiptap is configured to the same node set (headings 2-3; no underline, strike or code); the server rejects a hand-crafted POST containing extra nodes with 400 (test)"
       ],
       "required_tests": [
         "QA builder e2e",
@@ -5223,7 +5320,8 @@
       "traceability": [
         "§11.3 S6 page builder PB1-PB14 (UI)",
         "C-0010-2",
-        "C-0010-3"
+        "C-0010-3",
+        "C-A-0010-5"
       ]
     },
     {
@@ -5243,7 +5341,8 @@
       "scope": [
         "On-demand /studio/preview/** with the same .astro renderers",
         "/studio/preview/media/** for unpublished renditions (ADR-0007 amendment)",
-        "Headers per the ADR-0015 framing exception"
+        "Headers per the ADR-0015 framing exception",
+        "Preview-media auth without a per-image DB lookup: (a) Better Auth cookie cache (to confirm from its documentation) or (b) a short-lived (<= 10 min), path-scoped, HMAC-signed preview token in an HttpOnly; Secure; SameSite=Strict cookie set by the fully checked preview page route and verified with WebCrypto; the chosen option is recorded in docs/technical/ (C-A-0007-5)"
       ],
       "out_of_scope": [
         "Public media proxy (S6-005)"
@@ -5258,7 +5357,8 @@
         "C-0015-1: a Playwright test loads the draft preview inside the /studio iframe at 390 px and 1440 px with no CSP or frame violations, and a test shows /studio and public pages cannot be framed by another origin",
         "Preview and preview-media responses carry Cache-Control: private, no-store, noindex, frame-ancestors 'self' and X-Frame-Options SAMEORIGIN (C-0015-2 preview part)",
         "An anonymous request to a draft preview or preview-media URL returns 401/404 with no shared-cache header (test)",
-        "C-0003-2 (preview, real): p95 CPU of a 12-section preview < 10 ms on a deployed Free Worker under S3-003, or recorded \"not measured\" and carried to S8-003"
+        "C-0003-2 (preview, real): p95 CPU of a 12-section preview < 10 ms on a deployed Free Worker under S3-003, or recorded \"not measured\" and carried to S8-003",
+        "C-A-0007-5: the preview-media route makes no database call on the hot path: after the first authenticated preview request, 30 consecutive image requests with a valid token/cookie make 0 calls to the DB factory (spy); a missing, expired or out-of-scope token returns 401/403; responses carry Cache-Control: private, no-store and X-Robots-Tag: noindex; p95 CPU < 10 ms on a deployed Free Worker (or \"not measured\" carried to S8-003); revocation lag is documented (<= token lifetime) and sign-out clears the token (test)"
       ],
       "required_tests": [
         "Integration + Playwright framing tests"
@@ -5285,7 +5385,8 @@
         "C-0015-2 (preview part)",
         "C-0003-2 (preview, real)",
         "ADR-0007 amendment (S0-007)",
-        "§11.3 S6 preview + preview media route"
+        "§11.3 S6 preview + preview media route",
+        "C-A-0007-5"
       ]
     },
     {
@@ -5323,7 +5424,14 @@
         "C-0002-2 (part 2): the Node version used by Workers Builds is observed in a build log and satisfies the .node-version pin (recorded)",
         "Projected monthly build minutes computed from the measured build time; > 50 % of 3,000 fires ADR-0003 trigger (c) to product-planner",
         "RN-03 -> R-036: unresolved references (unpublished projects in featured/collection sections) produce PR-08 warnings in the publish dialog and an admin banner after build",
-        "Builds read only published snapshots via ub_build (C-0006-6 re-check)"
+        "Builds read only published snapshots via ub_build (C-0006-6 re-check)",
+        "C-A-0003-2 (publish side): redirect rows written on slug changes are flattened at publish (a->b then b->c stores a->c, b->c); a revert (a->b, then b->a) keeps only the later rule; a redirect whose source equals a currently published route is dropped and named in the publish result (tests)",
+        "C-A-0003-5: redirects rows read by ub_build carry created_at and a deletion path; after an owner deletes a redirect, the next build omits it (seed-fixture test)",
+        "C-A-0007-1 (build side): the publish build compiles a live-set module of (assetId, hash16) pairs derived from live_media_ids, not asset ids alone; a test shows a replacement changes the pair and an unpublish removes it in the next build output",
+        "C-A-0008-2 (publish side): successful publish completion triggers the S5-007 rendition GC with the documented grace period; a test with a rollback to the previous snapshot inside the grace period shows no rendition referenced by either deployment is deleted",
+        "C-A-0008-5: the generated head uses the committed static favicon when no favicon pair is live and the media URLs when one is; neither build leaves a broken `<link>` (test on both builds)",
+        "C-A-0010-4 (publish validation): publishing a document whose `ilink` target is not live in the resulting snapshot set is blocked with an error naming the link (test)",
+        "C-A-0006-14 (re-check): the build reads the live set only from live_media_ids over live_snapshots; flipping a media_asset status without republishing does not change the next build's live set (test)"
       ],
       "required_tests": [
         "Integration suite",
@@ -5356,7 +5464,14 @@
         "C-0002-2 (part 2)",
         "C-0006-6 (re-check)",
         "R-021",
-        "RN-03 -> R-036"
+        "RN-03 -> R-036",
+        "C-A-0003-2",
+        "C-A-0003-5",
+        "C-A-0007-1",
+        "C-A-0008-2",
+        "C-A-0008-5",
+        "C-A-0010-4",
+        "C-A-0006-14"
       ]
     },
     {
@@ -5374,8 +5489,8 @@
         "S5-007"
       ],
       "scope": [
-        "/media/<assetId>/<hash16>/<file> served only for assetIds in the build-time live set (ADR-0007 amendment)",
-        "Immutable caching, ETag/304, caches.default",
+        "/media/<assetId>/<hash16>/<file> served only for (assetId, hash16) pairs in the build-time live set (ADR-0007 amendment as corrected by builder concurrence C-A-0007-1)",
+        "Immutable caching and ETag/304 in the browser; caches.default is not relied on (functional only on custom domains, not workers.dev; C-A-0007-4 supersedes C-0007-3 on this point)",
         "Placeholder degradation",
         "Traffic ceiling and alert runbook"
       ],
@@ -5388,9 +5503,14 @@
       ],
       "acceptance_criteria": [
         "C-0007-3: /media/** returns Cache-Control public, max-age=31536000, immutable, ETag, 304 on revalidation, nosniff and a correct Content-Type; a unit test covers range/HEAD; a load check records Worker requests per 30-image gallery view; with the proxy returning 5xx, pages stay usable with dominant-colour placeholders and no layout shift",
-        "An assetId not in the live set returns 404 without a DB call (test)",
+        "An (assetId, hash16) pair not in the live set returns 404 without a DB call (test)",
         "C-0007-4: the runbook records the traffic ceiling in page views/day at which Worker requests reach 100,000/day, using the real images-per-page counts from the S2-014/S3-013 designs, plus the alert and the steps (domain switch via mediaUrl())",
-        "mediaUrl() switch to an R2 custom domain is a config change (test with a fake domain)"
+        "mediaUrl() switch to an R2 custom domain is a config change (test with a fake domain)",
+        "C-A-0007-1: the proxy checks (assetId, hash16) pairs from the compiled live set; a test replaces an asset, rebuilds, and shows the old /media/<id>/<oldHash16>/<file> returns 404 with zero R2 calls (spy on the binding) while the new one returns 200; an unpublished asset also returns 404 with zero R2 calls",
+        "C-A-0007-2: path-grammar fuzz test: encoded dots and slashes, `..`, double slashes, extra segments, uppercase hex, wrong extension, original-file and `uploads/tmp/` names, over-long segments and query strings all return the same 404 (identical body and headers, no oracle for \"exists but unpublished\") and none reaches R2; the closed file allowlist includes the rendition profiles and the caption `.vtt` file; no URL maps to an R2 prefix holding originals or uploads/tmp/",
+        "C-A-0007-3 (final measurement): on a deployed Free Worker, /media/** p95 and max CPU < 10 ms for a hit, a 304, a HEAD and a Range request, from Workers observability; R2 subrequests per request = 1 for hits and 0 for rejections; cold-start startup time of the full bundle recorded against the 1 s limit",
+        "C-A-0007-4: the proxy does not depend on caches.default; with the Cache API stubbed out, behaviour on workers.dev is identical (test); any later Cache API use on a custom domain is a separate, measured change",
+        "C-A-0007-6: a /media/** response never reveals an unpublished asset id in headers or body; a pair live in the previous deployment but not the current one returns 404 after deploy; the runbook states the takedown semantics (effective at the next successful deploy; browser copies remain) and that a dashboard rollback restores the old live set, so renditions still referenced by a recent deployment are kept for the C-A-0008-2 grace period"
       ],
       "required_tests": [
         "Integration suite",
@@ -5419,7 +5539,12 @@
         "C-0007-3",
         "C-0007-4",
         "R-024",
-        "ADR-0007 amendment (S0-007)"
+        "ADR-0007 amendment (S0-007)",
+        "C-A-0007-1",
+        "C-A-0007-2",
+        "C-A-0007-3",
+        "C-A-0007-4",
+        "C-A-0007-6"
       ]
     },
     {
@@ -5723,7 +5848,9 @@
         "Phone/WhatsApp validated and normalised to +91 E.164; email validated; the public Contact sheet uses the new values after publish (e2e)",
         "An SVG logo upload via CMS is rejected with guidance (U2 default); favicon renditions 32/180/192/512 PNG are generated only for the favicon asset",
         "Theme/palette/accent limited to token-defined options (closed-enum test)",
-        "Placeholder brand facts show the PLACEHOLDER label in the admin until replaced (R-037)"
+        "Placeholder brand facts show the PLACEHOLDER label in the admin until replaced (R-037)",
+        "C-A-0008-4 (branding): the logo setting accepts only raster uploads processed with the S5-007 `logo` profile (alpha preserved, no JPEG output); an SVG upload is rejected with a message pointing to the developer-committed SVG route (U2 default) (test)",
+        "C-A-0008-5: choosing a favicon keeps the committed static favicon in the head until the chosen favicon pair is live after the next build, then emits PNG links (32, 192, 512) and apple-touch-icon (180) from the media URLs; no favicon.ico; neither state leaves a broken `<link>` (e2e on both builds)"
       ],
       "required_tests": [
         "Integration + e2e"
@@ -5750,7 +5877,9 @@
         "§11.3 S7 site + studio settings",
         "ADR-0008 amendment (favicon, raster logos)",
         "U2",
-        "RN-04 -> R-037"
+        "RN-04 -> R-037",
+        "C-A-0008-4",
+        "C-A-0008-5"
       ]
     },
     {
@@ -6164,7 +6293,11 @@
         "C-0015-6: the secrets guard passes on the release build",
         "C-0003-2 (final): p95/max CPU < 10 ms for sign-in, 12-section preview and inquiry POST on a deployed Free Worker (S3-003), from observability",
         "npm audit: 0 high/critical unresolved; every dependency licence in the allowlist (G-11)",
-        "ADR-0015 threat table: each control mapped to a passing test or a defect"
+        "ADR-0015 threat table: each control mapped to a passing test or a defect",
+        "C-A-0006-3 (independent re-run): the privilege-matrix test passes on the release migration set against the golden file with zero differences",
+        "C-A-0006-8 (independent re-run): the pg_proc catalog test for SECURITY DEFINER functions passes on the release migration set",
+        "C-A-0007-2 (independent re-run): the /media path-grammar fuzz test passes against the deployed release Worker (uniform 404, zero R2 calls for rejections)",
+        "C-A-0006-4 (independent check): the release Worker's runtime secret list contains no DATABASE_URL_BUILD and no module outside the db factory references DATABASE_URL_*"
       ],
       "required_tests": [
         "QA security suite"
@@ -6192,7 +6325,11 @@
         "C-0015-6 (re-check)",
         "C-0003-2 (final)",
         "R-015",
-        "R-020"
+        "R-020",
+        "C-A-0006-3",
+        "C-A-0006-8",
+        "C-A-0007-2",
+        "C-A-0006-4"
       ]
     },
     {
