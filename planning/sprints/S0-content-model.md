@@ -181,6 +181,8 @@ public tag pages and tags never appear in snapshots (DR-9).
 | `show_in_films` | boolean | — | PR-12: requires ≥ 1 `video_role='film'` item in `media` or a `film.feature` section |
 | `position` | int | R | Order on the Work index (manual); `/films` uses the same order |
 | `body` | SectionInstance[] ≤ 40 | — | Allowed types: column "P" in §4.3 |
+| `chapters` | `[{id: Id, label: PlainLine(40) (T1, 1–40 chars), anchor: Slug ≤ 40, unique per project}]` ≤ 12, ordered | — | *(UD-004 F1)* Owner-edited ceremony chapters; labels are free text (UI suggestions only). See §13 |
+| `chapter_nav` | enum `auto` · `off` (default `auto`) | — | *(UD-004 F1)* Chip bar shown when `auto` and ≥ 2 chapters have a visible section |
 | `seo` | Seo | — | `og_media` falls back to `cover` |
 | `provenance` | Provenance | R | Demo projects carry `is_placeholder=true` |
 
@@ -222,6 +224,7 @@ motion: MotionEnum<type>, theme: ThemeEnum<type>, content: ContentSchema<type, v
 `z.discriminatedUnion('type', …)` generated from the registry. Stored instances with an older `version` are upcast on read
 (§4.1); saving always writes the current version. `hidden: true` sections are kept in the draft and in the snapshot but are
 not rendered and their media do not count as `in_live` usage.
+*(UD-004 F1, 2026-12-17)* Optional common field `chapter_id?: Id`, valid only in project docs on `chapterable` types (§13).
 
 ### 3.8 `document_version` — append-only history of every doc
 
@@ -291,6 +294,7 @@ Not stored: IP address, user agent, Turnstile token, referrer URL, analytics IDs
 | Theme | `palette` enum, `accent` enum, `grain` enum `off`·`subtle`, `signature_experience_enabled` boolean | Enum values are bound to the S1-approved tokens (`design/design-system/tokens.json`); placeholder names in §4.2 |
 | Legal | `copyright_holder` PlainLine(120) (B22); `copyright_year_start` int | Footer notice |
 | Footer | `footer_note` PlainLine(200) | |
+| Watermark *(UD-004 F5)* | `watermark` `{enabled: boolean (default false), position: enum bottom-right·bottom-left (default bottom-right)}` | Owner role only. Selects `wm-` renditions for public output; PR-18. See §13 |
 | Meta | `provenance` | |
 
 ### 3.12 `studio_settings` — private singleton (never published, never in a snapshot)
@@ -405,6 +409,8 @@ S-* structured (§6.1). Every section also has the common `id, type, version, hi
 | 23 | `legal.document` | L (pinned, max 1) | `heading` T1 120 **P**; `last_updated` DateOnly **P**; `body` T3 (≤ 120 blocks, 30,000 chars) **P**; `review_state` enum `draft_for_owner_review`·`owner_approved` (renders a visible "Draft — pending owner review" label until approved, UD-002 D8) | `document` | `none` | paper, ink |
 | 24 | `notfound.recovery` | X (pinned) | `heading` T1 80 **P**; `body` T2 300/4; links fixed in code to Work, Films, Contact | `centered` | `none`, `reveal.fade` | ink, paper |
 
+*(UD-004, 2026-12-17: rows 8, 9, 10 and 11 are `chapterable` in project docs; see §13. No new section type was added.)*
+
 24 section types. Every type has `motion: none` available and every motion variant has a Tier 4 equivalent, so G-04 holds by
 construction.
 
@@ -501,6 +507,8 @@ contains admin-only fields, PII, studio settings or tags.
 | PR-14 | Site settings: `whatsapp`, `phone`, `email` each either a valid value or explicitly marked PLACEHOLDER; `title_template` contains exactly one `%s` |
 | PR-15 | All sections stored at the current registry version (upcast on read guarantees it) |
 | PR-16 | Snapshot JSON ≤ 512 KB (protects build and Neon storage, RN-05) |
+| PR-17 | *(UD-004, 2026-12-17)* Project chapters: every section `chapter_id` references a chapter of the same project; only chapterable types carry one; visible sections of one chapter are contiguous; chapter groups appear in `chapters` list order (§13) |
+| PR-18 | *(UD-004, 2026-12-17)* Site settings with `watermark.enabled=true` publish only when every image referenced by a live document has its `wm-` rendition set (§13) |
 
 ### 5.5 Publish to live (build) and rollback semantics
 
@@ -974,3 +982,51 @@ unmapped.**
 | No fabricated brand facts | Covered — PLACEHOLDER rule, `is_placeholder`, permission flags PR-06/PR-07, hidden seeded testimonials | Header, §2.9, §5.4, §10 |
 | Scope: entities incl. auth/user/role (ADR-0006) | Covered | §3.1–§3.15 |
 | Scope: lifecycle consistent with ADR-0003 snapshot | Covered | §5 |
+
+---
+
+## 13. Amendment — UD-004 (2026-12-17): ceremony chapters and optional watermark
+
+Applied by product-planner from UD-004 (`planning/DECISIONS.md`). S0-005 remains done; this is a dated contract
+amendment for S2+ builders, not a change to its evidence. The owner removed UD-004 features F2 (cover story) and F3 (share
+to WhatsApp) on 2026-12-17, so **no** section type, field or URL rule was added for them; §6.3 (including the existing
+`https://wa.me/<digits>` contact form) is unchanged. F4 (viewer slideshow) needs no content-model change: it has no
+owner-editable fields (interval fixed in code by the S2-015 motion spec).
+
+### 13.1 Ceremony chapters (F1)
+
+- **Project fields** (§3.4): `chapters` (≤ 12, ordered; `{id, label T1 1–40, anchor Slug}`) and `chapter_nav`
+  (`auto` · `off`, default `auto`). Labels are owner-edited free text; Haldi, Mehendi, Sangeet, Baraat, Pheras, Reception are
+  editor suggestions (UI copy), never an enum. Anchors are derived from the label on creation, unique per project, and stay
+  fixed on rename once the project has been published (shared links keep working).
+- **Section field** (§3.7): optional `chapter_id?: Id`, valid only in project docs.
+- **Registry** (§4.1): `SectionDefinition` gains `chapterable: boolean`. Chapterable types: `text.block` (#8), `story.media`
+  (#9), `gallery.grid` (#10), `film.feature` (#11). A registry unit test rejects `chapter_id` on any other type or doc kind.
+  Grouping is per section; a single `gallery.grid` belongs to one chapter (per-media chapter tags are out of scope for v1).
+- **Rendering:** the project template renders a chapter heading and `id="chapter-<anchor>"` on the first visible section
+  of each chapter and a sticky chip bar (`<nav aria-label="Chapters">`, anchor links) when `chapter_nav = auto` and ≥ 2
+  chapters have a visible section. Hidden sections do not create chips.
+- **Publish rule PR-17** (§5.4). Usage tracking and snapshots carry `chapters` and `chapter_id` unchanged.
+- **Admin traceability** (§9.2 addition): "edit and order project chapters" → `project.chapters` via project save (S5-009);
+  "assign a section to a chapter" → `section_instance.chapter_id` via doc.saveDraft (S6-001/S6-002).
+
+### 13.2 Optional watermark (F5)
+
+- **Site settings** (§3.11): `watermark {enabled (default false), position}`. Owner role only. Published like other site
+  settings, so draft preview shows it before it goes live.
+- **Renditions** (§3.1): new profiles `wm-responsive-<w>` for w ∈ {1080, 1440, 1920} × AVIF/WebP and `wm-og` (1200×630
+  JPEG). Keys follow C-A-0008-1: `r/<id>/<hash16>/wm-responsive-<w>.<fmt>`, `r/<id>/<hash16>/wm-og.jpg`. The original and
+  the clean ladder are never modified. 320/640/828, LQIP and dominant colour are always clean. The manifest exposes both
+  sets; the renderer chooses by the published `watermark.enabled`, so `<Picture>` needs no change.
+- **Pipelines:** seed via sharp at build (S3-017); admin via the Images binding `.draw()` overlay through the resumable
+  finalize queue (S7-007). Mark artwork is a developer-committed raster asset from the design system (S2-014 spec).
+- **Proxy:** the `/media` closed file allowlist includes the `wm-` profile names (S6-005).
+- **Publish rule PR-18** (§5.4). Quota: 7 extra transformations per photo when enabled (UD-004 arithmetic).
+
+### 13.3 Follow-ups outside this document
+
+- `planning/DEPENDENCIES.md` is not in this refinement's owned paths: it should gain S3-015 (after S3-010), S3-016 (after
+  S3-011), S3-017 (after S2-006) feeding S3-014, and S7-007 feeding S7-006. None is on the S3 critical path except through
+  S3-014; S3-015 → S3-014 lengthens the S3-010 chain by one M task.
+- `docs/PRODUCT-REQUIREMENTS.md` / `docs/ADMIN-REQUIREMENTS.md` capability additions are proposed in UD-004 for the
+  orchestrator to apply.

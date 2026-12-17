@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-12T17:55:21.264Z",
+  "updated_at": "2026-12-17T17:44:27.206Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -903,7 +903,8 @@
       ],
       "scope": [
         "Record the creative-approved direction id and motion concept id, review record ids and scores, rejected alternatives and why",
-        "Record owner preference if the user gave one (optional; not a gate)"
+        "Record owner preference if the user gave one (optional; not a gate)",
+        "Record the owner preference UD-003 (D1 \"Salon\", design/ui/directions/D1) as an input. It is not a gate: the selected direction must still hold an APPROVED S1-002 creative review (score >= 90, no open critical/high). If the review does not approve D1, ADR-0016 records that and the orchestrator raises a user decision before any alternative is selected"
       ],
       "out_of_scope": [
         "Creative scoring (creative-reviewer only)"
@@ -914,7 +915,8 @@
       "acceptance_criteria": [
         "ADR-0016 cites the APPROVED review records (paths, scores, artifact_versions) for the chosen direction and concept",
         "Rejected alternatives listed with reason",
-        "Status accepted; reversible (a later ADR may supersede)"
+        "Status accepted; reversible (a later ADR may supersede)",
+        "ADR-0016 cites UD-003 (owner preference D1) and states whether the selected direction matches it; if it does not, ADR-0016 stays proposed and a user decision is recorded before it is accepted"
       ],
       "required_tests": [
         "node scripts/validate-studio.mjs passes"
@@ -933,7 +935,8 @@
         "planning/DECISIONS.md"
       ],
       "traceability": [
-        "ADR-0005 (motion direction input)"
+        "ADR-0005 (motion direction input)",
+        "UD-003 (owner prefers D1 Salon, 2026-12-17)"
       ]
     },
     {
@@ -1160,7 +1163,8 @@
         "Global shell: header, navigation, Contact button + sheet, footer, skip link",
         "Mocks at 390 px first, then 320, 768, 1024, 1440, 1920",
         "Static HTML prototype",
-        "Prototype runs from its README with Node only: no package.json, no npm install; if it uses ES modules or fetch it ships a dependency-free static server (node:http, e.g. serve.mjs bound to 127.0.0.1) because file:// blocks module scripts in Chromium and Python is not installed (S0-001 audit); third-party libraries are vendored as single files with version, source URL and licence (e.g. three MIT; GSAP licence per ADR-0005/R-007) recorded in the README (PD-005)"
+        "Prototype runs from its README with Node only: no package.json, no npm install; if it uses ES modules or fetch it ships a dependency-free static server (node:http, e.g. serve.mjs bound to 127.0.0.1) because file:// blocks module scripts in Chromium and Python is not installed (S0-001 audit); third-party libraries are vendored as single files with version, source URL and licence (e.g. three MIT; GSAP licence per ADR-0005/R-007) recorded in the README (PD-005)",
+        "testimonials section (content-model §4.3 #20) on the homepage design, shown with clearly labelled placeholder testimonials (UD-005): every layout variant (single, stack, carousel manual/no autoplay) at every breakpoint, 390 px first"
       ],
       "out_of_scope": [
         "S3/S4 pages (S2-014, S3-013)",
@@ -1173,7 +1177,7 @@
         "design/prototypes/ui-home/ (README)"
       ],
       "acceptance_criteria": [
-        "Every layout variant of the 6 home section types is specified at every breakpoint before it can be enabled in the registry (content-model §4.2)",
+        "Every layout variant of the 7 home section types (the 6 S2 slice types plus testimonials, UD-005) is specified at every breakpoint before it can be enabled in the registry (content-model §4.2)",
         "At 390x844 the first viewport shows a real photograph (the LCP element) and the Contact button without scrolling; the LCP rendition is identified (828 w AVIF, <= 100 KB target)",
         "Contact sheet: tap-count table proves <= 2 taps to WhatsApp, Call, Form and Email (G-12); order WhatsApp, Call, Form, Email (UD-002 D3); focus moves into the sheet and returns to the trigger; Escape closes",
         "Prototype screenshots show no horizontal scroll at 320-1920 (G-01 for the prototype)",
@@ -1181,7 +1185,10 @@
         "Placeholders labelled (G-10); body text >= 16 px; targets >= 44 px for primary actions",
         "Page weight estimate at load (mobile) <= 700 KB with image count and sizes (ADR-0014)",
         "Creative review APPROVED >= 90 (art direction, storytelling, mobile UX, accessibility, conversion) (G-09)",
-        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/<task-id>/ from the artifact_version under review (designer working captures, if any, stay in design/prototypes/<prototype>/screenshots/ and are not review evidence) (S0 retro P-04)"
+        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/<task-id>/ from the artifact_version under review (designer working captures, if any, stay in design/prototypes/<prototype>/screenshots/ and are not review evidence) (S0 retro P-04)",
+        "UD-005 placeholder testimonials: every quote and attribution in the design is generic and obviously fictional (e.g. quote \"PLACEHOLDER — client quote to be supplied by the owner\", attribution \"PLACEHOLDER — client name\"), contains no real person or business name, and carries a visible PLACEHOLDER tag on each item at every breakpoint (G-10); no copy, caption or layout presents an item as a real client (creative-reviewer check)",
+        "UD-005 provenance: the testimonials spec annotates each item with its PR-06 data: permission_confirmed (must be true to publish) and permission_note (admin only, never rendered publicly); the public layout shows the PLACEHOLDER tag in place of any permission claim, and the spec states that real items appear only with permission_confirmed=true",
+        "UD-005 zero state: the spec states the behaviour with zero testimonials: the section is not rendered at all (no heading, no empty box, no layout gap), matching the hidden seed default of UD-002 D9; a homepage screenshot with zero testimonials is included"
       ],
       "required_tests": [
         "Playwright screenshots of the prototype at all 9 viewports",
@@ -1209,7 +1216,10 @@
       "traceability": [
         "UD-001",
         "UD-002 D2/D3",
-        "§11.3 S2 homepage slice (design input)"
+        "§11.3 S2 homepage slice (design input)",
+        "UD-005 (placeholder testimonials in homepage designs, 2026-12-17)",
+        "PR-06",
+        "UD-002 D9"
       ]
     },
     {
@@ -1563,7 +1573,9 @@
         "Shared value types (content-model §2)",
         "SectionDefinition contract (§4.1) and the 24-type discriminated union (definitions only; renderers arrive per sprint)",
         "Global variant vocabularies bound to ADR-0017 names",
-        "Upcaster harness"
+        "Upcaster harness",
+        "UD-004 F1: optional `chapter_id` common section field (project docs only, on chapterable types) and the project `chapters` / `chapter_nav` types (content-model §3.4, §3.7, §4.1)",
+        "UD-004 F5: site_settings `watermark` group type (content-model §3.11)"
       ],
       "out_of_scope": [
         "Renderers beyond the home slice",
@@ -1581,7 +1593,9 @@
         "Schemas use z.strictObject; unknown keys rejected (test)",
         "Upcaster harness: a v1 -> v2 fixture is upcast on read and validated; fixture tests per version exist (R-039)",
         "Zod is absent from every public client-script graph (budget/graph check)",
-        "C-A-0010-4 (registry part): no section definition among the 24 declares a free-text field for internal links or relative paths; internal links are declared only as entity-id references, and a unit test over all definitions fails on a fixture definition with a path-string link field"
+        "C-A-0010-4 (registry part): no section definition among the 24 declares a free-text field for internal links or relative paths; internal links are declared only as entity-id references, and a unit test over all definitions fails on a fixture definition with a path-string link field",
+        "UD-004 F1: SectionDefinition has `chapterable: boolean`; exactly text.block, story.media, gallery.grid and film.feature are chapterable; a section with `chapter_id` in a non-project doc or on a non-chapterable type is rejected (unit tests); the project type has `chapters` (<= 12; label T1 1-40 characters; anchor Slug) and `chapter_nav` enum `auto`|`off` (default `auto`); chapter labels are free text, not an enum (test: a label outside the suggestion list parses)",
+        "UD-004 F5: site_settings parses `watermark` = {enabled: boolean default false, position: enum bottom-right|bottom-left default bottom-right}; no other watermark parameter is owner-editable (strict-object test)"
       ],
       "required_tests": [
         "Vitest registry invariants suite",
@@ -1610,7 +1624,8 @@
         "§11.3 S2 registry core",
         "RN-06 -> R-039",
         "RN-07 -> R-040",
-        "C-A-0010-4"
+        "C-A-0010-4",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -1787,7 +1802,8 @@
         "Every brand fact (B1-B26) is the literal `PLACEHOLDER — owner to supply` with is_placeholder=true; placeholder phone/WhatsApp/email values are non-dialable and labelled (RN-04 -> R-037)",
         "testimonials and recognition.list are seeded hidden with zero items (UD-002 D9)",
         "A test fails if a seed brand-fact field holds a non-placeholder value without an owner approval reference",
-        "Demo projects are labelled demo content; no client names, awards, prices or testimonials are invented (G-10; creative-reviewer check in S2-011)"
+        "Demo projects are labelled demo content; no client names, awards, prices or testimonials are invented (G-10; creative-reviewer check in S2-011)",
+        "UD-004: the seed build also validates PR-17 (chapters) and PR-18 (watermark renditions) from content-model §5.4; fixtures with a dangling chapter_id and with non-contiguous chapter sections fail; seed site settings have watermark.enabled=false"
       ],
       "required_tests": [
         "Vitest seed validation suite",
@@ -1814,7 +1830,8 @@
       "traceability": [
         "§11.3 S2 static seed adapter",
         "RN-04 -> R-037",
-        "R-005"
+        "R-005",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -2265,7 +2282,10 @@
         "Specs and all layout variants for work.index, collection.projects, films.index, text.block, story.media, gallery.grid + viewer, film.feature, project.credits, project.next",
         "Viewer: swipe, keyboard, zoom, captions",
         "Film facade/play/caption states",
-        "390 px first, then all breakpoints"
+        "390 px first, then all breakpoints",
+        "UD-004 F1: ceremony chapter chip bar on project stories (sticky, sideways-scrolling at 390 px, active state, jump behaviour) and the chapter heading/anchor treatment",
+        "UD-004 F4: viewer slideshow Play/Pause control, position in the viewer toolbar at 390 px and 1440 px, playing/paused/ended states",
+        "UD-004 F5: light watermark mark spec: mark artwork, size relative to image width, opacity, position options (bottom-right default, bottom-left), safe margin, and appearance at 1080/1440/1920 w and on the OG crop"
       ],
       "out_of_scope": [
         "Motion specifics (S2-015)"
@@ -2281,7 +2301,10 @@
         "Film states: poster (may be LCP), tap-to-play facade, loading, playing, captions on/off, error, YouTube facade beyond the Mux cap; no autoplay with sound (P7)",
         "Each page shows the Contact path <= 2 taps at 390 px (G-12) and an inline contact CTA on project stories",
         "Page weight estimate per template <= 900 KB at load with image counts (ADR-0014), used for the C-0007-4 traffic ceiling",
-        "Creative review APPROVED >= 90 (G-09)"
+        "Creative review APPROVED >= 90 (G-09)",
+        "UD-004 F1: the chip bar is specified at 320, 390, 768 and 1440 px with height <= 48 px at 390, chip targets >= 44 px tall, internal horizontal scroll only (no page horizontal scroll), active-chip state, behaviour with 2 and with 12 chapters and with 40-character labels, and a reserved height so it causes no layout shift",
+        "UD-004 F4: the Play/Pause control is a single visible toggle whose accessible name changes between \"Play slideshow\" and \"Pause slideshow\", target >= 44 px, never hover-only, with playing, paused and ended states drawn",
+        "UD-004 F5: the watermark mark spec gives exact size (as % of rendition width), opacity, positions and margins; mock-ups at 1080 and 1920 w on 3 photos (light, dark and busy backgrounds) show the mark legible but not covering the subject; the spec lists the watermarked rendition widths (planner default: 1080, 1440, 1920 and OG; see UD-004)"
       ],
       "required_tests": [
         "Playwright screenshots of prototypes at all 9 viewports"
@@ -2308,7 +2331,8 @@
       ],
       "traceability": [
         "§11.3 S3 sections (design input)",
-        "C-0007-4 input (images per page)"
+        "C-0007-4 input (images per page)",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -2326,7 +2350,9 @@
         "S1-006"
       ],
       "scope": [
-        "Reveal variants on grids/stories, viewer open/close, film facade -> player"
+        "Reveal variants on grids/stories, viewer open/close, film facade -> player",
+        "UD-004 F1: chip-bar jump scrolling and active-chip auto-scroll",
+        "UD-004 F4: slideshow slide-change transition and its reduced-motion equivalent"
       ],
       "out_of_scope": [
         "New motion variants beyond ADR-0017 without a registry change request"
@@ -2339,7 +2365,9 @@
         "Every transition is interruptible and has a reduced-motion equivalent (opacity or none) (R-030)",
         "Viewer transitions never animate over the photograph being viewed and never delay focus placement by > 100 ms",
         "Mobile 390 px behaviour specified before desktop",
-        "Creative review APPROVED >= 90 (G-09)"
+        "Creative review APPROVED >= 90 (G-09)",
+        "UD-004 F1: jump-to-chapter uses smooth scrolling only without prefers-reduced-motion and an instant jump with it; the active chip is scrolled into view inside the bar without moving the page",
+        "UD-004 F4: the slideshow interval is specified (default 5 s, within 4-8 s) and the slide change uses only ADR-0017 tokens; under prefers-reduced-motion the change is an instant cut with no pan, zoom or crossfade; no transition delays focus or the position announcement by > 100 ms"
       ],
       "required_tests": [
         "Creative review"
@@ -2360,7 +2388,8 @@
         "design/motion/portfolio.md"
       ],
       "traceability": [
-        "R-030 (§3 item 12)"
+        "R-030 (§3 item 12)",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -3162,7 +3191,8 @@
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
         "Viewer opens from any gallery item, traps focus and returns it to the item on close; arrow keys and swipe navigate; Escape closes; position \"n of m\" announced",
         "Full-view image uses the 1080 w (mobile) / 1920 w (desktop) rendition within ADR-0014 (<= 180 KB / <= 400 KB); the next image is preloaded only after the current one renders",
-        "Viewer JS is lazy-loaded on first open and counted outside the initial-route 60 KB (budget script)"
+        "Viewer JS is lazy-loaded on first open and counted outside the initial-route 60 KB (budget script)",
+        "UD-004 F4 hook: the viewer exposes a typed controller (open, close, goTo, next, prev, current, total, onChange, onClose) and a toolbar slot that S3-016 uses without editing gallery-viewer.ts (unit test of the controller)"
       ],
       "required_tests": [
         "QA viewer suite (touch emulation + keyboard)"
@@ -3185,7 +3215,8 @@
         "src/components/viewer/"
       ],
       "traceability": [
-        "§11.3 S3 gallery viewer"
+        "§11.3 S3 gallery viewer",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -3304,7 +3335,8 @@
         "Inquiry form: visible labels (not placeholder-only), inline errors linked via aria-describedby, error summary, success message, DB-outage state offering WhatsApp/Call/Email (ADR-0015), privacy notice link adjacent to submit",
         "Legal pages show the \"Draft — pending owner review\" label state (UD-002 D8)",
         "Testimonials/recognition designs make clear these appear only with owner-supplied, permissioned content (D9); no sample quote presented as real",
-        "Creative review APPROVED >= 90 (G-09)"
+        "Creative review APPROVED >= 90 (G-09)",
+        "The testimonials spec reuses the S1-008 homepage testimonials layout and placeholder treatment (UD-005) and states that real testimonials are owner-supplied with permission_confirmed=true before S4 (S3-008, S4-007)"
       ],
       "required_tests": [
         "Playwright screenshots at all 9 viewports"
@@ -3332,7 +3364,8 @@
       ],
       "traceability": [
         "§11.3 S4 sections (design input)",
-        "U4 default"
+        "U4 default",
+        "UD-005 (placeholder testimonials in homepage designs, 2026-12-17)"
       ]
     },
     {
@@ -3352,7 +3385,10 @@
         "S3-012",
         "S3-005",
         "S3-006",
-        "S3-007"
+        "S3-007",
+        "S3-015",
+        "S3-016",
+        "S3-017"
       ],
       "scope": [
         "G matrix on home + all S3 templates",
@@ -3381,7 +3417,8 @@
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
         "Regression: all S2 suites pass on the integrated commit",
         "Navigation depth: every S3 page reachable in <= 2 navigation steps from home (S0-002 AC)",
-        "Demo script executed and recorded: (1) build + preview; (2) home -> Work -> filter a category -> open a project at 390 px; (3) open the gallery viewer, swipe and use arrow keys; (4) Films -> play a film, show the network log with zero Mux bytes before tap; (5) show the S3-005/006/007 spike reports with HOLDS/FIRED outcomes; (6) Lighthouse on /work and a project page"
+        "Demo script executed and recorded: (1) build + preview; (2) home -> Work -> filter a category -> open a project at 390 px; (3) open the gallery viewer, swipe and use arrow keys; (4) Films -> play a film, show the network log with zero Mux bytes before tap; (5) show the S3-005/006/007 spike reports with HOLDS/FIRED outcomes; (6) Lighthouse on /work and a project page",
+        "UD-004 demo additions: (7) open the demo wedding project at 390 px and jump between chapters with the chip bar by touch and by keyboard; (8) start and pause the viewer slideshow by touch and keyboard, also with reduced motion on; (9) rebuild the seed with watermark.enabled=true, show a watermarked 1080 w rendition and the budget table, then rebuild with it off and show byte-identical output"
       ],
       "required_tests": [
         "Full QA suite on the integrated commit"
@@ -3405,7 +3442,266 @@
         "evidence/screenshots/"
       ],
       "traceability": [
-        "Sprint demo requirement"
+        "Sprint demo requirement",
+        "UD-004 (user scope additions, 2026-12-17)"
+      ]
+    },
+    {
+      "id": "S3-015",
+      "epic": "E04-PORTFOLIO",
+      "sprint": "S3",
+      "type": "implementation",
+      "recommended_agent": "fullstack-builder",
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "title": "Ceremony chapters on project stories: chapter grouping, anchors and sticky chip bar (UD-004 F1)",
+      "business_objective": "Indian wedding stories span several ceremonies; letting visitors jump to Haldi, Sangeet or Pheras makes long stories easy to explore on a phone and shows the breadth of coverage (P5).",
+      "priority": "P1",
+      "complexity": "M",
+      "dependencies": [
+        "S3-010",
+        "S2-014",
+        "S2-015",
+        "S2-004",
+        "S2-007"
+      ],
+      "scope": [
+        "Render chapter grouping from section `chapter_id` and project `chapters` (content-model §3.4, §3.7)",
+        "Chapter anchors `#chapter-<anchor>` on the first section of each chapter, with a visible chapter heading",
+        "Sticky chip bar `<nav aria-label=\"Chapters\">` of anchor links, sideways-scrolling at mobile widths, active chip via IntersectionObserver (progressive enhancement)",
+        "One demo wedding project seed with 6 chapters labelled with generic ceremony names (demo content, is_placeholder=true)"
+      ],
+      "out_of_scope": [
+        "Admin chapter editing (S5-009, S6-002)",
+        "Per-media chapter tagging inside one gallery section (later, if needed)",
+        "New motion variants beyond S2-015"
+      ],
+      "deliverables": [
+        "ChapterBar component and client script",
+        "Project template mount and anchors",
+        "Demo wedding seed project",
+        "Tests"
+      ],
+      "acceptance_criteria": [
+        "G-01: no horizontal scroll or clipped content at 320, 360, 375, 390, 414, 768, 1024, 1440, 1920 px (QA screenshots; 390 px is the primary viewport per UD-001)",
+        "G-02: every interaction operable by touch and by keyboard; no hover-only feature (QA cases)",
+        "G-03: axe-core 0 serious/critical violations; visible focus indicator; logical focus order (QA a11y report)",
+        "G-04: prefers-reduced-motion honoured at CSS and JS level; Tier 4 renders the complete content (QA case + review)",
+        "G-05: with WebGL unavailable, photographs, navigation and contact remain intact (QA case)",
+        "G-06: Lighthouse mobile preset (simulated Slow 4G, 150 ms RTT, 4x CPU [A19]) Performance >= 90 and Accessibility >= 95 on every page in scope, run against a server that returns compressed responses (C-0011-2); labelled lab",
+        "G-07: lab LCP <= 2.5 s and CLS <= 0.1 on every page in scope; INP is not reported from lab data (TBT only, labelled)",
+        "G-08: the task e2e cases pass in Playwright Chromium, Firefox and WebKit (1.66 browser builds installed under S0-008)",
+        "G-09: creative review APPROVED with score >= 90 and no open critical/high defect, bound to the task artifact_version",
+        "G-10: no placeholder presented as a real fact; every placeholder visibly labelled PLACEHOLDER (review + QA case)",
+        "G-11: no secrets committed; every new dependency has its licence in the allowlist (build handoff + QA scan)",
+        "G-12: WhatsApp, Call, Form or Email reachable in <= 2 taps from the page at 390 px (QA tap-count case)",
+        "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
+        "The chip bar renders only when chapter_nav=auto and >= 2 chapters have a visible section; chips appear in chapter order and link to `#chapter-<anchor>`; with JavaScript disabled every chip is a working in-page link (Playwright, JS off)",
+        "At 320 and 390 px the bar scrolls horizontally inside itself only (document scrollWidth equals viewport width), height <= 48 px, chip targets >= 44 px tall; with 12 chapters and 40-character labels nothing is clipped or overlapping (screenshots)",
+        "While the story body is in view the bar stays visible below the header; activating a chip moves focus to the chapter heading, and that heading and any focused element are not obscured by the header or bar (WCAG 2.4.11; scroll-margin-top test at 390 and 1440 px)",
+        "The active chip has aria-current=\"true\" and is updated when its chapter crosses the activation line; it is scrolled into view inside the bar without moving the page; smooth scrolling only without prefers-reduced-motion (S2-015)",
+        "The bar reserves its height so CLS stays <= 0.1 with and without JS; its client script is <= 2 KB gzip and counted in the initial-route 60 KB (budget script)",
+        "The Contact button remains visible and tappable with the bar present (G-12 tap-count case at 390 px)",
+        "Chapter labels are rendered as escaped text (T1); a label containing markup renders literally (test)",
+        "A dangling chapter_id or non-contiguous chapter sections fail the seed build with PR-17 (fixtures)"
+      ],
+      "required_tests": [
+        "QA Playwright chapters suite (390 px touch emulation, keyboard, JS off)",
+        "Lighthouse on the demo wedding project"
+      ],
+      "required_approvals": [
+        "qa",
+        "creative"
+      ],
+      "security": "Labels through the S2-005 T1 normaliser; anchors from the Slug validator; no inline handlers (CSP).",
+      "accessibility": "WCAG 2.2 AA: G-01..G-05 and G-12; semantic HTML first; visible focus; targets >= 24 CSS px (aim 44); alt text from content; reduced motion -> Tier 4. Chip bar is a nav landmark with an accessible name; aria-current on the active chip; focus not obscured (WCAG 2.4.11).",
+      "performance": "G-06/G-07 lab targets (Lighthouse mobile >= 90, LCP <= 2.5 s, CLS <= 0.1) and ADR-0014 budgets enforced by the budget script; lab and field reported separately. Chip-bar script <= 2 KB gzip; no CLS from the sticky bar.",
+      "owned_paths": [
+        "src/components/story/chapter-bar/",
+        "src/scripts-client/chapter-bar.ts",
+        "src/pages/projects/[slug].astro (chapter mount and anchors only; sequential after S3-010)",
+        "src/content/seed/projects/demo-wedding-chapters.* (new file only)",
+        "tests/unit/chapters/",
+        "tests/e2e/chapters/"
+      ],
+      "traceability": [
+        "UD-004 (user scope additions, 2026-12-17) feature 1",
+        "content-model §3.4, §3.7, §5.4 PR-17 (UD-004 amendment)",
+        "R-047"
+      ]
+    },
+    {
+      "id": "S3-016",
+      "epic": "E04-PORTFOLIO",
+      "sprint": "S3",
+      "type": "implementation",
+      "recommended_agent": "fullstack-builder",
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "title": "Viewer slideshow: Play/Pause with WCAG 2.2.2 control, keyboard, announcements and reduced motion (UD-004 F4)",
+      "business_objective": "Couples and families can sit back and watch a story full-screen on a phone or laptop, which keeps them with the photographs longer (P6).",
+      "priority": "P2",
+      "complexity": "S",
+      "dependencies": [
+        "S3-011",
+        "S2-014",
+        "S2-015"
+      ],
+      "scope": [
+        "Play/Pause toggle in the viewer toolbar via the S3-011 controller API",
+        "Timed advance at the S2-015 interval; waits for the next image to decode",
+        "Announcements per the WAI-ARIA APG carousel pattern",
+        "Reduced-motion behaviour"
+      ],
+      "out_of_scope": [
+        "Autoplay on load or on viewer open",
+        "Background music or audio",
+        "Video autoplay",
+        "Owner-configurable interval"
+      ],
+      "deliverables": [
+        "viewer-slideshow.ts (vanilla TS, in the lazy viewer chunk)",
+        "Slideshow control component",
+        "Tests"
+      ],
+      "acceptance_criteria": [
+        "G-01: no horizontal scroll or clipped content at 320, 360, 375, 390, 414, 768, 1024, 1440, 1920 px (QA screenshots; 390 px is the primary viewport per UD-001)",
+        "G-02: every interaction operable by touch and by keyboard; no hover-only feature (QA cases)",
+        "G-03: axe-core 0 serious/critical violations; visible focus indicator; logical focus order (QA a11y report)",
+        "G-04: prefers-reduced-motion honoured at CSS and JS level; Tier 4 renders the complete content (QA case + review)",
+        "G-05: with WebGL unavailable, photographs, navigation and contact remain intact (QA case)",
+        "G-06: Lighthouse mobile preset (simulated Slow 4G, 150 ms RTT, 4x CPU [A19]) Performance >= 90 and Accessibility >= 95 on every page in scope, run against a server that returns compressed responses (C-0011-2); labelled lab",
+        "G-07: lab LCP <= 2.5 s and CLS <= 0.1 on every page in scope; INP is not reported from lab data (TBT only, labelled)",
+        "G-08: the task e2e cases pass in Playwright Chromium, Firefox and WebKit (1.66 browser builds installed under S0-008)",
+        "G-09: creative review APPROVED with score >= 90 and no open critical/high defect, bound to the task artifact_version",
+        "G-10: no placeholder presented as a real fact; every placeholder visibly labelled PLACEHOLDER (review + QA case)",
+        "G-11: no secrets committed; every new dependency has its licence in the allowlist (build handoff + QA scan)",
+        "G-12: WhatsApp, Call, Form or Email reachable in <= 2 taps from the page at 390 px (QA tap-count case)",
+        "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
+        "No autoplay: after page load and after opening the viewer, the shown item does not change for 15 s without user action (Playwright, fake clock)",
+        "WCAG 2.2.2: while playing, a visible Pause control is present in the same position as Play, reachable by Tab and operable by Enter/Space and touch; pausing stops advance immediately (Playwright, all 3 engines)",
+        "Keyboard: arrow keys still navigate while playing and restart the interval; Escape closes the viewer and stops the slideshow; focus returns to the originating gallery item (S3-011 rule)",
+        "Screen reader: starting and pausing are announced (\"Slideshow playing\", \"Slideshow paused\") in a polite live region; while playing, the per-slide \"n of m\" region is aria-live=\"off\" and is restored to polite when paused (WAI-ARIA APG carousel pattern; DOM assertion test); reaching the last item stops and announces \"Slideshow ended\"",
+        "prefers-reduced-motion: slide changes are instant cuts with no pan, zoom or crossfade (animation/computed-style test); the slideshow still starts only on explicit Play",
+        "The slideshow pauses when the document is hidden (visibilitychange), when the user zooms an image, and on reaching a video item (video is never autoplayed)",
+        "The next image is fetched only after the current one renders, and advance waits for decode, so no blank frame is shown under Slow 4G emulation (trace)",
+        "Slideshow code ships inside the lazy viewer chunk, adds <= 3 KB gzip to it and nothing to the initial route (budget script)",
+        "gallery-viewer.ts is not modified; integration uses only the S3-011 controller API (diff check in QA)"
+      ],
+      "required_tests": [
+        "QA viewer slideshow suite (touch emulation, keyboard, reduced motion, fake clock)",
+        "axe on the viewer in playing and paused states"
+      ],
+      "required_approvals": [
+        "qa",
+        "creative"
+      ],
+      "security": "CSP compliant (no inline handlers); no new network hosts.",
+      "accessibility": "WCAG 2.2 AA: G-01..G-05 and G-12; semantic HTML first; visible focus; targets >= 24 CSS px (aim 44); alt text from content; reduced motion -> Tier 4. WCAG 2.2.2 Pause, Stop, Hide; APG carousel live-region rules; no autoplay.",
+      "performance": "G-06/G-07 lab targets (Lighthouse mobile >= 90, LCP <= 2.5 s, CLS <= 0.1) and ADR-0014 budgets enforced by the budget script; lab and field reported separately. <= 3 KB gzip added to the lazy viewer chunk; zero bytes on the initial route.",
+      "owned_paths": [
+        "src/scripts-client/viewer-slideshow.ts",
+        "src/components/viewer/slideshow/",
+        "tests/unit/viewer-slideshow/",
+        "tests/e2e/viewer-slideshow/"
+      ],
+      "traceability": [
+        "UD-004 (user scope additions, 2026-12-17) feature 4",
+        "WCAG 2.2.2",
+        "R-048"
+      ]
+    },
+    {
+      "id": "S3-017",
+      "epic": "E04-PORTFOLIO",
+      "sprint": "S3",
+      "type": "implementation",
+      "recommended_agent": "fullstack-builder",
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "title": "Optional light watermark in the seed media pipeline with budget measurement (UD-004 F5, seed path)",
+      "business_objective": "Lets the owner deter casual reuse of full-size photographs without degrading the presentation or the mobile budgets; proves the budgets early, before the admin path.",
+      "priority": "P2",
+      "complexity": "S",
+      "dependencies": [
+        "S2-006",
+        "S2-014",
+        "S2-007"
+      ],
+      "scope": [
+        "Watermark compositing with sharp at build for the watermarked widths (planner default 1080, 1440, 1920 AVIF+WebP and the OG JPEG) when seed site_settings.watermark.enabled=true",
+        "Distinct rendition profile names `wm-responsive-<w>` and `wm-og`; the manifest selects them when enabled",
+        "Committed watermark mark asset per the S2-014 spec",
+        "Budget measurement on the 3 budget-test photos"
+      ],
+      "out_of_scope": [
+        "Admin ingest path and the UB Studio toggle (S7-007)",
+        "Changing Picture.astro",
+        "Watermarking widths below 1080 unless the S2-014 spec changes the list"
+      ],
+      "deliverables": [
+        "src/lib/media/watermark/",
+        "process-seed-media.mjs watermark option",
+        "Watermark mark asset",
+        "Watermark budget table in docs/technical/budget-validation.md"
+      ],
+      "acceptance_criteria": [
+        "G-01: no horizontal scroll or clipped content at 320, 360, 375, 390, 414, 768, 1024, 1440, 1920 px (QA screenshots; 390 px is the primary viewport per UD-001)",
+        "G-02: every interaction operable by touch and by keyboard; no hover-only feature (QA cases)",
+        "G-03: axe-core 0 serious/critical violations; visible focus indicator; logical focus order (QA a11y report)",
+        "G-04: prefers-reduced-motion honoured at CSS and JS level; Tier 4 renders the complete content (QA case + review)",
+        "G-05: with WebGL unavailable, photographs, navigation and contact remain intact (QA case)",
+        "G-06: Lighthouse mobile preset (simulated Slow 4G, 150 ms RTT, 4x CPU [A19]) Performance >= 90 and Accessibility >= 95 on every page in scope, run against a server that returns compressed responses (C-0011-2); labelled lab",
+        "G-07: lab LCP <= 2.5 s and CLS <= 0.1 on every page in scope; INP is not reported from lab data (TBT only, labelled)",
+        "G-08: the task e2e cases pass in Playwright Chromium, Firefox and WebKit (1.66 browser builds installed under S0-008)",
+        "G-09: creative review APPROVED with score >= 90 and no open critical/high defect, bound to the task artifact_version",
+        "G-10: no placeholder presented as a real fact; every placeholder visibly labelled PLACEHOLDER (review + QA case)",
+        "G-11: no secrets committed; every new dependency has its licence in the allowlist (build handoff + QA scan)",
+        "G-12: WhatsApp, Call, Form or Email reachable in <= 2 taps from the page at 390 px (QA tap-count case)",
+        "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
+        "Default off: with watermark.enabled=false the generated renditions and manifest are byte-identical to the S2-006 output (hash comparison test)",
+        "Originals stay clean: the SHA-256 of every seed source file is unchanged after a watermarked build (test)",
+        "With watermark.enabled=true exactly the listed widths and the OG crop are produced as `wm-` profiles; widths below 1080, the LQIP and the dominant colour are unwatermarked; Picture.astro is unchanged and the manifest selects the profiles (unit test)",
+        "Budgets on the 3 budget-test photos with the watermark on: 1080 w <= 180 KB, 1920 w <= 400 KB and OG <= 300 KB (ADR-0014), measured and tabled per photo; any exceedance is reported as a budget exception for a USER decision, never relaxed by the builder",
+        "Mark placement follows the S2-014 spec (size %, opacity, position, margin) for both positions; renditions at 1080 and 1920 w on light, dark and busy photos are attached for creative review",
+        "EXIF/GPS: C-0008-4 re-run on `wm-` renditions shows zero GPS tags",
+        "Lighthouse G-06/G-07 on the heaviest seed project pass with the watermark on and with it off"
+      ],
+      "required_tests": [
+        "Vitest: hash identity when off, originals unchanged, profile selection",
+        "Measured budget table"
+      ],
+      "required_approvals": [
+        "qa",
+        "creative"
+      ],
+      "security": "The mark is a committed raster asset (no SVG through the pipeline); EXIF/GPS stripping unchanged.",
+      "accessibility": "The watermark is decorative pixels inside the image: it never replaces or alters alt text or captions; G-04 unaffected.",
+      "performance": "G-06/G-07 lab targets (Lighthouse mobile >= 90, LCP <= 2.5 s, CLS <= 0.1) and ADR-0014 budgets enforced by the budget script; lab and field reported separately. Watermarked renditions meet the same ADR-0014 per-image budgets.",
+      "owned_paths": [
+        "src/lib/media/watermark/",
+        "scripts/process-seed-media.mjs (watermark option only; sequential after S2-006)",
+        "src/assets/watermark/",
+        "tests/unit/media/watermark/",
+        "docs/technical/budget-validation.md (watermark section only)"
+      ],
+      "traceability": [
+        "UD-004 (user scope additions, 2026-12-17) feature 5",
+        "ADR-0008",
+        "ADR-0014",
+        "R-049"
       ]
     },
     {
@@ -3777,7 +4073,8 @@
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
         "PR-06: a testimonial without permission_confirmed=true or a recognition item without verified_by_owner=true fails the build (fixture); permission_note never appears in the snapshot (test)",
         "Prices are not shown (UD-002 D5); every placeholder fact labelled (G-10)",
-        "Social links only, no embeds (D10)"
+        "Social links only, no embeds (D10)",
+        "UD-005: placeholder testimonials from the designs never reach a public build as items; the seed keeps testimonials hidden with zero items (UD-002 D9) until the owner supplies real, permissioned testimonials (S3-008); a test fails if a rendered testimonial item has is_placeholder=true without the visible PLACEHOLDER label"
       ],
       "required_tests": [
         "QA suite for /about and /services",
@@ -3808,7 +4105,8 @@
       "traceability": [
         "§11.3 S4 sections (about.profile, services.list, testimonials, recognition.list, social.links)",
         "RN-09 -> R-029",
-        "R-030 (S4 motion build)"
+        "R-030 (S4 motion build)",
+        "UD-005 (placeholder testimonials in homepage designs, 2026-12-17)"
       ]
     },
     {
@@ -4224,7 +4522,8 @@
         "Media library: grid, filters, upload queue with per-file and overall progress, retry, alt/caption, focal point per breakpoint with live preview, replace, archive/delete safeguards, usage list, \"n / 10 Mux assets\" counter",
         "Projects/collections: list, edit, ordered media, Move up/down + drag, featured, publish state",
         "Loading, empty, error, success states for every screen",
-        "390 px usable layouts specified first, then 1440 px"
+        "390 px usable layouts specified first, then 1440 px",
+        "UD-004 F1: per-project chapters editor (add, rename, reorder with Move up/down + drag, delete) with suggestions Haldi, Mehendi, Sangeet, Baraat, Pheras, Reception that the owner can use, edit or ignore"
       ],
       "out_of_scope": [
         "Page builder (S5-011)"
@@ -4240,7 +4539,8 @@
         "The upload flow covers 50 files with per-file and overall progress and retry (ADMIN §7)",
         "Alt text is required before publish and the UI explains why (PR-01)",
         "390 px layouts specified for every screen with no horizontal scroll; targets >= 44 px",
-        "Creative review APPROVED >= 90 on mobile UX, accessibility and admin usability (G-09)"
+        "Creative review APPROVED >= 90 on mobile UX, accessibility and admin usability (G-09)",
+        "UD-004 F1: the chapters editor is specified at 390 px first with A-03 states, Move up/down as the primary reorder control, the suggestion list shown as editable shortcuts (free text allowed), and the delete flow for a chapter still assigned to sections (confirm and unassign, A-05)"
       ],
       "required_tests": [
         "Playwright screenshots of the admin prototype at 390/1024/1440"
@@ -4264,7 +4564,8 @@
       ],
       "traceability": [
         "§11.3 S5 (design input)",
-        "ADMIN §1, §2, §5, §7"
+        "ADMIN §1, §2, §5, §7",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -4994,7 +5295,8 @@
       "scope": [
         "Create/edit projects and collections; categories and tags",
         "Reorder projects and media with Move up/down + drag",
-        "Cover, featured flag, metadata incl. SEO fields; draft save"
+        "Cover, featured flag, metadata incl. SEO fields; draft save",
+        "UD-004 F1: project chapters CRUD and reorder; chapter suggestions as UI shortcuts only"
       ],
       "out_of_scope": [
         "Publishing to live (S6-004)"
@@ -5017,7 +5319,8 @@
         "A-05: destructive actions require confirmation and are reversible, or blocked while the content is in use",
         "C-0010-2 (project media list): keyboard-only reorder of 5 items with Move up/down, and separately with the drag keyboard flow, result announced in an aria-live region; axe 0 serious/critical",
         "A pure reorder(list, from, to) is unit-tested",
-        "Slug uniqueness enforced; a slug change records a redirect for the S4-011 generator"
+        "Slug uniqueness enforced; a slug change records a redirect for the S4-011 generator",
+        "UD-004 F1: the owner can add, rename, reorder (Move up/down and drag) and delete project chapters (<= 12, label 1-40 characters, T1 normalised); renaming keeps section assignments (ids stable); deleting a chapter assigned to sections requires confirmation and unassigns them (A-05); anchors are unique per project and stay stable across renames once published (e2e + unit tests)"
       ],
       "required_tests": [
         "QA projects e2e",
@@ -5045,7 +5348,8 @@
       ],
       "traceability": [
         "§11.3 S5 taxonomy and projects PJ1-PJ8",
-        "C-0010-2 (projects)"
+        "C-0010-2 (projects)",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -5133,7 +5437,8 @@
         "Field editors generated from editor hints; enum pickers for layout/motion/theme",
         "Preview iframe at 390 and 1440 px",
         "Publish dialog listing placeholders (PR-09) and permissioned items; status queued/building/live/failed; unpublish",
-        "Draft conflict (revision) state"
+        "Draft conflict (revision) state",
+        "UD-004 F1: chapter picker on chapterable sections of project documents"
       ],
       "out_of_scope": [
         "Version history UI (S6-007)"
@@ -5146,7 +5451,8 @@
         "A-03, A-04 and A-05 states designed for every builder screen",
         "The publish dialog shows \"live in about N minutes\" and the four statuses with their meaning (C-0003-4 input)",
         "The 390 px builder layout is specified with no horizontal scroll (C-0010-3 input)",
-        "Creative review APPROVED >= 90 (G-09)"
+        "Creative review APPROVED >= 90 (G-09)",
+        "UD-004 F1: the chapter picker is specified at 390 px, lists only the project chapters plus \"No chapter\", and the builder section list shows chapter grouping and the PR-17 error state"
       ],
       "required_tests": [
         "Playwright screenshots of the prototype"
@@ -5169,7 +5475,8 @@
       ],
       "traceability": [
         "§11.3 S6 (design input)",
-        "RN-02 -> R-035 / RN-03 -> R-036 UI cues"
+        "RN-02 -> R-035 / RN-03 -> R-036 UI cues",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -5269,7 +5576,8 @@
         "Every section payload is validated by the registry z.strictObject; unknown type/variant rejected (tests)",
         "Hidden sections persist and are excluded from rendering",
         "Pinned sections cannot be removed or hidden (DR-7 test)",
-        "The C-0015-5 matrix is extended to the new endpoints (generated test passes)"
+        "The C-0015-5 matrix is extended to the new endpoints (generated test passes)",
+        "UD-004 F1: PR-17 enforced server-side: chapter_id must reference a chapter of the same project; visible sections of one chapter are contiguous; chapter groups appear in the order of the chapters list; violations return 422 with the offending section ids (integration tests)"
       ],
       "required_tests": [
         "Integration suite"
@@ -5294,7 +5602,8 @@
       "traceability": [
         "§11.3 S6 page builder PB1-PB14 (server)",
         "C-0015-5 (extension)",
-        "RN-06 -> R-039"
+        "RN-06 -> R-039",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -5339,7 +5648,8 @@
         "C-0010-3: at 390 px touch emulation, sections reorder via buttons without horizontal scroll",
         "The editor never offers free colour, font, spacing, HTML, CSS or JS input (closed-enum test)",
         "If Tiptap breaks the admin budget, the textarea fallback (ADR-0010) is used and recorded",
-        "C-A-0010-5: editor mapping test: pasting hostile HTML (scripts, styles, javascript: anchors, images, tables, Word markup) into the editor yields only allowlisted nodes in the saved AST; Tiptap is configured to the same node set (headings 2-3; no underline, strike or code); the server rejects a hand-crafted POST containing extra nodes with 400 (test)"
+        "C-A-0010-5: editor mapping test: pasting hostile HTML (scripts, styles, javascript: anchors, images, tables, Word markup) into the editor yields only allowlisted nodes in the saved AST; Tiptap is configured to the same node set (headings 2-3; no underline, strike or code); the server rejects a hand-crafted POST containing extra nodes with 400 (test)",
+        "UD-004 F1: chapterable sections in project documents show a chapter picker (project chapters + \"No chapter\"); the picker is keyboard operable, the section list shows each section chapter label, and the PR-17 error is shown inline (e2e)"
       ],
       "required_tests": [
         "QA builder e2e",
@@ -5366,7 +5676,8 @@
         "§11.3 S6 page builder PB1-PB14 (UI)",
         "C-0010-2",
         "C-0010-3",
-        "C-A-0010-5"
+        "C-A-0010-5",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -5555,7 +5866,8 @@
         "C-A-0007-2: path-grammar fuzz test: encoded dots and slashes, `..`, double slashes, extra segments, uppercase hex, wrong extension, original-file and `uploads/tmp/` names, over-long segments and query strings all return the same 404 (identical body and headers, no oracle for \"exists but unpublished\") and none reaches R2; the closed file allowlist includes the rendition profiles and the caption `.vtt` file; no URL maps to an R2 prefix holding originals or uploads/tmp/",
         "C-A-0007-3 (final measurement): on a deployed Free Worker, /media/** p95 and max CPU < 10 ms for a hit, a 304, a HEAD and a Range request, from Workers observability; R2 subrequests per request = 1 for hits and 0 for rejections; cold-start startup time of the full bundle recorded against the 1 s limit",
         "C-A-0007-4: the proxy does not depend on caches.default; with the Cache API stubbed out, behaviour on workers.dev is identical (test); any later Cache API use on a custom domain is a separate, measured change",
-        "C-A-0007-6: a /media/** response never reveals an unpublished asset id in headers or body; a pair live in the previous deployment but not the current one returns 404 after deploy; the runbook states the takedown semantics (effective at the next successful deploy; browser copies remain) and that a dashboard rollback restores the old live set, so renditions still referenced by a recent deployment are kept for the C-A-0008-2 grace period"
+        "C-A-0007-6: a /media/** response never reveals an unpublished asset id in headers or body; a pair live in the previous deployment but not the current one returns 404 after deploy; the runbook states the takedown semantics (effective at the next successful deploy; browser copies remain) and that a dashboard rollback restores the old live set, so renditions still referenced by a recent deployment are kept for the C-A-0008-2 grace period",
+        "UD-004 F5: the closed file allowlist includes the watermarked rendition profile names (`wm-responsive-<w>`, `wm-og`) from content-model §3.1; the C-A-0007-2 fuzz test covers them"
       ],
       "required_tests": [
         "Integration suite",
@@ -5589,7 +5901,8 @@
         "C-A-0007-2",
         "C-A-0007-3",
         "C-A-0007-4",
-        "C-A-0007-6"
+        "C-A-0007-6",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -5677,7 +5990,8 @@
         "Version list, diff summary, restore-as-draft and restore-and-publish",
         "Inquiry list/detail, statuses new/contacted/booked/archived, notes, export, retention/deletion",
         "Settings: navigation, branding (raster logo, favicon), contact, social, SEO defaults, theme within tokens",
-        "Audit viewer"
+        "Audit viewer",
+        "UD-004 F5: watermark setting (on/off, position) with the quota pre-flight estimate, generation progress and publish state"
       ],
       "out_of_scope": [
         "Public pages"
@@ -5689,7 +6003,8 @@
         "A-03/A-05 states for every screen; 390 px layouts specified first",
         "Inquiry screens show PII only to roles allowed by U1 and explain retention",
         "Phone fields show +91 formatting guidance; the WhatsApp number preview shows the resulting wa.me link",
-        "Creative review APPROVED >= 90 (G-09)"
+        "Creative review APPROVED >= 90 (G-09)",
+        "UD-004 F5: the watermark setting is specified at 390 px first, off by default, with a before/after preview, the pre-flight estimate (\"about N image transformations of M remaining this month\"), the blocked state when quota is insufficient, generation progress and the \"ready to publish\" state (A-03)"
       ],
       "required_tests": [
         "Prototype screenshots"
@@ -5713,7 +6028,8 @@
         "design/prototypes/ui-studio-advanced/"
       ],
       "traceability": [
-        "§11.3 S7 (design input)"
+        "§11.3 S7 (design input)",
+        "UD-004 (user scope additions, 2026-12-17)"
       ]
     },
     {
@@ -6133,7 +6449,8 @@
       "complexity": "M",
       "recommended_agent": "qa-performance",
       "dependencies": [
-        "S7-005"
+        "S7-005",
+        "S7-007"
       ],
       "scope": [
         "Full public + admin regression",
@@ -6159,7 +6476,8 @@
         "A-05: destructive actions require confirmation and are reversible, or blocked while the content is in use",
         "Public G-01..G-12 regression on all templates",
         "The owner acceptance suite (S7-005) passes on the integrated commit",
-        "Demo script executed and recorded: (1) sign in; (2) change the WhatsApp number and SEO title, publish, and show the live Contact sheet and <title>; (3) restore yesterday's homepage version; (4) open an inquiry, add a note, mark it contacted, export CSV and show the formula guard; (5) show the audit viewer rows for these actions"
+        "Demo script executed and recorded: (1) sign in; (2) change the WhatsApp number and SEO title, publish, and show the live Contact sheet and <title>; (3) restore yesterday's homepage version; (4) open an inquiry, add a note, mark it contacted, export CSV and show the formula guard; (5) show the audit viewer rows for these actions",
+        "UD-004 F5 demo: switch the watermark on in UB Studio, show the quota estimate, publish, show a watermarked public image, then switch it off and publish again"
       ],
       "required_tests": [
         "Full QA suite on the integrated commit"
@@ -6183,7 +6501,96 @@
         "evidence/screenshots/"
       ],
       "traceability": [
-        "Sprint demo requirement"
+        "Sprint demo requirement",
+        "UD-004 (user scope additions, 2026-12-17)"
+      ]
+    },
+    {
+      "id": "S7-007",
+      "epic": "E08-STUDIO-ADVANCED",
+      "sprint": "S7",
+      "type": "implementation",
+      "recommended_agent": "fullstack-builder",
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "title": "Watermark in the admin media pipeline and the UB Studio on/off setting (UD-004 F5, admin path)",
+      "business_objective": "The owner switches the light watermark on or off without a developer, while originals stay clean and the free image quota is protected.",
+      "priority": "P2",
+      "complexity": "M",
+      "dependencies": [
+        "S7-002",
+        "S5-007",
+        "S6-003",
+        "S6-004",
+        "S6-005",
+        "S6-007",
+        "S3-017"
+      ],
+      "scope": [
+        "Watermark setting in site settings (enabled, default false; position) published like other site settings",
+        "Pre-flight quota estimate and generation of `wm-` renditions with the Images binding `.draw()` overlay through the resumable finalize queue",
+        "PR-18 publish rule",
+        "New uploads while enabled also get `wm-` renditions",
+        "GC of superseded `wm-` sets under C-A-0008-2"
+      ],
+      "out_of_scope": [
+        "Per-image or per-project watermark choice",
+        "Owner-uploaded custom watermark artwork (developer-committed mark only in v1)",
+        "Watermarking originals"
+      ],
+      "deliverables": [
+        "Watermark ingest step",
+        "Settings UI and API",
+        "Tests"
+      ],
+      "acceptance_criteria": [
+        "G-01: no horizontal scroll or clipped content at 320, 360, 375, 390, 414, 768, 1024, 1440, 1920 px (QA screenshots of the admin screens; 390 px is the primary viewport per UD-001)",
+        "G-02: every interaction operable by touch and by keyboard; no hover-only feature (QA cases)",
+        "G-03: axe-core 0 serious/critical violations; visible focus indicator; logical focus order (QA a11y report)",
+        "G-08: the task e2e cases pass in Playwright Chromium, Firefox and WebKit (1.66 browser builds installed under S0-008)",
+        "G-09: creative review APPROVED with score >= 90 and no open critical/high defect, bound to the task artifact_version",
+        "G-11: no secrets committed; every new dependency has its licence in the allowlist (build handoff + QA scan)",
+        "A-03: loading, empty, error and success states implemented per the approved design for every screen in scope",
+        "Admin initial JS stays <= 350 KB gzip with Tiptap and drag-and-drop as separate dynamic imports (budget script, C-0010-1)",
+        "A-01: every mutation in scope is rejected server-side for anonymous and non-admin requests (direct HTTP requests, expected 401/403)",
+        "The setting is off by default; enabling it shows the pre-flight estimate (watermarked transformations for all live and draft-referenced images = images x (watermarked widths x 2 + 1)) against the remaining monthly quota from the S5-007 ledger, and blocks with a clear message when the estimate exceeds the remaining quota (integration test)",
+        "Generation uses the Images binding `.draw()` overlay with the committed mark; no finalize invocation exceeds 40 subrequests; error 9422 leaves the job \"processing — retry next cycle\" (C-0008-2/3 re-run on the watermark step)",
+        "Originals in R2 are unchanged: object SHA-256 before and after generation match (fake-R2 test); only `wm-` keys are added",
+        "PR-18: the watermark setting cannot be published while any live image lacks its `wm-` set; after publish and build, public renditions of the listed widths and the OG crop are watermarked and smaller widths are not (e2e on the build output)",
+        "Disabling and publishing returns pages to the clean renditions with zero new transformations (ledger assertion); superseded `wm-` sets are deleted only after the C-A-0008-2 grace period",
+        "Budgets: `wm-` renditions of the 3 budget-test photos produced by the binding meet 1080 w <= 180 KB, 1920 w <= 400 KB, OG <= 300 KB (ADR-0014); any miss is a USER decision, not relaxed",
+        "The setting and generation endpoints are owner-role only and reject anonymous and non-admin requests (matrix test)",
+        "Draft preview (S6-003) shows watermarked images when the draft setting is on and generation is complete"
+      ],
+      "required_tests": [
+        "Integration suite with R2/Images fakes",
+        "Live check on the Free account after S3-005 confirms the binding (C-0013-2)",
+        "QA e2e toggle on/off"
+      ],
+      "required_approvals": [
+        "qa",
+        "creative"
+      ],
+      "security": "Owner role only for the setting (content-model §7.2); server-generated keys; mark asset committed, not uploaded.",
+      "accessibility": "WCAG 2.2 AA for UB Studio: keyboard parity, visible focus, React Aria primitives, aria-live for async results; axe 0 serious/critical.",
+      "performance": "Admin initial JS <= 350 KB gzip (ADR-0014, C-0010-1); usable at 390 px on the reference mobile profile. Watermarked public renditions meet the ADR-0014 per-image budgets; quota spend is estimated before generation.",
+      "owned_paths": [
+        "src/lib/media/ingest/watermark/",
+        "src/studio/settings/watermark/ (sequential after S7-002)",
+        "src/pages/api/content/settings/watermark/",
+        "tests/integration/watermark/"
+      ],
+      "traceability": [
+        "UD-004 (user scope additions, 2026-12-17) feature 5",
+        "ADR-0008",
+        "ADR-0014",
+        "C-A-0008-2",
+        "content-model §3.11, §5.4 PR-18",
+        "R-049"
       ]
     },
     {

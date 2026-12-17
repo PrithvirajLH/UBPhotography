@@ -3,7 +3,7 @@
 Source of truth: `planning/tasks.json` (owner of content: product-planner; status and evidence: orchestrator). This mirror was
 regenerated from tasks.json by S0-007 on 2026-12-12 and re-synced on 2026-12-17 after commits 463f584 (39 builder
 amendment conditions C-A-* folded into acceptance criteria on 19 tasks; S4-009 / S5-004 migration ordering) and 65ebaf5
-(S1-003 done). Full scope, acceptance criteria, owned paths and traceability
+(S1-003 done), and refined on 2026-12-17 for UD-003, UD-004 and UD-005 (see "User decisions of 2026-12-17" below). Full scope, acceptance criteria, owned paths and traceability
 (builder conditions C-xxxx-n, risks, S0-005 §11.3 items) are in each task record. Sprint goals and demos: `ROADMAP.md`;
 graph and lanes: `DEPENDENCIES.md`.
 
@@ -43,8 +43,8 @@ Goal: Three visual directions and three motion concepts, the selected signature 
 
 | ID | Title | Type | Agent | Approvals | Depends on | Status |
 |---|---|---|---|---|---|---|
-| S1-001 | Licensed demonstration asset set and licence log | research | ui-ux-designer | — | S0-002, S0-005 | in_progress |
-| S1-002 | Visual research and three visual directions (mobile 390 px first) | design | ui-ux-designer | creative | S0-002, S0-005, S0-008, S1-001 | backlog |
+| S1-001 | Licensed demonstration asset set and licence log | research | ui-ux-designer | — | S0-002, S0-005 | done |
+| S1-002 | Visual research and three visual directions (mobile 390 px first) | design | ui-ux-designer | creative | S0-002, S0-005, S0-008, S1-001 | in_review |
 | S1-003 | Motion research and three original photography-derived motion concepts | motion | motion-designer | creative | S0-002, S0-004, S0-005 | done |
 | S1-004 | ADR-0016: selected visual direction and signature motion concept | planning | product-planner | — | S1-002, S1-003 | backlog |
 | S1-005 | Signature motion specification, tiers 1-4, budgets and motion tokens (with motion-accessibility criteria) | motion | motion-designer | creative | S1-004 | backlog |
@@ -78,7 +78,7 @@ Goal: Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, regis
 | S2-016 | User task: owner physical-device check #1 (S2 homepage) on a mid-range Android phone and an iPhone | ops | user | user | S2-017 | backlog |
 | S2-017 | S2 integration: regression on the integrated commit and sprint demo (runnable homepage increment) | qa | qa-performance | qa | S2-002, S2-003, S2-005, S2-007, S2-008, S2-010, S2-011, S2-012, S2-013 | backlog |
 
-## S3 — Portfolio, collections & cinematography (14 tasks, sprint planned)
+## S3 — Portfolio, collections & cinematography (17 tasks, sprint planned)
 
 Goal: Portfolio, collections, project stories, gallery viewer and films; platform spikes (hosting, auth CPU, video) under user approvals; dual-track S4 designs.
 
@@ -97,7 +97,10 @@ Goal: Portfolio, collections, project stories, gallery viewer and films; platfor
 | S3-011 | Accessible gallery viewer: swipe, keyboard, zoom, captions (P6, P17) | implementation | fullstack-builder | qa, creative | S3-010 | backlog |
 | S3-012 | Films: films.index, film.feature, poster-first native playback, YouTube facade, CSP hosts (N5, P7) | implementation | fullstack-builder | qa, creative | S3-007, S2-014, S2-015, S2-017, S3-008 | backlog |
 | S3-013 | S4 page designs (dual-track): about, services, contact + inquiry form states, testimonials, recognition, social, legal, 404 | design | ui-ux-designer | creative | S1-007, S1-008 | backlog |
-| S3-014 | S3 integration: regression on the integrated commit and sprint demo (runnable portfolio increment) | qa | qa-performance | qa | S3-009, S3-010, S3-011, S3-012, S3-005, S3-006, S3-007 | backlog |
+| S3-014 | S3 integration: regression on the integrated commit and sprint demo (runnable portfolio increment) | qa | qa-performance | qa | S3-009, S3-010, S3-011, S3-012, S3-005, S3-006, S3-007, S3-015, S3-016, S3-017 | backlog |
+| S3-015 | Ceremony chapters on project stories: chapter grouping, anchors and sticky chip bar (UD-004 F1) | implementation | fullstack-builder | qa, creative | S3-010, S2-014, S2-015, S2-004, S2-007 | backlog |
+| S3-016 | Viewer slideshow: Play/Pause with WCAG 2.2.2 control, keyboard, announcements and reduced motion (UD-004 F4) | implementation | fullstack-builder | qa, creative | S3-011, S2-014, S2-015 | backlog |
+| S3-017 | Optional light watermark in the seed media pipeline with budget measurement (UD-004 F5, seed path) | implementation | fullstack-builder | qa, creative | S2-006, S2-014, S2-007 | backlog |
 
 ## S4 — Brand, services, contact & public completion (15 tasks, sprint planned)
 
@@ -155,7 +158,7 @@ Goal: Page builder, draft preview, publish pipeline with status, public media de
 | S6-007 | S7 designs (dual-track): version history and restore, inquiries inbox, site and studio settings, SEO settings, audit viewer | design | ui-ux-designer | creative | S5-011 | backlog |
 | S6-008 | S6 integration: security and regression on the integrated commit and sprint demo (edit -> preview -> publish increment) | qa | qa-performance | qa | S6-002, S6-003, S6-004, S6-005, S6-006 | backlog |
 
-## S7 — UB Studio: history, inquiries & SEO (6 tasks, sprint planned)
+## S7 — UB Studio: history, inquiries & SEO (7 tasks, sprint planned)
 
 Goal: Version history and restore, site/studio settings, inquiries inbox with retention, audit viewer; owner acceptance list as e2e tests.
 
@@ -166,7 +169,8 @@ Goal: Version history and restore, site/studio settings, inquiries inbox with re
 | S7-003 | Inquiries inbox (ST9-ST12): status, notes, CSV export with formula guard, retention and deletion control | implementation | fullstack-builder | qa, creative | S6-008, S6-007, S4-009, S4-003, S5-003 | backlog |
 | S7-004 | Audit viewer and audit completeness for publish, restore and delete | implementation | fullstack-builder | qa, creative | S7-001, S7-003 | backlog |
 | S7-005 | Owner acceptance list OA1-OA10 as end-to-end tests (ADMIN §7) | qa | qa-performance | qa | S7-001, S7-002, S7-003, S7-004 | backlog |
-| S7-006 | S7 integration: regression on the integrated commit and sprint demo (feature-complete UB Studio) | qa | qa-performance | qa | S7-005 | backlog |
+| S7-006 | S7 integration: regression on the integrated commit and sprint demo (feature-complete UB Studio) | qa | qa-performance | qa | S7-005, S7-007 | backlog |
+| S7-007 | Watermark in the admin media pipeline and the UB Studio on/off setting (UD-004 F5, admin path) | implementation | fullstack-builder | qa, creative | S7-002, S5-007, S6-003, S6-004, S6-005, S6-007, S3-017 | backlog |
 
 ## S8 — Hardening & release readiness (9 tasks, sprint planned)
 
@@ -226,16 +230,27 @@ ids `C-A-<adr>-<n>`) to the acceptance criteria of 19 tasks. The full text of ea
   (matrix diff test). C-A-0006-5 and C-A-0006-13 are re-verified over the full set, including 0001.
 - Source: ADR-0006 amendment in `planning/DECISIONS.md`; ordering ACs in the S4-009 and S5-004 records.
 
+## User decisions of 2026-12-17 (UD-003, UD-004, UD-005)
+
+- **UD-003 — owner prefers visual direction D1 "Salon".** Input to S1-004 (ADR-0016). It does not replace the S1-002 creative gate (in review at cf6d43a).
+- **UD-004 — first-release additions (3 of the 5 recommended; owner removed F2 cover story and F3 share to WhatsApp).**
+  - F1 Ceremony chapters with a sticky chip bar on wedding stories: new **S3-015**; criteria added to S2-004, S2-007, S2-014, S2-015, S4-013, S5-009, S5-011, S6-001, S6-002, S3-014.
+  - F4 Viewer Play slideshow (WCAG 2.2.2, keyboard, announcements, reduced motion, no autoplay): new **S3-016**; criteria added to S2-014, S2-015, S3-011 (controller hook), S3-014.
+  - F5 Optional light watermark, off by default, applied as separate `wm-` renditions: new **S3-017** (seed path) and **S7-007** (admin path); criteria added to S2-004, S2-007, S2-014, S6-005, S6-007, S3-014, S7-006.
+  - Later phase only (not planned): client-delivery portal (private galleries, favourites, downloads, face/selfie search; DPDP Act 2023 biometric consent and paid-service dependency). Print shop stays a non-goal.
+  - New risks R-047 (chip bar), R-048 (slideshow accessibility), R-049 (watermark versus budgets and quota). Content-model amendment: `sprints/S0-content-model.md` §13 (PR-17, PR-18).
+- **UD-005 — placeholder testimonials in the S1-008 homepage designs.** Generic, fictional, visibly tagged PLACEHOLDER items, PR-06 provenance shown, zero-testimonial state specified; criteria added to S1-008, S3-013, S4-007. The public seed keeps testimonials hidden until real, permissioned ones exist (UD-002 D9).
+
 ## Counts
 | Sprint | Tasks | of which user tasks |
 |---|---|---|
 | S0 | 8 | 1 |
 | S1 | 10 | 0 |
 | S2 | 17 | 1 |
-| S3 | 14 | 5 |
+| S3 | 17 | 5 |
 | S4 | 15 | 6 |
 | S5 | 12 | 3 |
 | S6 | 8 | 0 |
-| S7 | 6 | 0 |
+| S7 | 7 | 0 |
 | S8 | 9 | 3 |
-| **Total** | 99 | 19 |
+| **Total** | 103 | 19 |

@@ -52,6 +52,94 @@ rework rounds on S0-004.
   I6 Cloudflare Web Analytics + own anonymous counters.
 - **Not approved by this:** any account creation, purchase, domain registration or deployment (each a separate task).
 
+## UD-003 — Owner preference: visual direction D1 "Salon" (2026-12-17)
+- **Date:** 2026-12-17 · **approved_by:** user (project owner) · **Source:** orchestrator session; verbatim answer "D1".
+  Recorded by product-planner. Repository state: S1-002 `in_review` at `cf6d43a` (creative attempt 1).
+- **What it decides:** the owner prefers direction **D1 "Salon"** (`design/ui/directions/D1`) of the three S1-002
+  directions (D1 Salon, D2 Projection Room, D3 Almanac). It is a binding **input** to S1-004 (ADR-0016): ADR-0016 must
+  cite it and state whether the selected direction matches it.
+- **What it does not decide:** it does **not** replace, pre-empt or score the S1-002 creative gate (creative-reviewer,
+  score ≥ 90, no open critical/high, bound to the artifact_version). It does not select a signature motion concept
+  (S1-003 outcome, recorded separately in ADR-0016), and it approves no tokens or component designs (S1-007/S1-008).
+- **If D1 is not approved by the creative gate:** ADR-0016 stays `proposed`, the review findings are applied to D1 within the
+  4-attempt limit, or the orchestrator returns to the user before any other direction is selected.
+- **Applied to:** S1-004 scope, acceptance criteria and traceability (`planning/tasks.json`). Reversible (a later user
+  decision may change the preference).
+
+## UD-004 — Owner-approved first-release scope additions from the Pic-Time review (2026-12-17)
+- **Date:** 2026-12-17 · **approved_by:** user (project owner) · **Source:** orchestrator session. The owner shared a
+  Pic-Time client gallery (third-party wedding-delivery platform) and asked what UB could adopt. The orchestrator recommended
+  five additions; the owner answered "add those recommended features", then, the same day, **"remove 2, 3"**.
+- **Approved for the first release (3 features):**
+  1. **F1 Ceremony chapters in wedding stories.** Optional chapter grouping on project-story sections (text.block,
+     story.media, gallery.grid, film.feature), with chapter labels the owner edits in UB Studio (free text; Haldi, Mehendi,
+     Sangeet, Baraat, Pheras, Reception are UI suggestions only, never a hard-coded list), shown as a sticky chip bar that
+     scrolls sideways on mobile and jumps to each chapter. Tasks: S2-004, S2-007, S2-014, S2-015, **S3-015** (new), S4-013,
+     S5-009, S5-011, S6-001, S6-002, S3-014.
+  4. **F4 Viewer "Play" slideshow.** Visible Pause/Stop control (WCAG 2.2.2), keyboard control, screen-reader announcement,
+     respects reduced motion, never autoplays on load. Tasks: S2-014, S2-015, S3-011 (controller hook), **S3-016** (new),
+     S3-014.
+  5. **F5 Optional light watermark on public renditions.** Owner switch in UB Studio, **off by default**; applied in the
+     media pipeline as separate `wm-` renditions (ADR-0008), so stored originals stay clean; must meet the ADR-0014 image
+     budgets. Tasks: S2-004, S2-007, S2-014, **S3-017** (new, seed path), S6-005, S6-007, **S7-007** (new, admin path),
+     S3-014, S7-006.
+- **Considered and removed by the owner ("remove 2, 3", 2026-12-17):** F2 wedding cover-story opening (full-bleed cover with
+  couple names, date, venue) and F3 share to WhatsApp from the viewer and project pages (Web Share API + wa.me fallback).
+  No tasks, criteria, content-model fields or risks were added for them. This does **not** affect the existing WhatsApp
+  contact channel (UD-002 D3 order WhatsApp, Call, Form, Email), which is unchanged. Either feature needs a new user
+  decision to return.
+- **Possible later phase, not approved for the first release:** a client-delivery portal (private galleries, favourites,
+  downloads, face/selfie search). Concerns to resolve before any planning: face search processes biometric data, which needs
+  explicit, informed consent from every person searched for under India's Digital Personal Data Protection Act 2023 (consent
+  must be "free, specific, informed, unconditional and unambiguous", s.6) and would very likely depend on a paid face-recognition
+  service (no purchase without user approval); private galleries and downloads add auth for clients, storage growth and
+  bandwidth beyond the free tiers. The **print shop remains a non-goal** (PRODUCT-REQUIREMENTS §8).
+- **Planner implementation defaults (reversible; recorded so the builder does not guess):**
+  - F1: ≤ 12 chapters per project; label 1–40 characters (T1); chapter is a section-level attribute (`chapter_id`) only in
+    project documents, not per media item; sections of one chapter must be contiguous and in chapter-list order (new
+    publish rule PR-17); the chip bar shows only when ≥ 2 chapters have a visible section and `chapter_nav = auto`; anchors
+    `#chapter-<slug>` stay stable across label renames once published. No new section type (the catalogue stays at 24).
+  - F4: interval fixed in code by the S2-015 motion spec (default 5 s, 4–8 s range), not owner-editable; stops at the
+    last item (no loop); video items pause the slideshow and are never autoplayed; live-region behaviour follows the WAI-ARIA
+    APG carousel pattern (per-slide announcements off while rotating).
+  - F5: watermarked widths 1080, 1440, 1920 (AVIF + WebP) plus the OG JPEG; 320/640/828, LQIP and dominant colour stay
+    clean, because small renditions gain little protection and the 828 w hero carries the tightest budget (≤ 100 KB). Cost
+    per photo when enabled: 3 × 2 + 1 = **7** extra unique transformations against the 5,000/month Images Free quota
+    (ADR-0008), so enabling it for 200 published photos uses about 1,400 *(planner arithmetic)*; the admin shows a pre-flight
+    estimate and blocks when the remaining quota is insufficient. Owner controls: on/off and position (bottom-right default,
+    bottom-left) only; the mark is a developer-committed raster asset from the design system (no owner upload in v1). The
+    S2-014 design may change the width list with a recorded reason; the arithmetic is then recomputed.
+- **Content-model impact:** amended in `planning/sprints/S0-content-model.md` §13 (project `chapters`, `chapter_nav`;
+  section `chapter_id`; `SectionDefinition.chapterable`; site settings `watermark`; `wm-` rendition profiles; PR-17, PR-18).
+- **Proposed doc change (for the orchestrator; planner cannot edit `docs/`):** add to `docs/PRODUCT-REQUIREMENTS.md` the
+  capabilities "P20 Ceremony chapters with a chapter jump bar on wedding stories", "P21 Optional slideshow in the photo viewer
+  (user-started, pausable)", "P22 Optional owner-controlled light watermark on public images (off by default)"; and to
+  `docs/ADMIN-REQUIREMENTS.md` §2 "edit and order project chapters" and §4 "watermark on/off with quota estimate". Add the
+  client portal to the later-phase list next to §8 non-goals.
+- **Sources (accessed 2026-12-17):** Cloudflare, *Images — Bind to Workers API*: `.draw()` "Draws an overlay image over
+  another image", options `opacity`, `repeat`, a side (`left`, `right`, `top`, `bottom`) and `composite`; "each unique
+  combination of source image and parameters is billed only once per calendar month" —
+  https://developers.cloudflare.com/images/transform-images/bindings/ . W3C, *WCAG 2.2 SC 2.2.2 Pause, Stop, Hide* —
+  https://www.w3.org/TR/WCAG22/#pause-stop-hide . W3C WAI, *ARIA APG Carousel pattern* (live region off while rotating) —
+  https://www.w3.org/WAI/ARIA/apg/patterns/carousel/ . W3C, *WCAG 2.2 SC 2.4.11 Focus Not Obscured (Minimum)* —
+  https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum . Government of India, *Digital Personal Data Protection Act,
+  2023*, s.6 consent — https://www.meity.gov.in/data-protection-framework . Free-plan coverage of the binding remains
+  **unverified** (ADR-0008; measured in S3-005).
+
+## UD-005 — Owner decision: placeholder testimonials in the homepage designs (2026-12-17)
+- **Date:** 2026-12-17 · **approved_by:** user (project owner) · **Source:** orchestrator session; verbatim answer
+  "yes add placeholder testimonials", to the question whether to add placeholder testimonials to the S1-008 homepage designs.
+- **What it decides:** the S1-008 homepage design includes the `testimonials` section (content-model §4.3 #20) shown with
+  generic, obviously fictional, visibly tagged PLACEHOLDER quotes and attributions (G-10), never presented as real clients and
+  containing no real names of people or businesses. The spec shows PR-06 provenance (permission_confirmed; permission_note
+  admin-only) and the zero-testimonials state (section not rendered).
+- **What it does not decide:** it does not change UD-002 D9 or PR-06. Real testimonials remain owner-supplied with
+  `permission_confirmed=true` (S3-008 consent task, S4-007 build). The public seed keeps testimonials hidden with zero items
+  until real ones exist (S2-007), because a placeholder quote on a public page could be read as a real client endorsement.
+  *Planner interpretation; if the owner wants labelled placeholder testimonials visible in the runnable S2–S4 public
+  increments too, that is a new user decision.*
+- **Applied to:** S1-008 (scope, AC count 6 → 7 home section types, three UD-005 AC), S3-013 (AC), S4-007 (AC).
+
 ---
 
 # S0-004 — Architecture strategy ADRs (ADR-0002 … ADR-0015)

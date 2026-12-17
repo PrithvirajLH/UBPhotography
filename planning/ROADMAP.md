@@ -42,7 +42,8 @@ integration task and summarised below. Task-level detail: `tasks.json`, `PRODUCT
 - **S2:** build + preview; JS disabled at 390 px (photo, nav, Contact visible); Contact taps; forced tiers and reduced
   motion; WebGL off; `npm run budgets` table; Lighthouse mobile report.
 - **S3:** home → Work → filter → project at 390 px; gallery viewer (swipe, keys); film playback with zero Mux bytes before
-  tap; spike HOLDS/FIRED outcomes; Lighthouse on /work and a project.
+  tap; spike HOLDS/FIRED outcomes; Lighthouse on /work and a project; ceremony chapter chip bar, viewer slideshow and
+  seed watermark on/off (UD-004: S3-015, S3-016, S3-017).
 - **S4:** Services → "Enquire about this" → submit with JS on and off; stored row and faked notification; 429 state with
   alternatives; privacy label, sitemap, robots, JSON-LD; conversion counters.
 - **S5:** invitation → TOTP → sign-in; 50-photo upload with retry; alt text and focal point with zero re-encodes; project
@@ -50,7 +51,7 @@ integration task and summarised below. Task-level detail: `tasks.json`, `PRODUCT
 - **S6:** add, reorder (keyboard), hide and edit home sections; preview at 390/1440 in the iframe; publish with
   queued → building → live timing; timed unpublish; draft URL returns 404 anonymously.
 - **S7:** change the WhatsApp number and SEO title and publish; restore yesterday's homepage; inquiry note, status and CSV
-  export with formula guard; audit rows.
+  export with formula guard; audit rows; watermark on/off with quota estimate (UD-004: S7-007).
 - **S8:** full public journey at 390 px; full owner journey; Lighthouse table for every template; security and
   accessibility summaries; release summary with lab and field data kept separate.
 
@@ -75,3 +76,8 @@ S0 content model → S1 direction (S1-001 → 002 → 004 → 005 → 007 → 00
 publish → media delivery (S6-001 → 004 → 005 → 008) → S7 versions → audit → owner acceptance (S7-001 → 004 → 005 → 006) →
 S8 hardening → release candidate → device check → deployment decision (S8-001 → 008 → 006 → 009).
 Full chain and schedule risks: `DEPENDENCIES.md`.
+
+**UD-004 check (2026-12-17, recomputed from tasks.json, 103 tasks):** the longest chain is unchanged (43 tasks to S8-009).
+S3-016 (slideshow, after S3-010 → S3-011) is as long as the films chain into S3-014, so it has no slack by task count: a
+slip in S3-010/S3-011/S3-016 delays the S3 demo. S7-007 has one task of slack before S7-006. UD-004 approved features
+F1, F4 and F5 only (F2 cover story and F3 share to WhatsApp removed by the owner); the client portal is a possible later phase.
