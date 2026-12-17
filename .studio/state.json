@@ -4,7 +4,7 @@
   "phase": "sprint_active",
   "current_sprint": "S1",
   "active_tasks": [
-    "S1-004"
+    "S1-005"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
@@ -67,8 +67,8 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "S1-004 ADR-0016 (planner) in progress",
-    "Then S1-005 signature motion spec (motion-designer): resolve DEF-S1-003-17/18 + texture-budget reading",
+    "S1-005 signature motion spec (motion-designer) in progress; then creative review",
+    "Then S1-006 motion prototypes and S1-007 design system (both after S1-005)",
     "Owner question for morning: placeholder testimonials in public builds too, or designs only (UD-005 default: designs only)"
   ],
   "open_user_decisions": [
@@ -88,5 +88,5 @@
     "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
     "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json."
   ],
-  "updated_at": "2026-12-17T17:48:13.018Z"
+  "updated_at": "2026-12-17T17:51:04.525Z"
 }

@@ -958,9 +958,27 @@
       "accessibility": "Records the accessibility notes of the chosen direction from the review.",
       "performance": "Records the chosen concept cost estimate.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "8191b7a",
+      "evidence": {
+        "artifacts": [
+          "planning/DECISIONS.md",
+          "planning/DEPENDENCIES.md"
+        ],
+        "commits": [
+          "8191b7a"
+        ],
+        "tests": [
+          "Orchestrator check 2026-12-17: ADR-0016 cites REV-S1-002-01 (90.0, cf6d43a) and REV-S1-003-03 (94.1, 8ed9a9e); rejected D2, D3, Concept B, no-motion with reasons; Concept A fallback; Status accepted + reversible; Matches UD-003: yes",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 cites APPROVED review records": "PASS - ADR-0016 Context table",
+          "AC2 rejected alternatives with reason": "PASS - ADR-0016 Options",
+          "AC3 accepted; reversible": "PASS - ADR-0016 Status line",
+          "AC4 cites UD-003 and match stated": "PASS - Decision item 4: Matches UD-003: yes"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1026,7 +1044,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
