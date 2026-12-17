@@ -785,9 +785,9 @@
       "accessibility": "Specifies focus order, visible focus (>= 3:1), contrast (WCAG 2.2 AA, ratios listed), target sizes >= 24 CSS px (aim 44), reduced-motion and Tier 4 states, screen-reader text for imagery.",
       "performance": "States the LCP element and its rendition budget (ADR-0014), image counts per view at 390 px, font budget and motion cost per tier.",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "cf6d43a",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [

@@ -37,6 +37,10 @@
           "record": "evidence/reviews/REV-S1-003-03.json"
         }
       ]
+    },
+    "S1-002": {
+      "creative": 1,
+      "history": []
     }
   },
   "last_checkpoint": "8d3469a",
@@ -55,10 +59,9 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "Dispatch S1-002 visual directions (ui-ux-designer); then creative review",
-    "S1-004 after S1-002 approved (S1-003 done)",
-    "S1-005 must resolve DEF-S1-003-17/18; S1-006 must resolve DEF-S1-003-19",
-    "Video loops not sourced (optional in S1-001); revisit if S1-006/S2 needs ambient clips"
+    "Creative review S1-002 attempt 1 at cf6d43a",
+    "Then S1-004 (ADR-0016) once S1-002 APPROVED",
+    "Pending user answer: add Pic-Time-inspired features (chapters, cover story, WhatsApp share, slideshow, optional watermark) to backlog?"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -71,7 +74,8 @@
     "2026-12-12: guard-paths path-resolution defect found and fixed (judged paths against tool cwd instead of project root: falsely blocked planner when cwd=planning/, and would falsely ALLOW denied roles). Regression tests scripts/tests/guard-paths.test.mjs (8); node --test scripts/tests/: 38 pass, 0 fail.",
     "2026-12-12: Sprint S0 closed (checkpoint 8d3469a, retrospective planning/retrospectives/S0-retrospective.md). Retro P-04 applied retroactively: S0-004 attempt_count=2, DEF-S0-008-01 recorded. P-06: planning/.tmp/ git-ignored.",
     "2026-12-17: both background agents found dead (interrupted 2026-12-12); resumed. Planner C-A fold-in committed 463f584. S1-003 done at 8ed9a9e.",
-    "2026-12-17: S1-001 done at 13a6633 (30 CC0 Commons photos, 54.71 MB committed; largest file 8.69 MB). Agent reported one refused Unsplash napi call (auto-mode check); not retried, Commons used instead."
+    "2026-12-17: S1-001 done at 13a6633 (30 CC0 Commons photos, 54.71 MB committed; largest file 8.69 MB). Agent reported one refused Unsplash napi call (auto-mode check); not retried, Commons used instead.",
+    "2026-12-17: S1-002 committed cf6d43a; designer full-page captures (*-full-*.png, ~33 MB) git-ignored."
   ],
-  "updated_at": "2026-12-17T16:33:41.288Z"
+  "updated_at": "2026-12-17T17:26:56.715Z"
 }
