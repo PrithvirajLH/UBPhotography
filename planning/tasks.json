@@ -1145,9 +1145,9 @@
       "accessibility": "Reduced-motion toggle, pause control for motion > 5 s, keyboard path to Contact demonstrated (R-030).",
       "performance": "Frame time, JS size and texture memory measured per tier and labelled emulation (R-002, R-031).",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "da1e8eb",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
