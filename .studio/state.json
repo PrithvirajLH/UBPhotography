@@ -5,8 +5,7 @@
   "current_sprint": "S1",
   "active_tasks": [
     "S1-006",
-    "S1-008",
-    "S1-009"
+    "S1-008"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
@@ -100,10 +99,11 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "S1-006 motion prototype (motion-designer) running",
-    "S1-008 homepage + shell designs (ui-ux-designer) incl. ds-v1.1 patch for DEF-S1-007-01/02/03; design-system re-review together with S1-008 review",
-    "S1-009 ADR-0017 (planner) incl. S3-016 AC amendment per S1-007 Q6 (manual step stops slideshow); renderer choice pending S1-006 measurements",
-    "Owner questions: (1) keep salon.stone palette + neel accent options? (2) placeholder testimonials in public builds or designs only (default designs only)"
+    "S1-006 motion prototype running; on approval: planner ADR-0017 part E amendment (renderer three.js vs raw WebGL2 + M2 mobileT2Route flag) before S1-010",
+    "S1-008 homepage + ds-v1.1 patch running; then creative review (incl. design-system re-review)",
+    "S1-010 integration after S1-006, S1-008, ADR-0017 part E",
+    "Builder concurrence pending on ADR-0017 parts A/D/E (with S2-009) and F (with S2-004)",
+    "Owner questions: (1) keep salon.stone + neel options? (2) placeholder testimonials in public builds or designs only (default designs only)"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -122,5 +122,5 @@
     "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
     "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json."
   ],
-  "updated_at": "2026-12-17T19:22:27.838Z"
+  "updated_at": "2026-12-17T19:29:05.604Z"
 }

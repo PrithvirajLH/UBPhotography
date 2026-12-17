@@ -1369,9 +1369,25 @@
       "accessibility": "Every final motion variant has a Tier 4 / reduced-motion equivalent in the mapping.",
       "performance": "Budgets tightened only.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "dac1255",
+      "evidence": {
+        "artifacts": [
+          "planning/DECISIONS.md",
+          "planning/sprints/S0-content-model.md"
+        ],
+        "commits": [
+          "dac1255"
+        ],
+        "tests": [
+          "Orchestrator check 2026-12-18: ADR-0017 part A table shows each binding value <= MOTION §3/ADR-0014 ceiling (no looser proposal); part F + content-model §14 map all 7 motion variants, concept, surfaces, palette, accent, grain citing bff462f/030c7ff; diff additive only except S3-016 AC/traceability and R-040 likelihood",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 budgets <= MOTION §3/ADR-0014; looser = user decision": "PASS - ADR-0017 part A",
+          "AC2 mapping covers every §4.2 variant and theme option citing S1-005/S1-007 versions": "PASS - ADR-0017 part F, content-model §14.2-14.5"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
