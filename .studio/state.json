@@ -59,9 +59,9 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "Creative review S1-002 attempt 1 at cf6d43a (running)",
-    "Planner recording UD-003 (owner prefers D1 Salon; input to S1-004) and UD-004 (features approved: ceremony chapters, viewer slideshow, optional watermark; cover story and WhatsApp share removed by owner; client portal deferred) (running)",
-    "Then S1-004 (ADR-0016) once S1-002 APPROVED"
+    "Mark S1-002 done (APPROVED 90.0 at cf6d43a) once planner releases tasks.json; record DEF-S1-002-01..09 carried to S1-007/S1-008",
+    "Planner: UD-003 D1 preference, UD-004 features (chapters, slideshow, watermark), placeholder testimonials in S1-008 (running)",
+    "Then S1-004 ADR-0016 (planner), using UD-003"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -77,7 +77,8 @@
     "2026-12-17: S1-001 done at 13a6633 (30 CC0 Commons photos, 54.71 MB committed; largest file 8.69 MB). Agent reported one refused Unsplash napi call (auto-mode check); not retried, Commons used instead.",
     "2026-12-17: S1-002 committed cf6d43a; designer full-page captures (*-full-*.png, ~33 MB) git-ignored.",
     "2026-12-17: user said \"D1\" and \"add those recommended features\" (chapters, cover story, WhatsApp share, slideshow, optional watermark).",
-    "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected."
+    "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
+    "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json."
   ],
-  "updated_at": "2026-12-17T17:38:22.868Z"
+  "updated_at": "2026-12-17T17:39:58.426Z"
 }
