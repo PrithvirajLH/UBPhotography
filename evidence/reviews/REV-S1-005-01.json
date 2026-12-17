@@ -1,0 +1,164 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S1-005-01",
+  "type": "creative_review",
+  "task_id": "S1-005",
+  "artifact": "design/motion/signature-spec.md, design/motion/tiers.md, design/motion/budgets.md, design/motion/motion-tokens.md, design/motion/variants.md (motion-spec-v1)",
+  "artifact_version": "6dbbddd",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-17T18:19:24Z",
+  "evidence_inspected": [
+    "design/motion/signature-spec.md@6dbbddd (read in full; `git diff --quiet 6dbbddd -- design/motion/` clean)",
+    "design/motion/tiers.md@6dbbddd (read in full)",
+    "design/motion/budgets.md@6dbbddd (read in full)",
+    "design/motion/motion-tokens.md@6dbbddd (read in full)",
+    "design/motion/variants.md@6dbbddd (read in full)",
+    "design/motion/concepts.md@8ed9a9e (approved concept; lamp, slot, rule 6/7, Tier 3, context-loss passages)",
+    "planning/tasks.json S1-005 record (9 ACs)",
+    "planning/sprints/S0-content-model.md §4.2 and §4.3",
+    "planning/DECISIONS.md ADR-0014 (budget table)",
+    "docs/MOTION-STANDARDS.md §1-§6, docs/QUALITY-STANDARDS.md severity, docs/EVIDENCE-SCHEMA.md",
+    "design/ui/directions/D1/README.md §6.1, §9",
+    "evidence/reviews/REV-S1-003-03.md/.json, evidence/reviews/REV-S1-002-01.md/.json (DEF-S1-002-01, -09)",
+    "Reviewer recomputation script (scratchpad, not committed): sRGB/WCAG luminance, compositing-space alpha, contrast, box-shadow Gaussian profile; hand re-walk of the latency derivation and the stage/rail geometry at 390x844, 390x664, 375x667, 320x568"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "excluded_categories_reason": "client_conversion and admin_usability are not applicable to a motion specification document (same exclusion as S1-003 per the S1 plan §4). Contact reachability is scored under accessibility and mobile_ux; the closed owner-facing variant enum has no admin screen yet.",
+  "scores": {
+    "original_art_direction": {
+      "score": 18,
+      "max": 20,
+      "notes": "The spec stays faithful to the approved Easel and sharpens it: Δ2 fixes the concept's long-edge contradiction, Δ3 removes the photo pop in the open slot, and Δ12 makes the lamp moment concrete. Deduction: the numeric lamp (x 0.42W, y 0.40H, inside the stage) casts shadows radially outward, so at rest the top and left blade shadows fall under the blades, while the rest look (E1/E4) and the concept say the light falls down and to the right. The 'one consistent lamp' that justifies the 3D is not consistent between motion and rest (DEF-S1-005-03)."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "The photograph is the native-density DOM <img> at every tier and moment, never in WebGL. The swap happens under full cover and the slot reveals the new print, which is a better story beat than v3. No overlays at rest; Full frame never visibly scales the print. Minor: the uncropped-landscape default remains a UI-lane follow-up."
+    },
+    "mobile_ux": {
+      "score": 18,
+      "max": 20,
+      "notes": "390 is designed first. I verified the geometry: H = 482/463/387/461-462 at the four viewports, the rail fits in the first viewport at all of them, and the PC-5 width sum is exactly 280 at 320. pan-y + pinch-zoom, 20 px edge dead zone, passive listeners, ack in the next frame, and a 200 ms tap-to-close bound that I re-walked. Deductions: the flash-limiter is called a 'token bucket, refill 1 per 1000 ms', and with that reading the latency bound fails (DEF-S1-005-02). The E1 edge figure handed to the UI lane for the 390 mat edge is overstated (1.73:1 claimed, about 1.29:1 for the recommended shadow; DEF-S1-005-04)."
+    },
+    "motion_craftsmanship": {
+      "score": 12,
+      "max": 15,
+      "notes": "Very strong engineering detail: a renderer-neutral scene graph, 2 draw calls, 0 textures, an encoded-space colour pipeline that makes ΔE00 ≤ 1 achievable, Hermite retargeting, one owner per property, a T3 body+strip structure whose memory I verified (22.7 MB → 1.5/1.8 MB), and complete lifecycle handling. Deductions: the start handoff (t = 0) jumps from the DOM E4 rest shadow to the analytic α 0.24 shadow, with rim and grain popping on, and there is no mirror of the end convergence. The end convergence is driven by one scalar uShadowA, which cannot reach per-edge E4 widths and alphas. The 'offset ≤ 2 px' claim is wrong (about 3.5 px at the bottom edge at rest). The bucket semantics are ambiguous (DEF-S1-005-02/03). On desktop, E1 may be drawn twice (DEF-S1-005-07)."
+    },
+    "accessibility": {
+      "score": 7,
+      "max": 10,
+      "notes": "Reduced motion maps to Tier 4 at the CSS and JS levels, including live changes. The SC 2.2.2 register places Pause/Play controls in the 390 layout. The canvas is aria-hidden; the rail has 3 Tab stops after Contact; there is no focus trap and no scroll hijacking. Keys are scoped (SC 2.1.4) and pinch zoom is kept. DEF-17 is resolved exactly. Deduction (high): a retarget during the slot re-closes it without a token, and a burst hold re-opens a slot. At a natural ~3 Hz alternating Prev/Next rhythm (intervals just over 333 ms) the slot area (≈ 36 % of a 10° field at the spec's own scaling) alternates photo↔mat about 3 times per second, at or above the WCAG limit. This breaks the approved 'one cycle = one event, ≤ 2/s' invariant, and the §8.3 test patterns (6/s, 10/s, held key) all trigger the burst hold, so they cannot detect it (DEF-S1-005-01)."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 87.1,
+  "verdict": "REJECTED",
+  "acceptance_criteria_check": {
+    "AC1_touch_first_parity": "met: §2.1 parity table complete (touch, keyboard, pointer for every intent); 390 specified first; no hover/drag/long-press/wheel/gyro",
+    "AC2_tier_signals_runtime": "met: WebGL2, deviceMemory, hardwareConcurrency, reduced motion, Save-Data, viewport; renderer string not UA; window 2000 ms drawing time ≥ 90 samples; thresholds 18.0/20.0/22.0 ms; upgrade ≤ 12.2 ms predicted with GPU timers over 3 windows; 5.8 ms dead band, one-way lock, ≤ 1 upgrade, ≤ 3 changes",
+    "AC3_numeric_budgets": "met: every figure numeric and ≤ MOTION §3 / ADR-0014; memory, JS and texture-transfer arithmetic recomputed and correct; triggers vs budgets distinguished",
+    "AC4_motion_accessibility": "not met: DEF-S1-005-01 (flash model and check method miss slot re-close alternation); all other AC4 items met",
+    "AC5_no_scroll_hijacking": "met: §2.4, no scroll/wheel/touchmove listeners, CSS view timelines only",
+    "AC6_disposal_pause_context_loss": "met: §9; second loss or failed restore → Tier 4 session cap",
+    "AC7_gsap_per_sequence": "met: motion-tokens §6, 10 sequences, none require GSAP",
+    "AC8_variants": "met with a low defect: all 7 provisional variants plus the concept placeholder mapped, each with a Tier 4 equivalent; §4.3 lists all 24 types; shared rule contradicts entrance.hang (DEF-S1-005-05)",
+    "AC9_creative_review": "REJECTED (this review)"
+  },
+  "carried_items": {
+    "DEF-S1-003-17": "verified resolved: lin(1-10/255)=0.9131 (-0.131 EV, ΔL 0.087); α 0.0925 → 0.802; exact -0.14 EV → α 0.0418; E5 6/255 on #FBF9F4 → ΔL 0.0499; cross-shadow 0.16 → ΔL 0.309; shadow 0.24 → 0.538 factor, ΔL 0.462; cap applied after dither",
+    "DEF-S1-003-18": "derivation verified under sliding-window semantics (allowed when now ≥ s(n-2) + 1000): my REV-S1-003-03 example (tap at 241) now retargets; worst tap at 824 → close at 1024 = 200 ms (T1/T2: 920 → 1120); bound ≤ 233 ms ≤ 300. Conditional on DEF-S1-005-02 (the 'token bucket, refill 1 per 1000 ms' wording permits a reading where the bound fails)",
+    "texture_transfer_strict_reading": "verified: budgets.md §5 is sound, not gameable, enforced at runtime with credit-back; Easel (a) = 0 KB at every tier",
+    "DEF-S1-002-01_input": "provided (§1.2 E1-E5 ranges, constraints) but the E1 'computed result' is wrong → DEF-S1-005-04",
+    "DEF-S1-002-09_input": "verified: easel rail 12 px under the stage, rail 550-594 at 390x844 and in the first viewport at 390x664, 375x667 and 320x568; PC-5 sums to 280 at 320",
+    "DEF-S1-003-19_S1-005_part": "verified: penumbra 8.1 / 4.0 px at 390 (w = R·h/(z-h)), shadow and cross-shadow α floors, 48 ms dwell, M2 route"
+  },
+  "deltas_judgement": {
+    "Δ1": "justified (matches D1 366x458/12 px; formula verified)",
+    "Δ2": "justified (fixes concept text/sketch contradiction)",
+    "Δ3": "justified in purpose (no pop in the open slot), but its slot-retarget rule causes DEF-S1-005-01",
+    "Δ4": "justified (DEF-17), numbers verified",
+    "Δ5": "justified (DEF-18), subject to DEF-S1-005-02",
+    "Δ6": "justified (AC6, MOTION §5)",
+    "Δ7": "justified (lightening headroom 0.052; DOM parity)",
+    "Δ8": "justified improvement (SC 1.4.4)",
+    "Δ9": "acceptable (fewer false positives; still one-thumb)",
+    "Δ10": "justified (resolves DEF-S1-002-09 input)",
+    "Δ11": "justified (DEF-19 legibility)",
+    "Δ12": "justified in purpose; the chosen lamp xy contradicts the rest light direction → DEF-S1-005-03",
+    "Δ13": "justified (22.7 MB vs 1.5/1.8 MB verified)"
+  },
+  "defects": [
+    {
+      "id": "DEF-S1-005-01",
+      "severity": "high",
+      "status": "open",
+      "location": "signature-spec.md §5.1 (Covering row: 'the slot ... re-closes in 72 ms if the target changed during the slot. No new token is used'; burst-hold reopen), §5.2, §6.3, §8.3 empirical patterns; motion-tokens.md §3 flash.bucket",
+      "description": "The flash model counts one luminance event per token-consuming cycle, but a retarget during the slot re-closes it without a token, and the burst-hold (or post-retarget) reopen shows a new slot. With taps just over 333 ms apart alternating Prev/Next (both frames decoded), the 47 x 183 px slot alternates photo↔mat about every 333 ms: about 3 flashes per second plus the cycle's own close, with no token used. At the spec's own scaling (341 x 256 scaled to the 390 CSS viewport ≈ 130 x 97 px), the slot covers about 36 % of a 10° field, so it counts. This reaches or exceeds the WCAG 2.3.1 limit of 3, against the spec's stated ≤ 2/s and the approved invariant 'one cycle = one event' (DEF-S1-003-02 resolution). The '≤ 4.8 % of the photo area' and '6.8 % of the stage' arguments compare against the stage, not against the per-10°-field condition. The §8.3 test patterns (10 taps/s, held key, alternating at 6/s) all stay in burst hold, so the slot never opens and the worst case is not exercised.",
+      "required_correction": "Make the slot unable to alternate outside the budget. For example: (a) a retarget during the slot does not re-close; the reveal continues and the request is handled as a Revealing-phase request; or (b) every re-close or re-open of a slot consumes a token. Then re-derive the latency bound (§5.3) with the chosen rule, and keep it ≤ 300 ms from the tap. Restate the analytic area proof per 10° field (state the scaling used) instead of as a share of the stage or photo. Add to §8.3 and §5.3 a slot-aligned alternating Prev/Next pattern at intervals of 334-400 ms (e.g. 2.5-3 Hz), for T1, T2 and T3, with a pass of ≤ 2 flashes in any 1000 ms window.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-02",
+      "severity": "medium",
+      "status": "open",
+      "location": "signature-spec.md §5.2 ('a token bucket with capacity 2 and 1000 ms per token'), §5.3 derivation ('the bucket allows cycle n at s_{n-2} + 1000'); motion-tokens.md §3 flash.bucket 'capacity 2, refill 1 per 1000 ms'; §8 tokens.json bucketRefillMs",
+      "description": "The latency proof assumes sliding-window semantics (cycle n allowed at s(n-2) + 1000), but the token is named and parameterised as a rate-refill token bucket. With a standard continuous-refill bucket (sustained 1 cycle/s), a T3 run of cycles at 0, 512 and 1024 followed by a tap at 1336 (the first instant of cycle 3's reveal) waits until about 2000 ms: about 660 ms from the tap. That breaks the ≤ 233 ms bound and the Q7 ≤ 300 ms target. A builder following motion-tokens.md would likely implement the failing variant.",
+      "required_correction": "Define the limiter normatively as 'a new cycle may start only if now ≥ start time of the cycle two before + 1000 ms' (a sliding window of the last two starts), or as 'each token returns exactly 1000 ms after it was spent'. Rename or re-parameterise flash.bucket and bucketRefillMs accordingly. Add unit cases that distinguish the two semantics (e.g. cycles at 0/512/1024 → a 4th is allowed at 1512).",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-03",
+      "severity": "medium",
+      "status": "open",
+      "location": "signature-spec.md §3.3 (lamp at x 0.42W, y 0.40H; 'offset at most 2 px'), §1.2 E1/E4 ('rest shadow must fall down and to the right'; top 4 px α 0.18 largest), §3.5 step 2 (single scalar uShadowA 'converges to the E4 rest values'), §4.1 t = 0 and 648-768; concepts.md@8ed9a9e §4.3a/§4.4 ('all shadows offset down-right')",
+      "description": "With the lamp's xy inside the photo window, each edge shadow is displaced radially outward: at 390 rest, top ≈ 2.3 px up (under the blade), bottom ≈ 3.5 px down (under the blade; not ≤ 2 px as claimed), left ≈ 1 px left, right ≈ 1.35 px right. So the analytic look at rest positions does not resemble E4 (a 4 px down-falling top shadow) or the concept's down-right light, and the light direction differs between motion and the Tier 4 still. At t = 0 the canvas replaces the DOM E4 shadows with the analytic α 0.24 penumbrae, and rim and grain switch on in one frame, while ease.blade.close starts at zero velocity: a visible pop with no convergence. At handback, a single scalar uShadowA cannot reach per-edge E4 widths and alphas within ±0.5 px / ΔE00 ≤ 1 (DEF-09 parity).",
+      "required_correction": "Choose one lamp model that produces the E1/E4 rest direction at the rest positions (e.g. place the lamp's xy outside the stage, above-left, or use a directional term for offsets), or redefine E4 to be the analytic look at rest. Recompute the offsets and confirm the §3.4 legibility numbers. Add per-edge rest uniforms (width, α, offset for each of the four edges) and specify both a start ramp (E4 → analytic, rim/grain 0 → 1, e.g. over the first 80-120 ms) and the end convergence (analytic → E4 per edge). State the S1-006 capture that proves parity at t = 0 and at handback.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-04",
+      "severity": "medium",
+      "status": "open",
+      "location": "signature-spec.md §1.2 row E1, column 'Result against D1 tokens (computed)': 'Darkest wall pixel L 0.526, so 1.73:1 against the mat'",
+      "description": "The figure applies the full peak α 0.22 to a wall pixel. With the recommended `0 4px 12px -6px`, the shadow rectangle ends 2 px inside the stage, and the blur is a Gaussian with σ = 6 px clipped under the element. The darkest visible wall pixel is therefore α ≈ 0.081 (L ≈ 0.724, about 1.29:1 against the mat), falling to 1.18:1 4 px below. This is the input to DEF-S1-002-01 (mat barely perceptible at 390). The UI lane would size the edge on an overstated contrast. The E2 (1.46:1) and E3 (1.34:1 / rule 1.47:1) figures check out.",
+      "required_correction": "Recompute E1 with the actual box-shadow geometry (offset, spread, σ = blur/2, clipped under the stage) and state the darkest visible wall pixel and its contrast. If the intent is ≥ about 1.5:1 at the edge, adjust the recommended values (e.g. a smaller negative spread or a larger y-offset) within the lamp direction. Keep the allowed ranges consistent with the corrected figure.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-05",
+      "severity": "low",
+      "status": "open",
+      "location": "variants.md §2 shared rules ('Never applied to elements in the initial viewport at load') vs the entrance.hang row (a first-paint hero entrance); entrance.hang animates 'E1 easel/print shadow' opacity vs signature-spec.md §1.2 constraint (b) (E1-E5 static and identical at every tier)",
+      "description": "The shared rule, stated for every variant, forbids exactly what entrance.hang is for. The E1 name is reused for a hero.cinematic print shadow that entrance.hang animates, while §1.2 declares E1 static at every tier. (motion-tokens.md §5 scopes the rule correctly, to reveal.* only.)",
+      "required_correction": "Scope the shared rule to reveal.* and drift.depth, and name the hero print shadow separately (or state that §1.2 constraint (b) applies only to the signature stage).",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-06",
+      "severity": "low",
+      "status": "open",
+      "location": "signature-spec.md §6.3 ('At rest (E4) the total is 6,592 px² = 3.5 %'), §5.1 ('slot ≤ 4.8 % of the photo area'), §1.1 (390 x 664 svh H = 461), §1.1 W rule (undefined 600-1023 px), §1.3 PC-1 (D1 PLACEHOLDER banner), tiers.md rule labels 'D1'",
+      "description": "Numeric slips. E4 at the recommended values is 1464 + 732 + 916 + 458 = 3,570 px² (1.9 %), not 6,592. The slot is 46.8 x 183.2 = 5.1 % of the 366 x 458 window, not 4.8 %. 0.78 x 664 − 56 = 461.9, which rounds to 462. W is not defined between 600 and 1023 px, although m is. PC-1 ignores the D1 PLACEHOLDER banner (44 px; 3 lines at 320): if it ships, the 320 x 568 rail bottom lands about 3 px from the fold. The tier rule label 'D1' collides with the D1 direction name.",
+      "required_correction": "Correct the figures. Define W for 600-1023. State whether the PLACEHOLDER banner exists in production and recheck PC-1 if it does. Rename the tier rules (e.g. DT1/MB1).",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-005-07",
+      "severity": "low",
+      "status": "open",
+      "location": "signature-spec.md §1.1 desktop ('canvas extends 24 px beyond the stage'), §3.5 step 4 (aE = E1, 'unchanged through the transition'), §4.1 t = 0 / 768 (only the DOM blades hide), §1.3 PC-2 (rail 12 px under the stage)",
+      "description": "On desktop the canvas redraws E1 while only the DOM blades are hidden. If the DOM E1 lives on the stage or easel element, it doubles (α 0.28 → about 0.48) for 768 ms. The 24 px canvas margin can also overlap a rail placed 12 px below the stage and darken its buttons or focus ring during transitions.",
+      "required_correction": "Name the DOM element that carries E1, and hide it in the same rAF as the DOM blades (or do not draw E1 in the canvas). Require the desktop rail to clear the canvas margin, or clip the canvas so it never overlaps interactive elements.",
+      "responsible_agent": "motion-designer"
+    }
+  ],
+  "re_review_requirements": "Submit motion-spec-v2 at a new commit with DEF-S1-005-01 (high) and DEF-S1-005-02/03/04 (medium) corrected; the lows are expected but not blocking alone. Evidence for the next review: (1) the revised slot/retarget rule with a re-derived flash count and latency bound, including a worked ~3 Hz alternating example, and the added §8.3 test pattern; (2) a normative limiter definition with distinguishing unit cases; (3) the lamp model with recomputed per-edge offsets at rest and in the slot, per-edge rest uniforms, and the start ramp and end convergence specified; (4) a recomputed E1 table with the method stated; (5) an updated Δ table and AC map. Keep all verified items unchanged (DEF-17 numbers, budgets, texture reading, rail geometry) or re-verify them if they are touched. The approval will bind only to the re-reviewed commit.",
+  "report": "evidence/reviews/REV-S1-005-01.md"
+}
