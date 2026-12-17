@@ -3,7 +3,9 @@
   "project": "UB Photography",
   "phase": "sprint_active",
   "current_sprint": "S1",
-  "active_tasks": [],
+  "active_tasks": [
+    "S1-002"
+  ],
   "blocked_tasks": [],
   "gate_attempts": {
     "S0-004": {
@@ -71,5 +73,5 @@
     "2026-12-17: both background agents found dead (interrupted 2026-12-12); resumed. Planner C-A fold-in committed 463f584. S1-003 done at 8ed9a9e.",
     "2026-12-17: S1-001 done at 13a6633 (30 CC0 Commons photos, 54.71 MB committed; largest file 8.69 MB). Agent reported one refused Unsplash napi call (auto-mode check); not retried, Commons used instead."
   ],
-  "updated_at": "2026-12-17T16:33:17.864Z"
+  "updated_at": "2026-12-17T16:33:41.288Z"
 }
