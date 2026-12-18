@@ -2711,8 +2711,32 @@
       "performance": "CSS/WAAPI only (0 KB library JS).",
       "mandatory": true,
       "artifact_version": "67ddcb4",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "design/motion/portfolio.md"
+        ],
+        "commits": [
+          "67ddcb4"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S2-015-02.json",
+          "evidence/reviews/REV-S2-015-01.json"
+        ],
+        "tests": [
+          "Creative gate attempt 2 APPROVED 92.9 (79/85) at 67ddcb4 (REV-S2-015-02); attempt 1 REJECTED 89.4 at e208943",
+          "Orchestrator 2026-12-18: diff clean at 67ddcb4; score recomputed; spec-only, bounds analytic (no measurement claimed)"
+        ],
+        "acceptance": {
+          "AC1 ADR-0017 variants/tokens only": "PASS - §0.1/§12.1; reviewer checked 22 tokens",
+          "AC2 interruptible + reduced-motion equivalent": "PASS - every card; §0.2 Tier 4/no-WAAPI -> still",
+          "AC3 nothing over viewed photo; focus <=100 ms": "PASS with declared flash-safety exception X1 (§0.4), accepted by reviewer",
+          "AC4 390 first": "PASS",
+          "AC5 creative APPROVED >=90": "PASS - 92.9",
+          "AC6 UD-004 F1 chapter jumps": "PASS - §5 C1-C5",
+          "AC7 UD-004 F4 slideshow": "PASS - §3.1-§3.4, manual step announced (DEF-01 verified)"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
@@ -8569,78 +8593,99 @@
       "id": "DEF-S2-015-01",
       "task_id": "S2-015",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-015-01)",
       "responsible_agent": "motion-designer",
       "summary": "Slideshow learns of manual step only via onChange; slide region already written while aria-live=off; manual step position never announced (AC7). Add pre-change hook or change source, or set polite and rewrite in same task; §11 test hook.",
       "report": "evidence/reviews/REV-S2-015-01.json",
-      "found_in": "e208943"
+      "found_in": "e208943",
+      "fixed_in": "67ddcb4",
+      "verified_in": "67ddcb4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-015-02"
     },
     {
       "id": "DEF-S2-015-02",
       "task_id": "S2-015",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-015-01)",
       "responsible_agent": "motion-designer",
       "summary": "Late unconditional focus moves (VL-deferred open up to ~1 s, F3 first frame, F6 iframe load) can steal focus; V1 delay exceeds AC3 100 ms while §14 marks met. Guard focus to trigger/body; declare flash-safety exception with aria-busy + test hook.",
       "report": "evidence/reviews/REV-S2-015-01.json",
-      "found_in": "e208943"
+      "found_in": "e208943",
+      "fixed_in": "67ddcb4",
+      "verified_in": "67ddcb4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-015-02"
     },
     {
       "id": "DEF-S2-015-03",
       "task_id": "S2-015",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-015-01)",
       "responsible_agent": "motion-designer",
       "summary": "mode() reads html[data-tier] which tiers.md never defines; Tier 4 states without data-motion=reduce resolve to full (no-WAAPI would call element.animate); Stage B / controller import location unspecified on S3 pages without Easel.",
       "report": "evidence/reviews/REV-S2-015-01.json",
-      "found_in": "e208943"
+      "found_in": "e208943",
+      "fixed_in": "67ddcb4",
+      "verified_in": "67ddcb4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-015-02"
     },
     {
       "id": "DEF-S2-015-04",
       "task_id": "S2-015",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-015-01)",
       "responsible_agent": "motion-designer",
       "summary": "Viewer memory guard checks only transient layer vs T3 16 MB; ADR-0017 part A all-inclusive reading adds current+next decoded photos (~21.7-25.9 MB at 390). Show both readings, propose one, planner dated note before S3-011.",
       "report": "evidence/reviews/REV-S2-015-01.json",
-      "found_in": "e208943"
+      "found_in": "e208943",
+      "fixed_in": "67ddcb4",
+      "verified_in": "67ddcb4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-015-02 (as flagged proposal; planner PN-1 pending before S3-011)"
     },
     {
       "id": "DEF-S2-015-05",
       "task_id": "S2-015",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-015-01)",
       "responsible_agent": "motion-designer",
       "summary": "§0.5 VL bound <=3 requires finish-then-check order, not stated; check-then-finish allows literal 4. Add normative pseudo-code + unit case.",
       "report": "evidence/reviews/REV-S2-015-01.json",
-      "found_in": "e208943"
+      "found_in": "e208943",
+      "fixed_in": "67ddcb4",
+      "verified_in": "67ddcb4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-015-02"
     },
     {
       "id": "DEF-S2-015-06",
       "task_id": "S2-015",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-015-01)",
       "responsible_agent": "motion-designer",
       "summary": "Taller caption instantly crops outgoing photo during fade (uncounted luminance change). Bound analytically or adopt fixed caption reservation (Q2, coordinate S2-014).",
       "report": "evidence/reviews/REV-S2-015-01.json",
-      "found_in": "e208943"
+      "found_in": "e208943",
+      "fixed_in": "67ddcb4",
+      "verified_in": "67ddcb4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-015-02"
     },
     {
       "id": "DEF-S2-015-07",
       "task_id": "S2-015",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-015-01)",
       "responsible_agent": "motion-designer",
       "summary": "R1 flash argument covers 390 only; >=1024 aggregate case not argued; F6 near-neutral YouTube swap unlabelled assumption.",
       "report": "evidence/reviews/REV-S2-015-01.json",
-      "found_in": "e208943"
+      "found_in": "e208943",
+      "fixed_in": "67ddcb4",
+      "verified_in": "67ddcb4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-015-02"
     },
     {
       "id": "DEF-S2-018-03",
@@ -8697,6 +8742,42 @@
       "report": "evidence/reviews/REV-S2-018-01.json",
       "found_in": "0c3584f",
       "carried_to": "S2-012"
+    },
+    {
+      "id": "DEF-S2-015-08",
+      "task_id": "S2-015",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "§2.1 interim caption bound counts per pixel, part G counts per field: instant band change + opposite fade can give 2 transitions per field per change. Make DA-6 a hard prerequisite of S3-011 and drop interim path, or count 2/change and show literal <=3.",
+      "report": "evidence/reviews/REV-S2-015-02.json",
+      "found_in": "67ddcb4",
+      "carried_to": "S3-011"
+    },
+    {
+      "id": "DEF-S2-015-09",
+      "task_id": "S2-015",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "§1.1 A1/DA-5: on Easel pages the shell controller (S2-009) imports motion-lite, but import and bytes not requested from the owning spec; extend DA-5 with one shared selectTier.",
+      "report": "evidence/reviews/REV-S2-015-02.json",
+      "found_in": "67ddcb4",
+      "carried_to": "S3-011"
+    },
+    {
+      "id": "DEF-S2-015-10",
+      "task_id": "S2-015",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-02)",
+      "responsible_agent": "motion-designer",
+      "summary": "§1.3 R1 / §9.2 P-grid: two reveal batches < 1000 ms apart not argued or tested; extend argument and add P-grid case (c) at 390 and 1440.",
+      "report": "evidence/reviews/REV-S2-015-02.json",
+      "found_in": "67ddcb4",
+      "carried_to": "S3-011"
     }
   ]
 }

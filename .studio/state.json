@@ -5,7 +5,6 @@
   "current_sprint": "S2",
   "active_tasks": [
     "S2-001",
-    "S2-015",
     "S2-018"
   ],
   "blocked_tasks": [],
@@ -153,6 +152,13 @@
           "verdict": "REJECTED",
           "score": 89.4,
           "record": "evidence/reviews/REV-S2-015-01.json"
+        },
+        {
+          "attempt": 2,
+          "artifact_version": "67ddcb4",
+          "verdict": "APPROVED",
+          "score": 92.9,
+          "record": "evidence/reviews/REV-S2-015-02.json"
         }
       ]
     }
@@ -208,5 +214,5 @@
     "2026-12-18: S2-001 rework at 7d57e13: orchestrator re-run build log 0 Enabling lines, default worker config ASSETS only, vitest 17/17.",
     "2026-12-18 INCIDENT (orchestrator): DEF-S2-015-04 recorded with invalid responsible_agent; validate-studio failed since 3ad11a4 but was hidden by tail -1. Fixed to motion-designer (planner input via PN-1). Rule: always check the validator summary line (passed/errors), never tail -1."
   ],
-  "updated_at": "2026-12-18T08:23:20.485Z"
+  "updated_at": "2026-12-18T08:25:21.340Z"
 }
