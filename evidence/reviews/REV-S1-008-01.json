@@ -1,0 +1,159 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S1-008-01",
+  "type": "creative_review",
+  "task_id": "S1-008",
+  "artifact": "design/ui/pages/home/, design/ui/shell/, design/ui/sections/ (7 specs + README), design/prototypes/ui-home/ (ui-home-v1, runnable prototype), design/design-system/ (ds-v1.1 patch: tokens.json, tokens.md, components/, tools/)",
+  "artifact_version": "3a2b7a7",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-18T12:00:00Z",
+  "evidence_inspected": [
+    "`git diff --quiet 3a2b7a7 -- design/ui/ design/prototypes/ui-home/ design/design-system/` clean before review (working tree equals the reviewed commit)",
+    "Prototype served by the reviewer from the committed folder: `node design/prototypes/ui-home/serve.mjs 4177` (own instance, stopped after review; the existing 4175 instance was not used)",
+    "Capture tooling: Playwright library 1.66.1 from the npx cache driving the installed Chromium headless shell build 1259 (the build that ships with playwright@1.66.0) via executablePath; no browsers installed. Equivalent to the orchestrator's pinned `npx -y playwright@1.66.0`",
+    "evidence/screenshots/S1-008/ui-home-390x844-firstview-chromium.png, ui-home-320x568-firstview-chromium.png, ui-home-1440x900-firstview-chromium.png",
+    "evidence/screenshots/S1-008/ui-home-390-full-chromium.png and slices/ui-home-390-slice00..10-chromium.png (whole home at 390, viewport-sized slices)",
+    "evidence/screenshots/S1-008/ui-home-1440-full-chromium.png, ui-home-1440-sec-{work,collections,films,visitors,contact}-chromium.png",
+    "evidence/screenshots/S1-008/ui-home-390-sheet-chromium.png, ui-home-390-sheet-keyboard-focus-chromium.png, ui-home-320-sheet-chromium.png, ui-home-1440-sheet-chromium.png, ui-home-390-menu-chromium.png",
+    "evidence/screenshots/S1-008/ui-home-390-focusmap-chromium.png, ui-home-390-landmarks-chromium.png, ui-home-390-skiplink-focus-chromium.png, ui-home-390-contact-focus-chromium.png",
+    "evidence/screenshots/S1-008/ui-home-390-reduced-chromium.png (reduced motion = Tier 4 rest), ui-home-390-frame3-chromium.png, ui-home-390-fullframe-chromium.png, s-signature-390-full-chromium.png, s-signature-ink-390-chromium.png",
+    "evidence/screenshots/S1-008/zoom-390-mat-bottom-edge-3x-chromium.png, zoom-390-mat-top-left-3x-chromium.png, zoom-1440-stage-topleft-2x-chromium.png (DEF-S1-002-01 mat edge)",
+    "evidence/screenshots/S1-008/ui-home-zero-testimonials-390-full-chromium.png, s-testimonials-390-full-chromium.png, s-testimonials-1440-full-chromium.png (UD-005)",
+    "evidence/screenshots/S1-008/s-teaser-390-full-chromium.png, s-featured-390-full-chromium.png, s-hero-390-full-chromium.png, s-contact-cta-390-full-chromium.png, s-collections-1440-full-chromium.png, ui-home-hero-first-390x844-chromium.png",
+    "evidence/screenshots/S1-008/inquiry-form-date-en-IN-390-chromium.png, inquiry-form-date-en-US-390-chromium.png, inquiry-form-errors-390-chromium.png (DEF-S1-002-08)",
+    "evidence/screenshots/S1-008/chapter-bar-390-focus-chromium.png (DEF-S1-007-01, chip focused by keyboard Tab)",
+    "evidence/screenshots/S1-008/reviewer-measurements.json: reviewer's own Playwright measurements (not the designer's measure.json): overflow 14 pages x 9 widths = 126 checks, 0 with scrollWidth > clientWidth; LCP = IMG.easel-img (366x458 at 12,119), 80 ms on localhost; Contact 117x44 at y 57; page weight at load 355,063 B (DPR 1) and 619,263 B (DPR 2.75, isMobile), 15 requests, 8 images; Tab order Skip, wordmark, Contact, Menu; sheet focus to Close, Tab cycle inside the modal, Escape closes and focus returns to Contact; menu same; 0 targets under 44 px on index at 390; 0 img without alt; heading outline; testimonial text; zero-state DOM",
+    "Date field script check (en-IN and en-US contexts): type=text, inputmode=numeric, '5/3/2027' normalised to 05/03/2027 under both locales; '31/02/2027' rejected with 'Enter a real date. 31/02/2027 does not exist.' on submit",
+    "node design/design-system/tools/check-tokens.mjs run by reviewer: all checks passed (360 tokens, 238 contrast pairs, 0 failures, motion verbatim at bff462f)",
+    "Contrast spot-check (own computation): #F2EEE6 on #2E2B25 = 12.19:1 matches tokens.md §12 row; #2E2B25 vs ink #1D1B17 = 1.22:1 (decorative box, correctly not given a requirement)",
+    "git diff 030c7ff 3a2b7a7 -- design/design-system/tokens.json: only the §18-listed additions/changes (ink.raised, row.iconBg*, type.error, chapterBar 48->54, paddingBlock 5, scroll paddings 126/142, chip gap, header nav gap); no existing colour/type/elevation/motion value changed",
+    "Read in full: design/ui/pages/home/README.md, design/ui/shell/contact-journey.md, design/ui/shell/a11y-map.md, design/ui/sections/testimonials.md, tokens.md §18; read in part: sections/README.md §2-§3, teaser.link.md, featured.work.md, collections.strip.md, hero.cinematic.md, signature.experience.md, components/viewer.md §5, form-field.md, cta-band.md, contact-sheet.md §10, section-heading.md",
+    "Prior reviews: evidence/reviews/REV-S1-002-01.md (defect table), REV-S1-007-01.json; motion spec git show bff462f:design/motion/signature-spec.md (E4/E4c rows)"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "accessibility",
+    "client_conversion"
+  ],
+  "excluded_categories_reason": "motion_craftsmanship: the live Easel motion is the S1-006 prototype under separate review; this prototype draws only rest/Tier 4/reduced-motion states and the sheet's approved timings, which are checked under accessibility and mobile_ux. admin_usability: admin screens are out of scope (S4-013). The brief names art direction, storytelling, mobile UX, accessibility and conversion as the G-09 categories.",
+  "scores": {
+    "original_art_direction": {
+      "score": 19,
+      "max": 20,
+      "notes": "Rendered, the D1 Salon idea holds across the whole page: square paper mats with one down-right lamp, room numerals as a quiet curatorial device, the visitors' book with italic serif quotes and no card tropes, a single sindoor action hue that lifts to a safelight on the ink band, and serif channel names in the sheet. At 1440 the alternating salon hang of the featured stories and the five matted collection prints read as an exhibition, not a template. Deduction: small rhythm inconsistencies (footer 'Image copyright DRAFT' wrap, DEF-S1-008-02; the contact band's 80 px inset at 1440 versus the 48 px room-label margin elsewhere)."
+    },
+    "photographic_storytelling": {
+      "score": 18,
+      "max": 20,
+      "notes": "A real photograph is the first and largest thing on the phone (LCP confirmed); no text, scrim or icon on any photograph anywhere (the Play pill sits under the poster; overlay renders as media-left); full frame shows the whole landscape on the mat; wall labels name the story consistently ('No.' = story, 'n of m' = frame). Services and about now carry prints, so the long text-only run is gone. Deductions: Easel covers No.02-04 reappear as the three featured cards one scroll later, so the same three photographs are shown twice on the home page (DEF-S1-008-03); the s-signature specimens pair No.02/No.03 covers with '1 of 5' (DEF-S1-008-04)."
+    },
+    "mobile_ux": {
+      "score": 19,
+      "max": 20,
+      "notes": "Genuinely 390-first and measured by the reviewer: at 390x844 photo, Contact, rail (Full frame, Prev, 1 of 5, Next) and the wall label through 'View the story' are above the fold; at 320x568 the rail is still visible; 0 horizontal overflow in 126 page x width checks from 320 to 1920; every interactive element at 390 is >= 44 px; the sheet fits 320x568 with all four rows; the date field is a dd/mm/yyyy text input with a numeric keypad and identical behaviour under en-IN and en-US; errors are specific and summarised. Deduction: footer link label and DRAFT tag break apart at 390/320 (DEF-S1-008-02)."
+    },
+    "accessibility": {
+      "score": 8,
+      "max": 10,
+      "notes": "Verified by keyboard in Chromium: skip link first and visible on focus; Tab order Skip, wordmark, Contact, Menu; native modal dialogs with focus to Close, Tab contained, Escape closes, focus returns to the trigger; landmarks banner/main/contentinfo plus named navs and labelled regions; one H1 and no skipped levels; every image has alt; the reduced-motion state is the full rest composition with nothing hidden; the chip focus ring is now complete. Deductions: in the three teaser.link rooms the print, its wall label and the Play film link precede the H2 in the DOM, so heading navigation associates the films poster and Play link with 'Collections' and lands users after the content of each room (DEF-S1-008-01, medium); the skip link's ink ring sits on the ink demo banner (DEF-S1-008-05, low, demo builds only)."
+    },
+    "client_conversion": {
+      "score": 10,
+      "max": 10,
+      "notes": "Contact is a sindoor button in the sticky header at every width, the third Tab stop, and opens a sheet with WhatsApp, Call, Send an inquiry, Email in that order: 2 taps to every channel at 390 and 320, 1 tap from the contact band, with a no-JS path to #contact. WhatsApp is the primary filled row everywhere. Placeholder details are visibly non-dialable and explain themselves. The 1440 header gives Contact equal prominence beside the nav."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 92.5,
+  "verdict": "APPROVED",
+  "acceptance_criteria_check": {
+    "AC1_variants_every_breakpoint": "met: sections/*.md give every layout of the 7 types (hero framed/split/full-bleed; signature stage-full/stage-inset; featured stacked/mosaic/carousel; collections strip/grid; teaser media-left/media-right/overlay->media-left/text-only; testimonials stack/single/carousel; contact panel/banner/inline) in 320/390, 768, 1024, 1440/1920 columns, matching the content-model enums; specimens render them",
+    "AC2_first_viewport_lcp": "met (reviewer-measured): at 390x844 LCP = IMG.easel-img 366x458 at y 119, Contact 117x44 at y 57, both above the fold; rendition identified (wedding-hands-held-ceremony-4x5-828, JPEG stand-in 96,228 B at DPR 2.75; production 828 w AVIF <= 100 KB target)",
+    "AC3_contact_sheet": "met (reviewer-tested): tap-count table in shell/contact-journey.md; 2 taps to each channel; order WhatsApp, Call, Send an inquiry, Email; focus moves to Close and stays in the modal; Escape closes; focus returns to the header Contact",
+    "AC4_no_horizontal_scroll": "met (reviewer-measured): 14 pages incl. sheet/menu open x 9 widths 320-1920 = 126 checks, 0 overflow (reviewer-measurements.json); captures at 320, 390, 1440",
+    "AC5_focus_skip_landmarks_states": "met: focus-order diagram (?focusmap=1, captured), skip link, landmark map (captured), reduced-motion and Tier 4 states drawn and captured. Note DEF-S1-008-01 on heading placement in teaser rooms",
+    "AC6_placeholders_type_targets": "met: every invented fact carries a visible PLACEHOLDER/DEMO/DRAFT tag; reading text >= 16 px (17 px body, captions 17); 14 px only for credits/meta/labels; 12 px only for tags, wordmark subline and banner; 0 targets under 44 px at 390",
+    "AC7_page_weight": "met (reviewer-measured): 355,063 B at DPR 1 and 619,263 B at DPR 2.75 (mobile emulation), 8 images listed with sizes, <= 716,800 B",
+    "AC8_creative_review": "APPROVED 92.5 (this review), bound to 3a2b7a7",
+    "AC9_reviewer_captures": "met: all evidence captured by creative-reviewer from 3a2b7a7 into evidence/screenshots/S1-008/ (designer captures not used as evidence)",
+    "AC10_UD005_fictional_tagged": "met: every quote and attribution is a 'PLACEHOLDER — ...' string, no real names, a boxed 'PLACEHOLDER · not a real client' tag above every item in every layout and theme at 390 and 1440; the intro 'Words from clients appear here only with their permission' is tagged 'Sample quotes'",
+    "AC11_UD005_provenance": "met: testimonials.md §1-§2 annotate permission_confirmed (false for each placeholder, must be true to publish) and permission_note (admin only, never rendered); public layout shows no permission claim; publish gate stated",
+    "AC12_UD005_zero_state": "met: spec §4 states not rendered at all; reviewer capture of home-zero-testimonials.html shows the about teaser followed directly by the contact band, no heading or gap; DOM has no testimonial elements"
+  },
+  "prior_defect_status": {
+    "DEF-S1-002-01": "verified: at 390 the 12 px paper band and the E1 shadow under the stage are visible at 1x (ui-home-390x844-firstview, zoom-390-mat-bottom-edge-3x); at 320 and >= 768 the mat is inset with all four edges visible",
+    "DEF-S1-002-02": "verified: 'No.' names the story everywhere; frame 3 shows 'No. 03 · Architecture' with '3 of 5'; featured cards show their own story's cover. Specimen-only inconsistency logged as DEF-S1-008-04 (low)",
+    "DEF-S1-002-04": "verified (spec): featured.work.md §2 '+n only on overflow'",
+    "DEF-S1-002-05": "verified: services and about teasers each carry a matted print (slices 05-07); no long text-only run remains",
+    "DEF-S1-002-06": "verified: at 1440 the five collection mats sit inside their tracks with clear gutters (ui-home-1440-sec-collections)",
+    "DEF-S1-002-08": "verified: text field, inputmode numeric, dd/mm/yyyy hint with a day > 12 example, normalises 5/3/2027 to 05/03/2027 and rejects 31/02/2027 identically under en-IN and en-US",
+    "DEF-S1-002-09": "verified: at 390x844 photo, Contact, the rail (Prev, n of m, Next, Full frame) and the wall label are all above the fold",
+    "DEF-S1-007-01": "verified: chapter bar 54 px with 5 px padding-block and 8 px gap; a keyboard-focused chip at 390 shows the complete ring, unclipped, clear of its neighbour (chapter-bar-390-focus-chromium.png)",
+    "DEF-S1-007-02": "verified: overlay renders as media-left (s-teaser 'overlay (stored value) -> rendered as media-left'); tokens.md §9/§17 Q7 and sections/README §3 carry the rule and the upcaster recommendation",
+    "DEF-S1-007-03": "verified: section-heading intro type.body; type.error token (Sans 600 16/1.35) used in form-field.md; 'Your name' aligned; Q6 naming; component.row.iconBg.* + color.ink.raised (12.19:1 recomputed); >= 768 panel uses the approved opacity fade; lamp derivation stated",
+    "Q6": "verified: viewer.md §5 states plainly 'a manual step stops the slideshow'"
+  },
+  "ds_v1_1_verdict": "APPROVED as part of this review at 3a2b7a7: changes are limited to the §18 list, check-tokens passes, spot-checked contrast rows reproduce, DEF-S1-007-01/-02/-03 resolved; no regression to ds-v1 values",
+  "designer_open_questions": {
+    "catalogue_number_field": "Endorse: planner adds a derived, read-only catalogue_no on projects, assigned in first-publish order, never reused or renumbered on unpublish; Studio shows it but does not let the owner edit it",
+    "stage_inset_below_600": "Design side acceptable (W = viewport - 2m gives 280 at 320 = PC-5). Needs motion-designer confirmation; also ask them to rule on the E4c corner stubs at >= 1024, which read as an 18 px overhang of the top shadow beyond the photo while the chamfer lines are omitted at rest (zoom-1440-stage-topleft-2x)",
+    "Q7_overlay_removal": "Endorse removing teaser.link overlay and caption_display overlay with upcasters; keep hero full-bleed rendered as the viewport-wide matted print",
+    "credit_inside_or_outside_card_link": "Recommend outside: keep the card link's accessible name to the story label and title; place the credit (and its DEMO tag) after the link as plain text, still visible below the print"
+  },
+  "observations_not_defects": [
+    "At >= 1024 the E4c corner strips (18 x 6 px) extend the top blade shadow beyond the photo window; this follows signature-spec E4c at bff462f and belongs to the S1-006 parity/motion-designer question, not to S1-008.",
+    "Tooling: npx playwright@1.66 now resolves to 1.66.1 whose Chromium build is not installed; captures used the installed build 1259 via executablePath (same as @1.66.0).",
+    "Testimonials section contains an inline style spacer (div style height: var(--layout-section-gap-base)); prototype-only, builders should use the section gap token in CSS."
+  ],
+  "defects": [
+    {
+      "id": "DEF-S1-008-01",
+      "severity": "medium",
+      "status": "open",
+      "location": "design/prototypes/ui-home/index.html #films, #services, #about (and s-teaser.html, home-*.html); design/ui/sections/teaser.link.md §2 media-left/media-right; design/ui/shell/a11y-map.md §3; viewport 390 and 1440",
+      "description": "In teaser.link the figure (print, wall label and, for films, the Play film link) precedes the room label and H2 in the DOM. Screen-reader heading navigation therefore puts the films poster and Play link under 'Collections', and jumping to 'Films', 'Commissions' or 'The photographer' lands after the room's photograph and credit. The section's aria-labelledby keeps region navigation correct, but the heading outline does not match the room structure (WCAG 1.3.1 good practice).",
+      "required_correction": "Put the room label and H2 first in the DOM of every teaser layout and keep the print-first visual order with CSS grid placement (the heading is not focusable, so focus order still matches the visual order); or show room label and H2 above the print on phones. Update teaser.link.md and a11y-map.md §3 to state DOM order, and re-capture s-teaser and the home at 390 and 1440.",
+      "responsible_agent": "ui-ux-designer"
+    },
+    {
+      "id": "DEF-S1-008-02",
+      "severity": "low",
+      "status": "open",
+      "location": "design/prototypes/ui-home/css/site.css footer .foot-nav li with .ph; all pages at 390 and 320 (slices/ui-home-390-slice09/10, inquiry-form-errors-390)",
+      "description": "'Image copyright' wraps to two lines and its DRAFT tag floats detached in the middle of the grid cell, so the tag no longer reads as belonging to the link.",
+      "required_correction": "Keep the label on one line (shorter label such as 'Image rights', or white-space: nowrap on the label) or place the tag directly after the last word / on its own line left-aligned under the label; specify the rule in shell/README footer.",
+      "responsible_agent": "ui-ux-designer"
+    },
+    {
+      "id": "DEF-S1-008-03",
+      "severity": "low",
+      "status": "open",
+      "location": "design/ui/pages/home/README.md §1 rows 1-2; index.html Easel frames 2-4 and #work cards (ui-home-390-frame3 vs slice02)",
+      "description": "The Easel's five covers include No.02-04, which are exactly the three featured cards one scroll later, so the home page shows the same three photographs twice and the featured room adds no new work.",
+      "required_correction": "Specify a de-duplication rule: featured.work skips stories already in the signature Easel (or the Easel draws from a separate selection), with a Studio hint when the owner picks the same story for both; update the home composition so the demo shows distinct work.",
+      "responsible_agent": "ui-ux-designer"
+    },
+    {
+      "id": "DEF-S1-008-04",
+      "severity": "low",
+      "status": "open",
+      "location": "design/prototypes/ui-home/s-signature.html stage-inset (No. 02) and ink (No. 03) specimens, rail counter '1 of 5' (s-signature-390-full, s-signature-ink-390)",
+      "description": "The specimens pair story covers No. 02 and No. 03 with the frame counter '1 of 5', contradicting the numbering rule the page README establishes (n of m = position in the Easel).",
+      "required_correction": "Show '2 of 5' / '3 of 5' for those specimens, or use frame 1 in every specimen.",
+      "responsible_agent": "ui-ux-designer"
+    },
+    {
+      "id": "DEF-S1-008-05",
+      "severity": "low",
+      "status": "open",
+      "location": "design/prototypes/ui-home/css/site.css .skip:focus over p.demo-banner; ui-home-390-skiplink-focus-chromium.png",
+      "description": "When focused, the skip link appears over the dark demo banner; its ink ring is then ink on ink and visually disappears, leaving only the light button as the indicator (demo builds only; production has no banner).",
+      "required_correction": "Position the focused skip link below the banner (top = banner height) or switch the ring to the night/wall focus colour when it overlays the banner; note it in a11y-map §1.",
+      "responsible_agent": "ui-ux-designer"
+    }
+  ],
+  "re_review_requirements": "Approval binds only to 3a2b7a7 (design/ui/, design/prototypes/ui-home/, design/design-system/ incl. ds-v1.1). Any change there requires re-review. No critical or high defects. DEF-S1-008-01 (medium) must be fixed before S2 builds teaser.link (carry into the S2 section build ACs or a design patch); re-review evidence: the revised teaser spec plus a heading list from the DOM and 390/1440 captures. Lows (-02..-05) may ride with the next design patch. Motion-designer to answer the stage-inset and E4c/chamfer questions in S1-006 or the next motion-spec version.",
+  "report": "evidence/reviews/REV-S1-008-01.md"
+}

@@ -1,0 +1,338 @@
+{
+ "height390": 8807,
+ "overflow": [],
+ "overflowChecks": 126,
+ "dpr1": {
+  "bytes": 355063,
+  "count": 15,
+  "res": [
+   [
+    "index.html",
+    36465
+   ],
+   [
+    "css/tokens.css",
+    16820
+   ],
+   [
+    "css/site.css",
+    36614
+   ],
+   [
+    "assets/img/wedding-hands-held-ceremony-4x5-480.jpg",
+    28195
+   ],
+   [
+    "assets/fonts/instrument-serif-400.woff2",
+    21032
+   ],
+   [
+    "js/site.js",
+    18791
+   ],
+   [
+    "assets/fonts/instrument-serif-400-italic.woff2",
+    22128
+   ],
+   [
+    "assets/fonts/instrument-sans-var.woff2",
+    30092
+   ],
+   [
+    "assets/img/event-prayer-candles-4x5-480.jpg",
+    28635
+   ],
+   [
+    "assets/img/architecture-jal-mahal-jaipur-4x5-480.jpg",
+    29477
+   ],
+   [
+    "assets/img/wedding-bridal-bouquet-roses-4x5-320.jpg",
+    14485
+   ],
+   [
+    "assets/img/landscape-gurudongmar-lake-peaks-4x5-480.jpg",
+    28120
+   ],
+   [
+    "assets/img/event-sparkler-sparks-dark-4x5-320.jpg",
+    14697
+   ],
+   [
+    "assets/img/landscape-tea-hill-munnar-4x5-320.jpg",
+    14371
+   ],
+   [
+    "assets/img/architecture-brick-arcade-dehradun-4x5-320.jpg",
+    15141
+   ]
+  ],
+  "fv": {
+   "contact": [
+    212.609375,
+    56.59375,
+    117.390625,
+    44
+   ],
+   "img": [
+    12,
+    119,
+    366,
+    458
+   ],
+   "imgSrc": "http://127.0.0.1:4177/assets/img/wedding-hands-held-ceremony-4x5-480.jpg",
+   "lcp": [
+    {
+     "tag": "IMG",
+     "cls": "easel-img",
+     "url": "http://127.0.0.1:4177/assets/img/wedding-hands-held-ceremony-4x5-480.jpg",
+     "size": 167628,
+     "t": 80
+    }
+   ]
+  }
+ },
+ "dpr2.75": {
+  "bytes": 619263,
+  "count": 15,
+  "res": [
+   [
+    "index.html",
+    36465
+   ],
+   [
+    "assets/fonts/instrument-serif-400.woff2",
+    21032
+   ],
+   [
+    "css/tokens.css",
+    16820
+   ],
+   [
+    "css/site.css",
+    36614
+   ],
+   [
+    "assets/img/wedding-hands-held-ceremony-4x5-828.jpg",
+    96228
+   ],
+   [
+    "js/site.js",
+    18791
+   ],
+   [
+    "assets/fonts/instrument-sans-var.woff2",
+    30092
+   ],
+   [
+    "assets/fonts/instrument-serif-400-italic.woff2",
+    22128
+   ],
+   [
+    "assets/img/event-prayer-candles-4x5-828.jpg",
+    96185
+   ],
+   [
+    "assets/img/architecture-jal-mahal-jaipur-4x5-828.jpg",
+    92677
+   ],
+   [
+    "assets/img/landscape-gurudongmar-lake-peaks-4x5-828.jpg",
+    93537
+   ],
+   [
+    "assets/img/wedding-bridal-bouquet-roses-4x5-320.jpg",
+    14485
+   ],
+   [
+    "assets/img/event-sparkler-sparks-dark-4x5-320.jpg",
+    14697
+   ],
+   [
+    "assets/img/landscape-tea-hill-munnar-4x5-320.jpg",
+    14371
+   ],
+   [
+    "assets/img/architecture-brick-arcade-dehradun-4x5-320.jpg",
+    15141
+   ]
+  ],
+  "fv": {
+   "contact": [
+    212.609375,
+    56.59375,
+    117.390625,
+    44
+   ],
+   "img": [
+    12,
+    119,
+    366,
+    458
+   ],
+   "imgSrc": "http://127.0.0.1:4177/assets/img/wedding-hands-held-ceremony-4x5-828.jpg",
+   "lcp": [
+    {
+     "tag": "IMG",
+     "cls": "easel-img",
+     "url": "http://127.0.0.1:4177/assets/img/wedding-hands-held-ceremony-4x5-828.jpg",
+     "size": 167628,
+     "t": 80
+    }
+   ]
+  }
+ },
+ "firstTabs": [
+  "A|Skip to content|skip",
+  "A|UB Photography (placeholder wordmark), home|wordmark",
+  "A|Contact|btn-primary btn-contact",
+  "BUTTON|Menu|btn-icon btn-menu"
+ ],
+ "sheetOpen": {
+  "dialog": "contact-sheet",
+  "role": "sheet-title",
+  "focus": "BUTTON|Close",
+  "inDialog": true,
+  "rows": [
+   "Close [44x44] href=",
+   "WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHO [358x89] href=#contact",
+   "Call+91 XXXXX XXXXX · call hours PLACEHOLDER [358x89] href=#contact",
+   "Send an inquiryA short form, about a minute [358x69] href=inquiry-form.html#inquiry",
+   "Emailowner email address PLACEHOLDER [358x89] href=#contact"
+  ]
+ },
+ "sheetTabCycle": [
+  "IN A|WhatsAppUsually the quickest r",
+  "IN A|Call+91 XXXXX XXXXX · call hou",
+  "IN A|Send an inquiryA short form, a",
+  "IN A|Emailowner email address PLACE",
+  "OUT BODY|Skip to content PLACEHOLDER · ",
+  "IN BUTTON|Close",
+  "IN A|WhatsAppUsually the quickest r"
+ ],
+ "afterEscape": {
+  "open": false,
+  "focus": "A|Contact"
+ },
+ "menu": {
+  "open": true,
+  "inDialog": true,
+  "focus": "Close menu"
+ },
+ "menuAfterEsc": {
+  "open": false,
+  "focus": "Menu"
+ },
+ "landmarks": [
+  "HEADER",
+  "NAV[Main]",
+  "MAIN",
+  "SECTION{sig-h}",
+  "SECTION{work-h}",
+  "HEADER",
+  "SECTION{collections-h}",
+  "HEADER",
+  "SECTION{films-h}",
+  "SECTION{services-h}",
+  "SECTION{about-h}",
+  "SECTION{visitors-h}",
+  "HEADER",
+  "SECTION{contact-h}",
+  "FOOTER",
+  "NAV[Footer]",
+  "NAV[Menu]"
+ ],
+ "skip": "Skip to content -> #main",
+ "type": [
+  "13px P.demo-banner: PLACEHOLDER · Demo site · brand facts an",
+  "12px SPAN.wm-sub: Photography",
+  "14px SPAN.no-row: No. 01 · Weddings",
+  "14px SPAN.no: No. 01",
+  "12px SPAN.ph: Placeholder caption",
+  "14px SPAN.credit: Photo: Saad · CC0 1.0 via Wikimedia Comm",
+  "12px SPAN.ph: Demo image",
+  "14px LI.: No. 01 · Hands, henna and gold",
+  "14px LI.: No. 02 · A night of small flames",
+  "14px LI.: No. 03 · Stone, water, stillness",
+  "14px LI.: No. 04 · Still water, high peaks",
+  "14px LI.: No. 05 · Spice, wood and smoke",
+  "12px SPAN.ph: Placeholder copy",
+  "14px P.room t-label: Room I",
+  "12px SPAN.ph: Placeholder selection",
+  "14px SPAN.no-row: No. 02 · Events and festivals",
+  "14px SPAN.no: No. 02",
+  "14px SPAN.meta: Events and festivals · 2026 Placeholder ",
+  "12px SPAN.ph: Placeholder project",
+  "14px SPAN.credit: Photo: Igor Ovsyannykov · CC0 1.0 via Wi",
+  "14px SPAN.no-row: No. 03 · Architecture",
+  "14px SPAN.no: No. 03",
+  "14px SPAN.meta: Architecture · 2025 Placeholder project",
+  "14px SPAN.credit: Photo: Bhushan Sadani · CC0 1.0 via Wiki",
+  "14px SPAN.no-row: No. 04 · Landscapes and travel",
+  "14px SPAN.no: No. 04",
+  "14px SPAN.meta: Landscapes and travel · 2025 Placeholder",
+  "14px SPAN.credit: Photo: Sudarshan Bhat · CC0 1.0 via Wiki",
+  "14px P.room t-label: Room II",
+  "14px SMALL.: 6 stories PLACEHOLDER",
+  "12px SPAN.ph: PLACEHOLDER",
+  "14px SMALL.: 5 stories PLACEHOLDER",
+  "14px SMALL.: 10 stories PLACEHOLDER",
+  "14px SMALL.: 4 stories PLACEHOLDER",
+  "12px SPAN.ph: Demo",
+  "14px SPAN.no-row: Film 01 · Celebration film",
+  "14px SPAN.no: Film 01",
+  "14px SPAN.credit: Photo: Adam Whitlock · CC0 1.0 via Wikim",
+  "14px P.room t-label: Room III",
+  "14px FIGCAPTION.wall-label: Photo: Pablo Heimplatz · CC0 1.0 via Wik",
+  "14px SPAN.credit: Photo: Pablo Heimplatz · CC0 1.0 via Wik",
+  "14px P.room t-label: Room IV",
+  "14px FIGCAPTION.wall-label: Demo image in place of the owner’s portr",
+  "14px SPAN.: Demo image in place of the owner’s portr",
+  "12px SPAN.ph: Portrait to be supplied",
+  "14px SPAN.credit: Photo: Hans Vivek · CC0 1.0 via Wikimedi",
+  "14px P.room t-label: Room V",
+  "14px P.room t-label: Room VI",
+  "12px SPAN.ph: Sample quotes",
+  "12px P.ph ph--block: PLACEHOLDER · not a real client",
+  "14px SPAN.who: PLACEHOLDER — client name",
+  "14px SPAN.ctx: Wedding · year to be supplied",
+  "14px SPAN.ctx: Event · year to be supplied",
+  "14px SPAN.ctx: Product shoot · year to be supplied",
+  "14px P.kicker t-label: Visitors’ desk",
+  "14px SPAN.cdet: Usually the quickest reply · +91 XXXXX X",
+  "14px SPAN.cdet: +91 XXXXX XXXXX · call hours PLACEHOLDER",
+  "14px SPAN.cdet: A short form, about a minute",
+  "14px SPAN.cdet: owner email address PLACEHOLDER",
+  "14px P.foot-fine: Typographic wordmark PLACEHOLDER until t"
+ ],
+ "targets": [],
+ "headings": [
+  "H1 Photographs that keep the feeling of the day.",
+  "H2 On the wall",
+  "H3 A night of small flames",
+  "H3 Stone, water, stillness",
+  "H3 Still water, high peaks",
+  "H2 Collections",
+  "H2 Films",
+  "H2 Commissions",
+  "H2 The photographer",
+  "H2 From the visitors’ book",
+  "H2 Tell us about your day.",
+  "H2 Start a conversation"
+ ],
+ "imgsNoAlt": 0,
+ "testimonials": "ROOM VI\n\nFrom the visitors’ book\n\nWords from clients appear here only with their permission. SAMPLE QUOTES\n\nPLACEHOLDER · NOT A REAL CLIENT\n\n“PLACEHOLDER — client quote to be supplied by the owner.”\n\nPLACEHOLDER — CLIENT NAME\nWedding · year to be supplied\n\nPLACEHOLDER · NOT A REAL CLIENT\n\n“PLACEHOLDER — a second client quote, to be supplied by the owner with the client’s permission.”\n\nPLACEHOLDER — CLIENT NAME\nEvent · year to be supplied\n\nPLACEHOLDER · NOT A REAL CLIENT\n\n“PLACEHOLDER — a longer sample, to show how two or three sentences sit on the page. The owner replaces it with a client’s own words, or the section stays hidden.”\n\nPLACEHOLDER — CLIENT NAME\nProduct shoot · year to be supplied",
+ "zero": {
+  "visitorText": true,
+  "testimonialEls": 0,
+  "headings": [
+   "On the wall",
+   "Collections",
+   "Films",
+   "Commissions",
+   "The photographer",
+   "Tell us about your day.",
+   "Start a conversation"
+  ]
+ }
+}
