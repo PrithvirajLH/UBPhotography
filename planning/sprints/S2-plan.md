@@ -251,3 +251,17 @@ high DEF-S2-018-03), REV-S2-019-01 (S2-019 APPROVED 96.3). Nothing here changes 
   Builder lanes not gated by design (S2-002, S2-003, S2-004, S2-005, S2-006, S2-007, S2-008, S2-010, S2-013) continue in
   parallel after S2-001. Risk R-059 tracks the longer design chain.
 
+## 14. Build findings routing (2026-12-18; PD-017, R-061)
+Nothing here changes the status of an existing task.
+- **New S2-021** (fullstack-builder, S; depends on S2-005; backlog, moved to ready by the orchestrator when S2-005 is done).
+  Registry rich text, normalisers and URL fields delegate to the S2-005 library (C-A-0010-3), plus the boundaries-test
+  timeout fix. Owned: `src/lib/content/types.ts`, `src/lib/content/refs.ts` (if needed), the InternalRef import line in
+  `src/lib/richtext/schema.ts` (if needed), `tests/unit/content/`, `tests/unit/sections/` (import moves only),
+  `tests/unit/s2-001/boundaries.test.ts` (timeout only). Never parallel with an S2-004 rework.
+- **Graph:** S2-007, S2-011 and S2-017 += S2-021.
+- **S2-004:** QA checks only its own ACs at `ef99b25`; the registry gaps are S2-021's, not an S2-004 fail reason.
+- **OD-001:** (a) S2-010 AC: `head` slot in Base.astro; S2-011 AC: hero preload in `<head>`, 0 in `<body>`, owned path +=
+  Picture.astro (preload placement only). (b) S5-007 AC: adaptive encode q60 → q58 floor. (c) with S2-008, no change.
+- **S2-009 AC:** follows the check-budgets naming (MOTION_NAME, `motion-chunk|easel|webgl`).
+- **Parallel lane now:** S2-021 can run beside S2-008 / S2-013 / S2-014 / S2-020 (disjoint paths); S2-007 waits for S2-021.
+- **Order update:** S2-005 QA → S2-021 → S2-007 → S2-010 → S2-011 (S2-011 still also waits for S2-020).

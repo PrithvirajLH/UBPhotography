@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-18T08:28:41.668Z",
+  "updated_at": "2026-12-18T14:09:14.185Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -1912,7 +1912,8 @@
       "evidence": {},
       "status": "in_review",
       "blockers": [
-        "PD-014 gate: QA may start only after S2-020 is done; QA then diffs registry motion lists against the revised section specs"
+        "PD-014 gate: QA may start only after S2-020 is done; QA then diffs registry motion lists against the revised section specs",
+        "PD-017: QA verifies only the S2-004 acceptance criteria at artifact_version ef99b25; the C-A-0010-3 registry gaps found by the S2-005 builder are owned by S2-021 and are neither an S2-004 defect nor a QA fail reason"
       ],
       "attempt_count": 0,
       "owned_paths": [
@@ -1931,7 +1932,8 @@
         "PD-008 (Q7 overlay removal, REV-S1-008-01)",
         "PD-007 (catalogue_no, REV-S1-008-01)",
         "DEF-S2-019-02 (REV-S2-019-01)",
-        "PD-014"
+        "PD-014",
+        "PD-017 (C-A-0010-3 gaps routed to S2-021)"
       ]
     },
     {
@@ -2115,7 +2117,8 @@
       "dependencies": [
         "S2-004",
         "S2-005",
-        "S2-006"
+        "S2-006",
+        "S2-021"
       ],
       "scope": [
         "Seed documents in draft shape (home page, site settings, >= 6 demo projects in >= 3 demo categories, collections)",
@@ -2139,7 +2142,8 @@
         "Demo projects are labelled demo content; no client names, awards, prices or testimonials are invented (G-10; creative-reviewer check in S2-011)",
         "UD-004: the seed build also validates PR-17 (chapters) and PR-18 (watermark renditions) from content-model §5.4; fixtures with a dangling chapter_id and with non-contiguous chapter sections fail; seed site settings have watermark.enabled=false",
         "catalogue_no (PD-007): the seed assigns each published demo project a unique `catalogue_no` in seed first-publish order starting at 1; a seed test fails on a duplicate, on a missing value for a published project, on a value for a never-published project, and on a seed change that reassigns an existing project's number",
-        "PD-011 / featured.work.md §1.2: the seed homepage's featured.work lists projects whose cover media ids are not among the signature.experience source_media or the hero.cinematic media (the prototype's No. 06-08 pattern), so the no-repeat rule skips none on the seed and the section renders; a unit test on the seed asserts no media id appears twice across hero.cinematic, signature.experience and featured.work"
+        "PD-011 / featured.work.md §1.2: the seed homepage's featured.work lists projects whose cover media ids are not among the signature.experience source_media or the hero.cinematic media (the prototype's No. 06-08 pattern), so the no-repeat rule skips none on the seed and the section renders; a unit test on the seed asserts no media id appears twice across hero.cinematic, signature.experience and featured.work",
+        "PD-017: every seed rich-text and URL value parses through the S2-021-hardened registry fields (strictRichText limits, validateUrl, normaliseT1/T2); a seed fixture with a rich-text node count above RICH_TEXT_LIMITS and one with `JAVASCRIPT:` in a link each fail the seed build"
       ],
       "required_tests": [
         "Vitest seed validation suite",
@@ -2169,7 +2173,8 @@
         "R-005",
         "UD-004 (user scope additions, 2026-12-17)",
         "PD-007 (catalogue_no)",
-        "PD-011 (featured.work no-repeat seed content)"
+        "PD-011 (featured.work no-repeat seed content)",
+        "PD-017 (depends on S2-021)"
       ]
     },
     {
@@ -2297,7 +2302,8 @@
         "Retained decoded images are bounded as motion-spec v3 budgets.md states (S2-018, prototype delta 10), and their measured memory is reported in docs/technical/motion-budget.md against the ADR-0017 part A all-inclusive texture-memory and JS-heap rows",
         "docs/technical/S0-adr-concurrence.md carries a dated (2026-12 or later) note under C-0005-1 and under C-0005-3 stating that ADR-0017 Amendment 1 part E restates them for the raw WebGL2 path (C-0005-1: <= 40 KB gzip build gate, 212 KB only under fallback E4; C-0005-3: GPU registry counts return to 0 plus a WeakRef check) and citing the builder verdict on part E; the original 2026-12-12 text is unchanged (git diff shows additions only)",
         "Tier read contract (tiers.md §2 at the S2-018 approved version; DA-5 + DEF-S2-015-09): the bootstrap writes `data-tier` ∈ {pending, 4, 3, 2, 1} and dispatches `ub:tier` exactly as specified; the A4 cap and A5 (no WAAPI) write 4; the Easel shell controller and the non-Easel Stage B hook import motion-lite through one shared selectTier module (unit test that both entry points resolve to the same module); bootstrap <= 0.8 KB and shell controller <= 1 KB gzip (budget script, ADR-0017 part C)",
-        "Tier 4 swap rule in the runtime equals the S2-018 approved `t4.swap.minSpacingMs` / <= 3-per-window rule (PN-2); unit case: requests at 0/250/500/750 ms yield at most 3 swaps in any half-open 1000 ms window"
+        "Tier 4 swap rule in the runtime equals the S2-018 approved `t4.swap.minSpacingMs` / <= 3-per-window rule (PN-2); unit case: requests at 0/250/500/750 ms yield at most 3 swaps in any half-open 1000 ms window",
+        "S2-002 naming coupling: every motion module or element is recognised by check-budgets MOTION_NAME (file name contains `motion` or `tier`, or the element carries `data-motion`) and every lazily loaded motion chunk name matches `motion-chunk|easel|webgl`; the budget report shows each S2-009 chunk classified as motion and 0 motion chunks counted as unclassified initial-route JS; a renamed chunk that escapes the patterns fails a test"
       ],
       "required_tests": [
         "Vitest TierController suite",
@@ -2340,7 +2346,8 @@
         "S0-adr-concurrence C-0005-1/C-0005-3 note (state.next_actions; S2 plan §8)",
         "PD-014 (S2-009 += S2-020)",
         "DEF-S2-015-09",
-        "PN-2"
+        "PN-2",
+        "S2-002 check-budgets naming (MOTION_NAME, lazy chunk pattern)"
       ]
     },
     {
@@ -2390,7 +2397,8 @@
         "Shell works with JavaScript disabled (Contact falls back to a link to /contact; no dead button)",
         "Implementation matches the creative-approved S1-008 spec version (deviations listed in the build handoff)",
         "Footer and skip link follow the S2-019 approved ui-home v1.1 shell spec: at 320 and 390 the footer 'Image copyright' DRAFT tag follows the v1.1 rule (DEF-S1-008-02), and the focused skip link's focus ring meets 3:1 against adjacent colours with the demo banner present, placed as a11y-map §1 v1.1 states (DEF-S1-008-05; QA screenshot + contrast measurement)",
-        "PD-012 precedence: the skip link follows design/ui/shell/a11y-map.md §1 (ui-home v1.1): after the demo banner in DOM order and the first Tab stop, focused at its static position directly below the banner (`top: auto`, 6 px margin), or at the top of the page when there is no banner; where design/design-system/components/skip-link.md (ds-v1, 'top-left, 8 px from the edges') differs, a11y-map v1.1 wins until S2-020 aligns the component spec; verified at 390 and 1440 with and without the banner"
+        "PD-012 precedence: the skip link follows design/ui/shell/a11y-map.md §1 (ui-home v1.1): after the demo banner in DOM order and the first Tab stop, focused at its static position directly below the banner (`top: auto`, 6 px margin), or at the top of the page when there is no banner; where design/design-system/components/skip-link.md (ds-v1, 'top-left, 8 px from the edges') differs, a11y-map v1.1 wins until S2-020 aligns the component spec; verified at 390 and 1440 with and without the banner",
+        "OD-001 (a): src/layouts/Base.astro exposes a named `head` slot rendered inside <head> after the charset/viewport meta and the stylesheet links; a unit or built-HTML test renders a page that passes a `<link rel=\"preload\">` through the slot and finds it inside <head>"
       ],
       "required_tests": [
         "QA Playwright shell suite across 3 browsers and 9 viewports",
@@ -2421,7 +2429,8 @@
         "RN-04 -> R-037",
         "R-030 (Contact reachable by keyboard)",
         "S2-019 (DEF-S1-008-02, DEF-S1-008-05: shell parts of the design patch)",
-        "PD-012 (v1.1 shell spec over ds-v1 skip-link text)"
+        "PD-012 (v1.1 shell spec over ds-v1 skip-link text)",
+        "OD-001 (a) head slot"
       ]
     },
     {
@@ -2439,7 +2448,8 @@
         "S2-006",
         "S2-004",
         "S2-019",
-        "S2-020"
+        "S2-020",
+        "S2-021"
       ],
       "scope": [
         "Renderers and every layout variant specified in S1-008 for the 6 home types",
@@ -2477,7 +2487,8 @@
         "PD-011 / featured.work.md §1.2 (DEF-S1-008-03): at render time featured.work skips every project whose `cover` media item id is among the same page's signature.experience `source_media` or hero.cinematic `media` (compared by media id, so another crop of the same photograph also counts); the remaining projects keep the stored order and re-flow as the Partial state; if all are skipped the section is not rendered (no empty heading or landmark); stored `project_ids` are not modified; the rule never applies across pages. It is implemented once as a pure function in src/sections/rules/featured-no-repeat.ts returning the kept projects and the skipped project ids (the S6-002 Studio-hint input); unit tests cover none / some / all skipped, a different crop of the same media id, hero-only overlap and a page without signature.experience",
         "PD-012 precedence: the film teaser's Play pill sits below the poster in the wall label, never over the photograph (teaser.link.md v1.1, D1); where design/design-system/components/matted-print.md (ds-v1, 'Play pill centred on the poster') differs, teaser.link.md v1.1 wins until S2-020 aligns the component spec; verified at 390 and 1440",
         "DEF-S2-018-04: the signature.experience still renderer follows the S2-020-revised signature.experience.md: >= 1024 stage geometry per the approved motion spec §1.1 at 1440 x 900, img `sizes` equal to the photo-window width (not min(1164px, 100vw − 132px)), and E4c with the chamfer line (creative review captures at 1440; the rendered `sizes` attribute asserted in a test)",
-        "DEF-S2-019-01: section.teaser has a non-zero bottom block padding at 768, 1024 and 1440 as teaser.link.md §2 (S2-020) states (e2e geometry assertion: gap between the last content box and the section bottom > 0 px)"
+        "DEF-S2-019-01: section.teaser has a non-zero bottom block padding at 768, 1024 and 1440 as teaser.link.md §2 (S2-020) states (e2e geometry assertion: gap between the last content box and the section bottom > 0 px)",
+        "OD-001 (a): the hero LCP preload is emitted in <head> through the S2-010 `head` slot; in the built home HTML <body> contains 0 `<link rel=\"preload\">` elements and <head> contains exactly one image preload whose imagesrcset/imagesizes match the hero <picture> AVIF source (built-HTML test); Picture.astro gains an opt-out or a separate preload helper so no other caller regresses (tests/unit/media/ stays green)"
       ],
       "required_tests": [
         "QA Playwright home suite",
@@ -2509,7 +2520,8 @@
         "src/pages/index.astro",
         "src/scripts-client/carousel.ts",
         "src/sections/rules/featured-no-repeat.ts",
-        "tests/unit/featured-work/"
+        "tests/unit/featured-work/",
+        "src/components/Picture.astro (preload placement only; S2-006 must be done first)"
       ],
       "traceability": [
         "§11.3 S2 homepage slice sections",
@@ -2520,7 +2532,9 @@
         "PD-012 (teaser.link v1.1 over ds-v1 matted-print text)",
         "DEF-S2-018-04",
         "DEF-S2-019-01",
-        "PD-014"
+        "PD-014",
+        "PD-017 (depends on S2-021)",
+        "OD-001 (a) LCP preload in head"
       ]
     },
     {
@@ -2920,7 +2934,8 @@
         "S2-011",
         "S2-012",
         "S2-013",
-        "S2-020"
+        "S2-020",
+        "S2-021"
       ],
       "scope": [
         "Full G-01..G-12 matrix on the integrated commit",
@@ -2985,7 +3000,8 @@
         "PD-009",
         "ADR-0018",
         "PD-012 (S2-020)",
-        "PD-013 (R-057)"
+        "PD-013 (R-057)",
+        "PD-017 (depends on S2-021)"
       ]
     },
     {
@@ -3346,6 +3362,87 @@
         "REV-S2-018-01 DEF-S2-018-04",
         "PD-014",
         "PD-016"
+      ]
+    },
+    {
+      "id": "S2-021",
+      "epic": "E02-FOUNDATION",
+      "sprint": "S2",
+      "title": "Registry hardening: section rich text, T1/T2 normalisers and URL fields delegate to the S2-005 sanitisation library (C-A-0010-3); boundaries test timeout",
+      "type": "implementation",
+      "business_objective": "Every owner-editable section field enforces the same sanitisation and rich-text limits before seed content (S2-007) and homepage rendering (S2-011) bind to it, so the CMS cannot store content the public renderer would treat differently.",
+      "priority": "P0",
+      "complexity": "S",
+      "recommended_agent": "fullstack-builder",
+      "dependencies": [
+        "S2-005"
+      ],
+      "scope": [
+        "src/lib/content/types.ts: `richText({maxBlocks,maxChars})` becomes a thin wrapper over `strictRichText({maxBlocks,maxChars})` from src/lib/richtext/schema.ts (exported name and signature stay, so src/sections/definitions/** need no change); the local rich-text AST copy is removed",
+        "src/lib/content/types.ts: `normalisePlainLine` / `normalisePlainBlock` delegate to `normaliseT1` / `normaliseT2` from src/lib/security/sanitise/text.ts (or are replaced by them)",
+        "src/lib/content/types.ts: the local `richHref` and every URL-typed shared value (ExternalUrl and any mailto/tel/wa.me field) validate through `validateUrl` / `canonicaliseUrl` from src/lib/security/sanitise/url.ts; prefix regexes are removed",
+        "Import graph: if types.ts importing src/lib/richtext/schema.ts forms a cycle (schema.ts imports InternalRef from types.ts), move InternalRef into a new leaf module src/lib/content/refs.ts re-exported unchanged from types.ts, and change only that one import line in src/lib/richtext/schema.ts",
+        "tests/unit/s2-001/boundaries.test.ts: make the ESLint-invoking cases robust under load (explicit per-test timeout and/or one shared ESLint instance); no assertion removed, no rule disabled (R-061)"
+      ],
+      "out_of_scope": [
+        "Any change to the 24 section definitions other than an import path if a symbol moves",
+        "Any behaviour change in src/lib/security/sanitise/** or src/lib/richtext/** (S2-005 owns them; only the single InternalRef import line may change)",
+        "Motion variant lists and every other S2-004 acceptance criterion (S2-004 owns them)",
+        "Seed content (S2-007) and renderers (S2-011)"
+      ],
+      "deliverables": [
+        "src/lib/content/types.ts delegating to the S2-005 library",
+        "src/lib/content/refs.ts (only if needed to break the cycle)",
+        "tests/unit/content/ registry-sanitisation parity suite",
+        "tests/unit/s2-001/boundaries.test.ts timeout hardening",
+        "Build handoff naming the commit, before/after test counts and the 5-run boundaries evidence"
+      ],
+      "acceptance_criteria": [
+        "C-A-0010-3 on section content: a unit test walks all 24 section definitions and the page/project/site_settings documents and finds every rich-text field built by `strictRichText` (identity or schema-marker check), none by a local AST; a fixture field built with a hand-rolled rich-text schema fails the walk",
+        "C-A-0010-3 limits reach registry fields: for one rich-text field in each of src/sections/definitions/story.ts and pages.ts, a document exceeding the node limit, the depth limit and the total-character limit of RICH_TEXT_LIMITS (src/lib/richtext/limits.ts) is rejected and a document exactly at each limit parses (>= 6 cases); the field-level maxBlocks/maxChars values in the definitions are unchanged (git diff of src/sections/definitions/** shows no limit changes)",
+        "Exactly one rich-text AST in src/: the block/inline discriminated union exists only in src/lib/richtext/schema.ts (unit test or scripted grep recorded in the handoff)",
+        "URL parity: a table-driven test runs the same >= 30 inputs through the registry link/URL fields and through `validateUrl` and gets identical accept/reject results and identical canonical output, including `MAILTO:`, `Tel:`, `HTTPS://WA.ME/...` (uppercase schemes canonicalised), `javascript:`, `data:`, `vbscript:`, protocol-relative `//x`, `mailto:` with header injection (`?bcc=`), `tel:` with letters, wa.me lookalike hosts (`wa.me.evil.example`, `xwa.me`) and leading/trailing whitespace or control characters",
+        "Normaliser parity: for T1 and T2 registry fields, inputs containing U+200E, U+200F, U+061C, U+2060, U+180E, U+202A..U+202E, U+2066..U+2069, U+FEFF and C0/C1 controls produce exactly the output of `normaliseT1` / `normaliseT2` (table test over every listed code point), and no registry-parsed T1/T2 string still contains a character the S2-005 audit helper flags",
+        "No regression: `npx vitest run tests/unit/sections tests/unit/sanitise tests/unit/content` passes with no test deleted or skipped relative to main at the S2-021 start commit (counts in the handoff); `npm run typecheck`, `npm run lint` and `npm run build` exit 0; `npm run budgets` shows Zod still absent from every public client graph (S2-004 AC unchanged)",
+        "No import cycle among src/lib/content/, src/lib/richtext/ and src/lib/security/sanitise/ (unit test reusing the existing tests/unit/sections/support/client-graph helper, or an equivalent scripted check; no new dependency)",
+        "R-061 (flaky boundaries test): the full `npm test` run passes 5 consecutive times on the builder machine with 0 timeouts in tests/unit/s2-001/boundaries.test.ts (log excerpt in the handoff); the fix is a per-test timeout and/or a shared ESLint instance, with no assertion removed, no case skipped and no lint rule disabled (diff review)",
+        "Lands (QA passed, merged) before S2-007 starts and before S2-011 binds any renderer to a rich-text or URL field (enforced by the graph: S2-007, S2-011 and S2-017 depend on S2-021)"
+      ],
+      "required_tests": [
+        "Vitest registry-sanitisation parity suite (tests/unit/content/)",
+        "Existing Vitest suites tests/unit/sections and tests/unit/sanitise (regression)",
+        "Import-cycle check",
+        "5 consecutive full `npm test` runs (boundaries timeout evidence)"
+      ],
+      "required_approvals": [
+        "qa"
+      ],
+      "security": "Closes the C-A-0010-3 gap on section content: one URL allowlist, one normaliser set and one bounded rich-text AST for every stored field (content-model §6). No new dependency.",
+      "accessibility": "n/a (no rendered output change).",
+      "performance": "Server/build-side only; 0 KB added to public client JS (budget script shows no Zod or sanitiser module in any client graph).",
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [
+        "Ready when S2-005 is done (PD-017: the orchestrator moves S2-021 to ready at that point without a re-plan). The builder may prepare on a branch now; S2-004 code is already on main at ef99b25.",
+        "Serialise with any S2-004 rework: both touch src/lib/content/types.ts and tests/unit/sections/; never run them in parallel (PD-017)"
+      ],
+      "attempt_count": 0,
+      "mandatory": true,
+      "owned_paths": [
+        "src/lib/content/types.ts",
+        "src/lib/content/refs.ts (new, only if needed)",
+        "src/lib/richtext/schema.ts (InternalRef import line only, only if the cycle needs it)",
+        "src/sections/definitions/ (import-path change only, only if a symbol moves)",
+        "tests/unit/content/",
+        "tests/unit/sections/ (existing tests adjusted only where an import path moves)",
+        "tests/unit/s2-001/boundaries.test.ts (timeout hardening only)"
+      ],
+      "traceability": [
+        "C-A-0010-3",
+        "S2-005 build handoff (registry gaps a, b, c)",
+        "S2-004 (registry core, artifact ef99b25)",
+        "PD-017",
+        "R-061"
       ]
     },
     {
@@ -6006,7 +6103,8 @@
         "C-A-0008-1: rendition key = `<assetId>/<hash16>/<profile>-<width>.<ext>` where hash16 is the first 16 hex characters of the SHA-256 of the validated source bytes and assetId is a random UUID (not a counter); uploading the same bytes twice gives identical keys and no duplicate R2 objects; a replacement with different bytes gives a different hash16 while assetId and all entity references are unchanged (tests)",
         "C-A-0008-2: a rendition GC routine deletes a superseded rendition set only after the first successful publish that no longer references it plus a documented grace period covering the rollback window (S6-004 wires it to publish completion); a fake-R2 test shows no orphaned prefix remains after the grace period and the current set is never deleted, including after a rollback to the previous snapshot inside the grace period",
         "C-A-0008-3: the favicon profile produces exactly four PNGs (32, 180, 192, 512) for the favicon asset only, counted as 4 in the quota ledger; choosing another asset does not re-transform the previous one; a GPS-tagged favicon source yields stripped output; no favicon.ico is generated",
-        "C-A-0008-4: a `logo` profile is defined and counted in the quota ledger: alpha-preserving formats only (no JPEG), a small width ladder (1x/2x/3x of the header logo height, widths recorded in docs/technical/); a test with a transparent PNG shows the stored renditions keep an alpha channel; an SVG upload (any MIME type or extension) is rejected at ingest with a message pointing to the developer-committed SVG route"
+        "C-A-0008-4: a `logo` profile is defined and counted in the quota ledger: alpha-preserving formats only (no JPEG), a small width ladder (1x/2x/3x of the header logo height, widths recorded in docs/technical/); a test with a transparent PNG shows the stored renditions keep an alpha channel; an SVG upload (any MIME type or extension) is rejected at ingest with a message pointing to the developer-committed SVG route",
+        "OD-001 (b) adaptive encode: for every rendition with an ADR-0014 byte budget (e.g. 828 w AVIF <= 100 KB, 640 w <= 40 KB), finalize encodes at q60 and, if over budget, tries q59 then q58 and keeps the highest quality that fits (at most 3 attempts per rendition, each counted in the C-0008-2 40-subrequest limit and in the transformation count); nothing is ever encoded below q58; if q58 still exceeds, the rendition is recorded with an `over_budget` reason that S5-008 shows to the owner and is never placed in a budget-bound slot silently (unit tests: fits at q60, fits at q59, fits at q58, exceeds at q58)"
       ],
       "required_tests": [
         "Integration suite with R2/Images fakes (C-0013-2)",
@@ -6044,7 +6142,8 @@
         "C-A-0008-1",
         "C-A-0008-2",
         "C-A-0008-3",
-        "C-A-0008-4"
+        "C-A-0008-4",
+        "OD-001 (b) adaptive encode, floor q58"
       ]
     },
     {
