@@ -1,0 +1,1754 @@
+{
+ "v12": {
+  "320x568-demo": {
+   "stage": {
+    "x": 0,
+    "y": 107.1,
+    "w": 320,
+    "h": 336
+   },
+   "photoWin": {
+    "x": 35.2,
+    "y": 119.1,
+    "w": 249.6,
+    "h": 312
+   },
+   "img": {
+    "x": 35.2,
+    "y": 119.1,
+    "w": 249.6,
+    "h": 312
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-320.jpg",
+   "header": {
+    "x": 0,
+    "y": 51.1,
+    "w": 320,
+    "h": 56
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 51.1
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 710.8,
+    "w": 320,
+    "h": 323.6
+   },
+   "label": {
+    "x": 0,
+    "y": 499.1,
+    "w": 320,
+    "h": 211.7
+   },
+   "rail": {
+    "x": 20,
+    "y": 455.1,
+    "w": 280,
+    "h": 44
+   }
+  },
+  "320x568-prod": {
+   "stage": {
+    "x": 0,
+    "y": 56,
+    "w": 320,
+    "h": 387
+   },
+   "photoWin": {
+    "x": 14.8,
+    "y": 68,
+    "w": 290.4,
+    "h": 363
+   },
+   "img": {
+    "x": 14.8,
+    "y": 68,
+    "w": 290.4,
+    "h": 363
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-320.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 56
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 710.7,
+    "w": 320,
+    "h": 323.6
+   },
+   "label": {
+    "x": 0,
+    "y": 499,
+    "w": 320,
+    "h": 211.7
+   },
+   "rail": {
+    "x": 20,
+    "y": 455,
+    "w": 280,
+    "h": 44
+   }
+  },
+  "390x844-demo": {
+   "stage": {
+    "x": 0,
+    "y": 107.1,
+    "w": 390,
+    "h": 481.5
+   },
+   "photoWin": {
+    "x": 12,
+    "y": 119.1,
+    "w": 366,
+    "h": 457.5
+   },
+   "img": {
+    "x": 12,
+    "y": 119.1,
+    "w": 366,
+    "h": 457.5
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-480.jpg",
+   "header": {
+    "x": 0,
+    "y": 51.1,
+    "w": 390,
+    "h": 56
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 51.1
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 856.3,
+    "w": 390,
+    "h": 278.8
+   },
+   "label": {
+    "x": 0,
+    "y": 644.6,
+    "w": 390,
+    "h": 211.7
+   },
+   "rail": {
+    "x": 20,
+    "y": 600.6,
+    "w": 350,
+    "h": 44
+   }
+  },
+  "390x844-prod": {
+   "stage": {
+    "x": 0,
+    "y": 56,
+    "w": 390,
+    "h": 481.5
+   },
+   "photoWin": {
+    "x": 12,
+    "y": 68,
+    "w": 366,
+    "h": 457.5
+   },
+   "img": {
+    "x": 12,
+    "y": 68,
+    "w": 366,
+    "h": 457.5
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-480.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 56
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 805.2,
+    "w": 390,
+    "h": 278.8
+   },
+   "label": {
+    "x": 0,
+    "y": 593.5,
+    "w": 390,
+    "h": 211.7
+   },
+   "rail": {
+    "x": 20,
+    "y": 549.5,
+    "w": 350,
+    "h": 44
+   }
+  },
+  "768x1024-demo": {
+   "stage": {
+    "x": 40,
+    "y": 89.5,
+    "w": 688,
+    "h": 708.7
+   },
+   "photoWin": {
+    "x": 113.3,
+    "y": 105.5,
+    "w": 541.4,
+    "h": 676.7
+   },
+   "img": {
+    "x": 113.3,
+    "y": 105.5,
+    "w": 541.4,
+    "h": 676.7
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-828.jpg",
+   "header": {
+    "x": 0,
+    "y": 33.5,
+    "w": 768,
+    "h": 56
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 33.5
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 65.5,
+     "pb": "64px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 1023.7,
+    "w": 768,
+    "h": 274
+   },
+   "label": {
+    "x": 40,
+    "y": 854.3,
+    "w": 688,
+    "h": 169.4
+   },
+   "rail": {
+    "x": 40,
+    "y": 810.3,
+    "w": 688,
+    "h": 44
+   }
+  },
+  "768x1024-prod": {
+   "stage": {
+    "x": 40,
+    "y": 56,
+    "w": 688,
+    "h": 742.7
+   },
+   "photoWin": {
+    "x": 99.7,
+    "y": 72,
+    "w": 568.6,
+    "h": 710.7
+   },
+   "img": {
+    "x": 99.7,
+    "y": 72,
+    "w": 568.6,
+    "h": 710.7
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-828.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 56
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 65.5,
+     "pb": "64px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 1024.1,
+    "w": 768,
+    "h": 274
+   },
+   "label": {
+    "x": 40,
+    "y": 854.7,
+    "w": 688,
+    "h": 169.4
+   },
+   "rail": {
+    "x": 40,
+    "y": 810.7,
+    "w": 688,
+    "h": 44
+   }
+  },
+  "1024x768-demo": {
+   "stage": {
+    "x": 169.2,
+    "y": 129.5,
+    "w": 685.5,
+    "h": 469
+   },
+   "photoWin": {
+    "x": 187.2,
+    "y": 147.5,
+    "w": 649.5,
+    "h": 433
+   },
+   "img": {
+    "x": 187.2,
+    "y": 147.5,
+    "w": 649.5,
+    "h": 433
+   },
+   "currentSrc": "wedding-hands-held-ceremony-828.jpg",
+   "header": {
+    "x": 0,
+    "y": 33.5,
+    "w": 1024,
+    "h": 72
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 33.5
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 97.5,
+     "pb": "96px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "8px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 6.46755px 4.42491px 3.76179px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 169.2,
+    "y": 950.4,
+    "w": 685.5,
+    "h": 405.6
+   },
+   "label": {
+    "x": 169.2,
+    "y": 654.6,
+    "w": 228.5,
+    "h": 295.9
+   },
+   "rail": {
+    "x": 169.2,
+    "y": 610.6,
+    "w": 685.6,
+    "h": 44
+   }
+  },
+  "1024x768-prod": {
+   "stage": {
+    "x": 143.7,
+    "y": 96,
+    "w": 736.5,
+    "h": 503
+   },
+   "photoWin": {
+    "x": 161.7,
+    "y": 114,
+    "w": 700.5,
+    "h": 467
+   },
+   "img": {
+    "x": 161.7,
+    "y": 114,
+    "w": 700.5,
+    "h": 467
+   },
+   "currentSrc": "wedding-hands-held-ceremony-828.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 72
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 97.5,
+     "pb": "96px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "8px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 6.94868px 4.74566px 4.04164px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 143.7,
+    "y": 950.9,
+    "w": 736.5,
+    "h": 405.6
+   },
+   "label": {
+    "x": 143.7,
+    "y": 655,
+    "w": 245.5,
+    "h": 295.9
+   },
+   "rail": {
+    "x": 143.7,
+    "y": 611,
+    "w": 736.6,
+    "h": 44
+   }
+  },
+  "1440x900-demo": {
+   "stage": {
+    "x": 300,
+    "y": 129.5,
+    "w": 840,
+    "h": 572
+   },
+   "photoWin": {
+    "x": 318,
+    "y": 147.5,
+    "w": 804,
+    "h": 536
+   },
+   "img": {
+    "x": 318,
+    "y": 147.5,
+    "w": 804,
+    "h": 536
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 33.5,
+    "w": 1440,
+    "h": 72
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 33.5
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 97.5,
+     "pb": "96px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "8px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 7.92453px 5.39623px 4.28px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 300,
+    "y": 1025.5,
+    "w": 840,
+    "h": 410.9
+   },
+   "label": {
+    "x": 300,
+    "y": 757.5,
+    "w": 280,
+    "h": 268
+   },
+   "rail": {
+    "x": 300,
+    "y": 713.5,
+    "w": 840,
+    "h": 44
+   }
+  },
+  "1440x900-prod": {
+   "stage": {
+    "x": 274.5,
+    "y": 96,
+    "w": 891,
+    "h": 606
+   },
+   "photoWin": {
+    "x": 292.5,
+    "y": 114,
+    "w": 855,
+    "h": 570
+   },
+   "img": {
+    "x": 292.5,
+    "y": 114,
+    "w": 855,
+    "h": 570
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 72
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 97.5,
+     "pb": "96px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "8px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 8.40566px 5.71698px 4.28px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 274.5,
+    "y": 1026,
+    "w": 891,
+    "h": 410.9
+   },
+   "label": {
+    "x": 274.5,
+    "y": 758,
+    "w": 297,
+    "h": 268
+   },
+   "rail": {
+    "x": 274.5,
+    "y": 714,
+    "w": 891,
+    "h": 44
+   }
+  },
+  "1920x1080-demo": {
+   "stage": {
+    "x": 434.7,
+    "y": 129.5,
+    "w": 1050.6,
+    "h": 712.4
+   },
+   "photoWin": {
+    "x": 452.7,
+    "y": 147.5,
+    "w": 1014.6,
+    "h": 676.4
+   },
+   "img": {
+    "x": 452.7,
+    "y": 147.5,
+    "w": 1014.6,
+    "h": 676.4
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 33.5,
+    "w": 1920,
+    "h": 72
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 33.5
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 97.5,
+     "pb": "96px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "8px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 9.91132px 6.72075px 4.28px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 434.7,
+    "y": 1123.9,
+    "w": 1050.6,
+    "h": 328.6
+   },
+   "label": {
+    "x": 434.7,
+    "y": 897.9,
+    "w": 350.2,
+    "h": 226
+   },
+   "rail": {
+    "x": 434.7,
+    "y": 853.9,
+    "w": 1050.6,
+    "h": 44
+   }
+  },
+  "1920x1080-prod": {
+   "stage": {
+    "x": 409.2,
+    "y": 96,
+    "w": 1101.6,
+    "h": 746.4
+   },
+   "photoWin": {
+    "x": 427.2,
+    "y": 114,
+    "w": 1065.6,
+    "h": 710.4
+   },
+   "img": {
+    "x": 427.2,
+    "y": 114,
+    "w": 1065.6,
+    "h": 710.4
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 72
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 97.5,
+     "pb": "96px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 25.5,
+     "pb": "24px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "8px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 10.3925px 7.04151px 4.28px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 409.2,
+    "y": 1124.4,
+    "w": 1101.6,
+    "h": 328.6
+   },
+   "label": {
+    "x": 409.2,
+    "y": 898.4,
+    "w": 367.2,
+    "h": 226
+   },
+   "rail": {
+    "x": 409.2,
+    "y": 854.4,
+    "w": 1101.6,
+    "h": 44
+   }
+  },
+  "skip-390": {
+   "cls": "skip",
+   "text": "Skip to content",
+   "x": 8,
+   "y": 57.09375,
+   "w": 146.21875,
+   "h": 44
+  },
+  "skip-1440": {
+   "cls": "skip",
+   "text": "Skip to content",
+   "x": 8,
+   "y": 39.546875,
+   "w": 146.21875,
+   "h": 44
+  },
+  "s-teaser.html-320-overflow": 0,
+  "s-teaser.html-390-overflow": 0,
+  "s-teaser.html-1024-overflow": 0,
+  "s-teaser.html-1440-overflow": 0,
+  "s-signature.html-320-overflow": 0,
+  "s-signature.html-390-overflow": 0,
+  "s-signature.html-1024-overflow": 0,
+  "s-signature.html-1440-overflow": 0,
+  "home-hero-first.html-320-overflow": 0,
+  "home-hero-first.html-390-overflow": 0,
+  "home-hero-first.html-1024-overflow": 0,
+  "home-hero-first.html-1440-overflow": 0,
+  "home-zero-testimonials.html-320-overflow": 0,
+  "home-zero-testimonials.html-390-overflow": 0,
+  "home-zero-testimonials.html-1024-overflow": 0,
+  "home-zero-testimonials.html-1440-overflow": 0
+ },
+ "v11": {
+  "320x568-demo": {
+   "stage": {
+    "x": 0,
+    "y": 107.1,
+    "w": 320,
+    "h": 336
+   },
+   "photoWin": {
+    "x": 35.2,
+    "y": 119.1,
+    "w": 249.6,
+    "h": 312
+   },
+   "img": {
+    "x": 35.2,
+    "y": 119.1,
+    "w": 249.6,
+    "h": 312
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-320.jpg",
+   "header": {
+    "x": 0,
+    "y": 51.1,
+    "w": 320,
+    "h": 56
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 51.1
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 710.8,
+    "w": 320,
+    "h": 323.6
+   },
+   "label": {
+    "x": 0,
+    "y": 499.1,
+    "w": 320,
+    "h": 211.7
+   },
+   "rail": {
+    "x": 20,
+    "y": 455.1,
+    "w": 280,
+    "h": 44
+   }
+  },
+  "320x568-prod": {
+   "stage": {
+    "x": 0,
+    "y": 56,
+    "w": 320,
+    "h": 387
+   },
+   "photoWin": {
+    "x": 14.8,
+    "y": 68,
+    "w": 290.4,
+    "h": 363
+   },
+   "img": {
+    "x": 14.8,
+    "y": 68,
+    "w": 290.4,
+    "h": 363
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-320.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 56
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 710.7,
+    "w": 320,
+    "h": 323.6
+   },
+   "label": {
+    "x": 0,
+    "y": 499,
+    "w": 320,
+    "h": 211.7
+   },
+   "rail": {
+    "x": 20,
+    "y": 455,
+    "w": 280,
+    "h": 44
+   }
+  },
+  "390x844-demo": {
+   "stage": {
+    "x": 0,
+    "y": 107.1,
+    "w": 390,
+    "h": 481.5
+   },
+   "photoWin": {
+    "x": 12,
+    "y": 119.1,
+    "w": 366,
+    "h": 457.5
+   },
+   "img": {
+    "x": 12,
+    "y": 119.1,
+    "w": 366,
+    "h": 457.5
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-480.jpg",
+   "header": {
+    "x": 0,
+    "y": 51.1,
+    "w": 390,
+    "h": 56
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 51.1
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 856.3,
+    "w": 390,
+    "h": 278.8
+   },
+   "label": {
+    "x": 0,
+    "y": 644.6,
+    "w": 390,
+    "h": 211.7
+   },
+   "rail": {
+    "x": 20,
+    "y": 600.6,
+    "w": 350,
+    "h": 44
+   }
+  },
+  "390x844-prod": {
+   "stage": {
+    "x": 0,
+    "y": 56,
+    "w": 390,
+    "h": 481.5
+   },
+   "photoWin": {
+    "x": 12,
+    "y": 68,
+    "w": 366,
+    "h": 457.5
+   },
+   "img": {
+    "x": 12,
+    "y": 68,
+    "w": 366,
+    "h": 457.5
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-480.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 56
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 17.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 805.2,
+    "w": 390,
+    "h": 278.8
+   },
+   "label": {
+    "x": 0,
+    "y": 593.5,
+    "w": 390,
+    "h": 211.7
+   },
+   "rail": {
+    "x": 20,
+    "y": 549.5,
+    "w": 350,
+    "h": 44
+   }
+  },
+  "768x1024-demo": {
+   "stage": {
+    "x": 40,
+    "y": 89.5,
+    "w": 688,
+    "h": 708.7
+   },
+   "photoWin": {
+    "x": 113.3,
+    "y": 105.5,
+    "w": 541.4,
+    "h": 676.7
+   },
+   "img": {
+    "x": 113.3,
+    "y": 105.5,
+    "w": 541.4,
+    "h": 676.7
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-828.jpg",
+   "header": {
+    "x": 0,
+    "y": 33.5,
+    "w": 768,
+    "h": 56
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 33.5
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 1023.7,
+    "w": 768,
+    "h": 274
+   },
+   "label": {
+    "x": 40,
+    "y": 854.3,
+    "w": 688,
+    "h": 169.4
+   },
+   "rail": {
+    "x": 40,
+    "y": 810.3,
+    "w": 688,
+    "h": 44
+   }
+  },
+  "768x1024-prod": {
+   "stage": {
+    "x": 40,
+    "y": 56,
+    "w": 688,
+    "h": 742.7
+   },
+   "photoWin": {
+    "x": 99.7,
+    "y": 72,
+    "w": 568.6,
+    "h": 710.7
+   },
+   "img": {
+    "x": 99.7,
+    "y": 72,
+    "w": 568.6,
+    "h": 710.7
+   },
+   "currentSrc": "wedding-hands-held-ceremony-4x5-828.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 56
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 0,
+    "y": 1024.1,
+    "w": 768,
+    "h": 274
+   },
+   "label": {
+    "x": 40,
+    "y": 854.7,
+    "w": 688,
+    "h": 169.4
+   },
+   "rail": {
+    "x": 40,
+    "y": 810.7,
+    "w": 688,
+    "h": 44
+   }
+  },
+  "1024x768-demo": {
+   "stage": {
+    "x": 48,
+    "y": 137.5,
+    "w": 928,
+    "h": 493
+   },
+   "photoWin": {
+    "x": 169.2,
+    "y": 155.5,
+    "w": 685.5,
+    "h": 457
+   },
+   "img": {
+    "x": 169.2,
+    "y": 155.5,
+    "w": 685.5,
+    "h": 457
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 33.5,
+    "w": 1024,
+    "h": 72
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 33.5
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 48,
+    "y": 954.5,
+    "w": 928,
+    "h": 305.1
+   },
+   "label": {
+    "x": 48,
+    "y": 686.6,
+    "w": 309.3,
+    "h": 268
+   },
+   "rail": {
+    "x": 48,
+    "y": 642.6,
+    "w": 928,
+    "h": 44
+   }
+  },
+  "1024x768-prod": {
+   "stage": {
+    "x": 48,
+    "y": 104,
+    "w": 928,
+    "h": 527
+   },
+   "photoWin": {
+    "x": 143.7,
+    "y": 122,
+    "w": 736.5,
+    "h": 491
+   },
+   "img": {
+    "x": 143.7,
+    "y": 122,
+    "w": 736.5,
+    "h": 491
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 72
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 48,
+    "y": 955,
+    "w": 928,
+    "h": 305.1
+   },
+   "label": {
+    "x": 48,
+    "y": 687,
+    "w": 309.3,
+    "h": 268
+   },
+   "rail": {
+    "x": 48,
+    "y": 643,
+    "w": 928,
+    "h": 44
+   }
+  },
+  "1440x900-demo": {
+   "stage": {
+    "x": 120,
+    "y": 137.5,
+    "w": 1200,
+    "h": 596
+   },
+   "photoWin": {
+    "x": 300,
+    "y": 155.5,
+    "w": 840,
+    "h": 560
+   },
+   "img": {
+    "x": 300,
+    "y": 155.5,
+    "w": 840,
+    "h": 560
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 33.5,
+    "w": 1440,
+    "h": 72
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 33.5
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 120,
+    "y": 1015.5,
+    "w": 1200,
+    "h": 328.6
+   },
+   "label": {
+    "x": 120,
+    "y": 789.5,
+    "w": 400,
+    "h": 226
+   },
+   "rail": {
+    "x": 120,
+    "y": 745.5,
+    "w": 1200,
+    "h": 44
+   }
+  },
+  "1440x900-prod": {
+   "stage": {
+    "x": 120,
+    "y": 104,
+    "w": 1200,
+    "h": 630
+   },
+   "photoWin": {
+    "x": 274.5,
+    "y": 122,
+    "w": 891,
+    "h": 594
+   },
+   "img": {
+    "x": 274.5,
+    "y": 122,
+    "w": 891,
+    "h": 594
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 72
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 120,
+    "y": 1016,
+    "w": 1200,
+    "h": 328.6
+   },
+   "label": {
+    "x": 120,
+    "y": 790,
+    "w": 400,
+    "h": 226
+   },
+   "rail": {
+    "x": 120,
+    "y": 746,
+    "w": 1200,
+    "h": 44
+   }
+  },
+  "1920x1080-demo": {
+   "stage": {
+    "x": 360,
+    "y": 137.5,
+    "w": 1200,
+    "h": 736.4
+   },
+   "photoWin": {
+    "x": 434.7,
+    "y": 155.5,
+    "w": 1050.6,
+    "h": 700.4
+   },
+   "img": {
+    "x": 434.7,
+    "y": 155.5,
+    "w": 1050.6,
+    "h": 700.4
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 33.5,
+    "w": 1920,
+    "h": 72
+   },
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 33.5
+   },
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 360,
+    "y": 1155.9,
+    "w": 1200,
+    "h": 328.6
+   },
+   "label": {
+    "x": 360,
+    "y": 929.9,
+    "w": 400,
+    "h": 226
+   },
+   "rail": {
+    "x": 360,
+    "y": 885.9,
+    "w": 1200,
+    "h": 44
+   }
+  },
+  "1920x1080-prod": {
+   "stage": {
+    "x": 360,
+    "y": 104,
+    "w": 1200,
+    "h": 770.4
+   },
+   "photoWin": {
+    "x": 409.2,
+    "y": 122,
+    "w": 1101.6,
+    "h": 734.4
+   },
+   "img": {
+    "x": 409.2,
+    "y": 122,
+    "w": 1101.6,
+    "h": 734.4
+   },
+   "currentSrc": "wedding-hands-held-ceremony-1280.jpg",
+   "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 72
+   },
+   "banner": null,
+   "teasers": [
+    {
+     "id": "films",
+     "surface": "ink",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "services",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    },
+    {
+     "id": "about",
+     "surface": "wall",
+     "gap": 1.5,
+     "pb": "0px"
+    }
+   ],
+   "overflowX": 0,
+   "e4cH": "6px",
+   "stageShadow": "rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "sigText": {
+    "x": 360,
+    "y": 1156.4,
+    "w": 1200,
+    "h": 328.6
+   },
+   "label": {
+    "x": 360,
+    "y": 930.4,
+    "w": 400,
+    "h": 226
+   },
+   "rail": {
+    "x": 360,
+    "y": 886.4,
+    "w": 1200,
+    "h": 44
+   }
+  }
+ }
+}
