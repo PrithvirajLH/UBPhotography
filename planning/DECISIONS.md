@@ -424,6 +424,13 @@ rework rounds on S0-004.
   approved S1-005 spec needs it, `motion-tokens.md` §6 at `bff462f`), conditional on the S2-009 measurement (C-0005-2).
   The `animate()`/`timeline()` adapter stays. The renderer question (three.js vs raw WebGL2) is ADR-0017 part E,
   pending S1-006. Until those are recorded, this ADR's text stands.
+- **Amendment (S1-006 follow-up, 2026-12-18) — partial supersession:** ADR-0017 Amendment 1 part E **supersedes the
+  "3D: raw Three.js + GLSL" bullet of this ADR** for the signature experience. Tier 1/2 renders on raw WebGL2 with the
+  same GLSL; `three` is not installed. Everything else in that bullet stands (one lazy chunk under `src/motion/`, loaded
+  after FCP + idle and near the viewport; pure `TierController`; GPU resource registry; context-loss handling; paused
+  render loop; `__ubPerf` gated out of production). The R3F rules and the motion/GSAP bullets are unchanged (GSAP stays
+  under ADR-0017 part D). The C-0005-1 gate on the raw path is ≤ 40 KB gzip; C-0005-3 is restated against GPU registry
+  counts instead of `renderer.info`. The re-open trigger above is replaced by the fallback rule in Amendment 1 part E.
 
 ## ADR-0006 — Data and authentication: Neon Postgres (Singapore) + Better Auth with mandatory TOTP; Zod contracts
 - **Status:** accepted (sign-in method provisional on the CPU spike) · **Date:** 2026-12-12
@@ -1136,6 +1143,12 @@ An objection backed by evidence re-opens the ADR.
   CLI is listed by `npx playwright --help`; accessed 2026-12-12);
   https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-single-module-script (module scripts are fetched with
   CORS; accessed 2026-12-12). Applied to S1-002, S1-006, S1-008 in `planning/tasks.json`.
+- **Amendment (2026-12-18, DEF-S1-006-06):** the capture command is pinned to an exact version:
+  `npx -y playwright@1.66.0 screenshot ...`. The range form `playwright@1.66` now resolves to 1.66.1, whose Chromium
+  build (1260) is not installed (S0-008 installed 1259), so it fails with "Executable doesn't exist" (REV-S1-006-01
+  environment note). Applied to the `required_tests` text of S1-002, S1-006, S1-008 and the new S2-018 and S2-019 in
+  `planning/tasks.json`; the S0-008 evidence record is unchanged (it is history). Installing 1.66.1 browsers would need a
+  user approval (S0-008 precedent), so the exact pin is the reversible fix.
 
 ---
 
@@ -1230,7 +1243,9 @@ An objection backed by evidence re-opens the ADR.
 
 ## ADR-0017 — Final per-tier motion budgets, texture-transfer reading, GSAP recommendation, and final motion/theme enum names
 - **Status:** accepted for parts A, B, C and F. Part D (GSAP) is accepted as a **recommendation** that takes effect only
-  once the builder confirms it by measurement in S2-009. Part E (renderer) is **pending S1-006 measurement**. Reversible:
+  once the builder confirms it by measurement in S2-009. Part E (renderer) was **pending S1-006 measurement** and is now
+  decided by **Amendment 1** below (accepted 2026-12-18, builder concurrence pending), which also adds part G (the binding
+  §8.3 flash-counting reading). Reversible:
   a later ADR may tighten any number or supersede a name, with an upcaster. Loosening any number needs a user decision.
 - **Date:** 2026-12-18 · Recorded by product-planner under S1-009 (attempt 1). Repository state at writing: `32c3716`.
 - **Context:** MOTION-STANDARDS §3 says its budgets are "initial; refined by ADR in Sprint 1". ADR-0014 lets later ADRs
@@ -1332,7 +1347,8 @@ An objection backed by evidence re-opens the ADR.
     size; otherwise three.js stays), which the amendment will evaluate and either accept or change with reasons. The
     same amendment records the `tiers.md` rule M2 flag (`mobileT2Route`), which stays unset (mobile T2 renders
     `easel.lite`) unless S1-006 finds T2 and T3 indistinguishable at 390 px (DEF-S1-003-19). Until the amendment,
-    ADR-0005's raw three.js stands, and both paths fit every part A budget.
+    ADR-0005's raw three.js stands, and both paths fit every part A budget. **Decided 2026-12-18 by Amendment 1 part E
+    (raw WebGL2; `mobileT2Route` unset).**
   - **F. Final enum names (RN-07).** Closed enums; an unknown value fails validation and is never silently mapped;
     upcasters run on read; saving writes final names only. Full contract, per-type lists and test cases:
     `planning/sprints/S0-content-model.md` §14.
@@ -1391,3 +1407,175 @@ An objection backed by evidence re-opens the ADR.
   https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html (accessed 2026-12-18); WCAG 2.2
   Understanding SC 2.2.2 "Pause, Stop, Hide", https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
   (accessed 2026-12-18).
+
+### ADR-0017 Amendment 1 — Part E renderer (raw WebGL2), `mobileT2Route` default, and part G binding §8.3 flash reading
+- **Status:** accepted 2026-12-18 for parts E and G. Part E is subject to builder concurrence (pending, see below);
+  reversible by the fallback rule in part E. Supersedes the "3D: raw Three.js" bullet of ADR-0005 (dated note there).
+- **Date:** 2026-12-18 · Recorded by product-planner (S1-006 follow-up, attempt 1). Repository state at writing:
+  `714a359`.
+- **Context:** ADR-0017 part E left the renderer (concepts.md §8 Q3) and the `tiers.md` rule M2 flag to an amendment
+  after S1-006. S1-006 (motion-proto-v1) is creative-APPROVED at 90.6 at `da1e8eb` (`evidence/reviews/REV-S1-006-01.json`
+  / `.md`). Inputs, all **desktop emulation** (Chromium headless, ANGLE D3D11, RTX 3060; no physical device):
+  | Measure | three.js 0.187.0 path | raw WebGL2 path | Source |
+  |---|---|---|---|
+  | T1/T2 total gzip incl. shared core + T3 module (esbuild, tree-shaken, gzip -9, KB = 1024 B) | **156.8 KB** | **11.0 KB** (7.0 % of three.js) | `design/prototypes/motion-signature/results/bundle.json` `totals`; README §3.9 |
+  | Renderer-specific chunk only (t12 + common + glsl, core external) | 150.15 KB | 4.38 KB (2.9 %) | same |
+  | T3 chunk + core | 6.6 KB (shared) | 6.6 KB | same |
+  | Frame time T2, 4x CPU, 390 × 844, median / p95 | 16.70 / 16.70 ms | 16.70 / 16.70 ms | README §3.1 (16.7 ms is the 60 Hz vsync floor: CPU cost only) |
+  | JS per frame p95, T2 4x / 6x CPU | 1.00 / 1.60 ms | 0.72 / 1.30 ms | README §3.1 |
+  | Visual result | — | **0 differing pixels** vs three.js in every compared frame | REV-S1-006-01 `renderer-parity-check.txt` |
+  | Tap → first drawn frame, max (bound 253 ms) | 235.0 ms (T2) / 236.1 ms (T1) | **242.9 ms** (T2, reviewer re-run) | REV-S1-006-01 `carried_items.latency` |
+  | 50 mount/unmount cycles; context loss | 0 objects left (`renderer.info`); pass | 0 objects left (own GPU registry: programs, buffers, VAOs); pass | README §3.7; REV-S1-006-01 |
+  The motion-designer's proposed trigger (concepts.md §8 Q3): raw WebGL2 if it reaches the same frame time and visual
+  result at < 25 % of the three.js chunk size; otherwise three.js stays. Rule M2: set `mobileT2Route = 't3'` only if
+  S1-006 finds T2 and T3 indistinguishable at 390 px (DEF-S1-003-19). The reviewer found them **distinguishable** (T2
+  carries the soft cast shadow, the crisp slot shadow and corner cross-shadows; T3 a hairline only), so M2 is not
+  indicated; S2-016 confirms on a physical device. Builder conditions: C-0005-1 (chunk ≤ 212 KB gzip on real build
+  output), C-0005-3 (50-cycle disposal and context loss, worded against `renderer.info`), C-0005-4 (no `three` in any
+  initial route graph) in `docs/technical/S0-adr-concurrence.md`.
+- **Options:**
+  1. **Raw WebGL2 for Tier 1/2, same GLSL, `three` not installed (chosen).** Trade-off: we own about 4 KB of GL plumbing
+     (program/buffer/VAO set-up, uniforms, resize, dispose, context restore) and its tests instead of relying on
+     three.js abstractions; any future feature needing a scene graph, loaders, materials or textures costs a new ADR and
+     measurement.
+  2. **Status quo: three.js 0.187.0 per ADR-0005.** Trade-off: about 146 KB more gzip JS on every Tier 1/2 visit (on a
+     mid-range Android at Slow 4G that is parse/compile and transfer for no visible difference), but a mature,
+     widely-maintained renderer with `renderer.info` and documented disposal semantics. Rejected for this scene: it uses
+     2 programs, 2 draw calls, 10 triangles and 0 textures, so almost none of three.js is exercised.
+  3. **Keep both paths in production behind a flag.** Rejected: double the test and disposal surface for a pixel-identical
+     result.
+  4. **Accept the trigger as proposed but at a different threshold.** Not needed: the measured ratio (7.0 % total, 2.9 %
+     renderer-specific) clears 25 % by a wide margin, so any threshold between 10 % and 25 % gives the same answer. The
+     trigger is accepted unchanged.
+- **Decision:**
+  - **E1. Renderer.** The Q3 trigger is met on all three conditions (same frame time within the emulation's resolution,
+    0-pixel visual difference, 7.0 % of the three.js size). Tier 1/2 of the signature experience renders on **raw
+    WebGL2** with the approved GLSL. `three` is **not** added to `package.json`. This **supersedes the "3D: raw
+    Three.js + GLSL" bullet of ADR-0005** (dated note there); the rest of ADR-0005 stands.
+  - **E2. Budget gate (a tightening).** C-0005-1 on the raw path becomes **≤ 40 KB gzip** for the built Tier 1/2 chunk
+    (renderer + scene + GLSL + shared motion runtime + Tier 3 module + GSAP core if part D keeps it), measured by the
+    budget script on real build output in S2-009 and re-checked in S2-012. 40 KB is about 3.6 × the prototype's 11.0 KB,
+    leaving room for the production TierController hysteresis, loader, registry and `animate()` adapter, and still
+    protects the 146 KB saving. ADR-0017 part A's 212 KB row now applies only under E4. Per ADR-0017's status line,
+    raising 40 KB other than through E4 needs a user decision.
+  - **E3. Disposal and context loss restated (C-0005-3).** Without three.js there is no `renderer.info`; the GPU registry
+    (S2-009) tracks programs, shaders, buffers, vertex arrays, textures, framebuffers and renderbuffers, and S2-012's
+    C-0005-3 AC asserts those counts return to 0 after each of 50 cycles, plus a WeakRef check that no canvas or context
+    stays reachable, plus the forced `WEBGL_lose_context` → Tier 4 rule. C-0005-4 is unchanged (and is now trivially
+    stronger: no `three` module exists in any graph).
+  - **E4. Pre-agreed fallback (reversibility).** If S2-009 or S2-012 shows, with evidence, that the raw path cannot meet
+    C-0005-3, a parity or visual criterion of the approved spec, or a QA defect that three.js would demonstrably avoid,
+    the planner may switch Tier 1/2 to three.js 0.187.0 by a dated note on this amendment, with the 212 KB gate of part A.
+    This restores ADR-0005's accepted position and is declared here in advance, so it is not a later loosening; it is not
+    available for convenience or schedule reasons.
+  - **E5. `mobileT2Route` default.** The flag is a build-time constant in the TierController config, **default unset
+    (`null`)**: mobile Tier 2 renders the canvas path (`easel.lite`). It is not a CMS field. S2-016 (owner device check)
+    records whether T2 and T3 look different on a mid-range Android; "no visible difference" triggers a planner
+    re-decision of this flag (set to `'t3'`, which saves the Tier 1/2 chunk on mobile T2).
+  - **E6. Latency note.** The raw path's worst case (242.9 ms) is 10.1 ms under the 253 ms bound and about 7 ms above
+    three.js. This is within the emulation's run-to-run spread and not a reason to choose three.js, but S2-012 QA
+    reports tap → first drawn frame per renderer path against the 253 ms bound.
+  - **G. Binding §8.3 flash-counting reading (DEF-S1-006-04, ruled by creative-reviewer in REV-S1-006-01).** QA (S2-012,
+    S2-017) and the motion-designer (spec v3, S2-018) count flashes this way:
+    1. Count per 10° field position (the sliding 341·W/1024 × 256·W/1024 field of spec §8.3), with luminance increases
+       and decreases evaluated as separate masks (≥ 25 % of the field), same-sign runs collapsed.
+    2. One frame pair contributes **at most one transition per field position**; concurrent opposite changes in one
+       field in one frame pair are not a flash by themselves.
+    3. A flash is **two opposing transitions over time** at the same field position (WCAG: "a pair of opposing changes in
+       relative luminance").
+    4. The standard is **not lowered**: ≤ 2 flashes in any 1000 ms window (ADR-0017 part A luminance row, inside WCAG
+       2.2 SC 2.3.1's 3).
+    5. The **literal count** (concurrent opposite changes counted as a pair) and the method C field-mean count are still
+       reported alongside every result.
+    6. In the build, **method A > 2 or literal > 3 is a defect** (severity per QUALITY §2; a literal count > 3 fails SC
+       2.3.1 outright).
+    Bound into S2-012 and S2-017 acceptance criteria, and into the S2-018 spec v3 revision (§8.3 text).
+- **Consequences:**
+  - `planning/tasks.json`: S2-009 (C-0005-1 restated at 40 KB; builder concurrence AC; `mobileT2Route` default and
+    routing tests; GPU registry object coverage; retained-image memory report; depends on S2-018), S2-012 (scope on the
+    raw renderer and spec v3; C-0005-3 restated; part G AC; parity, desktop geometry and rail-end ACs carried from
+    DEF-S1-006-01/02/03; depends on S2-018), S2-017 (part G AC; renderer and routing check), S2-016 (T2-vs-T3 device
+    confirmation), new S2-018 (spec v3 + prototype v2).
+  - ADR-0017 part A "Motion JS, lazy" row reads, from now: build gate ≤ 40 KB on the raw path; ≤ 212 KB only under E4.
+    The part A re-open order "(1) the raw WebGL2 path" is moot (adopted).
+  - R-002 benefits (about 146 KB less JS to parse on mobile Tier 1/2); R-007 adds the raw-GL maintenance note (we own
+    the GL plumbing; fallback E4).
+  - Concurrence record locations in `docs/technical/S0-adr-concurrence.md` (C-0005-1, C-0005-3 wording) need a dated
+    note; that file is outside planner paths, so the orchestrator applies it (proposed text in the S1-006 follow-up
+    handoff).
+  - Irreversibility: low until S2-012 ships; E4 is the declared way back.
+- **Licence / cost:** removes the need for `three` (MIT) in production; no new dependency; $0. Combined with part D, the
+  public motion chunk may contain no third-party code at all.
+- **Builder concurrence:** pending — relayed with S2-009 (S2-009 AC "ADR-0017 amendment 1 builder concurrence": CONCUR |
+  CONCUR-WITH-CONDITIONS | OBJECT, recorded in `docs/technical/motion-budget.md`). An evidence-backed OBJECT re-opens
+  part E before S2-012 starts.
+- **Sources:** internal (read 2026-12-18): `evidence/reviews/REV-S1-006-01.json` / `.md` (verdict, `carried_items`,
+  DEF-S1-006-04 ruling, renderer parity); `design/prototypes/motion-signature/README.md` §3.1, §3.2, §3.3, §3.7, §3.9,
+  §3.10 and `results/bundle.json` at `da1e8eb`; `design/motion/concepts.md` §8 Q3, `tiers.md` §2 rule M2,
+  `signature-spec.md` §8.3 (at `bff462f`); `docs/technical/S0-adr-concurrence.md` C-0005-1/3/4; ADR-0005, ADR-0014,
+  ADR-0017. External: WCAG 2.2 glossary "flash" ("a pair of opposing changes in relative luminance that can cause seizures
+  in some people if it is large enough and in the right frequency range"), https://www.w3.org/TR/WCAG22/#dfn-flash
+  (accessed 2026-12-18); WCAG 2.2 Understanding SC 2.3.1,
+  https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html (accessed 2026-12-18).
+
+# S1-006 / S1-008 follow-ups — planner decisions (2026-12-18)
+
+### PD-006 — S1-006 AC4 "gzip with and without GSAP": with-GSAP figure deferred to S2-009 (accepted)
+- **Context:** S1-006 AC4 asked for the Tier 1/2 prototype gzip with and without GSAP, labelled a pre-signal for
+  C-0005-1/C-0005-2 and "not the build gate". The prototype uses no GSAP (ADR-0017 part D: no approved sequence needs it,
+  `motion-tokens.md` §6), so only the without-GSAP figure exists (`results/bundle.json`: "with GSAP: not measured").
+  REV-S1-006-01 rated it DEF-S1-006-08 (low, owner product-planner) and asked for a disposition before S1-006 is done.
+- **Options:** (a) **amend AC4 to defer the with-GSAP figure to S2-009** (chosen); (b) require a measurement now
+  (vendor GSAP into the prototype and import it unused); (c) leave AC4 as written (S1-006 cannot be marked done).
+- **Decision:** (a). A with-GSAP prototype figure would only measure GSAP's own size, because nothing calls it; (b) would
+  also change the approved artifact (`da1e8eb`) and force a new creative review for no design information. The binding
+  measurement is S2-009 AC C-0005-2, which builds the GSAP-free and the GSAP-core variant in the same real build and now
+  must record **both** figures in `docs/technical/motion-budget.md`. The S1-006 AC4 text is amended to say this; S1-006
+  status and evidence are untouched.
+- **Consequences:** no standard is lowered: the measurement still happens, on real build output rather than a prototype,
+  which is the stronger evidence. DEF-S1-006-08 can be closed by the orchestrator as "dispositioned by PD-006" (planner
+  recommendation). S1-006 scope line "Prototype JS gzip measured with and without GSAP" is left as historical scope text
+  (the brief allowed AC edits only); the AC governs.
+- **Sources:** `evidence/reviews/REV-S1-006-01.md` (AC table row 4, DEF-S1-006-08); `results/bundle.json` at `da1e8eb`;
+  ADR-0017 part D; S2-009 in `planning/tasks.json` (read 2026-12-18).
+
+### PD-007 — Project catalogue number `catalogue_no`: derived, read-only, first-publish order, never reused (accepted, follow-up to the content model)
+- **Context:** the approved S1-008 home design (REV-S1-008-01, 92.5 at `3a2b7a7`) labels each story "No. nn" (wall
+  labels, featured cards). The content model (`planning/sprints/S0-content-model.md`) has no such field; the design spec
+  calls it `number`. The reviewer endorsed a derived, read-only `catalogue_no` assigned in first-publish order and never
+  reused.
+- **Options:** (a) **system-assigned, persisted `catalogue_no` at first publish from a monotonic high-water mark**
+  (chosen); (b) owner-editable number (rejected: duplicates and gaps become an owner chore, and "No." stops meaning
+  catalogue order); (c) compute from the current published order at build time (rejected: deleting or unpublishing a
+  project would renumber every later story, so printed or shared "No. 12" references would change).
+- **Decision:** (a). `catalogue_no` is a positive integer on the project document, assigned once in the transaction of
+  the project's first publish as high-water mark + 1; never edited by the owner; kept on republish, unpublish, rollback
+  and restore; never freed by deletion. The seed assigns numbers in seed first-publish order from 1.
+- **Consequences:** ACs added to S2-004 (type; absent from the owner-editable schema), S2-007 (seed assignment and
+  tests), S5-004 (persisted high-water mark, privilege), S6-004 (assignment at first publish, concurrency) and S2-019
+  (design spec renames `number` to `catalogue_no`). **Content-model follow-up (orchestrator to apply, the file is outside
+  this brief's paths):** add to `S0-content-model.md` §3.4 `project` a row "`catalogue_no` — integer ≥ 1, system,
+  read-only; assigned at first publish (PD-007); not in editor schema", and a line in §14.7 "Catalogue number bound by
+  PD-007".
+- **Sources:** `evidence/reviews/REV-S1-008-01.md` (designer decision 1); `design/ui/sections/featured.work.md` l.7
+  (read 2026-12-18).
+
+### PD-008 — Q7: remove `teaser.link` layout `overlay` and `caption_display` `overlay`, with upcasters; keep hero `full-bleed` (accepted)
+- **Context:** `tokens.md` §17 Q7 and content model §14.7 left open whether `caption_display: overlay` and
+  `hero.cinematic` `full-bleed` stay. D1's rule is "no text on photographs"; S1-008 renders `teaser.link overlay` as
+  `media-left` and `caption_display overlay` as `below` and proposed removal with upcasters
+  (`design/ui/sections/README.md` l.47–48). REV-S1-008-01 endorsed removing both overlay values and keeping `full-bleed`
+  (D1 renders it as a viewport-wide matted print).
+- **Options:** (a) **remove both overlay values, upcast on read** (chosen); (b) keep them and silently render them as
+  media-left/below (rejected: the closed-enum rule in ADR-0017 part F forbids silent mapping, and the owner would pick
+  an option that never appears); (c) remove without upcasters (rejected: stored drafts or fixtures using `overlay`
+  would fail, R-039).
+- **Decision:** (a). `teaser.link.layout` = `media-left` · `media-right` · `text-only`; every `caption_display` =
+  `below` · `none`. Upcasters: `overlay` → `media-left` (teaser.link layout) and `overlay` → `below` (caption_display).
+  `hero.cinematic` keeps `full-bleed`.
+- **Consequences:** bound into S2-004 ACs (enum lists, upcaster fixtures, save writes final values); S2-019 marks Q7
+  resolved in the design files. It is a tightening of the enums (no user decision needed). **Content-model follow-up
+  (orchestrator to apply):** in `S0-content-model.md` §4.3 rows 9 (story.media), 10 (gallery.grid) and 14
+  (teaser.link) drop `overlay`; in §14.7 replace the open-question bullet with "Q7 decided by PD-008".
+- **Sources:** `evidence/reviews/REV-S1-008-01.md` (designer decision 3; DEF-S1-007-02 verification);
+  `design/ui/sections/README.md` l.36, l.47–48; ADR-0017 part F; R-039 (read 2026-12-18).

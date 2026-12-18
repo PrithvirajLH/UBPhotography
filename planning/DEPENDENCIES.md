@@ -52,14 +52,17 @@ Ready now: **S1-001** (ui-ux-designer) and **S1-003** (motion-designer), in para
 
 ## Sprint 2 — foundation + homepage (builder lanes after the S2-001 scaffold)
 ```
+S2-018 (motion spec v3 + proto v2; after S1-006, S1-008) ─┬─────────────► S2-009
+                                                          └──────────────────────────────► S2-012
 S2-001 ─┬─► S2-002 ─► S2-009 ─┐
         ├─► S2-003 ─┐         │
         ├─► S2-004 ─┼─► S2-007 ─► S2-010 ─► S2-011 ─► S2-012 ─► S2-017 ─► S2-016 (owner device)
-        ├─► S2-005 ─┘    ▲
-        ├─► S2-006 ──────┘
+        ├─► S2-005 ─┘    ▲              ▲
+        ├─► S2-006 ──────┘              │
+        │   S2-019 (ui-home v1.1; after S1-008) ─► S2-011, and ─► S2-014
         ├─► S2-008 ─────────────────────────────────────────────► S2-017
         └─► S2-013 (QA harness) ─────────────────────────────────► S2-017
-Design track (parallel): S2-014 (ui, S3 pages), S2-015 (motion, S3 motion)
+Design track (parallel): S2-018 (motion) ∥ S2-019 (ui) first, then S2-014 (ui, S3 pages, after S2-019), S2-015 (motion, S3 motion)
 ```
 Parallel lanes once S2-001 is done (each lane has disjoint `owned_paths`; use worktrees):
 - L1 builder: S2-002 → S2-009 (`scripts/check-budgets.mjs`, `src/motion/` runtime)
@@ -67,6 +70,13 @@ Parallel lanes once S2-001 is done (each lane has disjoint `owned_paths`; use wo
 - L3 builder: S2-006, then S2-008 (`scripts/process-seed-media.mjs`, `src/components/Picture.astro`, `src/lib/security/headers.ts`)
 - L4 QA: S2-013 (`tests/qa/`)
 - L5 designers: S2-014 (`design/ui/pages/{work,collection,project,films}`, `design/prototypes/ui-portfolio/`), S2-015 (`design/motion/portfolio.md`)
+- L6 motion-designer (S1-006 follow-up, 2026-12-18): **S2-018** (`design/motion/signature-spec.md`, `design/motion/budgets.md`,
+  `design/prototypes/motion-signature/`). Disjoint from S2-015 (`design/motion/portfolio.md`), so S2-018 ∥ S2-015 is safe;
+  S2-018 goes first because it gates S2-009. Can start as soon as S1-006 and S1-008 are `done` (no S2-001 needed).
+- L7 ui-ux-designer (S1-008 follow-up, 2026-12-18): **S2-019** (`design/ui/sections/{teaser.link,featured.work,README}.md`,
+  `design/ui/shell/{a11y-map,README}.md`, `design/ui/pages/home/README.md`, `design/design-system/tokens.md`,
+  `design/prototypes/ui-home/`). S2-014 owns all of `design/ui/sections/`, so S2-014 now depends on S2-019 (serial,
+  same agent); S2-019 ∥ S2-018 is safe (disjoint paths, different agents).
 
 S2-003 and S2-007 are short joins. S2-010 → S2-011 → S2-012 is serial because they share `src/pages/index.astro` and the
 home layout.
@@ -120,3 +130,13 @@ deployment, optional for sprint closure).
 | S4 | S4-014 | Owner device check #2 | none |
 | S5 | S5-001 / S5-002 / S5-003 | UA-2 R2, Git provider / Workers Builds (R-021), U1/U2/U5 | S5-007, S6-004, S5-005 |
 | S8 | S8-006 / S8-007 / S8-009 | Owner device check #3, final brand facts, UA-9 production deploy | S8-009, S8-008, — |
+
+## S1-006 / S1-008 follow-up dependency changes (2026-12-18)
+- Added **S2-018** (deps S1-006, S1-008) and **S2-019** (deps S1-008).
+- S2-009 += S2-018; S2-012 += S2-018 (REV-S1-006-01: DEF-S1-006-01/02/03 fixed before S2-009/S2-012).
+- S2-011 += S2-019 (REV-S1-008-01: DEF-S1-008-01 fixed before S2 builds teaser.link); S2-014 += S2-019 (shared
+  `design/ui/sections/` ownership).
+- `node scripts/validate-studio.mjs`: 105 tasks, dependencies valid, no cycles. Critical path unchanged at 43 tasks
+  (S2-018 → S2-009 is off the path: S1-008 → S2-018 → S2-009 → S2-012 is shorter than S1-008 → S1-010 → S2-003 → S2-010 →
+  S2-011 → S2-012). Slack note: S2-018 has a creative gate (up to 4 attempts); if it slips past S2-011, it becomes the
+  path to S2-012.

@@ -54,7 +54,7 @@ Goal: Three visual directions and three motion concepts, the selected signature 
 | S1-009 | ADR-0017: motion budget refinement and registry enum binding (motion/theme names) | planning | product-planner | — | S1-005, S1-007 | backlog |
 | S1-010 | S1 integration: design handoff index and sprint demo | ops | orchestrator | — | S1-006, S1-008, S1-009 | backlog |
 
-## S2 — Foundation & cinematic homepage slice (17 tasks, sprint planned)
+## S2 — Foundation & cinematic homepage slice (19 tasks, sprint planned)
 
 Goal: Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, registry, sanitisation, security headers) and the cinematic homepage vertical slice across motion tiers on the static seed adapter; dual-track S3 designs.
 
@@ -68,15 +68,17 @@ Goal: Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, regis
 | S2-006 | Seed media pipeline (sharp) and <Picture> component; real-photo budget validation | implementation | fullstack-builder | qa | S2-001, S1-001 | backlog |
 | S2-007 | Static seed adapter -> LiveSnapshot and seed content with PLACEHOLDER labelling | implementation | fullstack-builder | qa | S2-004, S2-005, S2-006 | backlog |
 | S2-008 | Security baseline: response headers, hash-based CSP, framing rules, secrets guard | implementation | fullstack-builder | qa | S2-001 | backlog |
-| S2-009 | Motion runtime: TierController, GPU registry, lazy loader; motion chunk budget measured with and without GSAP | implementation | fullstack-builder | qa | S2-002, S1-006, S1-009 | backlog |
+| S2-009 | Motion runtime: TierController, GPU registry, lazy loader; motion chunk budget measured with and without GSAP | implementation | fullstack-builder | qa | S2-002, S1-006, S1-009, S2-018 | backlog |
 | S2-010 | Global shell: header, navigation, Contact button + sheet, footer, skip link, PLACEHOLDER label | implementation | fullstack-builder | qa, creative | S2-003, S2-007, S1-008 | backlog |
-| S2-011 | Homepage sections and composition (Tier 4 path first): hero.cinematic, signature.experience still, featured.work, collections.strip, teaser.link, contact.cta | implementation | fullstack-builder | qa, creative | S2-010, S2-006, S2-004 | backlog |
-| S2-012 | Signature experience Tiers 1-3 on the homepage (disposal, context loss, motion accessibility) | implementation | fullstack-builder | qa, creative | S2-009, S2-011 | backlog |
+| S2-011 | Homepage sections and composition (Tier 4 path first): hero.cinematic, signature.experience still, featured.work, collections.strip, teaser.link, contact.cta | implementation | fullstack-builder | qa, creative | S2-010, S2-006, S2-004, S2-019 | backlog |
+| S2-012 | Signature experience Tiers 1-3 on the homepage (disposal, context loss, motion accessibility) | implementation | fullstack-builder | qa, creative | S2-009, S2-011, S2-018 | backlog |
 | S2-013 | Independent QA harness: Playwright projects, axe, Lighthouse on compressed responses | qa | qa-performance | — | S2-001, S0-008 | backlog |
-| S2-014 | S3 page designs (dual-track): work index, collection, project story, films, gallery viewer, film player states | design | ui-ux-designer | creative | S1-007, S1-008 | backlog |
+| S2-014 | S3 page designs (dual-track): work index, collection, project story, films, gallery viewer, film player states | design | ui-ux-designer | creative | S1-007, S1-008, S2-019 | backlog |
 | S2-015 | S3 motion specs: gallery reveals, viewer transitions, film facade transitions | motion | motion-designer | creative | S1-005, S1-006 | backlog |
 | S2-016 | User task: owner physical-device check #1 (S2 homepage) on a mid-range Android phone and an iPhone | ops | user | user | S2-017 | backlog |
 | S2-017 | S2 integration: regression on the integrated commit and sprint demo (runnable homepage increment) | qa | qa-performance | qa | S2-002, S2-003, S2-005, S2-007, S2-008, S2-010, S2-011, S2-012, S2-013 | backlog |
+| S2-018 | Motion spec v3 and Easel prototype v2: S1-006 review fixes before the motion build | motion | motion-designer | creative | S1-006, S1-008 | backlog |
+| S2-019 | Homepage design patch (ui-home v1.1): S1-008 review fixes before the homepage build | design | ui-ux-designer | creative | S1-008 | backlog |
 
 ## S3 — Portfolio, collections & cinematography (17 tasks, sprint planned)
 
@@ -241,16 +243,31 @@ ids `C-A-<adr>-<n>`) to the acceptance criteria of 19 tasks. The full text of ea
   - New risks R-047 (chip bar), R-048 (slideshow accessibility), R-049 (watermark versus budgets and quota). Content-model amendment: `sprints/S0-content-model.md` §13 (PR-17, PR-18).
 - **UD-005 — placeholder testimonials in the S1-008 homepage designs.** Generic, fictional, visibly tagged PLACEHOLDER items, PR-06 provenance shown, zero-testimonial state specified; criteria added to S1-008, S3-013, S4-007. The public seed keeps testimonials hidden until real, permissioned ones exist (UD-002 D9).
 
+## S1-006 / S1-008 follow-ups (2026-12-18)
+- **ADR-0017 Amendment 1:** Tier 1/2 renderer is raw WebGL2 (prototype 11.0 KB vs 156.8 KB gzip on three.js, 0-pixel
+  difference, desktop emulation); C-0005-1 gate on that path ≤ 40 KB; C-0005-3 restated against GPU registry counts;
+  `mobileT2Route` unset; part G binds the §8.3 flash-counting reading. Supersedes ADR-0005's "raw Three.js" bullet.
+  Builder concurrence pending (S2-009 AC).
+- **PD-006:** S1-006 AC4 with-GSAP figure deferred to S2-009 C-0005-2 (both variants recorded there). **PD-007:**
+  derived, read-only `catalogue_no` (first-publish order, never reused): ACs on S2-004, S2-007, S5-004, S6-004.
+  **PD-008:** Q7 decided: `overlay` removed from teaser.link layout and caption_display, with upcasters; hero
+  `full-bleed` kept (S2-004).
+- **New tasks:** S2-018 motion spec v3 + Easel prototype v2 (DEF-S1-005-08, DEF-S1-006-01..07, delta 2, delta 10,
+  E2/E3 figures, E4c corner stubs, stage inset below 600); S2-019 ui-home v1.1 (DEF-S1-008-01..05, featured-card credit
+  outside the link, catalogue_no naming, Q7 marked resolved). Both need creative re-review.
+- **Changed ACs:** S1-006 (AC4; playwright pin), S1-002/S1-008 (playwright pin in required_tests), S2-009, S2-011,
+  S2-012, S2-016, S2-017 (see DECISIONS.md and tasks.json traceability). New risks R-050, R-051.
+
 ## Counts
 | Sprint | Tasks | of which user tasks |
 |---|---|---|
 | S0 | 8 | 1 |
 | S1 | 10 | 0 |
-| S2 | 17 | 1 |
+| S2 | 19 | 1 |
 | S3 | 17 | 5 |
 | S4 | 15 | 6 |
 | S5 | 12 | 3 |
 | S6 | 8 | 0 |
 | S7 | 7 | 0 |
 | S8 | 9 | 3 |
-| **Total** | 103 | 19 |
+| **Total** | 105 | 19 |

@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-17T17:44:27.206Z",
+  "updated_at": "2026-12-18T06:23:56.151Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -776,7 +776,7 @@
       "required_tests": [
         "Playwright screenshot capture of each prototype at 320/390/1440",
         "Contrast ratio table recomputation",
-        "Capture command needs no project install: npx -y playwright@1.66 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
+        "Capture command needs no project install: npx -y playwright@1.66.0 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
       ],
       "required_approvals": [
         "creative"
@@ -1125,7 +1125,7 @@
         "Runs offline from README steps using pinned local copies of three.js (and GSAP if used); no CDN at runtime",
         "Tier 1, 2, 3 and 4 selectable; reduced-motion toggle forces Tier 4; Tier 4 shows the complete art-directed content with WebGL disabled",
         "Measured (labelled \"desktop emulation, 4x CPU, 390x844\"): median and p95 frame time per tier over >= 20 s; Tier 2 sustains >= 50 FPS or the shortfall is recorded as a defect against the spec, not hidden (R-002)",
-        "Prototype JS gzip for the Tier 1/2 bundle recorded with GSAP and without GSAP (labelled \"prototype measurement\", a pre-signal for C-0005-1/C-0005-2, not the build gate)",
+        "Prototype JS gzip for the Tier 1/2 bundle recorded without GSAP (labelled \"prototype measurement\", a pre-signal for C-0005-1, not the build gate). The with-GSAP figure is deferred, not waived: S2-009 AC C-0005-2 measures the GSAP-free and the GSAP-core variant in the same real build and records both in docs/technical/motion-budget.md (ADR-0017 part D; REV-S1-006-01 DEF-S1-006-08; planner disposition PD-006, 2026-12-18)",
         "50 mount/unmount cycles return renderer.info memory geometries/textures and programs to baseline; forced WEBGL_lose_context leads to Tier 4 after repeated loss (pre-signal for C-0005-3)",
         "Uses only S1-001 licensed assets; placeholders labelled (G-10)",
         "Creative review APPROVED >= 90 (art direction, storytelling, mobile UX, motion, accessibility) (G-09)",
@@ -1136,7 +1136,7 @@
         "Playwright screenshot capture per tier",
         "FPS/frame-time log export",
         "Disposal cycle log",
-        "Capture command needs no project install: npx -y playwright@1.66 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
+        "Capture command needs no project install: npx -y playwright@1.66.0 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
       ],
       "required_approvals": [
         "creative"
@@ -1156,7 +1156,8 @@
       "traceability": [
         "R-002 (§3 item 13 pre-signal)",
         "C-0005-1/2/3 pre-signals (gates in S2-009/S2-012)",
-        "R-003"
+        "R-003",
+        "PD-006 (AC4 with-GSAP figure deferred to S2-009 C-0005-2)"
       ]
     },
     {
@@ -1303,7 +1304,7 @@
       "required_tests": [
         "Playwright screenshots of the prototype at all 9 viewports",
         "Tap-count table review",
-        "Capture command needs no project install: npx -y playwright@1.66 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
+        "Capture command needs no project install: npx -y playwright@1.66.0 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (matches the browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
       ],
       "required_approvals": [
         "creative"
@@ -1725,7 +1726,9 @@
         "Zod is absent from every public client-script graph (budget/graph check)",
         "C-A-0010-4 (registry part): no section definition among the 24 declares a free-text field for internal links or relative paths; internal links are declared only as entity-id references, and a unit test over all definitions fails on a fixture definition with a path-string link field",
         "UD-004 F1: SectionDefinition has `chapterable: boolean`; exactly text.block, story.media, gallery.grid and film.feature are chapterable; a section with `chapter_id` in a non-project doc or on a non-chapterable type is rejected (unit tests); the project type has `chapters` (<= 12; label T1 1-40 characters; anchor Slug) and `chapter_nav` enum `auto`|`off` (default `auto`); chapter labels are free text, not an enum (test: a label outside the suggestion list parses)",
-        "UD-004 F5: site_settings parses `watermark` = {enabled: boolean default false, position: enum bottom-right|bottom-left default bottom-right}; no other watermark parameter is owner-editable (strict-object test)"
+        "UD-004 F5: site_settings parses `watermark` = {enabled: boolean default false, position: enum bottom-right|bottom-left default bottom-right}; no other watermark parameter is owner-editable (strict-object test)",
+        "Q7 (PD-008): the teaser.link `layout` enum is media-left | media-right | text-only and every `caption_display` enum (story.media, gallery.grid and any other type that declares it) is below | none; upcasters map teaser.link layout `overlay` -> `media-left` and caption_display `overlay` -> `below` on read; a fixture with `overlay` upcasts and validates, saving writes only final values, and a document that still holds `overlay` after the upcaster step fails validation; hero.cinematic keeps the `full-bleed` layout",
+        "catalogue_no (PD-007): the project document type carries `catalogue_no`, a positive integer that is system-assigned and read-only: it is absent from the owner-editable project schema (an editor payload containing it is rejected by the strict object), present in the published/live project type, and documented as assigned at first publish, never edited and never reused"
       ],
       "required_tests": [
         "Vitest registry invariants suite",
@@ -1755,7 +1758,9 @@
         "RN-06 -> R-039",
         "RN-07 -> R-040",
         "C-A-0010-4",
-        "UD-004 (user scope additions, 2026-12-17)"
+        "UD-004 (user scope additions, 2026-12-17)",
+        "PD-008 (Q7 overlay removal, REV-S1-008-01)",
+        "PD-007 (catalogue_no, REV-S1-008-01)"
       ]
     },
     {
@@ -1933,7 +1938,8 @@
         "testimonials and recognition.list are seeded hidden with zero items (UD-002 D9)",
         "A test fails if a seed brand-fact field holds a non-placeholder value without an owner approval reference",
         "Demo projects are labelled demo content; no client names, awards, prices or testimonials are invented (G-10; creative-reviewer check in S2-011)",
-        "UD-004: the seed build also validates PR-17 (chapters) and PR-18 (watermark renditions) from content-model §5.4; fixtures with a dangling chapter_id and with non-contiguous chapter sections fail; seed site settings have watermark.enabled=false"
+        "UD-004: the seed build also validates PR-17 (chapters) and PR-18 (watermark renditions) from content-model §5.4; fixtures with a dangling chapter_id and with non-contiguous chapter sections fail; seed site settings have watermark.enabled=false",
+        "catalogue_no (PD-007): the seed assigns each published demo project a unique `catalogue_no` in seed first-publish order starting at 1; a seed test fails on a duplicate, on a missing value for a published project, on a value for a never-published project, and on a seed change that reassigns an existing project's number"
       ],
       "required_tests": [
         "Vitest seed validation suite",
@@ -1961,7 +1967,8 @@
         "§11.3 S2 static seed adapter",
         "RN-04 -> R-037",
         "R-005",
-        "UD-004 (user scope additions, 2026-12-17)"
+        "UD-004 (user scope additions, 2026-12-17)",
+        "PD-007 (catalogue_no)"
       ]
     },
     {
@@ -2041,15 +2048,18 @@
       "dependencies": [
         "S2-002",
         "S1-006",
-        "S1-009"
+        "S1-009",
+        "S2-018"
       ],
       "scope": [
         "Pure TierController (signals -> tier; rolling frame time; hysteresis)",
         "GPU resource registry",
         "Lazy loader gated on tier + idle + near viewport",
         "GSAP adapter animate()/timeline()",
-        "Budget measurement of the S1-006 scene skeleton in two variants",
-        "__ubPerf hook gated out of production"
+        "Budget measurement of the S1-006 scene skeleton on the raw WebGL2 renderer (ADR-0017 amendment 1 part E) in two variants: GSAP-free and with GSAP core",
+        "__ubPerf hook gated out of production",
+        "mobileT2Route build-time flag in the TierController config, default unset (ADR-0017 amendment 1)",
+        "Builder concurrence on ADR-0017 amendment 1 (part E) recorded in the build handoff"
       ],
       "out_of_scope": [
         "Full signature scene (S2-012)"
@@ -2060,16 +2070,22 @@
       ],
       "acceptance_criteria": [
         "C-0005-4: the initial-route script references the motion chunk only through a dynamic import() gated on tier + idle; `npm run budgets` proves no `three` module is in any initial route graph",
-        "C-0005-1: the built Tier 1/2 chunk (three + scene skeleton + GLSL + GSAP core if used) is <= 212 KB gzip measured by the budget script on real build output",
-        "C-0005-2: a GSAP-free variant is built and measured in the same build; GSAP is kept only if a sequence in the approved S1-005 spec cannot be delivered by WAAPI/own tween, and the outcome is recorded for a planner ADR-0005 note",
+        "C-0005-1 (restated by ADR-0017 amendment 1 part E): the built Tier 1/2 chunk (raw WebGL2 renderer + scene skeleton + GLSL + shared motion runtime + Tier 3 module + GSAP core if used) is <= 40 KB gzip measured by the budget script on real build output, and `three` is not a dependency in package.json; the 212 KB gate applies only if the amendment's three.js fallback is invoked by a planner ADR note",
+        "C-0005-2: a GSAP-free variant and a GSAP-core variant are built and measured in the same build, and both gzip figures are recorded in docs/technical/motion-budget.md (this carries the with-GSAP figure deferred from S1-006 AC4, PD-006); GSAP is kept only if a sequence in the approved spec cannot be delivered by WAAPI/own tween, and the outcome is recorded for a planner ADR-0005 / ADR-0017 part D note",
         "Tier 3 chunk <= 30 KB gzip and never imports three; Tier 4 loads 0 KB motion JS",
         "TierController unit tests: capability signals map to the S1-005 table; a sustained frame-time breach downgrades; a fluctuating fixture does not oscillate (hysteresis)",
-        "__ubPerf is absent from production builds (test)"
+        "__ubPerf is absent from production builds (test)",
+        "ADR-0017 amendment 1 builder concurrence: the S2-009 build handoff records CONCUR, CONCUR-WITH-CONDITIONS or OBJECT on part E (raw WebGL2 renderer, 40 KB gate, GPU registry scope, three.js fallback rule, mobileT2Route default), with evidence, in docs/technical/motion-budget.md; an evidence-backed OBJECT re-opens part E before S2-012 starts",
+        "mobileT2Route: a build-time constant in the TierController config, default unset (null), so mobile Tier 2 renders the canvas path (easel.lite); unit tests show mobile T2 signals -> Tier 2 with the flag unset and -> Tier 3 with the flag set to 't3'; the flag is not a CMS field, and __ubPerf.tier reasons name rule M2 when it applies",
+        "GPU registry tracks every raw WebGL2 object the motion layer creates (programs, shaders, buffers, vertex arrays, textures, framebuffers, renderbuffers) and exposes live counts on __ubPerf in non-production builds; unit test: create then dispose returns every count to 0 (groundwork for C-0005-3 in S2-012)",
+        "Retained decoded images are bounded as motion-spec v3 budgets.md states (S2-018, prototype delta 10), and their measured memory is reported in docs/technical/motion-budget.md against the ADR-0017 part A all-inclusive texture-memory and JS-heap rows"
       ],
       "required_tests": [
         "Vitest TierController suite",
         "Budget script per variant",
-        "Production-build check for __ubPerf"
+        "Production-build check for __ubPerf",
+        "Vitest GPU registry counts for raw WebGL2 objects",
+        "Vitest mobileT2Route routing cases (unset and 't3')"
       ],
       "required_approvals": [
         "qa"
@@ -2097,7 +2113,10 @@
         "C-0005-2",
         "C-0005-4",
         "R-002 / R-031 (§3 item 13)",
-        "R-007"
+        "R-007",
+        "ADR-0017 amendment 1 (part E renderer, M2 flag, builder concurrence)",
+        "PD-006 (S1-006 AC4 with-GSAP figure)",
+        "S2-018 (spec v3; REV-S1-006-01 'before S2-009' fixes)"
       ]
     },
     {
@@ -2189,7 +2208,8 @@
       "dependencies": [
         "S2-010",
         "S2-006",
-        "S2-004"
+        "S2-004",
+        "S2-019"
       ],
       "scope": [
         "Renderers and every layout variant specified in S1-008 for the 6 home types",
@@ -2220,7 +2240,10 @@
         "The LCP element on mobile is the hero photograph (828 w AVIF, <= 100 KB or the S2-006 user-approved exception) with fetchpriority=\"high\"",
         "Each enabled layout variant matches its S1-008 spec at 390 px and 1440 px (creative review screenshots)",
         "Carousel variant (featured.work) has no autoplay and works by swipe and by keyboard buttons (G-02)",
-        "Motion variants used are CSS/WAAPI only and resolve to none under reduced motion (R-030)"
+        "Motion variants used are CSS/WAAPI only and resolve to none under reduced motion (R-030)",
+        "featured.work card: the credit is rendered outside the card link, so the link's accessible name is only the story label ('No.' + catalogue_no) and the title; the credit stays visible below the print (accessible-name assertion in an e2e case; REV-S1-008-01)",
+        "teaser.link renders the room label and H2 before the print, wall label and Play link in DOM order while keeping the approved print-first visual order (S2-019 spec; DEF-S1-008-01); the e2e heading-order case files each room's media under its own H2",
+        "Layouts match the S2-019 approved ui-home v1.1 specs where they supersede S1-008 (teaser.link, featured.work, footer, skip link over the demo banner)"
       ],
       "required_tests": [
         "QA Playwright home suite",
@@ -2253,7 +2276,9 @@
       ],
       "traceability": [
         "§11.3 S2 homepage slice sections",
-        "R-030 (S2 motion build)"
+        "R-030 (S2 motion build)",
+        "S2-019 (DEF-S1-008-01..05 design patch)",
+        "REV-S1-008-01 (featured card credit outside the link)"
       ]
     },
     {
@@ -2268,10 +2293,11 @@
       "recommended_agent": "fullstack-builder",
       "dependencies": [
         "S2-009",
-        "S2-011"
+        "S2-011",
+        "S2-018"
       ],
       "scope": [
-        "Implement the approved S1-005 spec version for Tiers 1-3 on top of the S2-011 Tier 4 still",
+        "Implement the approved motion-spec v3 (S2-018 artifact_version for signature-spec and budgets; tiers, motion-tokens and variants at their approved versions) for Tiers 1-3 on the raw WebGL2 renderer (ADR-0017 amendment 1 part E), on top of the S2-011 Tier 4 still",
         "Disposal, offscreen/hidden pause, context loss",
         "Pause control"
       ],
@@ -2297,19 +2323,26 @@
         "G-11: no secrets committed; every new dependency has its licence in the allowlist (build handoff + QA scan)",
         "G-12: WhatsApp, Call, Form or Email reachable in <= 2 taps from the page at 390 px (QA tap-count case)",
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
-        "C-0005-3: after 50 mount/unmount cycles renderer.info memory geometries/textures and programs return to baseline (GPU registry test); a forced WEBGL_lose_context triggers the Tier 4 fallback after repeated failure",
+        "C-0005-3 (restated for the raw WebGL2 renderer by ADR-0017 amendment 1 part E): after 50 mount/unmount cycles the GPU registry counts (programs, shaders, buffers, vertex arrays, textures, framebuffers, renderbuffers) return to baseline (0 after dispose) and no canvas or context stays reachable (WeakRef check after gc in a non-production build); a forced WEBGL_lose_context triggers the Tier 4 fallback after repeated failure",
         "Render loop pauses when offscreen and when document.hidden (test via __ubPerf in a non-production build)",
-        "R-030: reduced motion -> Tier 4 at CSS and JS level (test with emulated media); motion running > 5 s has a working pause control (SC 2.2.2); no content flashes > 3 per second (SC 2.3.1, method from S1-005); canvas aria-hidden with equivalent HTML content; Contact reachable by keyboard without tabbing through the scene",
+        "R-030: reduced motion -> Tier 4 at CSS and JS level (test with emulated media); motion running > 5 s has a working pause control (SC 2.2.2); no content flashes > 3 per second (SC 2.3.1, counted with the binding §8.3 reading in the AC below); canvas aria-hidden with equivalent HTML content; Contact reachable by keyboard without tabbing through the scene",
         "R-002: Tier 2 sustains >= 50 FPS on the mid-range Android emulation profile (labelled emulation, method stated) and no long task > 200 ms is attributable to the motion chunk",
         "LCP and CLS unchanged versus the S2-011 Tier 4 baseline (motion loads after FCP + idle; lab)",
-        "C-0005-1 still holds on the final scene (<= 212 KB gzip, budget script)"
+        "C-0005-1 still holds on the final scene (<= 40 KB gzip on the raw WebGL2 path per ADR-0017 amendment 1, budget script)",
+        "§8.3 flash count, binding QA reading (ADR-0017 amendment 1 part G): per 10° field position, increase and decrease masks evaluated separately with same-sign runs collapsed; one frame pair contributes at most one transition per field position; a flash is two opposing transitions over time; result <= 2 flashes in every 1000 ms window at every tier and pattern (P-burst, P-hold, P-alt6, P-slot) at 390 and 1440; the literal count and the method C field-mean count are reported alongside; method A > 2 or literal > 3 is a defect",
+        "P0/P1 parity per motion-spec v3 §6.4.2 at 390 and 1440 on the built scene: ΔE00 p99 <= 1, max <= 2 under the spec mask, edge shift <= 0.5 CSS px (DEF-S1-006-02 carried to the build)",
+        "Desktop geometry per motion-spec v3 §1.1 at 1440 x 900: even mat (mat widths within 2 CSS px) and a gap below the header (DEF-S1-006-01 carried to the build)",
+        "Rail ends at every tier, Tier 4 included: Prev at the first print and Next at the last are aria-disabled, stay focusable and do nothing; no wrap-around (easel-rail at the S1-008 approved version; DEF-S1-006-03)",
+        "mobileT2Route stays unset in the shipped config, and the mobile Tier 2 emulation profile renders the canvas path (__ubPerf.tier reasons)"
       ],
       "required_tests": [
         "GPU registry cycle test",
         "Context-loss test",
         "QA reduced-motion and keyboard cases",
         "FPS measurement method recorded",
-        "Lighthouse before/after"
+        "Lighthouse before/after",
+        "Flash count with the binding §8.3 reading (method A, literal, method C) per tier and pattern",
+        "Parity P0/P1 at 390 and 1440"
       ],
       "required_approvals": [
         "qa",
@@ -2336,7 +2369,9 @@
         "R-002",
         "R-003",
         "R-030 (§3 item 12)",
-        "R-031"
+        "R-031",
+        "ADR-0017 amendment 1 (parts E, G)",
+        "S2-018 (spec v3; DEF-S1-006-01/02/03 carried to the build)"
       ]
     },
     {
@@ -2406,7 +2441,8 @@
       "recommended_agent": "ui-ux-designer",
       "dependencies": [
         "S1-007",
-        "S1-008"
+        "S1-008",
+        "S2-019"
       ],
       "scope": [
         "Specs and all layout variants for work.index, collection.projects, films.index, text.block, story.media, gallery.grid + viewer, film.feature, project.credits, project.next",
@@ -2549,7 +2585,8 @@
       "acceptance_criteria": [
         "The owner's results are recorded verbatim with device/OS/browser, or the owner declines and the record states \"not performed\" (R-006 stays open)",
         "Checklist covers: first photo visible without waiting, Contact sheet <= 2 taps to each channel, scrolling smooth, tier chosen (debug query flag on non-production builds), reduced motion respected, no overheating within 2 minutes on the home page",
-        "Any failure becomes a defect with severity per QUALITY §2"
+        "Any failure becomes a defect with severity per QUALITY §2",
+        "DEF-S1-003-19 device confirmation: on the Android phone the owner views the Easel transition at Tier 2 and Tier 3 (debug query flag) and states whether the blade shadows look different; 'no visible difference' is recorded verbatim and triggers a planner re-decision of the ADR-0017 amendment 1 mobileT2Route flag (no agent claims this result)"
       ],
       "required_tests": [
         "Owner-performed checklist"
@@ -2569,7 +2606,8 @@
       "traceability": [
         "R-006 (§3 item 14)",
         "R-002",
-        "R-003"
+        "R-003",
+        "DEF-S1-003-19 / ADR-0017 amendment 1 M2 flag"
       ]
     },
     {
@@ -2619,6 +2657,8 @@
         "G-12: WhatsApp, Call, Form or Email reachable in <= 2 taps from the page at 390 px (QA tap-count case)",
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
         "C-0014-3: S2 home on the production build, Lighthouse mobile preset, Performance >= 90 and LCP <= 2.5 s with the real (licensed) hero image; reported as lab figures, not INP",
+        "§8.3 flash count on the integrated commit with the binding QA reading (ADR-0017 amendment 1 part G): per field position, increases and decreases separately, at most one transition per field position per frame pair, a flash = two opposing transitions over time; <= 2 flashes per 1000 ms window at every tier (P-burst at minimum, 390 and 1440); literal and method C counts reported; method A > 2 or literal > 3 is a defect",
+        "Renderer and routing on the integrated commit: the Tier 1/2 chunk is the raw WebGL2 path (no `three` module in any route graph, budget script) and mobileT2Route is unset (the mobile T2 emulation profile renders the canvas path)",
         "Regression: S2-001..S2-012 test suites all pass on the integrated commit",
         "Demo script executed and recorded: (1) `npm ci && npm run build && npm run preview`; (2) open / at 390x844 with JS disabled -> photo, nav, Contact visible; (3) enable JS, open the Contact sheet, count taps to each channel; (4) force Tier 1, 2, 3, 4 via the debug flag and toggle OS reduced motion; (5) disable WebGL -> Tier 4 still; (6) run `npm run budgets` and show the per-route table; (7) show the Lighthouse mobile report"
       ],
@@ -2645,7 +2685,172 @@
       ],
       "traceability": [
         "C-0014-3",
-        "Sprint demo requirement"
+        "Sprint demo requirement",
+        "ADR-0017 amendment 1 (parts E, G)"
+      ]
+    },
+    {
+      "id": "S2-018",
+      "epic": "E03-HOME",
+      "sprint": "S2",
+      "title": "Motion spec v3 and Easel prototype v2: S1-006 review fixes before the motion build",
+      "type": "motion",
+      "business_objective": "The builder implements an approved, internally consistent signature spec, so the desktop Easel matches the approved D1 hero and no known spec gap reaches production code.",
+      "priority": "P0",
+      "complexity": "M",
+      "recommended_agent": "motion-designer",
+      "dependencies": [
+        "S1-006",
+        "S1-008"
+      ],
+      "scope": [
+        "Motion spec v3 (design/motion/signature-spec.md, design/motion/budgets.md), each change listed in a v2 -> v3 change table with the defect id it resolves",
+        "DEF-S1-005-08: write the completion-Hermite monotonicity rule into the spec (start slope m0 = min(D*v0, 3(1 - p0)); normalised clamp to [0, 3]), as the prototype already implements",
+        "DEF-S1-006-01: desktop geometry (>= 1024): derive W from H or from the S1-008 UI track, an even mat on all sides and a gap below the header; replace the 'W = 1200, H = 800' text in §1.1 with the formula's real values; coordinated with the approved S1-008 home/shell desktop layout",
+        "DEF-S1-006-04: write the binding §8.3 flash-counting reading (ADR-0017 amendment 1 part G) into §8.3",
+        "Prototype delta 2: restate in §6.2/§6.3 the combined shadow alpha where shadows overlap (aS = 1 - Π(1 - α0·occ_i), up to 0.36 in the 12 x 12 corners), with its luminance arithmetic",
+        "Prototype delta 10: a budget note in budgets.md for retained decoded images (count bound and memory, counted against the ADR-0017 part A all-inclusive texture-memory and JS-heap rows)",
+        "REV-S1-007-01 figure corrections in the §1.2 rest-state edge table: E3 hairline 1.38:1 against the mat (not 1.34:1); E2 contact line 1.51:1 at α 0.14 (not 1.46:1)",
+        "Prototype v2 (design/prototypes/motion-signature/): DEF-S1-006-01 1440 geometry; DEF-S1-006-02 P0/P1 parity (snap chamfer/edges to device pixels or use a matching handoff DPR, 2.5 Mpx cap unchanged); DEF-S1-006-03 rail ends per easel-rail (wrap only behind a test flag); DEF-S1-006-05 README §3.8 flake attribution and a T4-vs-T4 control; DEF-S1-006-06 pin playwright@1.66.0 in README §1 and tools/captures.mjs; DEF-S1-006-07 dither the E5 gradient",
+        "REV-S1-008-01 observation: the E4c 18 px shadow stubs at the top corners at >= 1024 read as an overhang of the top shadow when the chamfer lines are omitted at rest; resolve in the spec and prototype",
+        "REV-S1-008-01 / S1-008 PC-5: confirm (or correct) the stage inset W = viewport − 2m below 600 px (280 px stage at 320) in §1.1"
+      ],
+      "out_of_scope": [
+        "Production motion runtime or scene code (S2-009 / S2-012)",
+        "Changing any ADR-0017 part A budget number or loosening a spec acceptance criterion (a looser criterion needs a user decision; any changed criterion needs this task's creative re-review)",
+        "Design-system component changes (easel-rail stays as approved at ds-v1.1; ui-ux-designer owns it)",
+        "Renderer choice (decided by ADR-0017 amendment 1 part E)"
+      ],
+      "deliverables": [
+        "design/motion/signature-spec.md and design/motion/budgets.md at motion-spec-v3, with a v2 -> v3 change table",
+        "design/prototypes/motion-signature/ at motion-proto-v2 (README, results/*, re-run tools)",
+        "Designer working captures at 390 and 1440 in design/prototypes/motion-signature/screenshots/"
+      ],
+      "acceptance_criteria": [
+        "DEF-S1-005-08: signature-spec states the monotone completion rule (m0 = min(D·v0, 3(1 − p0)), normalised clamp [0, 3]); the prototype unit tests still reproduce the uncapped 1.537 px overshoot and show 0 aperture decreases with the clamp",
+        "DEF-S1-006-01: at 1440 x 900 the stage shows the 3:2 print with an even mat (top/bottom and left/right mat widths differ by <= 2 CSS px) and a gap of >= 24 CSS px between the header's bottom edge and the stage, consistent with the approved S1-008 D1 desktop hero; the §1.1 desktop row matches the measured geometry; the reviewer re-captures 1440 at the new artifact_version",
+        "DEF-S1-006-02: results/parity.csv shows, for all 6 cases (390 4:5 T1/T2, 390 3:2 T1/T2, 1440 T1/T2), ΔE00 p99 <= 1, ΔE00 max <= 2 under the spec's edge mask (not a widened mask) and edge shift <= 0.5 CSS px, with the 2.5 Mpx canvas cap unchanged; any change to a criterion or mask is listed in the change table for creative re-review, and no criterion is loosened",
+        "DEF-S1-006-03: by default the rail does not wrap: at print 1 Prev and at the last print Next are aria-disabled, stay focusable and do nothing (easel-rail.md at the S1-008 approved version); wrap-around exists only behind a documented test-only URL flag used by the flash P-burst tool",
+        "DEF-S1-006-04: §8.3 states the binding reading (ADR-0017 amendment 1 part G); the flash tool re-run reports method A <= 2 in every 1000 ms window for every tier and pattern at 390 and 1440, with the literal and method C counts reported alongside",
+        "Delta 2: §6.2/§6.3 state the overlap formula aS = 1 − Π(1 − α0·occ_i), the 0.36 corner maximum and its area (12 x 12 CSS px), and show that the luminance change stays under the §1.5 event threshold; results/luminance.txt reproduces the figures",
+        "Delta 10: budgets.md states the retained decoded-image bound (count, and estimated decoded MB at 390 DPR 2.75 and 1440 @2) and shows it fits the ADR-0017 part A all-inclusive texture-memory and JS-heap rows",
+        "E-table: E3 reads 1.38:1 against the mat and E2 1.51:1 at α 0.14 (REV-S1-007-01), each with the compositing method stated (black composited in encoded sRGB)",
+        "DEF-S1-006-05/06/07: README §3.8 attributes the rest-identity flake correctly, with a T4-vs-T4 control and diff maps for any run above 0.5 % differing pixels; README §1 and tools/captures.mjs use playwright@1.66.0; the reviewer's 1440 closed-stage capture shows no visible E5 banding",
+        "E4c corner stubs (REV-S1-008-01): at 1440 x 900 rest, the top-corner shadow stubs no longer read as an 18 px overhang beyond the stage edge (shortened, faded into the edge, or paired with the chamfer line, as the spec v3 states); a 2x zoom capture of the top-left stage corner at 1440 is in the designer captures for the reviewer",
+        "Stage inset below 600 px: §1.1 states W = viewport − 2m (or its correction) for 320 <= viewport < 600 with worked values at 320 (280 px), 360 and 390, consistent with the S1-008 PC-5 layout; the prototype matches at 320 and 390",
+        "Regression: every other S1-006 measurement (frame time per tier, tap-to-first-frame <= 253 ms, E1 profile, falloff, 50-cycle disposal and context loss, Tier 4 routing, bundle sizes per path) is re-run at the new artifact_version, labelled desktop emulation, and stays within its bound; any regression is recorded as a defect, not hidden",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version and covering both spec v3 and prototype v2 (G-09)",
+        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/S2-018/ from the artifact_version under review (S0 retro P-04)"
+      ],
+      "required_tests": [
+        "node --test design/prototypes/motion-signature/tests/ (unit tests, including the Hermite reproduction)",
+        "Prototype tools re-run: parity, flash (390 and 1440, all tiers and patterns), luminance, e1-falloff, latency, lifecycle, tier4, frames, bundle",
+        "Capture command needs no project install: npx -y playwright@1.66.0 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "Prototype loads only local files; serve.mjs bound to 127.0.0.1 (PD-005).",
+      "accessibility": "Binding §8.3 flash reading (SC 2.3.1); rail ends keep focus stable and 'n of m' honest; reduced motion -> Tier 4 unchanged (R-030).",
+      "performance": "No ADR-0017 part A number changes; all prototype measurements re-run and labelled desktop emulation (R-002).",
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "owned_paths": [
+        "design/motion/signature-spec.md",
+        "design/motion/budgets.md",
+        "design/prototypes/motion-signature/"
+      ],
+      "traceability": [
+        "REV-S1-006-01 re-review requirements (DEF-S1-006-01..07)",
+        "DEF-S1-005-08 (REV-S1-005-02; spec text still open)",
+        "REV-S1-007-01 (E2/E3 figures)",
+        "ADR-0017 amendment 1 (parts E, G)",
+        "R-002",
+        "R-030",
+        "REV-S1-008-01 (E4c corner stubs; stage inset below 600, PC-5)"
+      ]
+    },
+    {
+      "id": "S2-019",
+      "epic": "E03-HOME",
+      "sprint": "S2",
+      "title": "Homepage design patch (ui-home v1.1): S1-008 review fixes before the homepage build",
+      "type": "design",
+      "business_objective": "The homepage build implements a design with correct heading order, honest demo content and a clean card link name, so screen-reader and keyboard visitors reach each room and each story as easily as sighted visitors.",
+      "priority": "P0",
+      "complexity": "S",
+      "recommended_agent": "ui-ux-designer",
+      "dependencies": [
+        "S1-008"
+      ],
+      "scope": [
+        "DEF-S1-008-01 (medium): teaser rooms (#films, #services, #about; s-teaser.html; teaser.link.md §2; a11y-map.md §3): room label and H2 first in DOM order, keeping the print-first look by CSS",
+        "DEF-S1-008-02 (low): footer 'Image copyright' DRAFT tag at 390/320, rule written into the shell footer spec",
+        "DEF-S1-008-03 (low): featured.work de-duplication rule against the Easel's stories (or a separate selection), a Studio hint, and distinct demo work in the prototype",
+        "DEF-S1-008-04 (low): signature specimens show the correct counter ('2 of 5', '3 of 5') or frame 1 throughout",
+        "DEF-S1-008-05 (low): focused skip link visible over the demo banner (below the banner or the night focus colour), noted in a11y-map §1",
+        "featured.work card: credit moves outside the card link; the link's accessible name is only the story label ('No. nn') and title; the credit stays visible below the print (REV-S1-008-01 designer decision 4)",
+        "Catalogue number naming: the card's 'No.' reads the derived, read-only `catalogue_no` (PD-007); rename the spec's `number` field accordingly",
+        "Q7 (tokens.md §17): mark resolved per PD-008 (teaser.link `overlay` and caption_display `overlay` removed with upcasters; hero `full-bleed` kept)"
+      ],
+      "out_of_scope": [
+        "S3 page designs (S2-014)",
+        "Motion spec or Easel prototype changes (S2-018)",
+        "Any token value change beyond what a listed defect requires"
+      ],
+      "deliverables": [
+        "Revised design/ui/sections/teaser.link.md, featured.work.md, README.md; design/ui/shell/a11y-map.md and README.md; design/ui/pages/home/README.md; tokens.md §17 Q7 status",
+        "design/prototypes/ui-home/ at ui-home-v1.1, with a v1 -> v1.1 change table in its README"
+      ],
+      "acceptance_criteria": [
+        "DEF-S1-008-01: in s-teaser.html and index.html (#films, #services, #about) the room label and H2 precede the print, wall label and Play link in DOM order; the DOM heading list (h1-h3 in order, captured from the prototype) files the films poster and Play link under the Films H2, not under Collections; the visual order at 390 and 1440 is unchanged (print first)",
+        "DEF-S1-008-02: at 320 and 390 the footer 'Image copyright' label stays on one line or its DRAFT tag is anchored to the last word or left-aligned below it, and the shell footer spec states the rule",
+        "DEF-S1-008-03: featured.work.md states the de-duplication rule against the signature.experience frames and the Studio hint text; the prototype home shows no photograph twice",
+        "DEF-S1-008-04: every signature specimen shows a counter consistent with its frame (No. 02 -> '2 of 5', No. 03 -> '3 of 5') or uses frame 1 throughout",
+        "DEF-S1-008-05: with the demo banner present, the focused skip link's focus ring meets 3:1 against its adjacent colours (WCAG 2.2 SC 1.4.11), and a11y-map §1 records the placement",
+        "featured.work: the card link's accessible name is exactly the story label and title (for example 'No. 03, <title>'); the credit sits outside the link and stays visible below the print at 390 and 1440 (accessible-name check in the prototype)",
+        "featured.work.md names the story number field `catalogue_no` (derived, read-only, PD-007) and states its display format ('No. ' + two-digit minimum)",
+        "tokens.md §17 Q7 and design/ui/sections/README.md record Q7 as resolved per PD-008 (overlay values removed with upcasters overlay -> media-left and overlay -> below; hero full-bleed kept)",
+        "No regression: G-12 tap counts, the focus map and the 390/1440 captures of unchanged sections are re-checked and unchanged",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version; re-review evidence includes the revised specs, the DOM heading list and captures at 390 and 1440 (REV-S1-008-01 re-review requirement) (G-09)",
+        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/S2-019/ from the artifact_version under review (S0 retro P-04)"
+      ],
+      "required_tests": [
+        "DOM heading-list and accessible-name capture from the prototype (designer tool, re-run by the reviewer)",
+        "Capture command needs no project install: npx -y playwright@1.66.0 screenshot --viewport-size=\"<w>,<h>\" <url> <file> (browser builds installed under S0-008); file name <prototype>-<w>-<browser>.png"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "Prototype loads only local files; serve.mjs bound to 127.0.0.1 (PD-005).",
+      "accessibility": "Heading order (WCAG 2.2 SC 1.3.1, 2.4.6), link purpose (SC 2.4.4), non-text contrast of the focus ring (SC 1.4.11), focus visible (SC 2.4.7).",
+      "performance": "No new media beyond distinct demo covers within the S1-008 page-weight estimate (ADR-0014).",
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "owned_paths": [
+        "design/ui/sections/teaser.link.md",
+        "design/ui/sections/featured.work.md",
+        "design/ui/sections/README.md",
+        "design/ui/shell/a11y-map.md",
+        "design/ui/shell/README.md",
+        "design/ui/pages/home/README.md",
+        "design/design-system/tokens.md",
+        "design/prototypes/ui-home/"
+      ],
+      "traceability": [
+        "REV-S1-008-01 (DEF-S1-008-01..05; designer decisions 1, 3, 4)",
+        "PD-007 (catalogue_no)",
+        "PD-008 (Q7)",
+        "G-03",
+        "R-037"
       ]
     },
     {
@@ -5034,7 +5239,8 @@
         "C-A-0006-3: a generated privilege-matrix test loops over every role in {ub_build, ub_app, ub_inquiry, ub_auth} (plus ub_definer) and every table, column, sequence, view and function in the app schemas (including inq_api and the S4-009 data schema) and compares has_*_privilege results with the golden file generated from content-model §7.1; any difference fails; it includes ub_app and ub_build calling ub_submit_inquiry and ub_rate_limit_hit -> 42501",
         "C-A-0006-5: no role password appears under db/migrations/ (including 0001): roles are created NOLOGIN or without a password, a grep test for PASSWORD over db/migrations/ fails the build, and the runbook step sets passwords out of band per Neon branch",
         "C-A-0006-13: across the full migration set (including 0001), every SECURITY DEFINER function is created, REVOKEd from PUBLIC and GRANTed in one transaction with its full signature (migration-parse test, or a polling test showing has_function_privilege('public', ...) was never true), and ALTER DEFAULT PRIVILEGES ... REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC is present for the migration role",
-        "C-A-0006-14: live_media_ids is defined over live_snapshots content, has columns (asset_id, hash16) only and does not set security_invoker; a test flips a media_asset to archived/draft without republishing and shows the view output is unchanged"
+        "C-A-0006-14: live_media_ids is defined over live_snapshots content, has columns (asset_id, hash16) only and does not set security_invoker; a test flips a media_asset to archived/draft without republishing and shows the view output is unchanged",
+        "catalogue_no (PD-007): migrations persist a monotonic high-water mark for project catalogue numbers (a sequence or a one-row counter) so a number freed by deleting or unpublishing a project is never reassigned; only the publish path's role can advance it (privilege-matrix test)"
       ],
       "required_tests": [
         "PGlite integration suite",
@@ -5075,7 +5281,8 @@
         "C-A-0006-3",
         "C-A-0006-5",
         "C-A-0006-13",
-        "C-A-0006-14"
+        "C-A-0006-14",
+        "PD-007 (catalogue_no)"
       ]
     },
     {
@@ -5918,7 +6125,8 @@
         "C-A-0008-2 (publish side): successful publish completion triggers the S5-007 rendition GC with the documented grace period; a test with a rollback to the previous snapshot inside the grace period shows no rendition referenced by either deployment is deleted",
         "C-A-0008-5: the generated head uses the committed static favicon when no favicon pair is live and the media URLs when one is; neither build leaves a broken `<link>` (test on both builds)",
         "C-A-0010-4 (publish validation): publishing a document whose `ilink` target is not live in the resulting snapshot set is blocked with an error naming the link (test)",
-        "C-A-0006-14 (re-check): the build reads the live set only from live_media_ids over live_snapshots; flipping a media_asset status without republishing does not change the next build's live set (test)"
+        "C-A-0006-14 (re-check): the build reads the live set only from live_media_ids over live_snapshots; flipping a media_asset status without republishing does not change the next build's live set (test)",
+        "catalogue_no (PD-007): a project's first publish assigns catalogue_no = high-water mark + 1 in the publish transaction; republish, unpublish, rollback and restore keep the existing number; deleting a project never frees its number; concurrent first publishes get distinct numbers (integration test)"
       ],
       "required_tests": [
         "Integration suite",
@@ -5958,7 +6166,8 @@
         "C-A-0008-2",
         "C-A-0008-5",
         "C-A-0010-4",
-        "C-A-0006-14"
+        "C-A-0006-14",
+        "PD-007 (catalogue_no)"
       ]
     },
     {
