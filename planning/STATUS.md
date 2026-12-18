@@ -1,33 +1,70 @@
 # Studio Status
 
-_Written from `planning/tasks.json` facts (and the review/gate records it cites). Counts are not quality claims._
-Updated: 2026-12-18 by product-planner (S1 retrospective / S2 plan). The orchestrator owns status transitions.
+_Written from `planning/tasks.json` facts and the review/gate records it cites. Counts are not quality claims._
+Updated: 2026-12-18 by the orchestrator (mid-S2 checkpoint).
 
-- **Phase:** sprint_active. `sprints[S1].status` is still `active` with all tasks done; closure is recommended
-  (`planning/retrospectives/S1-retrospective.md` §7). The orchestrator closes it.
-- **S0 Discovery & architecture:** **closed**. 8/8 done; checkpoint `8d3469a`; retrospective
-  `planning/retrospectives/S0-retrospective.md`.
-- **S1 Creative direction & motion:** **10/10 done**. `validate-gates --sprint S1` PASS (re-run 2026-12-18 at `6824a70`).
-  `checkpoint_commit` and `retrospective` fields are not set yet (orchestrator).
-  - Creative gates (score @ artifact_version, attempts): S1-002 90.0 @ `cf6d43a` (1); S1-003 94.1 @ `8ed9a9e` (3);
-    S1-005 95.3 @ `bff462f` (2); S1-006 90.6 @ `da1e8eb` (1); S1-007 93.8 @ `030c7ff` (1); S1-008 92.5 @ `3a2b7a7` (1)
-  - Records: S1-001 assets @ `13a6633`; S1-004 ADR-0016 @ `8191b7a`; S1-009 ADR-0017 @ `dac1255`; S1-010 HANDOFF-S1 +
-    demo @ `f8adbcf` (`design/HANDOFF-S1.md`, `evidence/demo/S1-010/demo-log.txt`)
-  - Decisions: ADR-0016 (D1 "Salon" + Concept C "The Easel"); ADR-0017 + Amendment 1 (raw WebGL2 Tiers 1/2, ≤ 40 KB
-    gzip gate, `mobileT2Route` unset, binding §8.3 flash reading; builder concurrence pending in S2-009); PD-006 … PD-009
-- **S2 Foundation & cinematic homepage slice:** **planned** (`planning/sprints/S2-plan.md`). 19 tasks: 4 `ready`, 15 `backlog`.
-  - Ready: **S2-001** scaffold (fullstack-builder), **S2-018** motion spec v3 + prototype v2 (motion-designer),
-    **S2-015** S3 motion specs (motion-designer), **S2-019** ui-home v1.1 (ui-ux-designer)
-  - User task: S2-016 owner device check (after S2-017). No S2 task needs an account, purchase or deployment.
-- **S3–S8:** planned; 68 tasks, all `backlog`.
-- **Backlog total:** 105 tasks (18 done, 4 ready, 83 backlog).
-- **Defects (`defects[]`, 53):** 0 open critical/high. 15 recorded `open`:
-  - carried to S2-018: DEF-S1-005-08 (low), DEF-S1-006-01/02/03 (medium), DEF-S1-006-04/05/06/07 (low)
-  - carried to S2-019: DEF-S1-008-01 (medium), DEF-S1-008-02/03/04/05 (low)
-  - DEF-S1-003-17/18 (low): still `open` in `defects[]` but verified by the reviewer in REV-S1-005-01. The orchestrator
-    should update the records (S1 retrospective P-11).
-- **Release:** `not_ready`.
-- **Open user decisions (none block S2 start):** domain name (future purchase, not needed in S2); brand facts B1–B26
-  and real testimonials (`PLACEHOLDER — owner to supply`); S2-016 device check and LAN/firewall consent (ask at S2
-  start); default-applies questions: placeholder testimonials in public builds (default hidden), `salon.stone` + `neel`
-  options (default keep).
+- **Phase:** sprint_active. **Current sprint: S2** (Foundation & cinematic homepage slice).
+- **S0:** closed (8/8). **S1:** closed (10/10; `validate-gates --sprint S1` PASS).
+- **Backlog total:** 108 tasks, 24 done.
+- **Release:** `not_ready`. Nothing deployed; no accounts or purchases.
+
+## S2 — 6 done / 6 in review / 1 in progress / 9 backlog
+
+**Done** (all `validate-gates --task` PASS):
+
+| Task | What | Gate | Evidence |
+|---|---|---|---|
+| S2-001 | Scaffold | QA PASS @ `7d57e13` | `evidence/tests/QA-S2-001-02.json` |
+| S2-013 | QA harness | QA self-test 9/9 + clean-checkout run | `evidence/tests/QA-S2-013-01.json`, `evidence/performance/S2-013/clean-checkout/` |
+| S2-015 | S3 motion specs | creative 92.9 @ `67ddcb4` | — |
+| S2-018 | Motion spec v4 / prototype v3 | creative 94.1 @ `a6ae2b2` | `evidence/reviews/REV-S2-018-02.json` |
+| S2-019 | ui-home v1.1 | creative 96.3 @ `091ed4d` | — |
+| S2-020 | ds-v1.2 patch | creative 90.6 @ `09668b2`; AC2 amended by PD-018; OD-003 | `evidence/reviews/REV-S2-020-01.json` |
+
+**In review:**
+- S2-002 (budgets), S2-005 (sanitisation) and S2-006 (media pipeline): merged on main. QA attempt 1 is in progress at `c32029e`.
+- S2-008 (security headers / CSP): merged at `3a5165f`. QA is queued.
+- S2-004 (section registry @ `ef99b25`): the PD-014 gate was released when S2-020 finished. QA is queued; its scope is set by PD-017.
+- S2-014 (S3 page designs @ `4625b7b`): creative attempt 1 is in progress.
+
+**In progress:** S2-022 (ds-v1.3 / ui-home v1.3 patch; DEF-S2-020-01, -03..-08). Its owner is ui-ux-designer.
+
+**Backlog (dependency-gated):**
+- S2-003 (after S2-002)
+- S2-021 (after S2-005; PD-017)
+- S2-007, S2-009, S2-010, S2-011, S2-012, S2-017
+- S2-016 (owner device check)
+
+**Integrated main** (orchestrator re-run at `3a5165f`):
+- lint 0
+- build 0, with postbuild budgets PASS
+- vitest 857/857. Two ESLint-based tests time out under machine load (DEF-S2-021-01, medium); they pass when run alone.
+
+## Decisions this run
+- **OD-001:** hero budget kept; the over-budget demo photo is replaced; per-image quality floor q58.
+- **OD-002:** the CSP is split into a header policy plus a hashed meta policy; `style-src-attr 'unsafe-inline'` is allowed temporarily for the LQIP.
+- **OD-003:** S2-020 owned_paths now include ui-home.
+- **Planner decisions:** PD-017 (S2-021 registry hardening) and PD-018 (S2-020 AC2 amendment).
+- **Risks:** R-061 added.
+
+## Defects
+- 0 open critical/high.
+- Open medium: DEF-S2-021-01 (ESLint test timeouts) and DEF-S2-020-01 (easel-rail 250 → 334 ms wording, in S2-022).
+- The rest are low and carried to S2-012, S2-022 or S3-011.
+
+## Blocked / waiting
+- **Possible permission prompts (2026-12-18):** three background agents have each been idle for more than 40 minutes on a pending command. Each command is shown below:
+  - the QA agent: lint-bypass probe files in a scratch worktree
+  - the S2-014 creative reviewer: local prototype server on port 4189
+  - the S2-022 designer: local prototype server on port 4177
+
+  The orchestrator does not approve or work around these. They resume when the owner answers.
+
+## Open owner decisions (none block current work)
+- Wi-Fi viewing servers for the phone (LAN exposure and firewall prompt)
+- The S2-016 device check
+- OD-001 override: allow a budget exception instead of swapping the photo
+- PD-015 chapter bar 54 px (default kept)
+- Placeholder testimonials in builds (default hidden)
+- `salon.stone` and `neel` (default kept)
+- Real contact details and portrait; brand facts B1–B26 before S4
