@@ -2712,7 +2712,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "ready",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
