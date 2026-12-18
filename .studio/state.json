@@ -84,7 +84,15 @@
     },
     "S1-006": {
       "creative": 1,
-      "history": []
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "da1e8eb",
+          "verdict": "APPROVED",
+          "score": 90.6,
+          "record": "evidence/reviews/REV-S1-006-01.json"
+        }
+      ]
     },
     "S1-008": {
       "creative": 1,
@@ -107,7 +115,7 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "Creative review S1-006 attempt 1 at da1e8eb; then planner ADR-0017 part E (renderer) + spec v3 deltas (10 items incl. DEF-S1-005-08, Q-F1 flash counting reading)",
+    "S1-006 creative APPROVED 90.6 at da1e8eb but AC4 (with-GSAP gzip) unmet: planner decision (DEF-S1-006-08) + ADR-0017 part E renderer (raw WebGL2 11.0 KB vs three.js 156.8 KB, pixel-identical) + Q-F1 flash-count ruling + schedule DEF-S1-006-01..03 before S2-009/S2-012 + motion spec v3 revision task",
     "Creative review S1-008 attempt 1 at 3a2b7a7 (includes ds-v1.1 design-system re-review)",
     "S1-010 integration after S1-006, S1-008, ADR-0017 part E",
     "Builder concurrence pending on ADR-0017 parts A/D/E (with S2-009) and F (with S2-004)",
@@ -129,7 +137,8 @@
     "2026-12-17: user said \"D1\" and \"add those recommended features\" (chapters, cover story, WhatsApp share, slideshow, optional watermark).",
     "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
     "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json.",
-    "2026-12-18: S1-008 designer working PNGs (~90 MB) git-ignored; measure.json committed."
+    "2026-12-18: S1-008 designer working PNGs (~90 MB) git-ignored; measure.json committed.",
+    "2026-12-18: reviewer reported npx playwright@1.66 now resolves to 1.66.1 (browser not installed); pin playwright@1.66.0 in briefs; no browser download without user consent."
   ],
-  "updated_at": "2026-12-18T05:45:29.226Z"
+  "updated_at": "2026-12-18T06:16:47.387Z"
 }

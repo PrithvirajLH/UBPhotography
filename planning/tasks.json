@@ -7521,8 +7521,10 @@
       "summary": "The lamp moment's legibility on a 390 px Tier 2 phone is asserted, not shown. At Tier 2 the difference from Tier 3 is penumbra variation (~6 vs ~3 px) and corner cross-shadows during a 240 ms close and 480 ms open, and the slot exists for an instant (no dwell). If it is not perceptible on mobile, the 3D download on mobile has no visible return (UD-001).",
       "report": "evidence/reviews/REV-S1-003-03.json",
       "found_in": "8ed9a9e",
-      "status": "open",
-      "carried_to": "S1-006"
+      "status": "verified",
+      "carried_to": "S1-006",
+      "verified_in": "da1e8eb",
+      "verification_note": "REV-S1-006-01: T2 vs T3 distinguishable at 390; rule M2 not indicated; S2-016 device confirmation"
     },
     {
       "id": "DEF-S1-002-01",
@@ -7776,6 +7778,94 @@
       "report": "evidence/reviews/REV-S1-007-01.json",
       "found_in": "030c7ff",
       "carried_to": "S1-008 (ds-v1.1 patch)"
+    },
+    {
+      "id": "DEF-S1-006-01",
+      "task_id": "S1-006",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-006-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "At ≥ 1024 the stage takes the 1200 px maximum while H is capped by 78svh, so the 3:2 whole frame is pillarboxed: 18 px mat top and bottom against about 177 px left and right, with the stage flush against the header (0 px gap). This departs from the approved D1 §7 hero (a print about 778 px wide in a 7/5 split, with an even 18 px mat and space below the header; see d1-home-1440-chromium.png). The p",
+      "report": "evidence/reviews/REV-S1-006-01.json",
+      "found_in": "da1e8eb"
+    },
+    {
+      "id": "DEF-S1-006-02",
+      "task_id": "S1-006",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-006-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "P0/P1 parity: p99 ≤ 0.53 passes everywhere, but the ΔE00 max with the spec's 1 px edge mask is 2.75 to 3.39 in 5 of 6 cases (only 390 4:5 T2 passes, at 1.91). Even with the designer's wider edge+chamfer mask, 390 whole T1 P1 (2.19) and 1440 T2 P1 (2.20) fail. The 1440 T1 P0 bottom edge is at 0.55 CSS px against ±0.5, because the 2.5 Mpx cap puts the buffer at DPR about 1.86. The residuals are 1-de",
+      "report": "evidence/reviews/REV-S1-006-01.json",
+      "found_in": "da1e8eb"
+    },
+    {
+      "id": "DEF-S1-006-03",
+      "task_id": "S1-006",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-006-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The rail wraps around (7 -> 1, 1 -> 7). The approved easel-rail component says the ends are aria-disabled, still focusable, and do nothing ('The rail does not wrap around, which keeps focus stable and \"n of m\" honest'). The deviation is disclosed as a proposed delta, apparently so the P-burst test can keep swapping. Not rated high because it is declared, confined to the prototype, and the build fo",
+      "report": "evidence/reviews/REV-S1-006-01.json",
+      "found_in": "da1e8eb"
+    },
+    {
+      "id": "DEF-S1-006-04",
+      "task_id": "S1-006",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-006-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The §8.3 frame-pair method does not say how concurrent opposite changes in one field position count. Reviewer ruling: the binding reading is per field position, with increase and decrease masks evaluated separately and same-sign runs collapsed. A single frame pair contributes at most one transition per field position, and a flash is a temporal pair of opposing transitions. This is the reading the ",
+      "report": "evidence/reviews/REV-S1-006-01.json",
+      "found_in": "da1e8eb"
+    },
+    {
+      "id": "DEF-S1-006-05",
+      "task_id": "S1-006",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-006-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The flake attribution is inaccurate. In my runs, T4 vs T3, which has no canvas, also differs, and T4 differs from T4 run to run (restid-run.txt, run 1). Photo-interior differences are ≤ 1 level on ≤ 0.45 % of pixels (JPEG-block raster noise, invisible). One full-clip run showed 723,494 differing pixels (max 53) for T4 vs T1 at 390 (tier4-run2.txt). I could not reproduce it in 10 further comparison",
+      "report": "evidence/reviews/REV-S1-006-01.json",
+      "found_in": "da1e8eb"
+    },
+    {
+      "id": "DEF-S1-006-06",
+      "task_id": "S1-006",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-006-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "'npx -y playwright@1.66' now resolves to 1.66.1, which needs Chromium headless shell build 1260. This machine has 1259 (the S0-008 install), so the documented capture command fails until browsers are re-installed. Pinned 'playwright@1.66.0' works.",
+      "report": "evidence/reviews/REV-S1-006-01.json",
+      "found_in": "da1e8eb"
+    },
+    {
+      "id": "DEF-S1-006-07",
+      "task_id": "S1-006",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-006-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "The E5 lamp gradient (≤ 6/255) over a 1200 px blade shows as 3 faint 1-level vertical bands on the closed stage at desktop width. It is just perceptible on a calibrated display; at 390 it is invisible.",
+      "report": "evidence/reviews/REV-S1-006-01.json",
+      "found_in": "da1e8eb"
+    },
+    {
+      "id": "DEF-S1-006-08",
+      "task_id": "S1-006",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-006-01)",
+      "responsible_agent": "product-planner",
+      "summary": "AC4 asks for the T1/T2 prototype gzip 'with GSAP and without GSAP'. Only the without-GSAP figure exists. This is honestly stated and consistent with ADR-0017 part D (a GSAP removal recommendation), but the AC as written is not met. This is not a creative-quality issue; it is recorded so the AC is not checked by default.",
+      "report": "evidence/reviews/REV-S1-006-01.json",
+      "found_in": "da1e8eb"
     }
   ]
 }
