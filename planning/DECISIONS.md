@@ -2028,3 +2028,10 @@ Recorded by product-planner from the orchestrator brief (items 1–11). Nothing 
 - **Sources (read 2026-12-18):** `evidence/reviews/REV-S2-018-01.md` (defects table, rulings Q1–Q6, re-review
   requirements); `evidence/reviews/REV-S2-015-01.md` rulings DA-1–DA-4; `evidence/reviews/REV-S2-015-02.md` DEF-S2-015-08
   to -10; `design/motion/portfolio.md` §12.2 (DA-1 … DA-6), §13 (Q1, Q5).
+
+### OD-001 — S2-006 seed hero budget: keep the budget; replace the over-budget demo photo (accepted by orchestrator, reversible; owner may override)
+- **Status:** accepted 2026-12-18 (orchestrator, under S2-plan §5 fallback "pick another licensed hero, or keep the budget and lower quality within the creative bar"; no budget exception taken).
+- **Context:** S2-006 measured at AVIF q60: the ranakpur dome hero 828w = 103,489 B (> 100 KB, ADR-0014), its 640w thumbnail 62,637 B (> 40 KB; fitting needs q49, a visible drop), and the weathered-pots 640w thumbnail 40,871 B (fits at q59). All other seed renditions pass. The creative bar for encode quality has no numeric value in the specs.
+- **Decision:** (1) No budget is relaxed. (2) The dome photo is not shipped as a seed; it stays in the measured budget-test set as a documented "heavy photo" sample, and the test pins that it exceeds at q60. (3) A lighter licensed budget-test photo replaces it in the shipped seed set. (4) Per-image quality overrides are allowed only down to q58 and only where needed to fit a budget; the pots 640w thumbnail uses q59. Every override is listed in docs/technical/budget-validation.md and pinned in tests. (5) The creative-reviewer judges encode quality visually on the implemented homepage (S2-011) at 390 px; a visible artefact is a defect.
+- **Consequences:** real client photos in S4/S5 may also exceed at q60; an adaptive "highest quality that fits, floor q58" rule is a candidate for the S4/S5 upload pipeline (planner to consider). The owner can instead ask for a documented budget exception or a different photo choice.
+- **Sources:** S2-006 build handoff (commit 3e593e0), docs/technical/budget-validation.md, S2-plan §5, ADR-0014.
