@@ -6,8 +6,7 @@
   "active_tasks": [
     "S2-001",
     "S2-015",
-    "S2-018",
-    "S2-019"
+    "S2-018"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
@@ -118,7 +117,15 @@
     },
     "S2-019": {
       "creative": 1,
-      "history": []
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "091ed4d",
+          "verdict": "APPROVED",
+          "score": 96.3,
+          "record": "evidence/reviews/REV-S2-019-01.json"
+        }
+      ]
     },
     "S2-015": {
       "creative": 1,
@@ -142,6 +149,7 @@
   ],
   "next_actions": [
     "S2 wave 1 running: S2-001 scaffold (fullstack-builder) -> QA; S2-018 motion spec v3 + prototype fixes (motion-designer) -> creative re-review; S2-019 homepage design patch (ui-ux-designer) -> creative re-review",
+    "Planner: add ACs to S2-020 for DEF-S2-019-01/02 (carried; owned_paths extended by orchestrator) and make S2-004/S2-009 depend on S2-020 (DEF-02 must land before motion lists are bound); also route S2-015 DA-1..4/Q1/Q2/Q5 and CL-2 after S2-015 review",
     "Relay in builder briefs: ADR-0018 decisions 2/4 concurrence + cloudflare.config.ts (S2-008); PD-011 no-repeat rule (S2-011); sharp build-time scan (S2-006); docs/technical/licences.md retitle to ADR-0002 Amendment 1 (S2-001 rework or next licences.md change); S0-adr-concurrence C-0013-1/C-0011-2 note (builder task); check ARCHITECTURE-PRINCIPLES for wrangler.jsonc",
     "Then S2-015 (after S2-018) and S2-014 (after S2-019); builder lanes B1/B2/B3 after S2-001 QA pass (S2-plan §3)",
     "Owner questions: S2-016 device check + LAN firewall consent; Wi-Fi viewing servers; stone/neel (default keep); placeholder testimonials in builds (default hidden); real contact details + portrait",
@@ -171,5 +179,5 @@
     "2026-12-18 INCIDENT (orchestrator): commit 6b0726c (S2-001 in_review) used git commit -a and swept in-progress S2-018 tracked edits under design/motion/ and design/prototypes/motion-signature/ (work-in-progress, not a review version). History not rewritten. S2-018 review binds only to the commit made at its hand-back. Rule from now on: orchestrator commits list explicit paths only, never -a, while agents run.",
     "2026-12-18: S2-015 designer doc-alignment requests DA-1..4 and open Q1/Q2/Q5 (S3-011 whenReady, caption height, viewer prefetch) to route to planner after review; CL-2 chapter bar 54 vs <=48 px ACs (S2-014/S3-015)."
   ],
-  "updated_at": "2026-12-18T08:03:49.284Z"
+  "updated_at": "2026-12-18T08:07:34.899Z"
 }

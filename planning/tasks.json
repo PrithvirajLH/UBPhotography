@@ -3008,8 +3008,39 @@
       "performance": "No new media beyond distinct demo covers within the S1-008 page-weight estimate (ADR-0014).",
       "mandatory": true,
       "artifact_version": "091ed4d",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "design/prototypes/ui-home/README.md",
+          "design/prototypes/ui-home/screenshots/measure.json",
+          "design/ui/sections/teaser.link.md",
+          "design/ui/sections/featured.work.md",
+          "evidence/screenshots/S2-019"
+        ],
+        "commits": [
+          "091ed4d"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S2-019-01.json"
+        ],
+        "tests": [
+          "Creative gate attempt 1 APPROVED 96.3 (77/80) at 091ed4d (REV-S2-019-01); reviewer re-ran structure/geometry tools from git-archive copies, ariaSnapshot names, weight 569,434 B",
+          "Orchestrator 2026-12-18: tokens.json + components unchanged; check-tokens contrast 238 pairs 0 failures (motion-baseline line red due to S2-018, PD-012); diff clean at 091ed4d; score recomputed 96.25"
+        ],
+        "acceptance": {
+          "AC1 DEF-S1-008-01": "PASS - reviewer heading list",
+          "AC2 DEF-S1-008-02": "PASS",
+          "AC3 DEF-S1-008-03": "PASS - 0 repeats; CC0 covers in LICENCES.md",
+          "AC4 DEF-S1-008-04": "PASS",
+          "AC5 DEF-S1-008-05": "PASS - 14.86:1",
+          "AC6 card link name + credit": "PASS - exact names",
+          "AC7 catalogue_no": "PASS - featured.work.md §1.1",
+          "AC8 Q7 PD-008": "PASS",
+          "AC9 no regression": "PASS - 35/38 tab stops, G-12 identical, geometry unchanged",
+          "AC10 creative APPROVED >=90": "PASS - 96.3",
+          "AC11 reviewer evidence": "PASS - evidence/screenshots/S2-019"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -3085,7 +3116,10 @@
       "owned_paths": [
         "design/design-system/components/skip-link.md",
         "design/design-system/components/matted-print.md",
-        "design/design-system/tools/check-tokens.mjs"
+        "design/design-system/tools/check-tokens.mjs",
+        "design/ui/sections/featured.work.md",
+        "design/ui/sections/collections.strip.md",
+        "design/ui/sections/teaser.link.md"
       ],
       "traceability": [
         "PD-012",
@@ -8371,61 +8405,76 @@
       "id": "DEF-S1-008-01",
       "task_id": "S1-008",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-008-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "In teaser.link the figure (print, wall label and, for films, the Play film link) precedes the room label and H2 in the DOM. Screen-reader heading navigation therefore puts the films poster and Play link under 'Collections', and jumping to 'Films', 'Commissions' or 'The photographer' lands after the room's photograph and credit. The section's aria-labelledby keeps region navigation correct, but the",
       "report": "evidence/reviews/REV-S1-008-01.json",
       "found_in": "3a2b7a7",
-      "carried_to": "S2-019"
+      "carried_to": "S2-019",
+      "fixed_in": "091ed4d",
+      "verified_in": "091ed4d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-019-01"
     },
     {
       "id": "DEF-S1-008-02",
       "task_id": "S1-008",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-008-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "'Image copyright' wraps to two lines and its DRAFT tag floats detached in the middle of the grid cell, so the tag no longer reads as belonging to the link.",
       "report": "evidence/reviews/REV-S1-008-01.json",
       "found_in": "3a2b7a7",
-      "carried_to": "S2-019"
+      "carried_to": "S2-019",
+      "fixed_in": "091ed4d",
+      "verified_in": "091ed4d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-019-01"
     },
     {
       "id": "DEF-S1-008-03",
       "task_id": "S1-008",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-008-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "The Easel's five covers include No.02-04, which are exactly the three featured cards one scroll later, so the home page shows the same three photographs twice and the featured room adds no new work.",
       "report": "evidence/reviews/REV-S1-008-01.json",
       "found_in": "3a2b7a7",
-      "carried_to": "S2-019"
+      "carried_to": "S2-019",
+      "fixed_in": "091ed4d",
+      "verified_in": "091ed4d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-019-01"
     },
     {
       "id": "DEF-S1-008-04",
       "task_id": "S1-008",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-008-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "The specimens pair story covers No. 02 and No. 03 with the frame counter '1 of 5', contradicting the numbering rule the page README establishes (n of m = position in the Easel).",
       "report": "evidence/reviews/REV-S1-008-01.json",
       "found_in": "3a2b7a7",
-      "carried_to": "S2-019"
+      "carried_to": "S2-019",
+      "fixed_in": "091ed4d",
+      "verified_in": "091ed4d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-019-01"
     },
     {
       "id": "DEF-S1-008-05",
       "task_id": "S1-008",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-008-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "When focused, the skip link appears over the dark demo banner; its ink ring is then ink on ink and visually disappears, leaving only the light button as the indicator (demo builds only; production has no banner).",
       "report": "evidence/reviews/REV-S1-008-01.json",
       "found_in": "3a2b7a7",
-      "carried_to": "S2-019"
+      "carried_to": "S2-019",
+      "fixed_in": "091ed4d",
+      "verified_in": "091ed4d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-019-01"
     },
     {
       "id": "DEF-S2-018-01",
@@ -8448,6 +8497,30 @@
       "summary": "Tap-handler maxima rose from <= 3.7 ms (v1) to 14.7 ms (T3) and 16.4 ms (T2 raw, 6x diagnostic), likely on-demand decode in request(); within <= 50 ms long-task and <= 100 ms acknowledgement budgets. S2-009 to move decode out of the handler.",
       "report": "design/prototypes/motion-signature/results/frames-summary.json",
       "found_in": "0c3584f"
+    },
+    {
+      "id": "DEF-S2-019-01",
+      "task_id": "S2-019",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-019-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "section.teaser at >=768 has padding-bottom 0: film credit touches lower edge of ink band (#films 1440); pre-existing at 3a2b7a7. Add bottom block padding (>= space.6), record in teaser.link.md §2.",
+      "report": "evidence/reviews/REV-S2-019-01.json",
+      "found_in": "091ed4d",
+      "carried_to": "S2-020"
+    },
+    {
+      "id": "DEF-S2-019-02",
+      "task_id": "S2-019",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-019-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "featured.work.md l.46 (reveal.rise, reveal.fade), collections.strip.md l.20 (reveal.fade), teaser.link.md l.52 (reveal.rise) list motion values outside variants.md §3 / ADR-0017 F; pre-existing at 3a2b7a7. Copy §3 sets verbatim before S2-004/S2-009 bind the lists.",
+      "report": "evidence/reviews/REV-S2-019-01.json",
+      "found_in": "091ed4d",
+      "carried_to": "S2-020"
     }
   ]
 }
