@@ -1,0 +1,11 @@
+{"run":0,"compare":"T4 vs T1 (stage+rail+label clip)","px":1832684,"differing":5573,"maxd":53,"hfT4":8687900,"hfOther":8687994,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":
+{"run":0,"compare":"T4 vs T3 (stage+rail+label clip)","px":1832684,"differing":5573,"maxd":53,"hfT4":8687900,"hfOther":8687994,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":
+{"run":1,"compare":"T4 vs T1 (stage+rail+label clip)","px":1832684,"differing":0,"maxd":0,"hfT4":8688006,"hfOther":8688006,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":"wed
+{"run":1,"compare":"T4 vs T3 (stage+rail+label clip)","px":1832684,"differing":5334,"maxd":16,"hfT4":8688006,"hfOther":8687998,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":
+{"run":2,"compare":"T4 vs T1 (stage+rail+label clip)","px":1832684,"differing":0,"maxd":0,"hfT4":8688006,"hfOther":8688006,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":"wed
+{"run":2,"compare":"T4 vs T3 (stage+rail+label clip)","px":1832684,"differing":0,"maxd":0,"hfT4":8688006,"hfOther":8688006,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":"wed
+{"run":3,"compare":"T4 vs T1 (stage+rail+label clip)","px":1832684,"differing":0,"maxd":0,"hfT4":8688006,"hfOther":8688006,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":"wed
+{"run":3,"compare":"T4 vs T3 (stage+rail+label clip)","px":1832684,"differing":0,"maxd":0,"hfT4":8688006,"hfOther":8688006,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":"wed
+{"run":4,"compare":"T4 vs T1 (stage+rail+label clip)","px":1832684,"differing":5136,"maxd":16,"hfT4":8688006,"hfOther":8687962,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":
+{"run":4,"compare":"T4 vs T3 (stage+rail+label clip)","px":1832684,"differing":0,"maxd":0,"hfT4":8688006,"hfOther":8688006,"hfRatio":1,"srcT4":"wedding-hands-held-ceremony-4x5-828.jpg","srcOther":"wed
+worst 5573 T1 run 0

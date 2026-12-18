@@ -1,0 +1,4 @@
+viewport,tier,pattern,frames,flashesC,flashesC_at,flashesB_upperBound,flashesB_at,flashesA,flashesA_at,flashesA_detail,flashesA_literal,viewportWidePairs_v1,transitionsA,startsPerWindow,modelTransitionsPerWindow,t4SwapsPerWindow,cycles,apertureDecreases,pass,wcagLimit3
+390,3,P-burst,271,0,,0,,0,,,0,0,7,1,1,0,1,0,true,true
+390,3,P-slot-334+0,271,2,850.000,2,866.667,2,916.667,field at css 112 216: 100+ 383- 650+ 667+ 917-,2,3,26,2,4,0,7,0,true,true
+390,3,P-slot-350+40,271,2,916.667,2,916.667,2,983.333,field at css 128 208: 83+ 100+ 367- 700+ 717+ 983-,2,3,19,2,4,0,7,0,true,true

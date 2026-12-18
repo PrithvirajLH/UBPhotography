@@ -1,0 +1,442 @@
+{
+ "tier=1": {
+  "frames": 56,
+  "firstTransition": {
+   "stats": {
+    "n": 44,
+    "mean": 16.665909090909086,
+    "median": 16.699999999999818,
+    "p90": 16.700000000000273,
+    "p95": 16.78499999999981,
+    "p99": 16.799999999999955,
+    "max": 16.799999999999955,
+    "over33": 0,
+    "over16_7": 0
+   },
+   "info": {
+    "tier": 1,
+    "r12": {
+     "programs": 2,
+     "geometries": 2,
+     "textures": 0,
+     "drawCalls": 2,
+     "triangles": 10,
+     "buildMs": 1.800000011920929
+    },
+    "canvases": 1,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": 206.70000000298023,
+    "t3BuildMs": 0
+   },
+   "count": "2 of 7",
+   "pressed": [
+    "btn-full=false"
+   ]
+  },
+  "afterSwipe": "3 of 7",
+  "afterKey": "4 of 7",
+  "afterBurst": {
+   "count": "7 of 7",
+   "live": "Print 7 of 7: A rounded hill covered in ",
+   "stats": {
+    "n": 288,
+    "mean": 16.665624999999995,
+    "median": 16.699999999999818,
+    "p90": 16.700000000000728,
+    "p95": 16.700000000000728,
+    "p99": 16.800000000000182,
+    "max": 16.800000000000182,
+    "over33": 0,
+    "over16_7": 0
+   },
+   "info": {
+    "tier": 1,
+    "r12": {
+     "programs": 2,
+     "geometries": 2,
+     "textures": 0,
+     "drawCalls": 2,
+     "triangles": 10,
+     "buildMs": 1.800000011920929
+    },
+    "canvases": 1,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": 206.70000000298023,
+    "t3BuildMs": 0
+   }
+  },
+  "reduceResult": {
+   "tier": 4,
+   "dm": "reduce",
+   "info": {
+    "tier": 4,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": null
+   },
+   "count": "1 of 7"
+  },
+  "errors": []
+ },
+ "tier=2": {
+  "frames": 56,
+  "firstTransition": {
+   "stats": {
+    "n": 44,
+    "mean": 16.66363636363636,
+    "median": 16.699999999999818,
+    "p90": 16.700000000000045,
+    "p95": 16.700000000000045,
+    "p99": 16.799999999999955,
+    "max": 16.799999999999955,
+    "over33": 0,
+    "over16_7": 0
+   },
+   "info": {
+    "tier": 2,
+    "r12": {
+     "programs": 2,
+     "geometries": 2,
+     "textures": 0,
+     "drawCalls": 2,
+     "triangles": 10,
+     "buildMs": 1.7999999970197678
+    },
+    "canvases": 1,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": 11.300000011920929,
+    "t3BuildMs": 0
+   },
+   "count": "2 of 7",
+   "pressed": [
+    "btn-full=false"
+   ]
+  },
+  "afterSwipe": "3 of 7",
+  "afterKey": "4 of 7",
+  "afterBurst": {
+   "count": "7 of 7",
+   "live": "Print 7 of 7: A rounded hill covered in ",
+   "stats": {
+    "n": 269,
+    "mean": 16.66542750929367,
+    "median": 16.699999999999818,
+    "p90": 16.700000000000728,
+    "p95": 16.700000000000728,
+    "p99": 16.800000000000182,
+    "max": 16.800000000000182,
+    "over33": 0,
+    "over16_7": 0
+   },
+   "info": {
+    "tier": 2,
+    "r12": {
+     "programs": 2,
+     "geometries": 2,
+     "textures": 0,
+     "drawCalls": 2,
+     "triangles": 10,
+     "buildMs": 1.7999999970197678
+    },
+    "canvases": 1,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": 11.300000011920929,
+    "t3BuildMs": 0
+   }
+  },
+  "reduceResult": {
+   "tier": 4,
+   "dm": "reduce",
+   "info": {
+    "tier": 4,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": null
+   },
+   "count": "1 of 7"
+  },
+  "errors": []
+ },
+ "tier=2&renderer=raw": {
+  "frames": 56,
+  "firstTransition": {
+   "stats": {
+    "n": 44,
+    "mean": 16.66590909090909,
+    "median": 16.699999999999818,
+    "p90": 16.700000000000045,
+    "p95": 16.700000000000045,
+    "p99": 16.799999999999955,
+    "max": 16.799999999999955,
+    "over33": 0,
+    "over16_7": 0
+   },
+   "info": {
+    "tier": 2,
+    "r12": {
+     "programs": 2,
+     "shaders": 0,
+     "geometries": 3,
+     "buffers": 3,
+     "vaos": 2,
+     "textures": 0,
+     "renderTargets": 0,
+     "drawCalls": 2,
+     "triangles": 10,
+     "created": {
+      "programs": 2,
+      "buffers": 3,
+      "vaos": 2
+     },
+     "buildMs": 20.200000002980232
+    },
+    "canvases": 1,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": 23.900000005960464,
+    "t3BuildMs": 0
+   },
+   "count": "2 of 7",
+   "pressed": [
+    "btn-full=false"
+   ]
+  },
+  "afterSwipe": "3 of 7",
+  "afterKey": "4 of 7",
+  "afterBurst": {
+   "count": "7 of 7",
+   "live": "Print 7 of 7: A rounded hill covered in ",
+   "stats": {
+    "n": 273,
+    "mean": 16.727780219780204,
+    "median": 16.699999999999818,
+    "p90": 16.700000000000728,
+    "p95": 16.740000000000144,
+    "p99": 16.800000000000182,
+    "max": 33.29999999999927,
+    "over33": 0,
+    "over16_7": 0.003663003663003663
+   },
+   "info": {
+    "tier": 2,
+    "r12": {
+     "programs": 2,
+     "shaders": 0,
+     "geometries": 3,
+     "buffers": 3,
+     "vaos": 2,
+     "textures": 0,
+     "renderTargets": 0,
+     "drawCalls": 2,
+     "triangles": 10,
+     "created": {
+      "programs": 2,
+      "buffers": 3,
+      "vaos": 2
+     },
+     "buildMs": 20.200000002980232
+    },
+    "canvases": 1,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": 23.900000005960464,
+    "t3BuildMs": 0
+   }
+  },
+  "reduceResult": {
+   "tier": 4,
+   "dm": "reduce",
+   "info": {
+    "tier": 4,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": null
+   },
+   "count": "1 of 7"
+  },
+  "errors": []
+ },
+ "tier=3": {
+  "frames": 46,
+  "firstTransition": {
+   "stats": {
+    "n": 34,
+    "mean": 20.1,
+    "median": 16.700000000000045,
+    "p90": 16.700000000000045,
+    "p95": 16.700000000000045,
+    "p99": 94.82200000000019,
+    "max": 133.29999999999995,
+    "over33": 0.029411764705882353,
+    "over16_7": 0.029411764705882353
+   },
+   "info": {
+    "tier": 3,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": 13.400000005960464
+   },
+   "count": "2 of 7",
+   "pressed": [
+    "btn-full=false"
+   ]
+  },
+  "afterSwipe": "3 of 7",
+  "afterKey": "4 of 7",
+  "afterBurst": {
+   "count": "7 of 7",
+   "live": "Print 7 of 7: A rounded hill covered in ",
+   "stats": {
+    "n": 245,
+    "mean": 17.41387755102038,
+    "median": 16.699999999999818,
+    "p90": 16.700000000000728,
+    "p95": 16.8,
+    "p99": 33.255999999999766,
+    "max": 133.29999999999995,
+    "over33": 0.00816326530612245,
+    "over16_7": 0.0163265306122449
+   },
+   "info": {
+    "tier": 3,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": 4.299999997019768
+   }
+  },
+  "reduceResult": {
+   "tier": 4,
+   "dm": "reduce",
+   "info": {
+    "tier": 4,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": null
+   },
+   "count": "1 of 7"
+  },
+  "errors": []
+ },
+ "tier=4": {
+  "frames": 13,
+  "firstTransition": {
+   "stats": {
+    "n": 0,
+    "mean": null,
+    "median": null,
+    "p90": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "over33": null,
+    "over16_7": null
+   },
+   "info": {
+    "tier": 4,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": null
+   },
+   "count": "2 of 7",
+   "pressed": [
+    "btn-full=false"
+   ]
+  },
+  "afterSwipe": "3 of 7",
+  "afterKey": "4 of 7",
+  "afterBurst": {
+   "count": "7 of 7",
+   "live": "Print 7 of 7: A rounded hill covered in ",
+   "stats": {
+    "n": 0,
+    "mean": null,
+    "median": null,
+    "p90": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "over33": null,
+    "over16_7": null
+   },
+   "info": {
+    "tier": 4,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": null
+   }
+  },
+  "reduceResult": {
+   "tier": 4,
+   "dm": "reduce",
+   "info": {
+    "tier": 4,
+    "r12": null,
+    "canvases": 0,
+    "drawing": null,
+    "ctxLost": false,
+    "lossCount": 0,
+    "cap": null,
+    "initMs": null,
+    "t3BuildMs": null
+   },
+   "count": "1 of 7"
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "measuredAt": "2026-12-18T06:08:37.107Z",
+ "method": "tools/frames.mjs",
+ "t2-three-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 29.371,
+  "transitions": 21,
+  "samples": 1258,
+  "drawingSeconds": 20.998799999999996,
+  "frameMs": {
+   "median": 16.69999999999891,
+   "p95": 16.700000000000728,
+   "mean": 16.692209856915824,
+   "p90": 16.700000000000728,
+   "p99": 16.800000000000182,
+   "max": 50
+  },
+  "fpsFromMedian": 59.880239520962,
+  "fpsFromMean": 59.90818522963187,
+  "share_over_33_4ms": 0.000794912559618442,
+  "share_over_20ms": 0.000794912559618442,
+  "cpuMsPerFrame": {
+   "n": 1258,
+   "mean": 0.35453100177934704,
+   "median": 0.20000000298023224,
+   "p90": 0.7000000029802322,
+   "p95": 1,
+   "p99": 2,
+   "max": 16.600000008940697
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.5828571423888207,
+   "median": 0.3999999910593033,
+   "p90": 0.8999999925494194,
+   "p95": 1.0550000049173829,
+   "p99": 5.142000009864587,
+   "max": 10.800000011920929
+  },
+  "longTasksOver50": 1,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "geometries": 2,
+   "textures": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "buildMs": 1.8999999910593033
+  }
+ },
+ "t2-raw-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 32.225,
+  "transitions": 21,
+  "samples": 1259,
+  "drawingSeconds": 20.982200000000002,
+  "frameMs": {
+   "median": 16.69999999999891,
+   "p95": 16.700000000000728,
+   "mean": 16.665766481334465,
+   "p90": 16.700000000000728,
+   "p99": 16.80000000000109,
+   "max": 16.80000000000291
+  },
+  "fpsFromMedian": 59.880239520962,
+  "fpsFromMean": 60.003240842237446,
+  "share_over_33_4ms": 0,
+  "share_over_20ms": 0,
+  "cpuMsPerFrame": {
+   "n": 1259,
+   "mean": 0.31596505173243067,
+   "median": 0.19999998807907104,
+   "p90": 0.6000000089406967,
+   "p95": 0.7999999970197678,
+   "p99": 2.041999997496612,
+   "max": 27.700000002980232
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.6299999984247344,
+   "median": 0.29999999701976776,
+   "p90": 1.1099999934434892,
+   "p95": 1.3650000013411037,
+   "p99": 7.2900000000000205,
+   "max": 13.5
+  },
+  "longTasksOver50": 0,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 2 · (forced by URL) · renderer raw · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderer": {
+   "programs": 2,
+   "shaders": 0,
+   "geometries": 3,
+   "buffers": 3,
+   "vaos": 2,
+   "textures": 0,
+   "renderTargets": 0,
+   "drawCalls": 2,
+   "triangles": 10,
+   "created": {
+    "programs": 2,
+    "buffers": 3,
+    "vaos": 2
+   },
+   "buildMs": 38.79999999701977
+  }
+ },
+ "t3-4x": {
+  "label": "desktop emulation, 4x CPU, 390x844 @DPR 2.75",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "160.0.8195.19",
+  "wallSeconds": 34.023,
+  "transitions": 21,
+  "samples": 1193,
+  "drawingSeconds": 19.932699999999997,
+  "frameMs": {
+   "median": 16.699999999999818,
+   "p95": 16.799999999999272,
+   "mean": 16.708046940486252,
+   "p90": 16.700000000000728,
+   "p99": 16.80000000000109,
+   "max": 50
+  },
+  "fpsFromMedian": 59.88023952095874,
+  "fpsFromMean": 59.85139996086803,
+  "share_over_33_4ms": 0.0016764459346186086,
+  "share_over_20ms": 0.0016764459346186086,
+  "cpuMsPerFrame": {
+   "n": 1193,
+   "mean": 0.26462699078204543,
+   "median": 0,
+   "p90": 0.20000000298023224,
+   "p95": 0.7400000005960328,
+   "p99": 5.824000010490396,
+   "max": 16.700000002980232
+  },
+  "tapHandlerMs": {
+   "n": 70,
+   "mean": 0.8942857137748174,
+   "median": 0.30000001192092896,
+   "p90": 0.9000000059604645,
+   "p95": 1.539999999105928,
+   "p99": 15.824000004827978,
+   "max": 16.100000008940697
+  },
+  "longTasksOver50": 2,
+  "longTasksOver200": 0,
+  "tierInfo": "Tier 3 · (forced by URL) · WAAPI DOM blades",
+  "renderer": null
+ }
+}

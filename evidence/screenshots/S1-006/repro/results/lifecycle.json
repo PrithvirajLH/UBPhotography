@@ -1,0 +1,746 @@
+{
+ "measuredAt": "2026-12-18T05:59:48.192Z",
+ "label": "desktop emulation (Chromium 1.66 build, real GPU via ANGLE D3D11)",
+ "disposal": [
+  {
+   "renderer": "three",
+   "tier": 2,
+   "cycles": 50,
+   "mountedFirst": {
+    "programs": 2,
+    "geometries": 2,
+    "textures": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "buildMs": 0.5
+   },
+   "mountedLast": {
+    "programs": 2,
+    "geometries": 2,
+    "textures": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "buildMs": 0.20000000298023224
+   },
+   "afterDisposeNonZero": 0,
+   "afterDisposeExample": {
+    "programs": 0,
+    "geometries": 0,
+    "textures": 0
+   },
+   "weakRefs": 100,
+   "aliveBeforeGc": 100,
+   "aliveAfterGc": 0,
+   "canvasesInDom": 1,
+   "heapBefore": 10000000,
+   "heapAfter": 10000000,
+   "heapDeltaKB": 0,
+   "contextWarnings": 0,
+   "registryBeforeCycles": {
+    "programs": 2,
+    "geometries": 0,
+    "textures": 0,
+    "drawCalls": 0,
+    "triangles": 0,
+    "buildMs": 1.7000000029802322
+   },
+   "pass": true
+  },
+  {
+   "renderer": "three",
+   "tier": 1,
+   "cycles": 50,
+   "mountedFirst": {
+    "programs": 2,
+    "geometries": 2,
+    "textures": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "buildMs": 0.5
+   },
+   "mountedLast": {
+    "programs": 2,
+    "geometries": 2,
+    "textures": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "buildMs": 0.29999999701976776
+   },
+   "afterDisposeNonZero": 0,
+   "afterDisposeExample": {
+    "programs": 0,
+    "geometries": 0,
+    "textures": 0
+   },
+   "weakRefs": 100,
+   "aliveBeforeGc": 100,
+   "aliveAfterGc": 0,
+   "canvasesInDom": 1,
+   "heapBefore": 10000000,
+   "heapAfter": 10000000,
+   "heapDeltaKB": 0,
+   "contextWarnings": 0,
+   "registryBeforeCycles": {
+    "programs": 2,
+    "geometries": 0,
+    "textures": 0,
+    "drawCalls": 0,
+    "triangles": 0,
+    "buildMs": 1.7000000029802322
+   },
+   "pass": true
+  },
+  {
+   "renderer": "raw",
+   "tier": 2,
+   "cycles": 50,
+   "mountedFirst": {
+    "programs": 2,
+    "shaders": 0,
+    "geometries": 3,
+    "buffers": 3,
+    "vaos": 2,
+    "textures": 0,
+    "renderTargets": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "created": {
+     "programs": 2,
+     "buffers": 3,
+     "vaos": 2
+    },
+    "buildMs": 1.9000000059604645
+   },
+   "mountedLast": {
+    "programs": 2,
+    "shaders": 0,
+    "geometries": 3,
+    "buffers": 3,
+    "vaos": 2,
+    "textures": 0,
+    "renderTargets": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "created": {
+     "programs": 2,
+     "buffers": 3,
+     "vaos": 2
+    },
+    "buildMs": 6.5999999940395355
+   },
+   "afterDisposeNonZero": 0,
+   "afterDisposeExample": {
+    "programs": 0,
+    "buffers": 0,
+    "vaos": 0,
+    "textures": 0
+   },
+   "weakRefs": 100,
+   "aliveBeforeGc": 100,
+   "aliveAfterGc": 0,
+   "canvasesInDom": 1,
+   "heapBefore": 10000000,
+   "heapAfter": 10000000,
+   "heapDeltaKB": 0,
+   "contextWarnings": 0,
+   "registryBeforeCycles": {
+    "programs": 2,
+    "shaders": 0,
+    "geometries": 3,
+    "buffers": 3,
+    "vaos": 2,
+    "textures": 0,
+    "renderTargets": 0,
+    "drawCalls": 0,
+    "triangles": 10,
+    "created": {
+     "programs": 2,
+     "buffers": 3,
+     "vaos": 2
+    },
+    "buildMs": 30.900000005960464
+   },
+   "pass": true
+  },
+  {
+   "renderer": "raw",
+   "tier": 1,
+   "cycles": 50,
+   "mountedFirst": {
+    "programs": 2,
+    "shaders": 0,
+    "geometries": 3,
+    "buffers": 3,
+    "vaos": 2,
+    "textures": 0,
+    "renderTargets": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "created": {
+     "programs": 2,
+     "buffers": 3,
+     "vaos": 2
+    },
+    "buildMs": 1.9000000059604645
+   },
+   "mountedLast": {
+    "programs": 2,
+    "shaders": 0,
+    "geometries": 3,
+    "buffers": 3,
+    "vaos": 2,
+    "textures": 0,
+    "renderTargets": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "created": {
+     "programs": 2,
+     "buffers": 3,
+     "vaos": 2
+    },
+    "buildMs": 9.200000002980232
+   },
+   "afterDisposeNonZero": 0,
+   "afterDisposeExample": {
+    "programs": 0,
+    "buffers": 0,
+    "vaos": 0,
+    "textures": 0
+   },
+   "weakRefs": 100,
+   "aliveBeforeGc": 100,
+   "aliveAfterGc": 0,
+   "canvasesInDom": 1,
+   "heapBefore": 10000000,
+   "heapAfter": 10000000,
+   "heapDeltaKB": 0,
+   "contextWarnings": 0,
+   "registryBeforeCycles": {
+    "programs": 2,
+    "shaders": 0,
+    "geometries": 3,
+    "buffers": 3,
+    "vaos": 2,
+    "textures": 0,
+    "renderTargets": 0,
+    "drawCalls": 0,
+    "triangles": 10,
+    "created": {
+     "programs": 2,
+     "buffers": 3,
+     "vaos": 2
+    },
+    "buildMs": 35.79999999701977
+   },
+   "pass": true
+  }
+ ],
+ "contextLoss": [
+  {
+   "renderer": "three",
+   "scenario": "loss, restore, 2nd loss",
+   "steps": [
+    {
+     "label": "150 ms into cycle 1 (canvas)",
+     "tier": 2,
+     "path": "canvas",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "geometries": 2,
+       "textures": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "buildMs": 1.5
+      },
+      "canvases": 1,
+      "drawing": "canvas",
+      "ctxLost": false,
+      "lossCount": 0,
+      "cap": null,
+      "initMs": 14.799999997019768,
+      "t3BuildMs": 0
+     },
+     "phase": "covering",
+     "shown": 0,
+     "stageClass": "easel drawing"
+    },
+    {
+     "label": "after 1st loss (mid-transition)",
+     "tier": 2,
+     "path": "t3",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "geometries": 2,
+       "textures": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "buildMs": 1.5
+      },
+      "canvases": 1,
+      "drawing": "t3",
+      "ctxLost": true,
+      "lossCount": 1,
+      "cap": null,
+      "initMs": 14.799999997019768,
+      "t3BuildMs": 2.1000000089406967
+     },
+     "phase": "covering",
+     "shown": 0,
+     "stageClass": "easel t3-on"
+    },
+    {
+     "label": "cycle 1 finished",
+     "tier": 2,
+     "path": "t3",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "geometries": 2,
+       "textures": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "buildMs": 1.5
+      },
+      "canvases": 1,
+      "drawing": null,
+      "ctxLost": true,
+      "lossCount": 1,
+      "cap": null,
+      "initMs": 14.799999997019768,
+      "t3BuildMs": 1.9000000059604645
+     },
+     "phase": "rest",
+     "shown": 1,
+     "stageClass": "easel"
+    },
+    {
+     "label": "after restore",
+     "tier": 2,
+     "path": "canvas",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "geometries": 0,
+       "textures": 0,
+       "drawCalls": 0,
+       "triangles": 0,
+       "buildMs": 0.30000001192092896
+      },
+      "canvases": 1,
+      "drawing": null,
+      "ctxLost": false,
+      "lossCount": 1,
+      "cap": null,
+      "initMs": 14.799999997019768,
+      "t3BuildMs": 1.9000000059604645
+     },
+     "phase": "rest",
+     "shown": 1,
+     "stageClass": "easel"
+    },
+    {
+     "label": "150 ms into cycle 2",
+     "tier": 2,
+     "path": "canvas",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "geometries": 2,
+       "textures": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "buildMs": 0.30000001192092896
+      },
+      "canvases": 1,
+      "drawing": "canvas",
+      "ctxLost": false,
+      "lossCount": 1,
+      "cap": null,
+      "initMs": 14.799999997019768,
+      "t3BuildMs": 1.9000000059604645
+     },
+     "phase": "covering",
+     "shown": 1,
+     "stageClass": "easel drawing"
+    },
+    {
+     "label": "after 2nd loss (mid-transition)",
+     "tier": 2,
+     "path": "t3",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "geometries": 2,
+       "textures": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "buildMs": 0.30000001192092896
+      },
+      "canvases": 1,
+      "drawing": "t3",
+      "ctxLost": true,
+      "lossCount": 2,
+      "cap": null,
+      "initMs": 14.799999997019768,
+      "t3BuildMs": 3
+     },
+     "phase": "covering",
+     "shown": 1,
+     "stageClass": "easel t3-on"
+    },
+    {
+     "label": "cycle 2 finished",
+     "tier": 4,
+     "path": null,
+     "info": {
+      "tier": 4,
+      "r12": null,
+      "canvases": 0,
+      "drawing": null,
+      "ctxLost": true,
+      "lossCount": 2,
+      "cap": "4",
+      "initMs": null,
+      "t3BuildMs": null
+     },
+     "phase": "none",
+     "shown": 2,
+     "stageClass": "easel"
+    },
+    {
+     "label": "request after 2nd loss",
+     "tier": 4,
+     "path": null,
+     "info": {
+      "tier": 4,
+      "r12": null,
+      "canvases": 0,
+      "drawing": null,
+      "ctxLost": true,
+      "lossCount": 2,
+      "cap": "4",
+      "initMs": null,
+      "t3BuildMs": null
+     },
+     "phase": "none",
+     "shown": 3,
+     "stageClass": "easel"
+    }
+   ],
+   "events": [
+    "handoff:canvas",
+    "contextlost",
+    "continue-on-t3",
+    "contextrestored:true",
+    "handoff:canvas",
+    "contextlost",
+    "continue-on-t3",
+    "dispose",
+    "t4swap"
+   ],
+   "pass": true
+  },
+  {
+   "renderer": "three",
+   "scenario": "loss, no restore",
+   "after500ms": {
+    "tier": 2,
+    "path": "t3"
+   },
+   "after3500ms": {
+    "tier": 4,
+    "cap": "4",
+    "canvases": 0
+   },
+   "pass": true
+  },
+  {
+   "renderer": "raw",
+   "scenario": "loss, restore, 2nd loss",
+   "steps": [
+    {
+     "label": "150 ms into cycle 1 (canvas)",
+     "tier": 2,
+     "path": "canvas",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "shaders": 0,
+       "geometries": 3,
+       "buffers": 3,
+       "vaos": 2,
+       "textures": 0,
+       "renderTargets": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "created": {
+        "programs": 2,
+        "buffers": 3,
+        "vaos": 2
+       },
+       "buildMs": 2.3999999910593033
+      },
+      "canvases": 1,
+      "drawing": "canvas",
+      "ctxLost": false,
+      "lossCount": 0,
+      "cap": null,
+      "initMs": 7.299999997019768,
+      "t3BuildMs": 0
+     },
+     "phase": "covering",
+     "shown": 0,
+     "stageClass": "easel drawing"
+    },
+    {
+     "label": "after 1st loss (mid-transition)",
+     "tier": 2,
+     "path": "t3",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 0,
+       "shaders": 0,
+       "geometries": 0,
+       "buffers": 0,
+       "vaos": 0,
+       "textures": 0,
+       "renderTargets": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "created": {
+        "programs": 2,
+        "buffers": 3,
+        "vaos": 2
+       },
+       "buildMs": null
+      },
+      "canvases": 1,
+      "drawing": "t3",
+      "ctxLost": true,
+      "lossCount": 1,
+      "cap": null,
+      "initMs": 7.299999997019768,
+      "t3BuildMs": 2.4000000059604645
+     },
+     "phase": "covering",
+     "shown": 0,
+     "stageClass": "easel t3-on"
+    },
+    {
+     "label": "cycle 1 finished",
+     "tier": 2,
+     "path": "t3",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 0,
+       "shaders": 0,
+       "geometries": 0,
+       "buffers": 0,
+       "vaos": 0,
+       "textures": 0,
+       "renderTargets": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "created": {
+        "programs": 2,
+        "buffers": 3,
+        "vaos": 2
+       },
+       "buildMs": null
+      },
+      "canvases": 1,
+      "drawing": null,
+      "ctxLost": true,
+      "lossCount": 1,
+      "cap": null,
+      "initMs": 7.299999997019768,
+      "t3BuildMs": 2.4000000059604645
+     },
+     "phase": "rest",
+     "shown": 1,
+     "stageClass": "easel"
+    },
+    {
+     "label": "after restore",
+     "tier": 2,
+     "path": "canvas",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "shaders": 0,
+       "geometries": 3,
+       "buffers": 3,
+       "vaos": 2,
+       "textures": 0,
+       "renderTargets": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "created": {
+        "programs": 4,
+        "buffers": 6,
+        "vaos": 4
+       },
+       "buildMs": 12.200000002980232
+      },
+      "canvases": 1,
+      "drawing": null,
+      "ctxLost": false,
+      "lossCount": 1,
+      "cap": null,
+      "initMs": 7.299999997019768,
+      "t3BuildMs": 2.4000000059604645
+     },
+     "phase": "rest",
+     "shown": 1,
+     "stageClass": "easel"
+    },
+    {
+     "label": "150 ms into cycle 2",
+     "tier": 2,
+     "path": "canvas",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 2,
+       "shaders": 0,
+       "geometries": 3,
+       "buffers": 3,
+       "vaos": 2,
+       "textures": 0,
+       "renderTargets": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "created": {
+        "programs": 4,
+        "buffers": 6,
+        "vaos": 4
+       },
+       "buildMs": 12.200000002980232
+      },
+      "canvases": 1,
+      "drawing": "canvas",
+      "ctxLost": false,
+      "lossCount": 1,
+      "cap": null,
+      "initMs": 7.299999997019768,
+      "t3BuildMs": 2.4000000059604645
+     },
+     "phase": "covering",
+     "shown": 1,
+     "stageClass": "easel drawing"
+    },
+    {
+     "label": "after 2nd loss (mid-transition)",
+     "tier": 2,
+     "path": "t3",
+     "info": {
+      "tier": 2,
+      "r12": {
+       "programs": 0,
+       "shaders": 0,
+       "geometries": 0,
+       "buffers": 0,
+       "vaos": 0,
+       "textures": 0,
+       "renderTargets": 0,
+       "drawCalls": 2,
+       "triangles": 10,
+       "created": {
+        "programs": 4,
+        "buffers": 6,
+        "vaos": 4
+       },
+       "buildMs": null
+      },
+      "canvases": 1,
+      "drawing": "t3",
+      "ctxLost": true,
+      "lossCount": 2,
+      "cap": null,
+      "initMs": 7.299999997019768,
+      "t3BuildMs": 2.9000000059604645
+     },
+     "phase": "covering",
+     "shown": 1,
+     "stageClass": "easel t3-on"
+    },
+    {
+     "label": "cycle 2 finished",
+     "tier": 4,
+     "path": null,
+     "info": {
+      "tier": 4,
+      "r12": null,
+      "canvases": 0,
+      "drawing": null,
+      "ctxLost": true,
+      "lossCount": 2,
+      "cap": "4",
+      "initMs": null,
+      "t3BuildMs": null
+     },
+     "phase": "none",
+     "shown": 2,
+     "stageClass": "easel"
+    },
+    {
+     "label": "request after 2nd loss",
+     "tier": 4,
+     "path": null,
+     "info": {
+      "tier": 4,
+      "r12": null,
+      "canvases": 0,
+      "drawing": null,
+      "ctxLost": true,
+      "lossCount": 2,
+      "cap": "4",
+      "initMs": null,
+      "t3BuildMs": null
+     },
+     "phase": "none",
+     "shown": 3,
+     "stageClass": "easel"
+    }
+   ],
+   "events": [
+    "handoff:canvas",
+    "contextlost",
+    "continue-on-t3",
+    "contextrestored:true",
+    "handoff:canvas",
+    "contextlost",
+    "continue-on-t3",
+    "dispose",
+    "t4swap"
+   ],
+   "pass": true
+  },
+  {
+   "renderer": "raw",
+   "scenario": "loss, no restore",
+   "after500ms": {
+    "tier": 2,
+    "path": "t3"
+   },
+   "after3500ms": {
+    "tier": 4,
+    "cap": "4",
+    "canvases": 0
+   },
+   "pass": true
+  }
+ ]
+}

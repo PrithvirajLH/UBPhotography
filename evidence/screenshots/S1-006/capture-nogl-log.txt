@@ -1,0 +1,54 @@
+[
+ {
+  "name": "easel-nogl-t4-390-chromium",
+  "q": "tier=4",
+  "tier": {
+   "tier": 4,
+   "reasons": [
+    "forced ?tier=4"
+   ],
+   "forced": 4,
+   "renderer": null,
+   "path": null
+  },
+  "canvases": 0,
+  "count": "2 of 7",
+  "live": "Print 2 of 7: Overhead view of two hands covered in intricate mehndi, held over a steel plate ringed by small bowls of ritual offerings.",
+  "errors": []
+ },
+ {
+  "name": "easel-nogl-auto-390-chromium",
+  "q": "",
+  "tier": {
+   "tier": 3,
+   "reasons": [
+    "C1 no WebGL2 or major performance caveat"
+   ],
+   "forced": null,
+   "renderer": null,
+   "path": "t3"
+  },
+  "canvases": 0,
+  "count": "2 of 7",
+  "live": "Print 2 of 7: Overhead view of two hands covered in intricate mehndi, held over a steel plate ringed by small bowls of ritual offerings.",
+  "errors": []
+ },
+ {
+  "name": "easel-nogl-forced-t2-390-chromium",
+  "q": "tier=2",
+  "tier": {
+   "tier": 3,
+   "reasons": [
+    "forced ?tier=2",
+    "T1/2 init failed (C1) -> T3"
+   ],
+   "forced": 2,
+   "renderer": null,
+   "path": "t3"
+  },
+  "canvases": 0,
+  "count": "2 of 7",
+  "live": "Print 2 of 7: Overhead view of two hands covered in intricate mehndi, held over a steel plate ringed by small bowls of ritual offerings.",
+  "errors": []
+ }
+]

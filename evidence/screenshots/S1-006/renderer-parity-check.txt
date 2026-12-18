@@ -1,0 +1,5 @@
+390 T2 three vs raw f120 {"px":1316640,"differing":0,"max":0}
+390 T2 three vs raw f240 {"px":1316640,"differing":0,"max":0}
+390 T2 three vs raw f360 {"px":1316640,"differing":0,"max":0}
+1440 T1 three vs raw f360 {"px":1296000,"differing":0,"max":0}
+390 rest T2 three vs raw {"px":1316640,"differing":0,"max":0}

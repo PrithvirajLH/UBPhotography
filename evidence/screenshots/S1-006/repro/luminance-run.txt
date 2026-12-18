@@ -1,0 +1,19 @@
+falloff 10/255: linear factor (expect 0.913) | 0.9131 | EV -0.131 (expect -0.131) | dL 0.087 (expect 0.087)
+v3 figure alpha 0.0925 (expect 0.802) | 0.8023
+E5 6/255 on mat: dL (expect <= 0.050) | 0.0499
+shadow alpha 0.20: worst factor (expect 0.604) | 0.6038 | dL 0.396 (expect 0.396)
+cross-shadow 0.20 on mat: dL (expect 0.375) | 0.3751
+mat vs wall (expect 1.10:1) | 1.100 | L(wall) 0.857 (expect 0.857)
+
+E1 profile (d px | alpha | vs mat | vs bare wall); spec 1.2: 1.75 1.75 1.75 1.69 1.51 1.28 1.14 1.10
+0.5 | 0.200 | 1.75 | 1.60
+1 | 0.200 | 1.75 | 1.59
+2 | 0.198 | 1.75 | 1.59
+3 | 0.185 | 1.69 | 1.54
+4 | 0.139 | 1.51 | 1.37
+5 | 0.068 | 1.28 | 1.16
+6 | 0.018 | 1.14 | 1.04
+8 | 0.000 | 1.10 | 1.00
+
+field at 390: 129.9 x 97.5 = 12663 px2, 25% = 3166 (expect 12,663 / 3,166)
+slot 47 x 97.5 in one field = 36.2 % (expect 36.2 %); moving bands 13.7 % (expect 13.7 %)

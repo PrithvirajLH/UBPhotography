@@ -1,0 +1,153 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S1-006-01",
+  "type": "creative_review",
+  "task_id": "S1-006",
+  "artifact": "design/prototypes/motion-signature/ (Easel signature motion prototype motion-proto-v1), served by its serve.mjs at http://127.0.0.1:4180/",
+  "artifact_version": "da1e8eb",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-18T06:13:17Z",
+  "evidence_inspected": [
+    "`git diff --quiet da1e8eb -- design/prototypes/motion-signature/` clean before and after the review; the running server on 127.0.0.1:4180 was serving byte-identical index.html, shell.js, core.js, t12-raw.js and easel.css (cmp)",
+    "node --test design/prototypes/motion-signature/tests/: 17/17 pass (including the uncapped Hermite reproduction, 1.537 px overshoot)",
+    "Reviewer captures with the real GPU (ANGLE D3D11, RTX 3060), Playwright 1.66.0: evidence/screenshots/S1-006/easel-t{1,2,3,4}-rest-{390,1440}-chromium.png, easel-reduced-rest-{390,1440}, easel-t2raw-rest-{390,1440}, easel-auto-{390,1440}, easel-t4-320, easel-t2-768",
+    "Frozen transition frames (?clock=manual&freeze=N): easel-t{1,2,3}-f{120,240,300,360,480}-390-chromium.png, easel-t2raw-f{120,240,360}-390, easel-t{1,2,3}-f{120,360}-1440, easel-t1raw-f360-1440; contact sheets sheet-t123-390-stage.png (60-640 ms), sheet-1440-stage.png",
+    "Tier 2 vs Tier 3 legibility zooms (DEF-S1-003-19): sheet-zoom-f120-390.png, sheet-zoom-f300-390.png, sheet-zoom-slot-f300-390.png (4x), sheet-zoom-topedge-390.png",
+    "Hands-on real-clock run, 390x844 @2.75, touch, CPU 4x, every tier: CDP screencast sheets sheet-live-tier{1,2,3}-390.png and sheet-live-tier2rendererraw-390.png; tap, CDP touch swipe, ArrowRight on the focused rail, a 10-tap burst, and the footer Reduce motion switch mid-transition (live-run-log.txt)",
+    "Keyboard path: easel-t4-kbd-3rd-stop-390-chromium.png, easel-t2-kbd-3rd-stop-1440-chromium.png, tab order logged in capture-ui-log.txt (skip, wordmark, Contact, Menu, Full frame, Prev)",
+    "WebGL disabled (--disable-3d-apis): easel-nogl-t4-390, easel-nogl-auto-390 (selects T3, rule C1), easel-nogl-forced-t2-390 (falls back to T3, no canvas, no errors); OS prefers-reduced-motion: os-reduced-motion-check.txt (T4, only shell.js + core.js fetched)",
+    "Playwright CLI command form (SwiftShader): cli-motion-signature-t2-f360-{390,1440}-chromium.png, cli-motion-signature-reduced-{390,1440}-chromium.png",
+    "three.js vs raw WebGL2: renderer-parity-check.txt (0 differing pixels at 390 T2 f120/f240/f360/rest and 1440 T1 f360)",
+    "Re-run of the designer's tools from a copy in evidence/screenshots/S1-006/repro/ (results written there, never into the artifact): flash --quick 390 T2/T3/T4, parity (all 12 cases), e1-falloff, luminance, lifecycle, tier4 x3, latency (4 tiers), frames t2-three-4x / t2-raw-4x / t3-4x",
+    "Reviewer diagnostics: parity-p0-diffx20-{1440-whole-t1,390-whole-t2}.png (where the residuals are), restid*-run.txt and restid*-worst-*.png (rest-identity flake)",
+    "Designer results read and compared: design/prototypes/motion-signature/results/*.json|csv|txt, README §1-§5, designer screenshots (working captures, not review evidence)",
+    "Specs and context: design/motion/signature-spec.md@bff462f (§1, §3.4, §5, §6, §7, §8, §9), design/design-system/components/easel-rail.md@030c7ff, design/ui/directions/D1/README.md and ui-directions d1-home-{390,1440} captures, REV-S1-005-02, REV-S1-003-03 (DEF-S1-003-19), ADR-0017, docs/MOTION-STANDARDS.md §6, docs/QUALITY-STANDARDS.md"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "excluded_categories_reason": "client_conversion and admin_usability are not applicable to a motion prototype (QUALITY-STANDARDS §1 applicability table; the task's AC7 names the five categories).",
+  "scores": {
+    "original_art_direction": {
+      "score": 17,
+      "max": 20,
+      "notes": "At 390 the rest state is the approved D1 hero, pixel for pixel (compared with d1-home-390), and the motion is genuinely its own idea: the mat itself becomes four blades, one up-left lamp drives every shadow, and the slot opens left of centre with a soft top and a crisp left shadow. T1 grain is restrained. Deductions: at 1440 the 3:2 frame sits in a 1200 x 600 stage with an 18 px mat top and bottom and about 177 px left and right. The stage is flush under the header, so it reads as a letterboxed light box, not the evenly matted print of D1 §7 (DEF-S1-006-01, -2). The E5 gradient steps in 1-level bands about 400 px wide across the closed 1440 stage (DEF-S1-006-07, -1)."
+    },
+    "photographic_storytelling": {
+      "score": 18,
+      "max": 20,
+      "notes": "The photograph is never moved, scaled, tinted or cropped. The swap paints under full cover, the wall label fades out and returns with the settled print, and the live region announces the new print's alt text. The 4:5 art-directed crops hold at 320, 390 and 768. Deductions: on desktop the print takes only 846 of 1200 px and mats dominate the hero (DEF-S1-006-01). The full photo-out interval is the approved concept, so it is not penalised again."
+    },
+    "mobile_ux": {
+      "score": 19,
+      "max": 20,
+      "notes": "In the 390 first viewport: the whole print, Contact and the whole rail (rail 598-642 with the demo banner). Rail targets are 44 px. Tap, a real touch swipe, ArrowRight in the rail and a 10-tap burst all land correctly at every tier, with no errors. Tap to first drawn frame in my re-run: max 242.9 ms (designer 235.1), within 253. No horizontal scroll at 320, 390, 768 or 1440. Full frame works. Deduction: the rail wraps from 7 to 1, against the approved easel-rail ends behaviour (DEF-S1-006-03). Feel on a physical phone GPU is still unproven, and the README labels this honestly."
+    },
+    "motion_craftsmanship": {
+      "score": 14,
+      "max": 15,
+      "notes": "Clean, sober sequencing: close 240 ms, a 40 ms closed hold, the slot plus a 48 ms dwell, then the open, all from one machine plan at every tier. The completion is now monotone (DEF-S1-005-08: tests pass, 0 aperture decreases in every flash run). Retargets and bursts behave as specified. three.js and raw WebGL2 are pixel-identical. Context loss continues on T3 mid-transition. Deduction: P0/P1 parity misses the spec's ΔE00 max ≤ 2 in 5 of 6 cases, and the 1440 T1 bottom edge is at 0.55 px. I reproduced this exactly. The diff maps show 1-device-pixel rows at the chamfer and edges for one frame, which I judge not visible, but the binding criterion is unmet (DEF-S1-006-02)."
+    },
+    "accessibility": {
+      "score": 9,
+      "max": 10,
+      "notes": "Reduced motion works through the URL, the OS setting (verified) and the switch: Tier 4 with 0 motion JS, and the switch finishes a running transition and disposes the canvas. Contact is the 3rd Tab stop with a visible ring. The canvas is aria-hidden, with no focusable element in the stage. With WebGL disabled the full composition remains. My re-run gives ≤ 2 flashes per window under the binding reading, with 0 aperture decreases. Deduction: the §8.3 counting rule that binds is not yet written into the spec. The literal reading gives 3 for T4 P-burst (DEF-S1-006-04). Screen reader spot check: not performed."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 90.6,
+  "verdict": "APPROVED",
+  "defects": [
+    {
+      "id": "DEF-S1-006-01",
+      "severity": "medium",
+      "status": "open",
+      "location": "1440x900 (all tiers, rest and motion): #stage 120,102 1200x600; #photo 297,120 846x564 (easel-t1-rest-1440-chromium.png, zoom-t1-rest-1440-topleft.png); spec §1.1 desktop row (W = min(1200, track), H formula; text says H 800, formula gives 600)",
+      "description": "At ≥ 1024 the stage takes the 1200 px maximum while H is capped by 78svh, so the 3:2 whole frame is pillarboxed: 18 px mat top and bottom against about 177 px left and right, with the stage flush against the header (0 px gap). This departs from the approved D1 §7 hero (a print about 778 px wide in a 7/5 split, with an even 18 px mat and space below the header; see d1-home-1440-chromium.png). The print reads as a letterboxed light box, not a matted print. It follows the approved spec formula, so this is a spec geometry gap made visible, not a silent deviation.",
+      "required_correction": "Define desktop stage geometry so the mat is even for the default 3:2 frame. Either derive W from H (W = (H - 2m)·3/2 + 2m, about 882 at 1440x900 with the banner) or take the UI lane's track (about 814 for a 778 px print), plus a top gap from the spacing tokens. Fold this, and the H 800 vs 600 text, into the next spec revision with creative re-review, coordinated with S1-008's desktop hero. Re-capture 1440 rest and f120/f360.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-006-02",
+      "severity": "medium",
+      "status": "open",
+      "location": "results/parity.csv; tools/parity.mjs; reproduced in evidence/screenshots/S1-006/repro/parity-run.txt; residual maps parity-p0-diffx20-1440-whole-t1.png, parity-p0-diffx20-390-whole-t2.png; spec §6.4.2",
+      "description": "P0/P1 parity: p99 ≤ 0.53 passes everywhere, but the ΔE00 max with the spec's 1 px edge mask is 2.75 to 3.39 in 5 of 6 cases (only 390 4:5 T2 passes, at 1.91). Even with the designer's wider edge+chamfer mask, 390 whole T1 P1 (2.19) and 1440 T2 P1 (2.20) fail. The 1440 T1 P0 bottom edge is at 0.55 CSS px against ±0.5, because the 2.5 Mpx cap puts the buffer at DPR about 1.86. The residuals are 1-device-pixel rows at the chamfer's inner boundary and the window edges, for one frame at handoff. I judge them not visible, but the binding criterion is not met.",
+      "required_correction": "Snap the chamfer's inner boundary and the window edges to device pixels in the shader (or use the DOM's rounding), or render the handoff frames at a DPR whose grid matches the DOM. Do not loosen the 2.5 Mpx cap (budget). Resolve 1440 T1 by aligning edges to the device grid under the cap. Re-run parity.csv to ΔE00 max ≤ 2 and edges ≤ 0.5 px under the spec mask. Any change to the mask or criterion needs a spec revision and creative re-review; it must not be relaxed silently. Carry this to S2-009/S2-012 (C-0005) QA.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-006-03",
+      "severity": "medium",
+      "status": "open",
+      "location": "js/shell.js rail navigation (README §5 delta 6); live-run-log.txt (burst 4 of 7 -> 7 of 7 via wrap; Next on 7 of 7 -> 1 of 7); design/design-system/components/easel-rail.md@030c7ff line 44",
+      "description": "The rail wraps around (7 -> 1, 1 -> 7). The approved easel-rail component says the ends are aria-disabled, still focusable, and do nothing ('The rail does not wrap around, which keeps focus stable and \"n of m\" honest'). The deviation is disclosed as a proposed delta, apparently so the P-burst test can keep swapping. Not rated high because it is declared, confined to the prototype, and the build follows easel-rail.md.",
+      "required_correction": "Default to the approved ends behaviour (aria-disabled Prev on 1 and Next on m, no cycle, no flash). Keep wrapping only behind a test-only flag (for example ?wrap=1) used by tools/flash.mjs, or have P-burst alternate direction. Production must not adopt wrapping unless the planner records an ADR and easel-rail is re-reviewed.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-006-04",
+      "severity": "low",
+      "status": "open",
+      "location": "signature-spec.md §8.3 (method text); README §3.3 Q-F1 and §5 delta 9; repro/flash-t4-390-quick.txt (T4 P-burst: A 2, literal 3, C 2)",
+      "description": "The §8.3 frame-pair method does not say how concurrent opposite changes in one field position count. Reviewer ruling: the binding reading is per field position, with increase and decrease masks evaluated separately and same-sign runs collapsed. A single frame pair contributes at most one transition per field position, and a flash is a temporal pair of opposing transitions. This is the reading the spec's own analytic proof already assumes (§5.2: ≤ 4 Tier 4 swaps per window = ≤ 2 opposing pairs; §5.3). WCAG defines a flash as a pair of opposing changes, which is temporal, and the field-mean method C agrees (2). The ≤ 2 standard therefore binds unchanged and is met (2 everywhere). The literal count of 3 for T4 P-burst is within WCAG's 3 but must stay reported.",
+      "required_correction": "Write the binding reading into §8.3 in the next spec revision (creative re-review required). Keep reporting the literal and field-mean counts alongside in the prototype and in QA on the build. Any build run where method A exceeds 2, or the literal count exceeds 3, is a defect.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-006-05",
+      "severity": "low",
+      "status": "open",
+      "location": "README §3.8 'Rest identity' bullet; tools/tier4.mjs; repro/tier4-run{1,2,3}.txt, restid-run.txt, restid2-run.txt",
+      "description": "The flake attribution is inaccurate. In my runs, T4 vs T3, which has no canvas, also differs, and T4 differs from T4 run to run (restid-run.txt, run 1). Photo-interior differences are ≤ 1 level on ≤ 0.45 % of pixels (JPEG-block raster noise, invisible). One full-clip run showed 723,494 differing pixels (max 53) for T4 vs T1 at 390 (tier4-run2.txt). I could not reproduce it in 10 further comparisons, and it is unexplained. The 53-level maximum elsewhere is the 2 px on the Next button. The README's '0 differing pixels at 1440' is also not stable (587-8,332 px, max 1).",
+      "required_correction": "Correct the README text. Add a T4-vs-T4 control to tier4.mjs and save a diff map whenever more than 0.5 % of pixels differ, so the outlier can be diagnosed. QA watches this on the build.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-006-06",
+      "severity": "low",
+      "status": "open",
+      "location": "README §1 (npx -y playwright@1.66 ...), tools/captures.mjs, task required_tests command form",
+      "description": "'npx -y playwright@1.66' now resolves to 1.66.1, which needs Chromium headless shell build 1260. This machine has 1259 (the S0-008 install), so the documented capture command fails until browsers are re-installed. Pinned 'playwright@1.66.0' works.",
+      "required_correction": "Pin playwright@1.66.0 in the README, captures.mjs and the UB_PLAYWRIGHT install line. The orchestrator should update the shared capture command form (S0-008/PD-005) to use the exact version.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-006-07",
+      "severity": "low",
+      "status": "open",
+      "location": "1440x900, closed stage at T2 and T3 (easel-t3-f120-1440-chromium.png; sampled y=250: 250/248/243 -> 249/247/242 -> 248/246/241 -> 247/245/240 in about 400 px steps); also the rest DOM gradient",
+      "description": "The E5 lamp gradient (≤ 6/255) over a 1200 px blade shows as 3 faint 1-level vertical bands on the closed stage at desktop width. It is just perceptible on a calibrated display; at 390 it is invisible.",
+      "required_correction": "Dither E5 in the shader (as the falloff already is) and accept or minimise the CSS stepping, for example by aligning the band boundaries with the blade seam. Optional polish; re-check at 1440.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S1-006-08",
+      "severity": "low",
+      "status": "open",
+      "location": "planning/tasks.json S1-006 AC4; README §2 ('GSAP is not used and was not tried') and §3.9",
+      "description": "AC4 asks for the T1/T2 prototype gzip 'with GSAP and without GSAP'. Only the without-GSAP figure exists. This is honestly stated and consistent with ADR-0017 part D (a GSAP removal recommendation), but the AC as written is not met. This is not a creative-quality issue; it is recorded so the AC is not checked by default.",
+      "required_correction": "Either measure a with-GSAP reference (pinned gsap core added to the T1/T2 bundle via tools/bundle.mjs), or have the planner record an explicit AC disposition that cites ADR-0017 part D.",
+      "responsible_agent": "product-planner"
+    }
+  ],
+  "carried_items": {
+    "DEF-S1-005-08": "Fixed in the prototype and verified. core.js clamps the completion Hermite start slope to [0, 3] (equivalent to min(D·v0, 3(1-p0))). Tests reproduce the 1.537 px uncapped overshoot and show 0 decreases on a 1 ms grid. Every flash run I re-ran logged 0 aperture decreases. The spec text is unchanged since bff462f (verified with git diff), so the defect stays open against the spec until the next spec revision is re-reviewed.",
+    "DEF-S1-003-19": "Distinguishable, so rule M2 is not indicated. At 390, T2 shows a soft 8 px class cast shadow under the upper blade edge, a crisp left shadow at the slot and top-corner cross-shadows. T3 shows a hairline seam and the static strip only (sheet-zoom-slot-f300-390.png, sheet-zoom-f300-390.png). The difference is visible at phone scale, though modest. Mobile T2 stays on the canvas path. S2-016 re-judges on a physical device.",
+    "flash_8_3": "Reproduced (quick patterns at 390: T2/T3 P-burst, P-slot-334+0, P-slot-350+40; T4 P-burst): method A ≤ 2, method C ≤ 2, 0 aperture decreases. T4 P-burst literal reading gives 3. Ruled in DEF-S1-006-04: the binding reading is per position with temporal pairs, and the ≤ 2 standard is unchanged and met.",
+    "parity_P0_P1": "Reproduced exactly (12/12 rows identical to results/parity.csv). Not visible in my judgement, but the criterion is unmet: DEF-S1-006-02 (medium, open).",
+    "E1_and_falloff": "Reproduced. E1 alpha 0.200/0.198/0.137-0.138/0.018-0.019 against the table 0.200/0.198/0.139/0.017 (worst 0.002). Falloff white 0.914 (≥ 0.9075), grey dL 0.010, black 0. Pass.",
+    "latency": "Reproduced. Tap to first drawn frame max 236.1 (T1), 235.0 (T2 three), 242.9 (T2 raw), 234.4 (T3) ms; 0 over 253. Pass (desktop emulation).",
+    "disposal_and_context_loss": "Reproduced. 50 cycles: 0 non-zero after dispose, 0/100 WeakRefs alive, heap delta 0. Context loss: mid-transition continues on T3, restore resumes, a 2nd loss goes to T4 with cap 4, and no restore goes to T4 at 3.5 s. Pass.",
+    "rest_identity_flake": "Not tier-caused, and magnitude ≤ 1 level in the photo. One unexplained outlier: DEF-S1-006-05 (low).",
+    "frame_times": "Spot-checked: T2 three 16.70/16.70 ms median/p95 (0.1 % > 33.4), T2 raw 16.70/16.70, T3 16.70/16.80. These match the designer's figures. The 16.7 ms floor is the 60 Hz headless vsync, so the figures bound CPU/JS cost only; the README labels this as desktop emulation on an RTX 3060, with no physical-device claim. T3 drawing time was 19.9 s in my run against the designer's 20.05 s, marginal against AC3's ≥ 20 s: lengthen the T3 run.",
+    "spec_deltas": "Approved behaviour changes the gate should know about: #6 rail wrap (DEF-S1-006-03) and #8 desktop height (DEF-S1-006-01). #2 (the shadow product equals CSS layering) raises the combined alpha where shadows overlap (up to 0.36 in the 12 x 12 corners). It is area-bounded and improves parity, but §6.2/§6.3 must restate it. #1 and #9 are DEF-S1-005-08 and DEF-S1-006-04. #10 keeps decoded images in memory, a memory-budget note for S2-009/QA. #3, #4, #5 and #7 change no visible approved behaviour (#4 is in fact what spec §7.2 already says).",
+    "renderer_visual_difference": "None. three.js and raw WebGL2 are pixel-identical in every frame I compared, and their parity rows are identical. The renderer choice stays with the planner (ADR-0017 part E)."
+  },
+  "re_review_requirements": "This approval binds to da1e8eb only; any change to design/prototypes/motion-signature/ needs a new creative review. No re-review is required to close this gate. The medium defects must be scheduled before S2-009/S2-012, and their fixes need evidence: DEF-01 (1440 re-captures with even mat and header gap, plus the spec revision), DEF-02 (parity.csv passing ΔE00 max ≤ 2 and edges ≤ 0.5 px under the spec mask), DEF-03 (ends behaviour per easel-rail, wrapping only behind a test flag). The next spec revision (DEF-S1-005-08 text, DEF-S1-006-01 geometry, DEF-S1-006-04 §8.3 reading, delta #2 overlap alpha) needs its own creative re-review. AC4 (DEF-S1-006-08) must be dispositioned by the planner before S1-006 is marked done.",
+  "report": "evidence/reviews/REV-S1-006-01.md"
+}

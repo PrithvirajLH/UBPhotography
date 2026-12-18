@@ -1,0 +1,250 @@
+[
+ {
+  "name": "easel-t2-panel-390-chromium",
+  "query": "tier=2&clock=manual",
+  "w": 390,
+  "h": 844,
+  "dpr": 2,
+  "tier": 2,
+  "path": "canvas",
+  "renderer": "three",
+  "canvases": 1,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11) · deterministic clock",
+  "scrollW": 390,
+  "clientW": 390,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js",
+   "js/t3.js",
+   "js/t12-three.js",
+   "vendor/three-0.187.0/three.module.min.js",
+   "js/glsl.js",
+   "js/t12-common.js"
+  ]
+ },
+ {
+  "name": "easel-t2-footer-390-chromium",
+  "query": "tier=2&clock=manual",
+  "w": 390,
+  "h": 844,
+  "dpr": 2,
+  "tier": 2,
+  "path": "canvas",
+  "renderer": "three",
+  "canvases": 1,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11) · deterministic clock",
+  "scrollW": 390,
+  "clientW": 390,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js",
+   "js/t3.js",
+   "js/t12-three.js",
+   "vendor/three-0.187.0/three.module.min.js",
+   "js/glsl.js",
+   "js/t12-common.js"
+  ]
+ },
+ {
+  "name": "tab-order easel-t4-kbd-390-chromium",
+  "order": [
+   "skip | Skip to content",
+   "wordmark | UB Photography (placeholder wordmark), home",
+   "btn-contact | Contact",
+   "menu-btn | Menu",
+   "btn-full | Full frame",
+   "btn-prev | Previous print"
+  ]
+ },
+ {
+  "name": "easel-t4-kbd-390-chromium",
+  "query": "tier=4",
+  "w": 390,
+  "h": 844,
+  "dpr": 2,
+  "tier": 4,
+  "path": null,
+  "renderer": null,
+  "canvases": 0,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 4 · (forced by URL) · WebGL off, 0 motion JS",
+  "scrollW": 390,
+  "clientW": 390,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js"
+  ]
+ },
+ {
+  "name": "tab-order easel-t2-kbd-390-chromium",
+  "order": [
+   "skip | Skip to content",
+   "wordmark | UB Photography (placeholder wordmark), home",
+   "btn-contact | Contact",
+   "menu-btn | Menu",
+   "btn-full | Full frame",
+   "btn-prev | Previous print"
+  ]
+ },
+ {
+  "name": "easel-t2-kbd-390-chromium",
+  "query": "tier=2",
+  "w": 390,
+  "h": 844,
+  "dpr": 2,
+  "tier": 2,
+  "path": "canvas",
+  "renderer": "three",
+  "canvases": 1,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "scrollW": 390,
+  "clientW": 390,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js",
+   "js/t3.js",
+   "js/t12-three.js",
+   "vendor/three-0.187.0/three.module.min.js",
+   "js/glsl.js",
+   "js/t12-common.js"
+  ]
+ },
+ {
+  "name": "tab-order easel-t2-kbd-1440-chromium",
+  "order": [
+   "skip | Skip to content",
+   "wordmark | UB Photography (placeholder wordmark), home",
+   "btn-contact | Contact",
+   "menu-btn | Menu",
+   "btn-full | Full frame",
+   "btn-prev | Previous print"
+  ]
+ },
+ {
+  "name": "easel-t2-kbd-1440-chromium",
+  "query": "tier=2",
+  "w": 1440,
+  "h": 900,
+  "dpr": 1,
+  "tier": 2,
+  "path": "canvas",
+  "renderer": "three",
+  "canvases": 1,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 1200×600 @1.00 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "scrollW": 1440,
+  "clientW": 1440,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js",
+   "js/t3.js",
+   "js/t12-three.js",
+   "vendor/three-0.187.0/three.module.min.js",
+   "js/glsl.js",
+   "js/t12-common.js"
+  ]
+ },
+ {
+  "name": "easel-t2-full-390-chromium",
+  "query": "tier=2&full=1&clock=manual",
+  "w": 390,
+  "h": 844,
+  "dpr": 2,
+  "tier": 2,
+  "path": "canvas",
+  "renderer": "three",
+  "canvases": 1,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11) · deterministic clock",
+  "scrollW": 390,
+  "clientW": 390,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js",
+   "js/t3.js",
+   "js/t12-three.js",
+   "vendor/three-0.187.0/three.module.min.js",
+   "js/glsl.js",
+   "js/t12-common.js"
+  ]
+ },
+ {
+  "name": "easel-t2-full-f360-390-chromium",
+  "query": "tier=2&full=1&clock=manual&freeze=360",
+  "w": 390,
+  "h": 844,
+  "dpr": 2,
+  "tier": 2,
+  "path": "canvas",
+  "renderer": "three",
+  "canvases": 1,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 585×723 @1.50 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11) · deterministic clock",
+  "scrollW": 390,
+  "clientW": 390,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js",
+   "js/t3.js",
+   "js/t12-three.js",
+   "vendor/three-0.187.0/three.module.min.js",
+   "js/glsl.js",
+   "js/t12-common.js"
+  ]
+ },
+ {
+  "name": "easel-t4-320-chromium",
+  "query": "tier=4",
+  "w": 320,
+  "h": 640,
+  "dpr": 2,
+  "tier": 4,
+  "path": null,
+  "renderer": null,
+  "canvases": 0,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 4 · (forced by URL) · WebGL off, 0 motion JS",
+  "scrollW": 320,
+  "clientW": 320,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js"
+  ]
+ },
+ {
+  "name": "easel-t2-768-chromium",
+  "query": "tier=2&clock=manual",
+  "w": 768,
+  "h": 1024,
+  "dpr": 1,
+  "tier": 2,
+  "path": "canvas",
+  "renderer": "three",
+  "canvases": 1,
+  "dataMotion": "auto",
+  "tierinfo": "Tier 2 · (forced by URL) · renderer three r187 · buffer 688×713 @1.00 · ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11) · deterministic clock",
+  "scrollW": 768,
+  "clientW": 768,
+  "errors": [],
+  "modules": [
+   "js/shell.js",
+   "js/core.js",
+   "js/t3.js",
+   "js/t12-three.js",
+   "vendor/three-0.187.0/three.module.min.js",
+   "js/glsl.js",
+   "js/t12-common.js"
+  ]
+ }
+]

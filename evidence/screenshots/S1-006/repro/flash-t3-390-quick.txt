@@ -1,0 +1,5 @@
+390 T3 P-burst        frames 271 | flashes A 0 (literal 0) C 0 (B upper bound 0) (A transitions/window 7) | starts/window 1 model transitions/window 1 swaps/window 0 | aperture decreases 0 | PASS  (21 s)
+390 T3 P-slot-334+0   frames 271 | flashes A 2 (literal 2) C 2 (B upper bound 2) (A transitions/window 26) | starts/window 2 model transitions/window 4 swaps/window 0 | aperture decreases 0 | PASS  (21 s)
+390 T3 P-slot-350+40  frames 271 | flashes A 2 (literal 2) C 2 (B upper bound 2) (A transitions/window 19) | starts/window 2 model transitions/window 4 swaps/window 0 | aperture decreases 0 | PASS  (21 s)
+
+3/3 pass; worst flashes A 2, C 2, B upper bound 2; aperture decreases 0
