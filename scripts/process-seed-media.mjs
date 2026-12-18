@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  LADDER, QUALITY, AVIF_EFFORT, OG, PIPELINE_VERSION, SEED_SET, SOURCE_DIR, LICENCES_FILE, OUT_DIR, PUBLIC_BASE,
+  LADDER, QUALITY, AVIF_EFFORT, OG, PIPELINE_VERSION, AVIF_QUALITY_OVERRIDES, avifQualityFor, SEED_SET, SOURCE_DIR, LICENCES_FILE, OUT_DIR, PUBLIC_BASE,
 } from '../src/lib/media/config.mjs';
 import { renderSet } from '../src/lib/media/process.mjs';
 import { loadLicenceRows, provenanceFor } from '../src/lib/media/licences.mjs';
@@ -16,7 +16,7 @@ export const MANIFEST_PATH = join(root, 'src/lib/media/seed-manifest.json');
 
 function inputHash(sourceBytes) {
   return createHash('sha256')
-    .update(JSON.stringify({ PIPELINE_VERSION, LADDER, QUALITY, AVIF_EFFORT, OG }))
+    .update(JSON.stringify({ PIPELINE_VERSION, LADDER, QUALITY, AVIF_EFFORT, OG, AVIF_QUALITY_OVERRIDES }))
     .update(sourceBytes)
     .digest('hex')
     .slice(0, 16);
@@ -42,7 +42,7 @@ export async function run({ log = console.log } = {}) {
     }
     rmSync(outDir, { recursive: true, force: true });
     mkdirSync(outDir, { recursive: true });
-    const set = await renderSet(bytes, seed.focal);
+    const set = await renderSet(bytes, seed.focal, (w) => avifQualityFor(seed.id, w));
     const entry = (r, ext, suffix) => {
       const name = `${seed.id}-${suffix}.${ext}`;
       writeFileSync(join(outDir, name), r.data);
@@ -68,7 +68,7 @@ export async function run({ log = console.log } = {}) {
     encoded += 1;
     log(`media:seed encoded ${seed.id} (${set.width}x${set.height})`);
   }
-  const manifest = { pipeline: PIPELINE_VERSION, quality: QUALITY, ladder: LADDER, images };
+  const manifest = { pipeline: PIPELINE_VERSION, quality: QUALITY, qualityOverrides: AVIF_QUALITY_OVERRIDES, ladder: LADDER, images };
   const next = JSON.stringify(manifest, null, 2) + '\n';
   if (!existsSync(MANIFEST_PATH) || readFileSync(MANIFEST_PATH, 'utf8') !== next) writeFileSync(MANIFEST_PATH, next);
   log(`media:seed ok (${SEED_SET.length} images, ${encoded} re-encoded, ${SEED_SET.length - encoded} cached)`);

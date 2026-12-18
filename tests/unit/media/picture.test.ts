@@ -43,7 +43,7 @@ describe('<Picture>', () => {
   });
 
   it('LCP image: fetchpriority=high, eager, never lazy, with an image preload carrying srcset and sizes', async () => {
-    const html = await render({ id: 'seed-ranakpur-dome', alt: 'Dome', sizes: '100vw', lcp: true });
+    const html = await render({ id: 'seed-rippled-dunes', alt: 'Dunes', sizes: '100vw', lcp: true });
     expect(html).toContain('fetchpriority="high"');
     expect(html).toContain('loading="eager"');
     expect(html).not.toContain('loading="lazy"');

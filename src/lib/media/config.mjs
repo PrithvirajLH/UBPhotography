@@ -23,7 +23,7 @@ export const BUDGETS = {
 };
 
 /** Bump when encoder settings change so cached output is regenerated. */
-export const PIPELINE_VERSION = 'seed-v2';
+export const PIPELINE_VERSION = 'seed-v3';
 
 export const SOURCE_DIR = 'design/prototypes/_shared/assets';
 export const LICENCES_FILE = 'design/prototypes/_shared/LICENCES.md';
@@ -39,12 +39,28 @@ export const BUDGET_TEST_FILES = [
   'demo-texture-submerged-wood.jpg',
 ];
 
+/** OD-001: per-image AVIF quality overrides are allowed only down to this floor, and only where a budget needs them. */
+export const QUALITY_FLOOR = 58;
+
+/** OD-001 overrides, keyed by seed id then AVIF width. Every entry is pinned in tests and listed in budget-validation.md. */
+export const AVIF_QUALITY_OVERRIDES = {
+  'seed-weathered-pots': { 640: 59 }, // 640 w thumbnail is 40,871 B at q60 (> 40 KB); fits at q59
+};
+
+/** AVIF quality for a seed image and width: override if present, else the global quality. */
+export function avifQualityFor(id, width) {
+  const q = AVIF_QUALITY_OVERRIDES[id]?.[width] ?? QUALITY.avif;
+  if (q < QUALITY_FLOOR) throw new Error(`${id} ${width}w: AVIF quality ${q} is below the floor q${QUALITY_FLOOR} (OD-001)`);
+  return q;
+}
+
 /**
- * Shipped seed images: the 3 hardest-to-compress budget-test photos (dome and pots are the heaviest; wood is a
- * grain-rich mid case). Focal points are x/y in 0..1 (CSS object-position), chosen by eye for placeholder use.
+ * Shipped seed images (OD-001): the ranakpur dome is NOT shipped (over budget at q60) but stays in BUDGET_TEST_FILES
+ * as a documented heavy-photo sample. Rippled dunes (monochrome, 3:2 landscape, cinematic) is the lighter hero photo
+ * chosen in its place. Focal points are x/y in 0..1 (CSS object-position), chosen by eye for placeholder use.
  */
 export const SEED_SET = [
-  { id: 'seed-ranakpur-dome', file: 'demo-architecture-ranakpur-carved-dome.jpg', focal: { x: 0.5, y: 0.5 } },
+  { id: 'seed-rippled-dunes', file: 'demo-texture-rippled-dunes-monochrome.jpg', focal: { x: 0.5, y: 0.5 } },
   { id: 'seed-weathered-pots', file: 'demo-architecture-weathered-pots-window.jpg', focal: { x: 0.5, y: 0.55 } },
   { id: 'seed-submerged-wood', file: 'demo-texture-submerged-wood.jpg', focal: { x: 0.5, y: 0.5 } },
 ];

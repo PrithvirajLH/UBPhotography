@@ -53,13 +53,13 @@ export async function ogJpeg(input, focal) {
 }
 
 /** Full rendition set for one source buffer. Ladder widths above the source width are skipped (never upscale). */
-export async function renderSet(input, focal) {
+export async function renderSet(input, focal, avifQuality = () => QUALITY.avif) {
   const { width, height } = await orientedSize(input);
   const widths = LADDER.filter((w) => w <= width);
   const avif = [];
   const webp = [];
   for (const w of widths) {
-    avif.push(await encodeWidth(input, w, 'avif'));
+    avif.push(await encodeWidth(input, w, 'avif', avifQuality(w)));
     webp.push(await encodeWidth(input, w, 'webp'));
   }
   return {

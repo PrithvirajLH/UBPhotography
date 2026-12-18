@@ -38,27 +38,36 @@ All numbers below are reproduced by `node src/lib/media/measure.mjs --sweep` (P-
 
 Hero 828 w AVIF, per photo (bytes): dome 103,489 (EXCEEDS), pots 61,352, dark leaves 29,851, dunes 15,879, submerged wood 37,759.
 
-## Result and USER DECISION required
+## Result and decision OD-001 (planning/DECISIONS.md)
 
-Three photo/role pairs exceed a budget at AVIF q60:
+At the global AVIF q60, three photo/role pairs exceed a budget (see the table above; `budget.test.ts` pins this list exactly):
 
-| photo | role | measured | limit | over by | quality that would pass |
-|---|---|---|---|---|---|
-| demo-architecture-ranakpur-carved-dome | hero 828 w | 103,489 B (103.5 KB; 101.1 KiB) | 100 KB | 3.5% | q59 (<= 100 KB) |
-| demo-architecture-ranakpur-carved-dome | thumbnail 640 w | 62,637 B | 40 KB | 56.6% | q49 |
-| demo-architecture-weathered-pots-window | thumbnail 640 w | 40,871 B | 40 KB | 2.2% | q59 |
+| photo | role | measured | limit | quality that would pass |
+|---|---|---|---|---|
+| ranakpur dome | hero 828 w | 103,489 B | 100 KB | q59 |
+| ranakpur dome | thumbnail 640 w | 62,637 B | 40 KB | q49 (below the q58 floor) |
+| weathered pots | thumbnail 640 w | 40,871 B | 40 KB | q59 |
 
+OD-001 applied: no budget is relaxed.
+- The dome is not shipped. It stays in the measured set as a documented heavy-photo sample, pinned as exceeding at q60.
+- Rippled dunes (monochrome, 3:2 landscape, 828 w hero is 15,879 B) replaces it as the lighter hero photo. It is the strongest cinematic landscape of the two lighter candidates (dark leaves is the other).
+- Per-image AVIF quality overrides are allowed only down to **q58** and only where a budget needs them (`QUALITY_FLOOR`, enforced by `avifQualityFor`).
 
-Only the dome hero affects the mobile LCP budget; the other two are thumbnails.
+### Quality overrides (complete list, pinned in tests/unit/media/budget.test.ts)
 
-Options for the owner (not decided by the builder):
+| seed | AVIF width | quality | reason |
+|---|---|---|---|
+| seed-weathered-pots | 640 w | 59 | 40,871 B at q60 exceeds 40 KB; 38,961 B at q59 |
 
-1. Per-image quality: hero uses q59 for the dome (about 1 quality step, expected to be visually indistinguishable) and q59 for the pots thumbnail. Dome thumbnail would need q49, which is a visible quality drop, so prefer option 2 or 3 for that one.
-2. Accept the three exceedances as a documented budget exception (hero +3.5 KB on one photo; this does not threaten the 700 KB mobile page budget on its own).
-3. Pick a lighter hero photo: the other four test photos are 15.9 to 61.4 KB at q60.
+Everything else uses q60.
 
-Until the user decides, shipped renditions use q60 for everything and `tests/unit/media/budget.test.ts` pins the exceedance list
-exactly: a new exceedance fails the test, and an exception that stops exceeding must be removed from the list.
+### Shipped seed table (from seed-manifest.json; every rendition within budget, no exceptions)
+
+| seed | 640 w AVIF (<= 40,000) | 828 w AVIF hero (<= 100,000) | 1080 w AVIF (<= 180,000) |
+|---|---|---|---|
+| seed-rippled-dunes | 10,415 | 15,879 | 26,047 |
+| seed-weathered-pots | 38,961 (q59) | 61,352 | 94,385 |
+| seed-submerged-wood | 25,381 | 37,759 | 54,063 |
 
 ## 1080 w full view
 
@@ -66,21 +75,18 @@ All five are <= 180 KB at q60 (largest: dome, 164,902 B).
 
 ## Shipped seed set
 
-3 photos (dome, weathered pots, submerged wood), each as AVIF + WebP at 320/640/828/1080/1440/1920 plus a 1200x630 OG JPEG, 39 files,
-4,747,890 bytes (4.53 MiB) in `public/media-seed/`. Manifest: `src/lib/media/seed-manifest.json` (width, height, dominant colour, inline
-placeholder <= 300 bytes, focal point, draft alt text, provenance with `is_placeholder: true` and the licence row from `LICENCES.md`).
+3 photos (rippled dunes, weathered pots, submerged wood; the dome is not shipped), each as AVIF + WebP at 320/640/828/1080/1440/1920 plus a 1200x630 OG JPEG: 39 files, 2,720,935 bytes (2.59 MiB) in `public/media-seed/`. Manifest: `src/lib/media/seed-manifest.json` (width, height, dominant colour, inline placeholder <= 300 bytes, focal point, draft alt text, quality overrides, provenance with `is_placeholder: true` and the licence row from `LICENCES.md`).
 
 | seed id | source file | licence row | author |
 |---|---|---|---|
-| seed-ranakpur-dome | demo-architecture-ranakpur-carved-dome.jpg | CC0 1.0 Universal (Public Domain Dedication) | Amisha N (via Unsplash, uploaded to Wikimedia Commons) |
+| seed-rippled-dunes | demo-texture-rippled-dunes-monochrome.jpg | CC0 1.0 Universal (Public Domain Dedication) | milosz ebert (via Unsplash, uploaded to Wikimedia Commons) |
 | seed-weathered-pots | demo-architecture-weathered-pots-window.jpg | CC0 1.0 Universal (Public Domain Dedication) | Igor Ovsyannykov (via Unsplash, uploaded to Wikimedia Commons) |
 | seed-submerged-wood | demo-texture-submerged-wood.jpg | CC0 1.0 Universal (Public Domain Dedication) | Zugr (via Unsplash, uploaded to Wikimedia Commons) |
 
 ## Mobile hero reading
 
 At 390 CSS px and DPR 2 a full-bleed hero needs 780 px, so the browser picks the 828 w candidate (design/ui/sections/hero.cinematic.md).
-Hero bytes per shipped photo at 828 w: dome AVIF 103,489 B / WebP 126,808 B, pots 61,352 / 68,970, wood 37,759 / 40,144.
-AVIF is what AVIF-capable browsers download; WebP is the fallback only.
+Shipped hero bytes at 828 w AVIF: dunes 15,879, pots 61,352, wood 37,759 (all <= 100,000); see the shipped table above.
 
 ## sharp stays out of the build
 

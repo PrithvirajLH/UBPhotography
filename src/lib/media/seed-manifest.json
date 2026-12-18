@@ -1,9 +1,14 @@
 {
-  "pipeline": "seed-v2",
+  "pipeline": "seed-v3",
   "quality": {
     "avif": 60,
     "webp": 72,
     "jpeg": 80
+  },
+  "qualityOverrides": {
+    "seed-weathered-pots": {
+      "640": 59
+    }
   },
   "ladder": [
     320,
@@ -14,112 +19,112 @@
     1920
   ],
   "images": {
-    "seed-ranakpur-dome": {
-      "id": "seed-ranakpur-dome",
-      "inputHash": "4aed7d60add53798",
+    "seed-rippled-dunes": {
+      "id": "seed-rippled-dunes",
+      "inputHash": "952c2df11aa17e7b",
       "width": 3840,
-      "height": 2880,
-      "aspectRatio": 1.3333,
-      "dominantColor": "#7d7b7d",
-      "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAwABABoJaQAAjphRQ1ecAD7kyQ3mXhbOduZyediScZ3HmghPUKQ7CyJo3ZCJXF8HOvdhmfX5FkNNxOJebb+buIAAA==",
+      "height": 2560,
+      "aspectRatio": 1.5,
+      "dominantColor": "#464342",
+      "placeholder": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoQAAsABABoJZwAAubeBygA/vLUM9Gdl6UEvUEqHS5j8IAA",
       "focalPoint": {
         "x": 0.5,
         "y": 0.5
       },
-      "alt": "Looking straight up into an intricately carved white marble temple dome, its concentric rings of sculpted detail framed by an octagon of beams.",
+      "alt": "Monochrome close view of finely rippled pale sand rising to a dune crest with tufts of dry grass against a dark sky.",
       "renditions": {
         "avif": [
           {
             "width": 320,
-            "height": 240,
-            "bytes": 15489,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-320.avif"
+            "height": 213,
+            "bytes": 3207,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-320.avif"
           },
           {
             "width": 640,
-            "height": 480,
-            "bytes": 62637,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-640.avif"
+            "height": 427,
+            "bytes": 10415,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-640.avif"
           },
           {
             "width": 828,
-            "height": 621,
-            "bytes": 103489,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-828.avif"
+            "height": 552,
+            "bytes": 15879,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-828.avif"
           },
           {
             "width": 1080,
-            "height": 810,
-            "bytes": 164902,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1080.avif"
+            "height": 720,
+            "bytes": 26047,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-1080.avif"
           },
           {
             "width": 1440,
-            "height": 1080,
-            "bytes": 276315,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1440.avif"
+            "height": 960,
+            "bytes": 54006,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-1440.avif"
           },
           {
             "width": 1920,
-            "height": 1440,
-            "bytes": 439352,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1920.avif"
+            "height": 1280,
+            "bytes": 112848,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-1920.avif"
           }
         ],
         "webp": [
           {
             "width": 320,
-            "height": 240,
-            "bytes": 19778,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-320.webp"
+            "height": 213,
+            "bytes": 2278,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-320.webp"
           },
           {
             "width": 640,
-            "height": 480,
-            "bytes": 76018,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-640.webp"
+            "height": 427,
+            "bytes": 8842,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-640.webp"
           },
           {
             "width": 828,
-            "height": 621,
-            "bytes": 126808,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-828.webp"
+            "height": 552,
+            "bytes": 15210,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-828.webp"
           },
           {
             "width": 1080,
-            "height": 810,
-            "bytes": 198524,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1080.webp"
+            "height": 720,
+            "bytes": 27196,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-1080.webp"
           },
           {
             "width": 1440,
-            "height": 1080,
-            "bytes": 331536,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1440.webp"
+            "height": 960,
+            "bytes": 55356,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-1440.webp"
           },
           {
             "width": 1920,
-            "height": 1440,
-            "bytes": 516744,
-            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1920.webp"
+            "height": 1280,
+            "bytes": 112122,
+            "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-1920.webp"
           }
         ]
       },
       "og": {
         "width": 1200,
         "height": 630,
-        "bytes": 181264,
-        "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-og.jpg"
+        "bytes": 44405,
+        "path": "/media-seed/seed-rippled-dunes/seed-rippled-dunes-og.jpg"
       },
       "provenance": {
         "is_placeholder": true,
-        "source_file": "demo-architecture-ranakpur-carved-dome.jpg",
-        "source_url": "[Commons file page](https://commons.wikimedia.org/wiki/File:Under_the_Intalgio_(Unsplash).jpg) · [download](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Under_the_Intalgio_%28Unsplash%29.jpg/3840px-Under_the_Intalgio_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail) · original: https://unsplash.com/photos/jWa9Xh8B064",
-        "author": "Amisha N (via Unsplash, uploaded to Wikimedia Commons)",
+        "source_file": "demo-texture-rippled-dunes-monochrome.jpg",
+        "source_url": "[Commons file page](https://commons.wikimedia.org/wiki/File:Rippled_sand_dunes_(Unsplash).jpg) · [download](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Rippled_sand_dunes_%28Unsplash%29.jpg/3840px-Rippled_sand_dunes_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail) · original: https://unsplash.com/photos/y7kjgVOy_HA",
+        "author": "milosz ebert (via Unsplash, uploaded to Wikimedia Commons)",
         "licence": "CC0 1.0 Universal (Public Domain Dedication)",
         "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
-        "attribution": "Not required (Commons AttributionRequired=false); credit appreciated: \"Photo: Amisha N / Unsplash (CC0)\"",
-        "release": "Interior of a historic Jain temple (Ranakpur, per source); centuries-old carving, no modern artwork copyright expected. Some sites restrict photography/commercial use on premises; this concerns the photographer, not reuse of this CC0 file. No property release stated.",
+        "attribution": "Not required (Commons AttributionRequired=false); credit appreciated: \"Photo: milosz ebert / Unsplash (CC0)\"",
+        "release": "No people. No property release needed or stated.",
         "restrictions": "No trademark/patent rights waived (CC0 §4(a)); third-party rights not cleared (CC0 §4(c)); PLACEHOLDER demo use only, never presented as owner/client work.",
         "accessed": "2026-12-17",
         "licence_log": "design/prototypes/_shared/LICENCES.md"
@@ -127,7 +132,7 @@
     },
     "seed-weathered-pots": {
       "id": "seed-weathered-pots",
-      "inputHash": "b7d8ce022097a6a7",
+      "inputHash": "5c18bc840dd9cbf8",
       "width": 3840,
       "height": 2560,
       "aspectRatio": 1.5,
@@ -149,7 +154,7 @@
           {
             "width": 640,
             "height": 427,
-            "bytes": 40871,
+            "bytes": 38961,
             "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-640.avif"
           },
           {
@@ -238,7 +243,7 @@
     },
     "seed-submerged-wood": {
       "id": "seed-submerged-wood",
-      "inputHash": "f664df67b324c573",
+      "inputHash": "f08144c3bb4befab",
       "width": 3840,
       "height": 2257,
       "aspectRatio": 1.7014,
