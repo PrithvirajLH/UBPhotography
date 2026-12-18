@@ -136,6 +136,7 @@
   ],
   "next_actions": [
     "S2 wave 1 running: S2-001 scaffold (fullstack-builder) -> QA; S2-018 motion spec v3 + prototype fixes (motion-designer) -> creative re-review; S2-019 homepage design patch (ui-ux-designer) -> creative re-review",
+    "Relay in builder briefs: ADR-0018 decisions 2/4 concurrence + cloudflare.config.ts (S2-008); PD-011 no-repeat rule (S2-011); sharp build-time scan (S2-006); docs/technical/licences.md retitle to ADR-0002 Amendment 1 (S2-001 rework or next licences.md change); S0-adr-concurrence C-0013-1/C-0011-2 note (builder task); check ARCHITECTURE-PRINCIPLES for wrangler.jsonc",
     "Then S2-015 (after S2-018) and S2-014 (after S2-019); builder lanes B1/B2/B3 after S2-001 QA pass (S2-plan §3)",
     "Owner questions: S2-016 device check + LAN firewall consent; Wi-Fi viewing servers; stone/neel (default keep); placeholder testimonials in builds (default hidden); real contact details + portrait",
     "Proposed: add P-08/P-13 to docs/AGENT-WORKFLOW.md"
@@ -163,5 +164,5 @@
     "2026-12-18: S2-001 orchestrator re-run at 76cfaf6: lint 0, vitest 15/15, licences 635 scanned, build exit 0 (3 SKIPPED). Builder deviations routed to planner: wrangler.jsonc -> cloudflare.config.ts (adapter 15), licence allowlist +BlueOak/CC0/0BSD, cloudflare.config.ts ownership, session:false, build output .cloudflare/output/v1 not dist, 5 moderate npm audit.",
     "2026-12-18 INCIDENT (orchestrator): commit 6b0726c (S2-001 in_review) used git commit -a and swept in-progress S2-018 tracked edits under design/motion/ and design/prototypes/motion-signature/ (work-in-progress, not a review version). History not rewritten. S2-018 review binds only to the commit made at its hand-back. Rule from now on: orchestrator commits list explicit paths only, never -a, while agents run."
   ],
-  "updated_at": "2026-12-18T07:29:05.205Z"
+  "updated_at": "2026-12-18T07:41:45.288Z"
 }
