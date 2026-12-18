@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-18T14:09:14.185Z",
+  "updated_at": "2026-12-18T14:36:26.265Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -2458,7 +2458,8 @@
         "S2-004",
         "S2-019",
         "S2-020",
-        "S2-021"
+        "S2-021",
+        "S2-022"
       ],
       "scope": [
         "Renderers and every layout variant specified in S1-008 for the 6 home types",
@@ -2497,7 +2498,8 @@
         "PD-012 precedence: the film teaser's Play pill sits below the poster in the wall label, never over the photograph (teaser.link.md v1.1, D1); where design/design-system/components/matted-print.md (ds-v1, 'Play pill centred on the poster') differs, teaser.link.md v1.1 wins until S2-020 aligns the component spec; verified at 390 and 1440",
         "DEF-S2-018-04: the signature.experience still renderer follows the S2-020-revised signature.experience.md: >= 1024 stage geometry per the approved motion spec §1.1 at 1440 x 900, img `sizes` equal to the photo-window width (not min(1164px, 100vw − 132px)), and E4c with the chamfer line (creative review captures at 1440; the rendered `sizes` attribute asserted in a test)",
         "DEF-S2-019-01: section.teaser has a non-zero bottom block padding at 768, 1024 and 1440 as teaser.link.md §2 (S2-020) states (e2e geometry assertion: gap between the last content box and the section bottom > 0 px)",
-        "OD-001 (a): the hero LCP preload is emitted in <head> through the S2-010 `head` slot; in the built home HTML <body> contains 0 `<link rel=\"preload\">` elements and <head> contains exactly one image preload whose imagesrcset/imagesizes match the hero <picture> AVIF source (built-HTML test); Picture.astro gains an opt-out or a separate preload helper so no other caller regresses (tests/unit/media/ stays green)"
+        "OD-001 (a): the hero LCP preload is emitted in <head> through the S2-010 `head` slot; in the built home HTML <body> contains 0 `<link rel=\"preload\">` elements and <head> contains exactly one image preload whose imagesrcset/imagesizes match the hero <picture> AVIF source (built-HTML test); Picture.astro gains an opt-out or a separate preload helper so no other caller regresses (tests/unit/media/ stays green)",
+        "REV-S2-020-01 O-2: at 1024 x 768 and 1440 x 900 the built home first view matches the H1 and wall-label title line counts and the wall-label position relative to the fold recorded in signature.experience.md by S2-022 (e2e assertion on line count via element height / line-height; creative captures)"
       ],
       "required_tests": [
         "QA Playwright home suite",
@@ -2543,7 +2545,8 @@
         "DEF-S2-019-01",
         "PD-014",
         "PD-017 (depends on S2-021)",
-        "OD-001 (a) LCP preload in head"
+        "OD-001 (a) LCP preload in head",
+        "PD-018 (binds to the S2-022 patched specs)"
       ]
     },
     {
@@ -2560,7 +2563,8 @@
         "S2-009",
         "S2-011",
         "S2-018",
-        "S2-020"
+        "S2-020",
+        "S2-022"
       ],
       "scope": [
         "Implement the approved motion-spec v3 (S2-018 artifact_version for signature-spec and budgets; tiers, motion-tokens and variants at their approved versions) for Tiers 1-3 on the raw WebGL2 renderer (ADR-0017 amendment 1 part E), on top of the S2-011 Tier 4 still",
@@ -2647,7 +2651,8 @@
         "C-0005-4 (re-check after wiring; S2 plan)",
         "REV-S2-018-01 DEF-S2-018-01, -02, -06, -07",
         "PD-014",
-        "PD-016"
+        "PD-016",
+        "PD-018 (binds to the S2-022 patched specs)"
       ]
     },
     {
@@ -2783,7 +2788,8 @@
         "UD-004 F1: the chip bar is specified at 320, 390, 768 and 1440 px with height equal to `layout.chapterBar.height` = 54 px at 390 (5 px block padding + 44 px chip + 5 px; ds-v1.1 DEF-S1-007-01, approved REV-S1-007-01, verified REV-S1-008-01) and never more than 54 px, the sticky header plus bar covering <= 110 px of a 390 x 844 viewport, and a keyboard-focused chip showing a complete, unclipped focus ring (PD-015), chip targets >= 44 px tall, internal horizontal scroll only (no page horizontal scroll), active-chip state, behaviour with 2 and with 12 chapters and with 40-character labels, and a reserved height so it causes no layout shift",
         "UD-004 F4: the Play/Pause control is a single visible toggle whose accessible name changes between \"Play slideshow\" and \"Pause slideshow\", target >= 44 px, never hover-only, with playing, paused and ended states drawn",
         "UD-004 F5: the watermark mark spec gives exact size (as % of rendition width), opacity, positions and margins; mock-ups at 1080 and 1920 w on 3 photos (light, dark and busy backgrounds) show the mark legible but not covering the subject; the spec lists the watermarked rendition widths (planner default: 1080, 1440, 1920 and OG; see UD-004)",
-        "DA-6 coordination: the gallery viewer page spec states the same fixed caption reservation as viewer.md §4 (S2-020), with the chosen cap and the \"More\" behaviour at 390 and 1440. Consideration, not a requirement (REV-S2-015-02): a cap lower than the tallest caption (~140 px) keeps photographs larger at 390"
+        "DA-6 coordination: the gallery viewer page spec states the same fixed caption reservation as viewer.md §4 (S2-020), with the chosen cap and the \"More\" behaviour at 390 and 1440. Consideration, not a requirement (REV-S2-015-02): a cap lower than the tallest caption (~140 px) keeps photographs larger at 390",
+        "REV-S2-020-01 ruling 4: design/ui/pages/project/viewer.md matches viewer.md §4.1 (ds-v1.2) on the compact cap (caption clamped to 1 line) and on the PLACEHOLDER tag surviving the ellipsis, and design/ui/sections/README.md §4 adds the collapsed viewer caption as the second ellipsis exception beside the chapter chips (PD-018)"
       ],
       "required_tests": [
         "Playwright screenshots of prototypes at all 9 viewports"
@@ -2821,7 +2827,8 @@
         "UD-004 (user scope additions, 2026-12-17)",
         "S2 plan §3 (ownership split with S2-019)",
         "PD-015 (CL-2, chapter bar 54 px)",
-        "REV-S2-015-02 DA-6 observation"
+        "REV-S2-015-02 DA-6 observation",
+        "REV-S2-020-01 ruling 4; PD-018"
       ]
     },
     {
@@ -3335,7 +3342,7 @@
         "components/matted-print.md poster row: the Play pill sits below the poster in the wall label, never over the photograph (teaser.link.md v1.1, D1)",
         "tools/check-tokens.mjs: move the motion baseline (`MOTION_COMMIT`, currently bff462f) to the S2-018 approved artifact_version, keeping every other check unchanged",
         "One change note per file (ds version line) naming PD-012 and the S2-019 source",
-        "DEF-S2-019-02 (medium): motion lists in featured.work.md §3, collections.strip.md §3 and teaser.link.md §5 copied verbatim from design/motion/variants.md §3 (bff462f, ADR-0017 part F) with a citation; hero.cinematic.md §3 reconciled with its variants.md row (REV-S2-019-01 observation)",
+        "DEF-S2-019-02 (medium): motion lists in featured.work.md §3, collections.strip.md §3 and teaser.link.md §3 copied verbatim from design/motion/variants.md §3 (bff462f, ADR-0017 part F) with a citation; hero.cinematic.md §3 reconciled with its variants.md row (REV-S2-019-01 observation)",
         "DEF-S2-019-01 (low): section.teaser bottom block padding at >= 768 recorded in teaser.link.md §2 (the build reads the spec)",
         "viewer.md doc alignment (REV-S2-015-01 rulings): DA-3 §3 loading row; DA-4 §9 limiter wording; DA-6 §4 fixed caption reservation, coordinated with S2-014",
         "DEF-S2-018-04 (medium): signature.experience.md §2/§3 adopt the S2-018 approved motion spec >= 1024 rows, `sizes` equal to the photo-window width, and E4c with the chamfer line",
@@ -3357,7 +3364,7 @@
       ],
       "acceptance_criteria": [
         "skip-link.md states the v1.1 placement exactly as a11y-map.md §1 (DOM order banner -> skip link -> header; `top: auto` static position with 6 px margin under the banner; top of page without a banner) and no longer states 'top-left, 8 px from the edges' as the rule for pages with a banner",
-        "matted-print.md's poster row states that the Play pill sits below the poster in the wall label and never over the photograph, citing teaser.link.md v1.1 and D1; no text in design/design-system/ still says the pill is centred on the poster (grep output attached)",
+        "matted-print.md's poster row states that the Play pill sits below the poster in the wall label and never over the photograph, citing teaser.link.md v1.1 and D1; no text in design/design-system/ says that a wall print's (matted-print / teaser) Play pill is centred on or drawn over the poster (grep output attached, with every remaining Play-pill hit listed and classified). Excluded by PD-018: the gallery viewer's film-facade Play pill (viewer.md, approved in design/motion/portfolio.md §2.1 at 67ddcb4; a player control removed with the poster when the film starts). The generic tokens.md:68 sentence is qualified to name the viewer facade in S2-022 (DEF-S2-020-03)",
         "check-tokens.mjs compares design/motion/ against the S2-018 approved artifact_version instead of bff462f; `node design/design-system/tools/check-tokens.mjs` exits 0 on this task's artifact_version (output attached); the motion verbatim check still reads design/motion/motion-tokens.md §1-§3 and matches the same number of motion tokens as at bff462f (51) with the republished values, or lists each difference",
         "Diff limited to this task's owned_paths; no contrast pair changes (check-tokens pair count unchanged at 238, 0 failures) and no token value changes except values republished from S2-018's approved motion-tokens.md (each listed in the change note)",
         "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09)",
@@ -3371,7 +3378,7 @@
       ],
       "required_tests": [
         "node design/design-system/tools/check-tokens.mjs (exit 0)",
-        "grep of design/design-system/ for the superseded placement and pill wording (0 hits)"
+        "grep of design/design-system/ for the superseded skip-link placement and wall-print pill wording (0 hits; viewer film-facade lines listed as excluded per PD-018)"
       ],
       "required_approvals": [
         "creative"
@@ -3415,7 +3422,9 @@
         "REV-S2-015-01 DA-3, DA-4, DA-6; REV-S2-015-02 DA-6 observation",
         "REV-S2-018-01 DEF-S2-018-04",
         "PD-014",
-        "PD-016"
+        "PD-016",
+        "PD-018 (AC2 amended to wall prints; AC6 section reference §5 -> §3, REV-S2-020-01 O-3)",
+        "OD-003"
       ]
     },
     {
@@ -3498,6 +3507,93 @@
         "S2-004 (registry core, artifact ef99b25)",
         "PD-017",
         "R-061"
+      ]
+    },
+    {
+      "id": "S2-022",
+      "epic": "E01-CREATIVE",
+      "sprint": "S2",
+      "title": "ds-v1.3 / ui-home v1.3 patch: easel-rail 334 ms swap rule (DEF-S2-020-01), maxStarts description, v4 Easel elevation tokens, viewer §4.1 More geometry, ui-home prototype alignment, phone teaser bottom inset, ≥ 1024 title rewrap record (REV-S2-020-01)",
+      "type": "design",
+      "business_objective": "The homepage builders (S2-011, S2-012) and the viewer builder (S3-011) bind to one design system with no stale motion, elevation or caption-geometry text, so the flash-safety rule and the Easel look are built right first time.",
+      "priority": "P1",
+      "complexity": "S",
+      "recommended_agent": "ui-ux-designer",
+      "dependencies": [
+        "S2-020"
+      ],
+      "scope": [
+        "DEF-S2-020-01 (medium): design/design-system/components/easel-rail.md:83 restates the Tier 4 swap rule as signature-spec v4 / motion-tokens v4 at a6ae2b2 (334 ms between swap-applying frames, `motion.t4.swap.minSpacingMs`), replacing \"spaced >= 250 ms\", with a change note",
+        "DEF-S2-020-03 (tokens.md part): qualify tokens.md:68 so the only Play pill drawn over a photograph is named as the gallery viewer film facade (portfolio.md §2.1 at 67ddcb4); wall prints keep the pill in the wall label",
+        "DEF-S2-020-04: republish `motion.flash.window.maxStarts.$description` in tokens.json and its tokens.md §13 row with the v4 description from motion-tokens.md at a6ae2b2 (description only; value unchanged)",
+        "DEF-S2-020-05: tokens.md §8.2 and tokens.json `elevation.easel.{e1.lgReference,e4c,chamfer}` republished with the signature-spec v4 §1.2 values at a6ae2b2; decide `print.hero.lg` (currently defined as `e1.lgReference`) and record the decision and reason in the change note; signature.experience.md §4 interim note updated to point at the republished tokens",
+        "DEF-S2-020-06: viewer.md §4.1 specifies the More box (64 x 44) placement inside the caption reservation R so the arithmetic closes at both caps, or recomputes the caps and the photo-area figures; coordinated with S2-014 (design/ui/pages/project/viewer.md uses the same 102 / 66 px caps)",
+        "DEF-S2-020-07: design/prototypes/ui-home/ regenerated css/tokens.css from tokens.json; js/site.js swap spacing reads the token and applies the 334 ms swap-frame rule (no 250 literal); 390 E4c strip 5 px per spec",
+        "DEF-S2-020-08: teaser.link.md §2.2 row 320–767 on smoke/ink bands gains bottom block padding `layout.section.gap.base` (or `space.8`, designer chooses and records why); the prototype renders it",
+        "REV-S2-020-01 O-2: record in the change table and in signature.experience.md (title block) the line counts of the H1 and the wall-label title at 1024 x 768 and 1440 x 900 and the wall label position relative to the fold, and state whether that position is intended; any layout change is optional and must be argued",
+        "One change note per file (ds-v1.3 / ui-home v1.3) naming REV-S2-020-01 and the defect id"
+      ],
+      "out_of_scope": [
+        "Any token value change other than the elevation.easel values republished from signature-spec v4 §1.2 at a6ae2b2 (and print.hero.lg if the designer decides to change it); any contrast pair change; any motion token value change",
+        "design/motion/** (approved at a6ae2b2; a needed change is a change request to the orchestrator)",
+        "design/ui/sections/README.md and S2-014 owned files while S2-014 is not done (REV-S2-020-01 ruling 4: S2-014 adds the collapsed viewer caption as the second ellipsis exception in sections/README.md §4)",
+        "design/design-system/tools/check-tokens.mjs (no baseline change)",
+        "Component behaviour changes in viewer.md beyond §4.1 More geometry"
+      ],
+      "deliverables": [
+        "Revised design/design-system/components/easel-rail.md and viewer.md (§4.1)",
+        "Revised design/design-system/tokens.md and tokens.json (only the listed entries)",
+        "Revised design/ui/sections/teaser.link.md (§2.2) and signature.experience.md (title-block line-count record, §4 note)",
+        "Revised design/prototypes/ui-home/ (tokens.css regenerated, site.js swap rule, E4c strip, phone teaser padding)",
+        "Review evidence: easel-rail.md diff; `git grep -n \"250 ms\" design/design-system design/ui` output; check-tokens output; viewer §4.1 geometry figures at 390 x 844 and 844 x 390; #films capture at 390 x 844; 1024 x 768 and 1440 x 900 first-view captures for O-2"
+      ],
+      "acceptance_criteria": [
+        "DEF-S2-020-01: easel-rail.md states the Tier 4 swap rule as \"at least 334 ms between swap-applying frames (`motion.t4.swap.minSpacingMs`, signature-spec v4 at a6ae2b2)\" with a change note; the easel-rail.md diff is attached",
+        "`git grep -n \"250 ms\" design/design-system design/ui` output is attached and every hit is a dated historical/change note, none a current rule; `git grep -n \"250\" design/prototypes/ui-home/js` shows no swap-spacing literal",
+        "DEF-S2-020-03: tokens.md:68 names the gallery viewer film facade (portfolio.md §2.1 at 67ddcb4) as the only Play pill over a photograph and states that wall prints carry the pill in the wall label (D1, teaser.link.md v1.1)",
+        "DEF-S2-020-04: `motion.flash.window.maxStarts.$description` in tokens.json and the tokens.md §13 row equal the v4 description in design/motion/motion-tokens.md at a6ae2b2 (Tier 4 swaps counted as REV-S2-018-02 approved); the value stays 2",
+        "DEF-S2-020-05: tokens.md §8.2 and tokens.json `elevation.easel.e1.lgReference`, `elevation.easel.e4c` and `elevation.easel.chamfer` equal signature-spec v4 §1.2 at a6ae2b2 (a value-by-value table in the change note); the `print.hero.lg` decision and its reason are recorded; signature.experience.md §4 no longer says that it overrides stale tokens",
+        "`node design/design-system/tools/check-tokens.mjs` exits 0 on this task's artifact_version (output attached): 238 pairs, 0 failures, motion verbatim check against a6ae2b2 unchanged; the tokens.json `$value` diff against S2-020's approved 09668b2 shows only the listed elevation.easel values (and print.hero.lg if changed)",
+        "DEF-S2-020-06: viewer.md §4.1 gives the More box position (x, y, 64 x 44) inside R and the arithmetic sums to <= the cap at both caps, or states recomputed caps with the photo-area figures at 390 x 844, 375 x 667 and 320 x 568; a geometry figure (annotated capture or measured box table) at 390 x 844 and at 844 x 390 shows the caption lines, the credit row, the PLACEHOLDER tag (never ellipsised) and More inside R with a >= 44 px tall target",
+        "DEF-S2-020-06 coordination with S2-014 (in creative review at 4625b7b): if the fix keeps 102 / 66 px, the change note states that design/ui/pages/project/viewer.md §2 stays valid; if the caps or More placement change, the orchestrator routes the matching page edit to S2-014 (its rework, if S2-014 is still open) or to this task after S2-014 is done (owned path below), and this task is not done until both files agree (diff of the cap rows attached). Ruling 4 stands: the collapsed viewer caption as the second ellipsis exception in design/ui/sections/README.md §4 is S2-014's edit, not this task's",
+        "DEF-S2-020-07: design/prototypes/ui-home/css/tokens.css is regenerated from tokens.json (diff shows the 334 ms value and the republished elevation values); js/site.js reads the swap spacing from the token and applies the swap-frame rule; the 390 E4c strip measures 5 px in the prototype (measurement attached)",
+        "DEF-S2-020-08: teaser.link.md §2.2 row 320–767 on smoke/ink states the bottom block padding token; a #films capture at 390 x 844 shows the gap under the CTA equal to that token (±1 px) and no other band changes",
+        "O-2: the change table and signature.experience.md state the H1 and wall-label title line counts and the wall label top relative to the fold at 1024 x 768 and 1440 x 900, with captures; the designer states that this is intended or changes it with a reason (any change is re-reviewed under this task)",
+        "Diff limited to this task's owned_paths; one change note per changed file naming REV-S2-020-01 and the defect id",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-020-01, -03 (tokens.md part), -04, -05, -06, -07 and -08 verified by the reviewer"
+      ],
+      "required_tests": [
+        "node design/design-system/tools/check-tokens.mjs (exit 0, 238 / 0)",
+        "git grep -n \"250 ms\" design/design-system design/ui (historical notes only)",
+        "Playwright captures of design/prototypes/ui-home/ at 390 x 844 (#films), 1024 x 768 and 1440 x 900; viewer §4.1 geometry at 390 x 844 and 844 x 390"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "n/a (design documents, a static prototype and a local Node check; no network).",
+      "accessibility": "More keeps a >= 44 px tall target with aria-expanded/aria-controls inside the reservation (WCAG 2.2 SC 2.5.8, aim 44 px); the PLACEHOLDER tag survives the ellipsis; the Tier 4 swap rule keeps <= 2 flashes per second (SC 2.3.1, MOTION-STANDARDS); no contrast pair changes.",
+      "performance": "n/a (no shipped asset change); the Easel elevation values are CSS-only shadows already budgeted in signature-spec v4.",
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "mandatory": true,
+      "owned_paths": [
+        "design/design-system/components/easel-rail.md",
+        "design/design-system/components/viewer.md (§4.1 and its change note only)",
+        "design/design-system/tokens.md (line 68 sentence, §8.2 Easel rows, §13 maxStarts and elevation.easel rows, change note)",
+        "design/design-system/tokens.json (`motion.flash.window.maxStarts.$description`, `elevation.easel.{e1.lgReference,e4c,chamfer}`, `print.hero.lg` only)",
+        "design/ui/sections/teaser.link.md (§2.2 and change note)",
+        "design/ui/sections/signature.experience.md (title-block line-count record, §4 note, change note)",
+        "design/prototypes/ui-home/",
+        "design/ui/pages/project/viewer.md (§2 cap table only; only after S2-014 is done and only if the §4.1 fix changes the caps or the More placement)"
+      ],
+      "traceability": [
+        "REV-S2-020-01 (§5 defects, §6 rulings 1-5, §8 O-2, §9 re-review requirements)",
+        "DEF-S2-020-01, DEF-S2-020-03, DEF-S2-020-04, DEF-S2-020-05, DEF-S2-020-06, DEF-S2-020-07, DEF-S2-020-08",
+        "PD-018",
+        "REV-S2-018-02 (motion spec v4 at a6ae2b2)",
+        "R-059"
       ]
     },
     {
@@ -4150,7 +4246,8 @@
       "recommended_agent": "fullstack-builder",
       "dependencies": [
         "S3-010",
-        "S2-020"
+        "S2-020",
+        "S2-022"
       ],
       "scope": [
         "<dialog>-based viewer, swipe, arrow keys, Escape, pinch/double-tap zoom, captions, mixed photo/video items"
@@ -4214,7 +4311,8 @@
         "S2-015 portfolio.md at 67ddcb4 (REV-S2-015-02 APPROVED 92.9)",
         "PN-1 (ADR-0017 part A note)",
         "S2-015 Q1, Q5; DEF-S2-015-01, -08, -10",
-        "PD-016"
+        "PD-016",
+        "PD-018 (binds to the S2-022 patched specs)"
       ]
     },
     {
@@ -9195,7 +9293,8 @@
       "responsible_agent": "ui-ux-designer",
       "summary": "components/easel-rail.md:83 still says spaced >= 250 ms; restate v4 rule (334 ms between swap-applying frames) before S2-011/S2-012",
       "report": "evidence/reviews/REV-S2-020-01.json",
-      "found_in": "09668b2"
+      "found_in": "09668b2",
+      "carried_to": "S2-022"
     },
     {
       "id": "DEF-S2-020-02",
@@ -9218,7 +9317,8 @@
       "responsible_agent": "product-planner",
       "summary": "AC2 grep wording: amend to wall prints only; next ds patch rewords tokens.md:68 to name the viewer facade",
       "report": "evidence/reviews/REV-S2-020-01.json",
-      "found_in": "09668b2"
+      "found_in": "09668b2",
+      "carried_to": "S2-022 (tokens.md:68 wording); AC2 amended by PD-018"
     },
     {
       "id": "DEF-S2-020-04",
@@ -9229,7 +9329,8 @@
       "responsible_agent": "ui-ux-designer",
       "summary": "flash.window.maxStarts description stale vs v4; republish in tokens.json and tokens.md §13",
       "report": "evidence/reviews/REV-S2-020-01.json",
-      "found_in": "09668b2"
+      "found_in": "09668b2",
+      "carried_to": "S2-022"
     },
     {
       "id": "DEF-S2-020-05",
@@ -9240,7 +9341,8 @@
       "responsible_agent": "product-planner",
       "summary": "schedule ds token patch for stale tokens.md §8.2 E1/E4c/chamfer values (decide print.hero.lg) before S2-011/S2-012",
       "report": "evidence/reviews/REV-S2-020-01.json",
-      "found_in": "09668b2"
+      "found_in": "09668b2",
+      "carried_to": "S2-022"
     },
     {
       "id": "DEF-S2-020-06",
@@ -9251,7 +9353,8 @@
       "responsible_agent": "ui-ux-designer",
       "summary": "viewer.md §4.1: 64x44 More does not fit caps (104.6>102, 88.3>66); specify placement or recompute caps; coordinate with S2-014",
       "report": "evidence/reviews/REV-S2-020-01.json",
-      "found_in": "09668b2"
+      "found_in": "09668b2",
+      "carried_to": "S2-022"
     },
     {
       "id": "DEF-S2-020-07",
@@ -9262,7 +9365,8 @@
       "responsible_agent": "ui-ux-designer",
       "summary": "ui-home prototype js/site.js:130 swaps at 250 ms, css/tokens.css:299 says 250ms, 390 E4c strip 6 px not 5",
       "report": "evidence/reviews/REV-S2-020-01.json",
-      "found_in": "09668b2"
+      "found_in": "09668b2",
+      "carried_to": "S2-022"
     },
     {
       "id": "DEF-S2-020-08",
@@ -9273,7 +9377,8 @@
       "responsible_agent": "ui-ux-designer",
       "summary": "smoke/ink teasers below 768 lack bottom padding (~12-20 px under CTA vs ~64 above print), inherited from v1.1",
       "report": "evidence/reviews/REV-S2-020-01.json",
-      "found_in": "09668b2"
+      "found_in": "09668b2",
+      "carried_to": "S2-022"
     }
   ]
 }

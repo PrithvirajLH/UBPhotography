@@ -265,3 +265,11 @@ Nothing here changes the status of an existing task.
 - **S2-009 AC:** follows the check-budgets naming (MOTION_NAME, `motion-chunk|easel|webgl`).
 - **Parallel lane now:** S2-021 can run beside S2-008 / S2-013 / S2-014 / S2-020 (disjoint paths); S2-007 waits for S2-021.
 - **Order update:** S2-005 QA → S2-021 → S2-007 → S2-010 → S2-011 (S2-011 still also waits for S2-020).
+
+## 15. REV-S2-020-01 routing (2026-12-18; PD-018)
+Nothing here changes the status of an existing task.
+- **S2-020 AC2** amended to wall prints (ruling 1; the approved viewer film facade is excluded by name; every Play-pill grep hit classified). AC6 reference §5 → §3 (O-3). DEF-S2-020-02 closed by OD-003. S2-020 can be marked done by the orchestrator against `09668b2`.
+- **New S2-022** (ui-ux-designer, S, creative; depends on S2-020; backlog, ready when S2-020 is done). ds-v1.3 / ui-home v1.3: DEF-S2-020-01 (medium), -03 (tokens.md:68), -04, -05, -06, -07, -08 and O-2. Owned: `design/design-system/components/easel-rail.md`, `viewer.md` (§4.1), `tokens.md` / `tokens.json` (listed entries only), `design/ui/sections/{teaser.link,signature.experience}.md` (listed sections), `design/prototypes/ui-home/`, and `design/ui/pages/project/viewer.md` (§2 cap table) only after S2-014 is done and only if the caps change.
+- **Lane U:** S2-022 runs as a second ui-ux-designer instance beside the S2-014 review/rework; disjoint while S2-014 is not done (S2-014 owns `design/ui/pages/**`, the 9 S3 section specs and README additive rows; S2-022 owns neither). No builder lane owns `design/**`.
+- **Graph:** S2-011, S2-012, S3-011 += S2-022. S2-014 += AC for ruling 4 (README §4 second ellipsis exception; page viewer matches viewer.md §4.1). S2-011 += O-2 verification AC.
+- **Order update:** S2-020 done → S2-022 → creative review → S2-011 (also after S2-010) → S2-012. S2-022 is off the critical path as long as it is approved before S2-010 is done.
