@@ -1752,9 +1752,17 @@
       "accessibility": "n/a (build tooling).",
       "performance": "This task implements the budget gate itself (R-031).",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "e380ad4",
+      "evidence": {
+        "commits": [
+          "d70fb18",
+          "e380ad4"
+        ],
+        "notes": [
+          "Builder branch d70fb18 merged into main; QA target is integration commit e380ad4 (orchestrator re-run: build 0 with postbuild budgets PASS, vitest 839/839)"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1976,9 +1984,17 @@
       "accessibility": "Rich text renders semantic headings (h2/h3 only) and lists.",
       "performance": "Renderer is build-time/server-side; no client JS.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "e380ad4",
+      "evidence": {
+        "commits": [
+          "12ae640",
+          "e380ad4"
+        ],
+        "notes": [
+          "Builder branch 12ae640 merged into main; QA target is integration commit e380ad4 (orchestrator re-run: build 0 with postbuild budgets PASS, vitest 839/839)"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2047,9 +2063,17 @@
       "accessibility": "<Picture> requires alt (empty only for decorative, explicitly flagged).",
       "performance": "This task validates ADR-0014 image budgets on real assets (R-031).",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "e380ad4",
+      "evidence": {
+        "commits": [
+          "08b67fe",
+          "e380ad4"
+        ],
+        "notes": [
+          "Builder branch 08b67fe merged into main; QA target is integration commit e380ad4 (orchestrator re-run: build 0 with postbuild budgets PASS, vitest 839/839)"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [

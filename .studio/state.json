@@ -180,12 +180,14 @@
       ]
     },
     "S2-002": {
+      "qa": 1,
       "history": []
     },
     "S2-004": {
       "history": []
     },
     "S2-006": {
+      "qa": 1,
       "history": []
     },
     "S2-013": {
@@ -195,6 +197,7 @@
       "history": []
     },
     "S2-005": {
+      "qa": 1,
       "history": []
     }
   },
@@ -215,6 +218,7 @@
   ],
   "next_actions": [
     "S2 wave 2 running: B1 S2-004, B2 S2-002, B3 S2-006 (fullstack-builder worktrees), Q S2-013 (qa-performance), U S2-014 (ui-ux-designer); S2-018 creative re-review attempt 2 at a6ae2b2. Merge order per S2-plan §3; S2-004 may not enter QA until S2-020 done (PD-014).",
+    "Planner: S2-005 found S2-004 types.ts richText() lacks C-A-0010-3 limits, richHref prefix regexes, T1 normaliser misses U+200E/F, U+061C, U+2060, U+180E -> follow-up so registry fields use strictRichText()/normaliseT1 from src/lib (before S2-007 seeds / S2-011 render)",
     "Route to builder briefs: S2-008 CSP must allow img-src data: for Picture placeholders (or alternative); S2-010/S2-011 LCP preload link head slot; S2-009 motion file naming must match check-budgets MOTION_NAME (motion|tier, data-motion) and lazy chunk names (motion-chunk|easel|webgl); CF Web Analytics beacon size to add to THIRD_PARTY_DECLARED when measured; boundaries.test.ts ESLint 5 s timeout flaky under load (consider raising)",
     "Planner PN-1: ADR-0017 part A memory reading for viewer transitions (proposal M, layer-only) before S3-011; plus route S2-015 DA-1..DA-6 doc-alignment requests",
     "Planner: add ACs to S2-020 for DEF-S2-019-01/02 (carried; owned_paths extended by orchestrator) and make S2-004/S2-009 depend on S2-020 (DEF-02 must land before motion lists are bound); also route S2-015 DA-1..4/Q1/Q2/Q5 and CL-2 after S2-015 review",
@@ -250,7 +254,8 @@
     "2026-12-18: S2-001 rework at 7d57e13: orchestrator re-run build log 0 Enabling lines, default worker config ASSETS only, vitest 17/17.",
     "2026-12-18 INCIDENT (orchestrator): DEF-S2-015-04 recorded with invalid responsible_agent; validate-studio failed since 3ad11a4 but was hidden by tail -1. Fixed to motion-designer (planner input via PN-1). Rule: always check the validator summary line (passed/errors), never tail -1.",
     "2026-12-18: S2-018 v4 open Qs for planner: portfolio.md l.918 quotes old limiter wording (AC23 partial, S2-015 done/approved file); Easel T4 announcement at acceptance vs swap (DA-2 viewer-only).",
-    "2026-12-18: S2-004 merged at 1b3dca6 (branch ef99b25); orchestrator re-run on main: build 0, vitest 490/490. Builder design choices to confirm in QA/planner: all definitions version 2 (v1->v2 vocabulary upcaster; seeds write v2); hero default layout framed per approved spec; publishRequired listed not enforced. docs/technical registry note not written (outside owned paths)."
+    "2026-12-18: S2-004 merged at 1b3dca6 (branch ef99b25); orchestrator re-run on main: build 0, vitest 490/490. Builder design choices to confirm in QA/planner: all definitions version 2 (v1->v2 vocabulary upcaster; seeds write v2); hero default layout framed per approved spec; publishRequired listed not enforced. docs/technical registry note not written (outside owned paths).",
+    "2026-12-18: merged S2-006 (4eaebe1), S2-005 (38c7746), S2-002 (e380ad4). Integrated main: build 0 (postbuild budgets PASS), vitest 839/839. Repo lint fails 3 errors in tests/qa (S2-013 harness) -> returned to QA agent."
   ],
-  "updated_at": "2026-12-18T14:02:22.296Z"
+  "updated_at": "2026-12-18T14:04:05.890Z"
 }
