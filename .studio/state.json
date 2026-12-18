@@ -276,7 +276,8 @@
     "2026-12-18 INCIDENT (orchestrator): DEF-S2-015-04 recorded with invalid responsible_agent; validate-studio failed since 3ad11a4 but was hidden by tail -1. Fixed to motion-designer (planner input via PN-1). Rule: always check the validator summary line (passed/errors), never tail -1.",
     "2026-12-18: S2-018 v4 open Qs for planner: portfolio.md l.918 quotes old limiter wording (AC23 partial, S2-015 done/approved file); Easel T4 announcement at acceptance vs swap (DA-2 viewer-only).",
     "2026-12-18: S2-004 merged at 1b3dca6 (branch ef99b25); orchestrator re-run on main: build 0, vitest 490/490. Builder design choices to confirm in QA/planner: all definitions version 2 (v1->v2 vocabulary upcaster; seeds write v2); hero default layout framed per approved spec; publishRequired listed not enforced. docs/technical registry note not written (outside owned paths).",
-    "2026-12-18: merged S2-006 (4eaebe1), S2-005 (38c7746), S2-002 (e380ad4). Integrated main: build 0 (postbuild budgets PASS), vitest 839/839. Repo lint fails 3 errors in tests/qa (S2-013 harness) -> returned to QA agent."
+    "2026-12-18: merged S2-006 (4eaebe1), S2-005 (38c7746), S2-002 (e380ad4). Integrated main: build 0 (postbuild budgets PASS), vitest 839/839. Repo lint fails 3 errors in tests/qa (S2-013 harness) -> returned to QA agent.",
+    "2026-12-18: three agents (QA S2-002/005/006, S2-014 review, S2-022 designer) idle >40 min on pending tool calls (likely permission prompts); not bypassed; awaiting owner."
   ],
-  "updated_at": "2026-12-18T14:38:18.016Z"
+  "updated_at": "2026-12-18T15:26:12.622Z"
 }
