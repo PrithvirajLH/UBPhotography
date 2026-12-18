@@ -1,0 +1,351 @@
+{
+  "pipeline": "seed-v2",
+  "quality": {
+    "avif": 60,
+    "webp": 72,
+    "jpeg": 80
+  },
+  "ladder": [
+    320,
+    640,
+    828,
+    1080,
+    1440,
+    1920
+  ],
+  "images": {
+    "seed-ranakpur-dome": {
+      "id": "seed-ranakpur-dome",
+      "inputHash": "4aed7d60add53798",
+      "width": 3840,
+      "height": 2880,
+      "aspectRatio": 1.3333,
+      "dominantColor": "#7d7b7d",
+      "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAwABABoJaQAAjphRQ1ecAD7kyQ3mXhbOduZyediScZ3HmghPUKQ7CyJo3ZCJXF8HOvdhmfX5FkNNxOJebb+buIAAA==",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "alt": "Looking straight up into an intricately carved white marble temple dome, its concentric rings of sculpted detail framed by an octagon of beams.",
+      "renditions": {
+        "avif": [
+          {
+            "width": 320,
+            "height": 240,
+            "bytes": 15489,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-320.avif"
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "bytes": 62637,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-640.avif"
+          },
+          {
+            "width": 828,
+            "height": 621,
+            "bytes": 103489,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-828.avif"
+          },
+          {
+            "width": 1080,
+            "height": 810,
+            "bytes": 164902,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1080.avif"
+          },
+          {
+            "width": 1440,
+            "height": 1080,
+            "bytes": 276315,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1440.avif"
+          },
+          {
+            "width": 1920,
+            "height": 1440,
+            "bytes": 439352,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1920.avif"
+          }
+        ],
+        "webp": [
+          {
+            "width": 320,
+            "height": 240,
+            "bytes": 19778,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-320.webp"
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "bytes": 76018,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-640.webp"
+          },
+          {
+            "width": 828,
+            "height": 621,
+            "bytes": 126808,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-828.webp"
+          },
+          {
+            "width": 1080,
+            "height": 810,
+            "bytes": 198524,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1080.webp"
+          },
+          {
+            "width": 1440,
+            "height": 1080,
+            "bytes": 331536,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1440.webp"
+          },
+          {
+            "width": 1920,
+            "height": 1440,
+            "bytes": 516744,
+            "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-1920.webp"
+          }
+        ]
+      },
+      "og": {
+        "width": 1200,
+        "height": 630,
+        "bytes": 181264,
+        "path": "/media-seed/seed-ranakpur-dome/seed-ranakpur-dome-og.jpg"
+      },
+      "provenance": {
+        "is_placeholder": true,
+        "source_file": "demo-architecture-ranakpur-carved-dome.jpg",
+        "source_url": "[Commons file page](https://commons.wikimedia.org/wiki/File:Under_the_Intalgio_(Unsplash).jpg) · [download](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Under_the_Intalgio_%28Unsplash%29.jpg/3840px-Under_the_Intalgio_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail) · original: https://unsplash.com/photos/jWa9Xh8B064",
+        "author": "Amisha N (via Unsplash, uploaded to Wikimedia Commons)",
+        "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+        "attribution": "Not required (Commons AttributionRequired=false); credit appreciated: \"Photo: Amisha N / Unsplash (CC0)\"",
+        "release": "Interior of a historic Jain temple (Ranakpur, per source); centuries-old carving, no modern artwork copyright expected. Some sites restrict photography/commercial use on premises; this concerns the photographer, not reuse of this CC0 file. No property release stated.",
+        "restrictions": "No trademark/patent rights waived (CC0 §4(a)); third-party rights not cleared (CC0 §4(c)); PLACEHOLDER demo use only, never presented as owner/client work.",
+        "accessed": "2026-12-17",
+        "licence_log": "design/prototypes/_shared/LICENCES.md"
+      }
+    },
+    "seed-weathered-pots": {
+      "id": "seed-weathered-pots",
+      "inputHash": "b7d8ce022097a6a7",
+      "width": 3840,
+      "height": 2560,
+      "aspectRatio": 1.5,
+      "dominantColor": "#6b5a52",
+      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQAAsABABoJagCdAYtzm+zmEFfwAD+7PiSS8CPODXfKvI6nHJ8yd9l85H0BwR2+HREd9Dd/9ymRft7bNeFjyCe955pKR+l9fFrSz+zEG2uPQnVgBD5kPpcDCKap+gndYFh5oAA",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "alt": "Terracotta pots with leafy plants lined along a weathered ledge in front of an ornate white window grille set in a red wall.",
+      "renditions": {
+        "avif": [
+          {
+            "width": 320,
+            "height": 213,
+            "bytes": 13823,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-320.avif"
+          },
+          {
+            "width": 640,
+            "height": 427,
+            "bytes": 40871,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-640.avif"
+          },
+          {
+            "width": 828,
+            "height": 552,
+            "bytes": 61352,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-828.avif"
+          },
+          {
+            "width": 1080,
+            "height": 720,
+            "bytes": 94385,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-1080.avif"
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "bytes": 155689,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-1440.avif"
+          },
+          {
+            "width": 1920,
+            "height": 1280,
+            "bytes": 267999,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-1920.avif"
+          }
+        ],
+        "webp": [
+          {
+            "width": 320,
+            "height": 213,
+            "bytes": 15492,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-320.webp"
+          },
+          {
+            "width": 640,
+            "height": 427,
+            "bytes": 45364,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-640.webp"
+          },
+          {
+            "width": 828,
+            "height": 552,
+            "bytes": 68970,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-828.webp"
+          },
+          {
+            "width": 1080,
+            "height": 720,
+            "bytes": 104524,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-1080.webp"
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "bytes": 170662,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-1440.webp"
+          },
+          {
+            "width": 1920,
+            "height": 1280,
+            "bytes": 296234,
+            "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-1920.webp"
+          }
+        ]
+      },
+      "og": {
+        "width": 1200,
+        "height": 630,
+        "bytes": 135183,
+        "path": "/media-seed/seed-weathered-pots/seed-weathered-pots-og.jpg"
+      },
+      "provenance": {
+        "is_placeholder": true,
+        "source_file": "demo-architecture-weathered-pots-window.jpg",
+        "source_url": "[Commons file page](https://commons.wikimedia.org/wiki/File:Weathered_Pots_(Unsplash).jpg) · [download](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Weathered_Pots_%28Unsplash%29.jpg/3840px-Weathered_Pots_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail) · original: https://unsplash.com/photos/mlQQ5qN1Imc",
+        "author": "Igor Ovsyannykov (via Unsplash, uploaded to Wikimedia Commons)",
+        "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+        "attribution": "Not required (Commons AttributionRequired=false); credit appreciated: \"Photo: Igor Ovsyannykov / Unsplash (CC0)\"",
+        "release": "Private building facade (location not stated). No property release stated.",
+        "restrictions": "No trademark/patent rights waived (CC0 §4(a)); third-party rights not cleared (CC0 §4(c)); PLACEHOLDER demo use only, never presented as owner/client work.",
+        "accessed": "2026-12-17",
+        "licence_log": "design/prototypes/_shared/LICENCES.md"
+      }
+    },
+    "seed-submerged-wood": {
+      "id": "seed-submerged-wood",
+      "inputHash": "f664df67b324c573",
+      "width": 3840,
+      "height": 2257,
+      "aspectRatio": 1.7014,
+      "dominantColor": "#615e60",
+      "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAABwAQCdASoQAAkABABoJZwAAOq5oADMh5jDubkZDTO7CU0pDWKpxeYqLNz+w8+Kt5HQAAAA",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "alt": "Close-up of weathered wood beneath rippling clear water, its grain broken into streaks of light by the surface.",
+      "renditions": {
+        "avif": [
+          {
+            "width": 320,
+            "height": 188,
+            "bytes": 9297,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-320.avif"
+          },
+          {
+            "width": 640,
+            "height": 376,
+            "bytes": 25381,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-640.avif"
+          },
+          {
+            "width": 828,
+            "height": 486,
+            "bytes": 37759,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-828.avif"
+          },
+          {
+            "width": 1080,
+            "height": 635,
+            "bytes": 54063,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-1080.avif"
+          },
+          {
+            "width": 1440,
+            "height": 846,
+            "bytes": 80771,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-1440.avif"
+          },
+          {
+            "width": 1920,
+            "height": 1129,
+            "bytes": 126557,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-1920.avif"
+          }
+        ],
+        "webp": [
+          {
+            "width": 320,
+            "height": 188,
+            "bytes": 10624,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-320.webp"
+          },
+          {
+            "width": 640,
+            "height": 376,
+            "bytes": 28072,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-640.webp"
+          },
+          {
+            "width": 828,
+            "height": 486,
+            "bytes": 40144,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-828.webp"
+          },
+          {
+            "width": 1080,
+            "height": 635,
+            "bytes": 55058,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-1080.webp"
+          },
+          {
+            "width": 1440,
+            "height": 846,
+            "bytes": 80716,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-1440.webp"
+          },
+          {
+            "width": 1920,
+            "height": 1129,
+            "bytes": 121424,
+            "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-1920.webp"
+          }
+        ]
+      },
+      "og": {
+        "width": 1200,
+        "height": 630,
+        "bytes": 94620,
+        "path": "/media-seed/seed-submerged-wood/seed-submerged-wood-og.jpg"
+      },
+      "provenance": {
+        "is_placeholder": true,
+        "source_file": "demo-texture-submerged-wood.jpg",
+        "source_url": "[Commons file page](https://commons.wikimedia.org/wiki/File:Submerged_wood_texture_(Unsplash).jpg) · [download](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Submerged_wood_texture_%28Unsplash%29.jpg/3840px-Submerged_wood_texture_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail) · original: https://unsplash.com/photos/asrWX-lU3RE",
+        "author": "Zugr (via Unsplash, uploaded to Wikimedia Commons)",
+        "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+        "attribution": "Not required (Commons AttributionRequired=false); credit appreciated: \"Photo: Zugr / Unsplash (CC0)\"",
+        "release": "No people. No property release needed or stated.",
+        "restrictions": "No trademark/patent rights waived (CC0 §4(a)); third-party rights not cleared (CC0 §4(c)); PLACEHOLDER demo use only, never presented as owner/client work.",
+        "accessed": "2026-12-17",
+        "licence_log": "design/prototypes/_shared/LICENCES.md"
+      }
+    }
+  }
+}

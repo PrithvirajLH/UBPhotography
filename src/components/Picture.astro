@@ -1,0 +1,51 @@
+---
+// <Picture> (ADR-0008 Rendering). AVIF + WebP srcset, caller-supplied `sizes`, explicit width/height, lazy by default.
+// LCP image: pass `lcp` -> fetchpriority="high", loading="eager", preload link; it is never lazy.
+// Focal point and crop are CSS only (object-position + aspect-ratio): no re-encode.
+import { getSeedImage, buildSrcset, focalToObjectPosition, fallbackSrc, preloadAttrs } from '../lib/media/picture.mjs';
+
+interface Props {
+  /** Seed manifest id (see src/lib/media/seed-manifest.json). */
+  id: string;
+  /** Required. Use "" only for purely decorative images. */
+  alt: string;
+  /** Required, per use: the approved value for that section (design/ui/sections/*.md). Never hard-coded here. */
+  sizes: string;
+  /** The single LCP image on a page. */
+  lcp?: boolean;
+  /** CSS aspect-ratio crop, e.g. "4 / 5". Default is the image's own ratio. */
+  aspectRatio?: string;
+  /** Overrides the manifest focal point ({x,y} in 0..1). */
+  focal?: { x: number; y: number };
+  class?: string;
+}
+const { id, alt, sizes, lcp = false, aspectRatio, focal, class: className } = Astro.props;
+if (sizes === undefined || sizes === '') throw new Error(`<Picture id="${id}">: sizes is required`);
+if (alt === undefined) throw new Error(`<Picture id="${id}">: alt is required (use "" for decorative)`);
+const img = getSeedImage(id);
+const objectPosition = focalToObjectPosition(focal ?? img.focalPoint);
+const style = [
+  `aspect-ratio:${aspectRatio ?? `${img.width} / ${img.height}`}`,
+  `object-position:${objectPosition}`,
+  `background-color:${img.dominantColor}`,
+  `background-image:url(${img.placeholder})`,
+  'background-size:cover',
+].join(';');
+const preload = lcp ? preloadAttrs(img, sizes) : undefined;
+---
+{preload && <link rel="preload" as="image" type="image/avif" imagesrcset={preload.imagesrcset} imagesizes={preload.imagesizes} fetchpriority="high" />}
+<picture>
+  <source type="image/avif" srcset={buildSrcset(img.renditions.avif)} sizes={sizes} />
+  <source type="image/webp" srcset={buildSrcset(img.renditions.webp)} sizes={sizes} />
+  <img
+    src={fallbackSrc(img)}
+    alt={alt}
+    width={img.width}
+    height={img.height}
+    loading={lcp ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={lcp ? 'high' : undefined}
+    class={className}
+    style={`display:block;width:100%;height:auto;object-fit:cover;${style}`}
+  />
+</picture>
