@@ -114,6 +114,7 @@
       "history": []
     },
     "S2-019": {
+      "creative": 1,
       "history": []
     }
   },
@@ -156,7 +157,8 @@
     "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json.",
     "2026-12-18: S1-008 designer working PNGs (~90 MB) git-ignored; measure.json committed.",
     "2026-12-18: reviewer reported npx playwright@1.66 now resolves to 1.66.1 (browser not installed); pin playwright@1.66.0 in briefs; no browser download without user consent.",
-    "2026-12-18: S1 closed at 76439cf; S2 activated (plan planning/sprints/S2-plan.md)."
+    "2026-12-18: S1 closed at 76439cf; S2 activated (plan planning/sprints/S2-plan.md).",
+    "2026-12-18: check-tokens.mjs hard-checks design/motion unchanged since bff462f; fails while S2-018 edits motion (expected). After S2-018 approval, design-system tool baseline needs updating (ds patch). Also: skip-link.md placement and matted-print.md Play pill wording to align in next ds patch (S2-019 open q 1,4)."
   ],
-  "updated_at": "2026-12-18T06:46:01.225Z"
+  "updated_at": "2026-12-18T07:26:45.845Z"
 }
