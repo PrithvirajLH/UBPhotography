@@ -1579,3 +1579,46 @@ An objection backed by evidence re-opens the ADR.
   (teaser.link) drop `overlay`; in §14.7 replace the open-question bullet with "Q7 decided by PD-008".
 - **Sources:** `evidence/reviews/REV-S1-008-01.md` (designer decision 3; DEF-S1-007-02 verification);
   `design/ui/sections/README.md` l.36, l.47–48; ADR-0017 part F; R-039 (read 2026-12-18).
+
+# S1 retrospective / S2 plan — planner decisions (2026-12-18)
+
+### PD-009 — Shared root files in parallel S2 builder lanes: extension points in S2-001, serialized dependency changes (accepted, reversible)
+- **Status:** accepted · **Date:** 2026-12-18 · Recorded by product-planner (S1 retrospective P-12, S2 plan §3).
+- **Context:** S2 is the first build sprint. After S2-001, six builder tasks (S2-002 … S2-006, S2-008) depend only on the
+  scaffold, and the S2 plan runs up to three builder worktrees at once (CLAUDE.md: parallelize only disjoint work; use
+  worktrees). Their `owned_paths` are disjoint except for root files several of them need: `package.json` scripts
+  (S2-002 budgets, S2-003 tokens, S2-006 seed media, S2-008 headers), `package-lock.json` (new dependencies such as
+  sharp), `eslint.config.mjs` (S2-003 hard-coded value lint, S2-005 `set:html` ban), `astro.config.mjs` (S2-008 CSP) and
+  `docs/technical/licences.md` (one row per dependency). Concurrent edits to these files from separate worktrees produce
+  merge conflicts, and a lockfile resolved twice can drift.
+- **Options:** (a) **extension points created once in S2-001, plus serialization of any later dependency change**
+  (chosen); (b) run all builder tasks serially in one lane (no conflicts, but S2 takes roughly twice as long on the
+  critical lane and leaves QA idle); (c) let worktrees edit the shared files freely and resolve conflicts at merge
+  (fast to start, but the orchestrator hand-merges `package-lock.json`, which is error-prone and makes the QA commit
+  hard to reproduce).
+- **Decision:** (a).
+  1. `eslint.config.mjs` only composes fragments from `config/eslint/*.mjs`. S2-001 creates stub fragments
+     `config/eslint/tokens.mjs` (owned by S2-003) and `config/eslint/security.mjs` (owned by S2-005).
+  2. S2-001 pre-declares the S2 npm scripts (`budgets`, `tokens`, `media:seed`, `headers`) and a `prebuild` runner
+     (`scripts/prebuild.mjs`) that runs tokens → media:seed → headers and prints `SKIPPED <step> (<task> not landed)`
+     for a step whose script does not exist yet. A skip is never silent; S2-017 fails if any skip remains.
+  3. S2-001 installs the S2 dependencies known now (zod, sharp, one EXIF test reader) with exact versions and licence
+     rows. Any later dependency change (package.json dependencies, `package-lock.json`, `docs/technical/licences.md`
+     row) is **serialized**: at most one in-flight worktree may carry a lockfile change, it is merged first, and other
+     lanes merge after it.
+  4. After S2-001, `astro.config.mjs` is edited only by S2-008 (CSP/security section) in S2. Another task that needs a
+     change asks the orchestrator.
+  5. `tests/unit/` root files belong to S2-001; each task owns its `tests/unit/<area>/` subfolder.
+- **Consequences:** S2-001 grows by a few small files (fragments, prebuild runner) and ACs; S2-002/003/005/006/008/017
+  ACs and `owned_paths` are refined (see `planning/tasks.json` traceability "PD-009"). The orchestrator merges completed
+  lanes in a fixed order (dependency-changing worktree first). Reversible: if parallel lanes cost more than they save,
+  the orchestrator runs builders serially (option b) with no task change.
+- **Licence / cost:** none; no new dependency beyond those ADR-0006 (zod) and ADR-0008 (sharp) already name; $0.
+- **Builder concurrence:** pending — relayed with S2-001 (the builder may propose a different fragment layout with the
+  same guarantees; record CONCUR | CONCUR-WITH-CONDITIONS | OBJECT in the S2-001 handoff).
+- **Sources:** internal (read 2026-12-18): `planning/tasks.json` S2-001 … S2-017 `owned_paths`; CLAUDE.md "Working
+  rules"; S1 retrospective §4. External: ESLint flat config: the file exports an array of configuration objects, and
+  imported configurations can be inserted via `extends` and are merged in order,
+  https://eslint.org/docs/latest/use/configure/configuration-files (accessed 2026-12-18); npm scripts: "Pre and post
+  commands with matching names will be run for those as well (e.g. premyscript, myscript, postmyscript)",
+  https://docs.npmjs.com/cli/v11/using-npm/scripts (accessed 2026-12-18).

@@ -37,48 +37,48 @@ Goal: Product vision, IA hypothesis, architecture ADRs, content model and sectio
 | S0-007 | Refined release roadmap and S1-S8 backlog with acceptance criteria | planning | product-planner | — | S0-002, S0-004, S0-005, S0-006 | done |
 | S0-008 | User approval: QA browser binaries and project devDependency downloads; Claude Code restart for hooks | ops | user | user | S0-001 | done |
 
-## S1 — Creative direction & motion prototypes (10 tasks, sprint active)
+## S1 — Creative direction & motion prototypes (10 tasks, all done; closure recommended, retrospective `retrospectives/S1-retrospective.md`)
 
 Goal: Three visual directions and three motion concepts, the selected signature direction (ADR-0016), signature motion spec with tiers/budgets/tokens (ADR-0017), design system tokens and components, mobile-first homepage and shell designs, Tier 1-4 motion prototypes; creative approval >= 90 on each.
 
 | ID | Title | Type | Agent | Approvals | Depends on | Status |
 |---|---|---|---|---|---|---|
 | S1-001 | Licensed demonstration asset set and licence log | research | ui-ux-designer | — | S0-002, S0-005 | done |
-| S1-002 | Visual research and three visual directions (mobile 390 px first) | design | ui-ux-designer | creative | S0-002, S0-005, S0-008, S1-001 | in_review |
+| S1-002 | Visual research and three visual directions (mobile 390 px first) | design | ui-ux-designer | creative | S0-002, S0-005, S0-008, S1-001 | done |
 | S1-003 | Motion research and three original photography-derived motion concepts | motion | motion-designer | creative | S0-002, S0-004, S0-005 | done |
-| S1-004 | ADR-0016: selected visual direction and signature motion concept | planning | product-planner | — | S1-002, S1-003 | backlog |
-| S1-005 | Signature motion specification, tiers 1-4, budgets and motion tokens (with motion-accessibility criteria) | motion | motion-designer | creative | S1-004 | backlog |
-| S1-006 | Signature motion prototypes for Tiers 1-4 with emulation measurements | motion | motion-designer | creative | S1-005, S1-001, S0-008 | backlog |
-| S1-007 | Design system: tokens.json and core component specifications | design | ui-ux-designer | creative | S1-004, S1-005 | backlog |
-| S1-008 | Homepage and global shell designs, mobile-first (S2 section layouts at every breakpoint) | design | ui-ux-designer | creative | S1-007, S1-005, S0-008 | backlog |
-| S1-009 | ADR-0017: motion budget refinement and registry enum binding (motion/theme names) | planning | product-planner | — | S1-005, S1-007 | backlog |
-| S1-010 | S1 integration: design handoff index and sprint demo | ops | orchestrator | — | S1-006, S1-008, S1-009 | backlog |
+| S1-004 | ADR-0016: selected visual direction and signature motion concept | planning | product-planner | — | S1-002, S1-003 | done |
+| S1-005 | Signature motion specification, tiers 1-4, budgets and motion tokens (with motion-accessibility criteria) | motion | motion-designer | creative | S1-004 | done |
+| S1-006 | Signature motion prototypes for Tiers 1-4 with emulation measurements | motion | motion-designer | creative | S1-005, S1-001, S0-008 | done |
+| S1-007 | Design system: tokens.json and core component specifications | design | ui-ux-designer | creative | S1-004, S1-005 | done |
+| S1-008 | Homepage and global shell designs, mobile-first (S2 section layouts at every breakpoint) | design | ui-ux-designer | creative | S1-007, S1-005, S0-008 | done |
+| S1-009 | ADR-0017: motion budget refinement and registry enum binding (motion/theme names) | planning | product-planner | — | S1-005, S1-007 | done |
+| S1-010 | S1 integration: design handoff index and sprint demo | ops | orchestrator | — | S1-006, S1-008, S1-009 | done |
 
-## S2 — Foundation & cinematic homepage slice (19 tasks, sprint planned)
+## S2 — Foundation & cinematic homepage slice (19 tasks, sprint planned: `sprints/S2-plan.md`)
 
 Goal: Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, registry, sanitisation, security headers) and the cinematic homepage vertical slice across motion tiers on the static seed adapter; dual-track S3 designs.
 
 | ID | Title | Type | Agent | Approvals | Depends on | Status |
 |---|---|---|---|---|---|---|
-| S2-001 | Foundation scaffold: Astro 7 + Cloudflare adapter, toolchain, lint, tests, QA devDependencies | implementation | fullstack-builder | qa | S0-004, S0-008 | backlog |
+| S2-001 | Foundation scaffold: Astro 7 + Cloudflare adapter, toolchain, lint, tests, QA devDependencies | implementation | fullstack-builder | qa | S0-004, S0-008 | ready |
 | S2-002 | Performance budget script (build-failing) with per-route report | implementation | fullstack-builder | qa | S2-001 | backlog |
-| S2-003 | Design-token pipeline (tokens.json -> tokens.css) and hard-coded value lint | implementation | fullstack-builder | qa | S2-001, S1-007, S1-010 | backlog |
+| S2-003 | Design-token pipeline (tokens.json -> tokens.css) and hard-coded value lint | implementation | fullstack-builder | qa | S2-001, S1-007, S1-010, S2-002 | backlog |
 | S2-004 | Section registry core: shared types, SectionDefinition, typed renderer map, upcaster harness | implementation | fullstack-builder | qa | S2-001, S1-009 | backlog |
 | S2-005 | Security: sanitisation library (T1/T2 normalisers, rich-text AST, URL allowlist, phone/email, JSON-LD serialiser) | implementation | fullstack-builder | qa | S2-001 | backlog |
 | S2-006 | Seed media pipeline (sharp) and <Picture> component; real-photo budget validation | implementation | fullstack-builder | qa | S2-001, S1-001 | backlog |
 | S2-007 | Static seed adapter -> LiveSnapshot and seed content with PLACEHOLDER labelling | implementation | fullstack-builder | qa | S2-004, S2-005, S2-006 | backlog |
 | S2-008 | Security baseline: response headers, hash-based CSP, framing rules, secrets guard | implementation | fullstack-builder | qa | S2-001 | backlog |
 | S2-009 | Motion runtime: TierController, GPU registry, lazy loader; motion chunk budget measured with and without GSAP | implementation | fullstack-builder | qa | S2-002, S1-006, S1-009, S2-018 | backlog |
-| S2-010 | Global shell: header, navigation, Contact button + sheet, footer, skip link, PLACEHOLDER label | implementation | fullstack-builder | qa, creative | S2-003, S2-007, S1-008 | backlog |
+| S2-010 | Global shell: header, navigation, Contact button + sheet, footer, skip link, PLACEHOLDER label | implementation | fullstack-builder | qa, creative | S2-003, S2-007, S1-008, S2-019 | backlog |
 | S2-011 | Homepage sections and composition (Tier 4 path first): hero.cinematic, signature.experience still, featured.work, collections.strip, teaser.link, contact.cta | implementation | fullstack-builder | qa, creative | S2-010, S2-006, S2-004, S2-019 | backlog |
 | S2-012 | Signature experience Tiers 1-3 on the homepage (disposal, context loss, motion accessibility) | implementation | fullstack-builder | qa, creative | S2-009, S2-011, S2-018 | backlog |
 | S2-013 | Independent QA harness: Playwright projects, axe, Lighthouse on compressed responses | qa | qa-performance | — | S2-001, S0-008 | backlog |
 | S2-014 | S3 page designs (dual-track): work index, collection, project story, films, gallery viewer, film player states | design | ui-ux-designer | creative | S1-007, S1-008, S2-019 | backlog |
-| S2-015 | S3 motion specs: gallery reveals, viewer transitions, film facade transitions | motion | motion-designer | creative | S1-005, S1-006 | backlog |
+| S2-015 | S3 motion specs: gallery reveals, viewer transitions, film facade transitions | motion | motion-designer | creative | S1-005, S1-006 | ready |
 | S2-016 | User task: owner physical-device check #1 (S2 homepage) on a mid-range Android phone and an iPhone | ops | user | user | S2-017 | backlog |
 | S2-017 | S2 integration: regression on the integrated commit and sprint demo (runnable homepage increment) | qa | qa-performance | qa | S2-002, S2-003, S2-005, S2-007, S2-008, S2-010, S2-011, S2-012, S2-013 | backlog |
-| S2-018 | Motion spec v3 and Easel prototype v2: S1-006 review fixes before the motion build | motion | motion-designer | creative | S1-006, S1-008 | backlog |
-| S2-019 | Homepage design patch (ui-home v1.1): S1-008 review fixes before the homepage build | design | ui-ux-designer | creative | S1-008 | backlog |
+| S2-018 | Motion spec v3 and Easel prototype v2: S1-006 review fixes before the motion build | motion | motion-designer | creative | S1-006, S1-008 | ready |
+| S2-019 | Homepage design patch (ui-home v1.1): S1-008 review fixes before the homepage build | design | ui-ux-designer | creative | S1-008 | ready |
 
 ## S3 — Portfolio, collections & cinematography (17 tasks, sprint planned)
 
@@ -257,6 +257,13 @@ ids `C-A-<adr>-<n>`) to the acceptance criteria of 19 tasks. The full text of ea
   outside the link, catalogue_no naming, Q7 marked resolved). Both need creative re-review.
 - **Changed ACs:** S1-006 (AC4; playwright pin), S1-002/S1-008 (playwright pin in required_tests), S2-009, S2-011,
   S2-012, S2-016, S2-017 (see DECISIONS.md and tasks.json traceability). New risks R-050, R-051.
+
+## S1 retrospective and S2 plan (2026-12-18)
+- S1: 10/10 done; 6 creative gates, 9 attempts, mean approved score 92.7; 13 defects (4 medium, 9 low) carried to S2-018
+  and S2-019. Retrospective: `retrospectives/S1-retrospective.md` (process changes P-08 … P-16).
+- S2 ready now: S2-001 (builder), S2-018 and S2-015 (motion-designer), S2-019 (ui-ux-designer). Lanes, exit criteria and
+  demo: `sprints/S2-plan.md`. PD-009 sets the shared-file protocol for parallel builder lanes.
+- New edges: S2-003 += S2-002; S2-010 += S2-019. New risks R-052 … R-055.
 
 ## Counts
 | Sprint | Tasks | of which user tasks |

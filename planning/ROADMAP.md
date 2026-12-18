@@ -26,9 +26,9 @@ integration task and summarised below. Task-level detail: `tasks.json`, `PRODUCT
 
 | Sprint | Runnable / reviewable increment | Integration task (demo) | Key gates | User tasks |
 |---|---|---|---|---|
-| S0 Discovery & architecture | Vision, IA, ADRs 0002–0015 (+ S0-007 amendments), content model, risks, free-tier assessment, S1–S8 backlog | — (planning sprint) | User approval of IA and infrastructure (done) | S0-008 (done) |
-| S1 Creative direction & motion | Offline prototypes `ui-home` and `motion-signature` + versioned spec set (`design/HANDOFF-S1.md`) | S1-010 | Creative ≥ 90 on S1-002, 003, 005, 006, 007, 008 | none (optional owner preference) |
-| S2 Foundation + homepage slice | `npm ci && npm run build && npm run preview` serves the cinematic homepage across Tiers 1–4 on the static seed adapter | S2-017 | QA on every build task; creative on S2-010/011/012; C-0014-3 Lighthouse | S2-016 device check #1 |
+| S0 Discovery & architecture (**closed**, `8d3469a`) | Vision, IA, ADRs 0002–0015 (+ S0-007 amendments), content model, risks, free-tier assessment, S1–S8 backlog | — (planning sprint) | User approval of IA and infrastructure (done) | S0-008 (done) |
+| S1 Creative direction & motion (**10/10 done**, closure recommended; retro `retrospectives/S1-retrospective.md`) | Offline prototypes `ui-home` and `motion-signature` + versioned spec set (`design/HANDOFF-S1.md`) | S1-010 | Creative ≥ 90 on S1-002, 003, 005, 006, 007, 008 | none (optional owner preference) |
+| S2 Foundation + homepage slice (**planned**, `sprints/S2-plan.md`) | `npm ci && npm run build && npm run preview` serves the cinematic homepage across Tiers 1–4 on the static seed adapter (raw WebGL2 Tiers 1/2, ADR-0017 Amendment 1) | S2-017 | QA on every build task; creative on S2-010/011/012 and the design tasks S2-014/015/018/019; C-0014-3 Lighthouse; C-0005-1 ≤ 40 KB | S2-016 device check #1 (owner; LAN firewall consent) |
 | S3 Portfolio & films | Work, collections, project stories, gallery viewer, films added; spike reports decide the provisional ADRs | S3-014 | QA + creative; spikes QA-verified | S3-001 UA-1, S3-002 UA-4, S3-003 UA-8, S3-004 UA-6, S3-008 consent |
 | S4 Brand, contact, public completion | Complete public site: about, services, contact + inquiry pipeline, legal, SEO, conversion counters | S4-015 | QA + creative; security (S4-009) | S4-001 brand facts, S4-003 privacy/retention, S4-004 UA-7, S4-005 UA-5, S4-006 UA-3, S4-014 device #2 |
 | S5 UB Studio: media & projects | Owner signs in (TOTP), uploads 50 photos, curates projects; admin on the Neon dev branch | S5-012 | QA + creative (admin rubric); security S5-004/005/007 + independent S5-010 | S5-001 UA-2, S5-002 Git provider / Workers Builds, S5-003 U1/U2/U5 |
@@ -36,11 +36,19 @@ integration task and summarised below. Task-level detail: `tasks.json`, `PRODUCT
 | S7 UB Studio: history, settings, inquiries | Restore, settings, inquiry inbox with retention, audit; ADMIN §7 owner list as e2e | S7-006 | QA + creative; owner acceptance e2e (S7-005) | — (uses S4-003, S5-003) |
 | S8 Hardening & release readiness | Release candidate passing every gate; production deployment only if the user approves | S8-008 | All gates; security S8-003; a11y S8-002 | S8-006 device #3, S8-007 final brand facts, S8-009 UA-9 deploy (optional for closure) |
 
+### Progress (2026-12-18)
+- **S0** closed (8/8). **S1** 10/10 done; `validate-gates --sprint S1` PASS; 6 creative gates passed in 9 attempts (mean
+  approved score 92.7); ADR-0016, ADR-0017 + Amendment 1 accepted; HANDOFF-S1 at `f8adbcf`. The orchestrator closes S1.
+- **S2** planned: ready now S2-001, S2-015, S2-018, S2-019; three builder lanes after the scaffold (PD-009 shared-file
+  protocol); no account, purchase or deployment needed; one user task (S2-016).
+- Release: not_ready (1 of 9 mandatory sprints closed; S1 pending closure).
+
 ### Demo scripts (summary; full steps in each integration task's acceptance criteria)
 - **S1:** prototypes at 390 and 1440 px; Contact sheet tap count; Tier 1→4 switch with FPS readout; reduced motion; the
   Tier 4 still without WebGL; measurement table; tokens and the enum mapping.
-- **S2:** build + preview; JS disabled at 390 px (photo, nav, Contact visible); Contact taps; forced tiers and reduced
-  motion; WebGL off; `npm run budgets` table; Lighthouse mobile report.
+- **S2:** build + preview (no skipped prebuild step); JS disabled at 390 px (photo, nav, Contact visible); Contact taps;
+  forced tiers and reduced motion; WebGL off; 1440 Easel geometry and rail ends; `npm run budgets` table; Lighthouse
+  mobile report and flash count; S3 designs (S2-plan §7).
 - **S3:** home → Work → filter → project at 390 px; gallery viewer (swipe, keys); film playback with zero Mux bytes before
   tap; spike HOLDS/FIRED outcomes; Lighthouse on /work and a project; ceremony chapter chip bar, viewer slideshow and
   seed watermark on/off (UD-004: S3-015, S3-016, S3-017).

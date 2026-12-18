@@ -180,6 +180,7 @@ public tag pages and tags never appear in snapshots (DR-9).
 | `media` | `[{ref: MediaRef, position}]` ≤ 200 | — | The ordered project media set ("reorder media within projects", ADMIN §2). Gallery sections may use `source: 'project'` |
 | `show_in_films` | boolean | — | PR-12: requires ≥ 1 `video_role='film'` item in `media` or a `film.feature` section |
 | `position` | int | R | Order on the Work index (manual); `/films` uses the same order |
+| `catalogue_no` | integer ≥ 1 | system | *(PD-007)* System-assigned, read-only: high-water mark + 1 in the transaction of the project's first publish; kept on republish, unpublish, rollback and restore; never edited, never reused (not freed by deletion). Not in the owner-editable (editor) schema; present on the published/live project. Displayed as "No. " + two-digit minimum. Seed: assigned in seed first-publish order from 1 |
 | `body` | SectionInstance[] ≤ 40 | — | Allowed types: column "P" in §4.3 |
 | `chapters` | `[{id: Id, label: PlainLine(40) (T1, 1–40 chars), anchor: Slug ≤ 40, unique per project}]` ≤ 12, ordered | — | *(UD-004 F1)* Owner-edited ceremony chapters; labels are free text (UI suggestions only). See §13 |
 | `chapter_nav` | enum `auto` · `off` (default `auto`) | — | *(UD-004 F1)* Chip bar shown when `auto` and ≥ 2 chapters have a visible section |
@@ -392,12 +393,12 @@ S-* structured (§6.1). Every section also has the common `id, type, version, hi
 | 6 | `collection.projects` | K (pinned, max 1) | `heading` T1 80; `show_count` bool | `grid`, `list`, `mosaic` | `none`, `reveal.stagger` | ink, paper, smoke |
 | 7 | `films.index` | F (pinned, max 1), H | `heading` T1 80; `intro` T2 400/6; `limit` int 1–50 (H teaser use) | `grid`, `list`, `feature-first` | `none`, `reveal.stagger` | ink, smoke |
 | 8 | `text.block` | all | `heading` T1 120; `heading_level` enum 2·3; `body` T3 (≤ 20 blocks, 4,000 chars) **P** | `narrow`, `standard`, `two-column` | `none`, `reveal.fade` | ink, paper, smoke |
-| 9 | `story.media` | P, K, A, H | `items` MediaRef (image or film video)[] 1–3 **P**; `caption_display` enum `below`·`overlay`·`none` | `full-bleed`, `inset`, `offset-left`, `offset-right`, `pair`, `triptych` | `none`, `reveal.exposure`, `drift.depth` | ink, paper, smoke |
-| 10 | `gallery.grid` | P, K, A, H | `source` enum `project`·`items`; `items` MediaRef (image/video)[] 1–60 (**P** when `items`); `heading` T1 80; `viewer` bool (default true); `caption_display` enum | `masonry`, `uniform`, `filmstrip`, `editorial` | `none`, `reveal.stagger` | ink, paper, smoke |
+| 9 | `story.media` | P, K, A, H | `items` MediaRef (image or film video)[] 1–3 **P**; `caption_display` enum `below`·`none` (PD-008: `overlay` removed; upcast `overlay` → `below`) | `full-bleed`, `inset`, `offset-left`, `offset-right`, `pair`, `triptych` | `none`, `reveal.exposure`, `drift.depth` | ink, paper, smoke |
+| 10 | `gallery.grid` | P, K, A, H | `source` enum `project`·`items`; `items` MediaRef (image/video)[] 1–60 (**P** when `items`); `heading` T1 80; `viewer` bool (default true); `caption_display` enum `below`·`none` (PD-008: `overlay` removed; upcast `overlay` → `below`) | `masonry`, `uniform`, `filmstrip`, `editorial` | `none`, `reveal.stagger` | ink, paper, smoke |
 | 11 | `film.feature` | P, F, H | `video` MediaRef video role `film` **P**; `title` T1 100 **P**; `synopsis` T2 400/6; `credits_ref` enum `project`·`none` | `full-bleed`, `inset` | `none`, `reveal.fade` | ink, smoke |
 | 12 | `project.credits` | P (max 1) | `heading` T1 60; renders `project.credits`, `date`, `location_label`, `client_label` (only if permission) | `list`, `columns` | `none`, `reveal.fade` | ink, paper, smoke |
 | 13 | `project.next` | P (max 1) | `mode` enum `auto`·`manual`; `project_id` Id (manual) | `banner`, `card` | `none`, `reveal.exposure` | ink, paper, smoke |
-| 14 | `teaser.link` | H, A, S, W, F | `heading` T1 80 **P**; `body` T2 300/4; `media` MediaRef; `target` LinkTarget **P**; `cta_label` T1 40 | `media-left`, `media-right`, `overlay`, `text-only` | `none`, `reveal.fade`, `reveal.exposure` | ink, paper, smoke |
+| 14 | `teaser.link` | H, A, S, W, F | `heading` T1 80 **P**; `body` T2 300/4; `media` MediaRef; `target` LinkTarget **P**; `cta_label` T1 40 | `media-left`, `media-right`, `text-only` (PD-008: `overlay` removed; upcast `overlay` → `media-left`) | `none`, `reveal.fade`, `reveal.exposure` | ink, paper, smoke |
 | 15 | `about.profile` | A (pinned), H | `portrait` MediaRef image (B5, with permission); `name` T1 80 **P** (B3); `role_line` T1 120; `bio` T3 (≤ 20 blocks, 4,000 chars) **P** (B4); `languages` T1 40 [] ≤ 10 (B25) | `portrait-left`, `portrait-top`, `text-only` | `none`, `reveal.fade`, `reveal.exposure` | ink, paper, smoke |
 | 16 | `services.list` | S (pinned, max 1), H (teaser mode) | `heading` T1 80; `mode` enum `full`·`teaser`; `items` `[{key: Slug (anchor `#key`), name: T1 60 **P**, summary: T2 300/4 **P**, details: T3 (≤ 12 blocks, 2,500 chars), inclusions: T1 120 [] ≤ 12, media: MediaRef}]` 1–20 | `stacked`, `alternating`, `cards` | `none`, `reveal.stagger` | ink, paper, smoke |
 | 17 | `contact.cta` | all except C | `heading` T1 80; `body` T2 200/3; `channels` ordered subset of `whatsapp, call, inquiry, email` (≥ 1) | `inline`, `banner`, `panel` | `none`, `reveal.fade` | ink, paper, smoke |
@@ -1111,6 +1112,10 @@ From `variants.md` §4 and `tokens.md` §3.1, unchanged:
 7. `signature.experience` with `theme: 'surface.wall'` validates; every motion list contains `none` (G-04).
 
 ### 14.7 Not bound here
-- Layout-variant enums are unchanged. Whether `caption_display: overlay` and `hero.cinematic` `full-bleed` stay (D1 renders
-  them as `below` and a viewport-wide matted print) is `tokens.md` §17 Q7, open for S1-008 / S2-004.
+- Q7 decided by PD-008 (2026-12-18): `teaser.link` layout `overlay` and every `caption_display` `overlay` are removed
+  (§4.3 rows 9, 10 and 14), with upcasters `overlay` → `media-left` (teaser.link layout) and `overlay` → `below`
+  (caption_display); `hero.cinematic` keeps `full-bleed` (D1 renders it as a viewport-wide matted print). All other
+  layout-variant enums are unchanged. Registry ACs: S2-004.
+- Catalogue number bound by PD-007 (2026-12-18): `project.catalogue_no` (§3.4) is system-assigned at first publish,
+  read-only and never reused. ACs: S2-004 (type), S2-007 (seed), S5-004 (high-water mark), S6-004 (assignment).
 - The renderer behind `signature.stage` T1/T2 (three.js or raw WebGL2) does not affect any name; it is ADR-0017 part E.

@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-18T06:23:56.151Z",
+  "updated_at": "2026-12-18T06:39:02.806Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -1570,12 +1570,14 @@
         "Licence allowlist and check script",
         "Import-boundary lint",
         "Offline fakes convention",
-        "Placeholder home page rendering meaningful HTML"
+        "Placeholder home page rendering meaningful HTML",
+        "PD-009 shared-file extension points for parallel builder lanes: eslint fragments in config/eslint/, pre-declared S2 npm scripts with a visible-skip prebuild runner, known S2 dependencies installed up front"
       ],
       "out_of_scope": [
         "Section registry (S2-004)",
         "Real page designs",
-        "Any account, deployment or global install"
+        "Any account, deployment or global install",
+        "`wrangler login` or any Cloudflare authentication: local `wrangler dev`/preview needs no account; if any command asks for login or an account, stop and report a blocker (user decision)"
       ],
       "deliverables": [
         "Root config files",
@@ -1589,14 +1591,16 @@
         "C-0002-3 / C-0011-1: `npm install` shows no ERESOLVE and does not use --legacy-peer-deps; `oxc-transform-react` is not installed (or within >=0.145.0 <0.157.0); `npm run lint` exits 0 over .astro, .ts and .tsx",
         "C-0002-2 (part 1): `.node-version` and engines.node pin a version satisfying >=22.23.4; the Workers Builds default Node version is read from the Cloudflare docs page and recorded with URL and access date in docs/technical/dev-workflow.md (build-log observation in S6-004)",
         "C-0002-4: docs/technical/licences.md lists every direct dependency and named transitive (incl. kysely MIT, GSAP Standard licence exception) and scripts/check-licences.mjs fails on an unlisted licence (fixture test)",
-        "Input E / S0-008(b): the user-approved QA devDependencies are installed project-local only: @playwright/test 1.66.0, @axe-core/playwright and axe-core 4.14.1, lighthouse 13.8.0, @lhci/cli 0.17.0; `npx playwright --version` reports 1.66.x and the installed browser builds (chromium-1259, firefox-1586, webkit-2405) are used without a new browser download; no global install",
+        "Input E / S0-008(b): the user-approved QA devDependencies are installed project-local only and pinned to exact versions in package.json (no ^ or ~; S1 retrospective P-08): @playwright/test 1.66.0, @axe-core/playwright and axe-core 4.14.1, lighthouse 13.8.0, @lhci/cli 0.17.0; `npx playwright --version` (project-local, no -y, no @version) reports exactly 1.66.0 and the installed browser builds (chromium-1259, firefox-1586, webkit-2405) are used without a new browser download; no global install",
         "C-0003-6: .env.example lists variable names only, split into \"build\" and \"runtime\" groups; docs/technical/env-vars.md mirrors it",
         "C-0013-1: `astro dev`, `astro build` and the wrangler preview start and serve the placeholder page with exit 0 and no Docker on this Windows machine; exact commands in docs/technical/dev-workflow.md",
         "C-0011-4 / ADR-0012: Vitest runs Astro-aware modules through getViteConfig; no test file exists under src/pages/ (lint or test asserts it)",
         "ADR-0012 import boundaries: a fixture importing src/studio or src/motion from a public page, or zod/better-auth/@neondatabase/serverless from a client script, fails lint",
         "C-0013-2: offline fake/skip convention documented; a sample external-service test passes with the network disabled",
         "Placeholder home page renders meaningful HTML with JavaScript disabled, lang=\"en\", a skip link and landmarks; axe 0 serious/critical; initial JS 0 KB",
-        "G-11: no secrets in Git; `npm audit` high/critical findings recorded and either fixed or listed as defects"
+        "G-11: no secrets in Git; `npm audit` high/critical findings recorded and either fixed or listed as defects",
+        "PD-009 extension points: (a) eslint.config.mjs only composes fragments imported from config/eslint/*.mjs, and S2-001 creates the stub fragments config/eslint/tokens.mjs (owned by S2-003) and config/eslint/security.mjs (owned by S2-005), each exporting an empty array; (b) package.json pre-declares the S2 scripts `budgets` (scripts/check-budgets.mjs), `tokens` (scripts/build-tokens.mjs), `media:seed` (scripts/process-seed-media.mjs) and `headers` (scripts/build-headers.mjs), and `prebuild` runs scripts/prebuild.mjs, which runs tokens -> media:seed -> headers in that order and prints `SKIPPED <step> (<task id> not landed)` for a step whose script file does not exist yet (never a silent skip; a test asserts the message); (c) the S2 dependencies known now are installed with exact versions and listed in docs/technical/licences.md: zod (S2-004/S2-005), sharp (S2-006) and one EXIF reader for tests (S2-006); `npm ls --depth=0` output is attached to the build handoff",
+        "Telemetry off for reproducible offline runs: docs/technical/dev-workflow.md states how Astro and Wrangler telemetry are disabled (environment variable names, no values that are secrets); the network is needed only for `npm install`/`npm ci` from the public npm registry, and the handoff lists every package fetched"
       ],
       "required_tests": [
         "npm install / build / test / lint exit codes",
@@ -1614,7 +1618,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1631,10 +1635,13 @@
         "src/pages/index.astro (placeholder)",
         "src/layouts/",
         "scripts/check-licences.mjs",
-        "tests/unit/",
+        "tests/unit/ (setup files and S2-001 fixtures only; each later task owns its own tests/unit/<area>/ subfolder)",
         "docs/technical/dev-workflow.md",
         "docs/technical/licences.md",
-        "docs/technical/env-vars.md"
+        "docs/technical/env-vars.md",
+        "config/eslint/",
+        "scripts/prebuild.mjs",
+        "tests/integration/ (S2-001 smoke only; tests/integration/security/ belongs to S2-008)"
       ],
       "traceability": [
         "C-0002-1",
@@ -1649,7 +1656,9 @@
         "ADR-0012 caution",
         "R-012 (§3 item 19)",
         "R-009 residual",
-        "Input E (S0-008(b))"
+        "Input E (S0-008(b))",
+        "PD-009 (shared-file protocol, S1 retrospective P-12)",
+        "S1 retrospective P-08 (exact pins)"
       ]
     },
     {
@@ -1703,14 +1712,15 @@
       "owned_paths": [
         "scripts/check-budgets.mjs",
         "tests/unit/check-budgets/",
-        "package.json (scripts entry only)"
+        "package.json (only if the S2-001 pre-declared `budgets` entry must change; serialized per PD-009)"
       ],
       "traceability": [
         "C-0014-1",
         "C-0014-5",
         "C-0013-3",
         "C-0005-4 (capability)",
-        "R-031"
+        "R-031",
+        "PD-009"
       ]
     },
     {
@@ -1726,12 +1736,13 @@
       "dependencies": [
         "S2-001",
         "S1-007",
-        "S1-010"
+        "S1-010",
+        "S2-002"
       ],
       "scope": [
         "build-tokens.mjs (no dependency) generating src/styles/tokens.css",
         "Cascade layers reset, tokens, base, layout, components, motion, utilities",
-        "Self-hosted subsetted fonts",
+        "Self-hosted fonts: copy the already latin-subset woff2 files and their OFL texts from design/prototypes/ui-directions/assets/fonts/ into public/fonts/ as tokens.md §4 states (no subsetting tool, no network, no Python); fallback metric overrides per tokens.md §4 Q3",
         "Executable hard-coded-value check"
       ],
       "out_of_scope": [
@@ -1741,13 +1752,14 @@
         "scripts/build-tokens.mjs",
         "src/styles/tokens.css (generated)",
         "src/styles/layers/*.css",
-        "src/assets/fonts/ (subset woff2 with licence files)"
+        "public/fonts/ (the vendored latin-subset woff2 files with their OFL licence texts, tokens.md §4)"
       ],
       "acceptance_criteria": [
         "tokens.css regenerates deterministically from the approved tokens.json version cited in design/HANDOFF-S1.md (byte-identical on two runs)",
         "C-0004-1: `npm run lint` fails on a fixture with a hard-coded colour, length or duration outside tokens; if stylelint is used it is listed with licence (G-11)",
         "Fonts self-hosted, subsetted, font-display: swap; total woff2 <= 80 KB, one preload <= 30 KB (budget script output)",
-        "prefers-reduced-motion and Save-Data defaults present in the motion layer (CSS)"
+        "prefers-reduced-motion and Save-Data defaults present in the motion layer (CSS)",
+        "The woff2 files in public/fonts/ are byte-identical to the vendored files cited in tokens.md §4 (SHA-256 listed in the handoff), each with its OFL text; @font-face declares the tokens.md §4 unicode-range and fallback metric overrides (size-adjust, ascent-override, descent-override) with the computation method stated"
       ],
       "required_tests": [
         "Determinism test",
@@ -1770,11 +1782,15 @@
         "scripts/build-tokens.mjs",
         "src/styles/",
         "src/assets/fonts/",
-        "tests/unit/tokens/"
+        "tests/unit/tokens/",
+        "public/fonts/",
+        "config/eslint/tokens.mjs (stub created by S2-001; PD-009)"
       ],
       "traceability": [
         "C-0004-1",
-        "ADR-0004"
+        "ADR-0004",
+        "PD-009",
+        "S2 plan: depends on S2-002 because the font AC reads the budget script output"
       ]
     },
     {
@@ -1914,7 +1930,8 @@
       "owned_paths": [
         "src/lib/richtext/",
         "src/lib/security/sanitise/",
-        "tests/unit/sanitise/"
+        "tests/unit/sanitise/",
+        "config/eslint/security.mjs (stub created by S2-001; PD-009)"
       ],
       "traceability": [
         "§11.3 S2 sanitisation library",
@@ -1922,7 +1939,8 @@
         "C-A-0010-1",
         "C-A-0010-2",
         "C-A-0010-3",
-        "C-A-0010-4"
+        "C-A-0010-4",
+        "PD-009"
       ]
     },
     {
@@ -1944,7 +1962,8 @@
         "Rendition manifest shape per content model",
         "EXIF/GPS stripping",
         "Measurements on the 3 `budget-test` photos",
-        "<Picture> with srcset/sizes, explicit dimensions, LCP handling, focal point via CSS"
+        "<Picture> with srcset/sizes, explicit dimensions, LCP handling, focal point via CSS",
+        "sharp and the EXIF test reader are installed by S2-001 (PD-009); any other dependency is a serialized dependency change (PD-009) with its licence row"
       ],
       "out_of_scope": [
         "Admin ingest (S5-007)"
@@ -1991,7 +2010,8 @@
         "C-0008-4 (seed path)",
         "C-0008-6 (seed path)",
         "R-031 (§3 item 13)",
-        "§11.3 S2 static seed adapter (<Picture> part)"
+        "§11.3 S2 static seed adapter (<Picture> part)",
+        "PD-009"
       ]
     },
     {
@@ -2118,12 +2138,14 @@
         "public/_headers (generated)",
         "scripts/build-headers.mjs",
         "tests/integration/security/",
-        "docs/technical/security-headers.md"
+        "docs/technical/security-headers.md",
+        "astro.config.mjs (CSP/security section; the only S2 task after S2-001 that edits it, PD-009)"
       ],
       "traceability": [
         "C-0015-2 (static part)",
         "C-0015-3 (home)",
-        "C-0015-6"
+        "C-0015-6",
+        "PD-009"
       ]
     },
     {
@@ -2150,10 +2172,12 @@
         "Budget measurement of the S1-006 scene skeleton on the raw WebGL2 renderer (ADR-0017 amendment 1 part E) in two variants: GSAP-free and with GSAP core",
         "__ubPerf hook gated out of production",
         "mobileT2Route build-time flag in the TierController config, default unset (ADR-0017 amendment 1)",
-        "Builder concurrence on ADR-0017 amendment 1 (part E) recorded in the build handoff"
+        "Builder concurrence on ADR-0017 amendment 1 (part E) recorded in the build handoff",
+        "Dated note in docs/technical/S0-adr-concurrence.md under C-0005-1 and C-0005-3 that ADR-0017 Amendment 1 part E restates them for the raw WebGL2 renderer (planner deferred this builder-owned file to S2-009, S2 plan §8)"
       ],
       "out_of_scope": [
-        "Full signature scene (S2-012)"
+        "Full signature scene (S2-012)",
+        "Editing src/layouts/**, src/pages/** or section renderers: the tier bootstrap and loader are wired into the signature-experience renderer by S2-012"
       ],
       "deliverables": [
         "src/motion/** runtime",
@@ -2169,7 +2193,8 @@
         "ADR-0017 amendment 1 builder concurrence: the S2-009 build handoff records CONCUR, CONCUR-WITH-CONDITIONS or OBJECT on part E (raw WebGL2 renderer, 40 KB gate, GPU registry scope, three.js fallback rule, mobileT2Route default), with evidence, in docs/technical/motion-budget.md; an evidence-backed OBJECT re-opens part E before S2-012 starts",
         "mobileT2Route: a build-time constant in the TierController config, default unset (null), so mobile Tier 2 renders the canvas path (easel.lite); unit tests show mobile T2 signals -> Tier 2 with the flag unset and -> Tier 3 with the flag set to 't3'; the flag is not a CMS field, and __ubPerf.tier reasons name rule M2 when it applies",
         "GPU registry tracks every raw WebGL2 object the motion layer creates (programs, shaders, buffers, vertex arrays, textures, framebuffers, renderbuffers) and exposes live counts on __ubPerf in non-production builds; unit test: create then dispose returns every count to 0 (groundwork for C-0005-3 in S2-012)",
-        "Retained decoded images are bounded as motion-spec v3 budgets.md states (S2-018, prototype delta 10), and their measured memory is reported in docs/technical/motion-budget.md against the ADR-0017 part A all-inclusive texture-memory and JS-heap rows"
+        "Retained decoded images are bounded as motion-spec v3 budgets.md states (S2-018, prototype delta 10), and their measured memory is reported in docs/technical/motion-budget.md against the ADR-0017 part A all-inclusive texture-memory and JS-heap rows",
+        "docs/technical/S0-adr-concurrence.md carries a dated (2026-12 or later) note under C-0005-1 and under C-0005-3 stating that ADR-0017 Amendment 1 part E restates them for the raw WebGL2 path (C-0005-1: <= 40 KB gzip build gate, 212 KB only under fallback E4; C-0005-3: GPU registry counts return to 0 plus a WeakRef check) and citing the builder verdict on part E; the original 2026-12-12 text is unchanged (git diff shows additions only)"
       ],
       "required_tests": [
         "Vitest TierController suite",
@@ -2197,7 +2222,8 @@
         "src/motion/animate.ts",
         "src/scripts-client/tier-bootstrap.ts",
         "tests/unit/motion/",
-        "docs/technical/motion-budget.md"
+        "docs/technical/motion-budget.md",
+        "docs/technical/S0-adr-concurrence.md (dated C-0005-1/C-0005-3 note only, additions only)"
       ],
       "traceability": [
         "C-0005-1",
@@ -2207,7 +2233,8 @@
         "R-007",
         "ADR-0017 amendment 1 (part E renderer, M2 flag, builder concurrence)",
         "PD-006 (S1-006 AC4 with-GSAP figure)",
-        "S2-018 (spec v3; REV-S1-006-01 'before S2-009' fixes)"
+        "S2-018 (spec v3; REV-S1-006-01 'before S2-009' fixes)",
+        "S0-adr-concurrence C-0005-1/C-0005-3 note (state.next_actions; S2 plan §8)"
       ]
     },
     {
@@ -2223,10 +2250,11 @@
       "dependencies": [
         "S2-003",
         "S2-007",
-        "S1-008"
+        "S1-008",
+        "S2-019"
       ],
       "scope": [
-        "Shell per the approved S1-008 spec",
+        "Shell per the approved S1-008 spec as patched by S2-019 (ui-home v1.1: footer DRAFT-tag rule, skip link over the demo banner)",
         "Contact sheet as native <dialog>",
         "wa.me / tel: (+91) / mailto: links from site settings",
         "PLACEHOLDER label component"
@@ -2254,7 +2282,8 @@
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
         "Contact sheet: order WhatsApp, Call, Form, Email (UD-002 D3); focus moves into the dialog and returns to the trigger; Escape and backdrop close it; placeholder contact values are labelled and non-dialable (R-037)",
         "Shell works with JavaScript disabled (Contact falls back to a link to /contact; no dead button)",
-        "Implementation matches the creative-approved S1-008 spec version (deviations listed in the build handoff)"
+        "Implementation matches the creative-approved S1-008 spec version (deviations listed in the build handoff)",
+        "Footer and skip link follow the S2-019 approved ui-home v1.1 shell spec: at 320 and 390 the footer 'Image copyright' DRAFT tag follows the v1.1 rule (DEF-S1-008-02), and the focused skip link's focus ring meets 3:1 against adjacent colours with the demo banner present, placed as a11y-map §1 v1.1 states (DEF-S1-008-05; QA screenshot + contrast measurement)"
       ],
       "required_tests": [
         "QA Playwright shell suite across 3 browsers and 9 viewports",
@@ -2283,7 +2312,8 @@
       "traceability": [
         "UD-002 D2/D3",
         "RN-04 -> R-037",
-        "R-030 (Contact reachable by keyboard)"
+        "R-030 (Contact reachable by keyboard)",
+        "S2-019 (DEF-S1-008-02, DEF-S1-008-05: shell parts of the design patch)"
       ]
     },
     {
@@ -2334,7 +2364,7 @@
         "Motion variants used are CSS/WAAPI only and resolve to none under reduced motion (R-030)",
         "featured.work card: the credit is rendered outside the card link, so the link's accessible name is only the story label ('No.' + catalogue_no) and the title; the credit stays visible below the print (accessible-name assertion in an e2e case; REV-S1-008-01)",
         "teaser.link renders the room label and H2 before the print, wall label and Play link in DOM order while keeping the approved print-first visual order (S2-019 spec; DEF-S1-008-01); the e2e heading-order case files each room's media under its own H2",
-        "Layouts match the S2-019 approved ui-home v1.1 specs where they supersede S1-008 (teaser.link, featured.work, footer, skip link over the demo banner)"
+        "Layouts match the S2-019 approved ui-home v1.1 specs where they supersede S1-008 (teaser.link, featured.work, signature specimen counters); the footer and skip-link parts of v1.1 are built and verified in S2-010, which owns src/components/shell/"
       ],
       "required_tests": [
         "QA Playwright home suite",
@@ -2390,7 +2420,8 @@
       "scope": [
         "Implement the approved motion-spec v3 (S2-018 artifact_version for signature-spec and budgets; tiers, motion-tokens and variants at their approved versions) for Tiers 1-3 on the raw WebGL2 renderer (ADR-0017 amendment 1 part E), on top of the S2-011 Tier 4 still",
         "Disposal, offscreen/hidden pause, context loss",
-        "Pause control"
+        "Pause control",
+        "Wire the S2-009 tier bootstrap and lazy loader into the signature-experience renderer (the only renderer edit; S2-011 keeps ownership of its Tier 4 markup)"
       ],
       "out_of_scope": [
         "Signature variant on project pages (not planned for v1)"
@@ -2424,7 +2455,8 @@
         "P0/P1 parity per motion-spec v3 §6.4.2 at 390 and 1440 on the built scene: ΔE00 p99 <= 1, max <= 2 under the spec mask, edge shift <= 0.5 CSS px (DEF-S1-006-02 carried to the build)",
         "Desktop geometry per motion-spec v3 §1.1 at 1440 x 900: even mat (mat widths within 2 CSS px) and a gap below the header (DEF-S1-006-01 carried to the build)",
         "Rail ends at every tier, Tier 4 included: Prev at the first print and Next at the last are aria-disabled, stay focusable and do nothing; no wrap-around (easel-rail at the S1-008 approved version; DEF-S1-006-03)",
-        "mobileT2Route stays unset in the shipped config, and the mobile Tier 2 emulation profile renders the canvas path (__ubPerf.tier reasons)"
+        "mobileT2Route stays unset in the shipped config, and the mobile Tier 2 emulation profile renders the canvas path (__ubPerf.tier reasons)",
+        "C-0005-4 on the wired home route: the built home HTML references the motion chunk only through the dynamic import() in the tier bootstrap, gated on tier + idle + near viewport; `npm run budgets` shows no motion or `three` module in the home initial graph and initial-route JS still <= 60 KB gzip"
       ],
       "required_tests": [
         "GPU registry cycle test",
@@ -2452,7 +2484,8 @@
         "src/motion/scene/",
         "src/motion/shaders/",
         "src/motion/tier3/",
-        "tests/unit/motion/scene/"
+        "tests/unit/motion/scene/",
+        "src/sections/renderers/signature-experience.astro (motion mount point only, after S2-011 is done)"
       ],
       "traceability": [
         "C-0005-3",
@@ -2462,7 +2495,8 @@
         "R-030 (§3 item 12)",
         "R-031",
         "ADR-0017 amendment 1 (parts E, G)",
-        "S2-018 (spec v3; DEF-S1-006-01/02/03 carried to the build)"
+        "S2-018 (spec v3; DEF-S1-006-01/02/03 carried to the build)",
+        "C-0005-4 (re-check after wiring; S2 plan)"
       ]
     },
     {
@@ -2483,7 +2517,9 @@
         "Playwright projects Chromium/Firefox/WebKit at the 9 viewports",
         "axe integration",
         "Lighthouse mobile preset runner against a compressed-response server",
-        "Evidence file conventions"
+        "Evidence file conventions",
+        "QA config lives in tests/qa/ (for example tests/qa/playwright.qa.config.ts); the root playwright.config.ts stays builder-owned (S2-001) and QA never edits builder tests",
+        "Lighthouse launches the S0-008 Playwright Chromium build via CHROME_PATH (or chrome-launcher option); no Chrome download and no system Chrome install"
       ],
       "out_of_scope": [
         "Production code changes"
@@ -2496,7 +2532,8 @@
         "Harness runs from a clean checkout of a commit hash with documented commands; uses the S2-001 project-local packages and the S0-008 browsers",
         "C-0011-2: Lighthouse runs against a server that returns gzip or brotli (content-encoding asserted in the run log); uncompressed `wrangler dev` output is never used for Lighthouse",
         "Emulation is labelled emulation in every record; TBT is never reported as INP",
-        "A smoke run on the S2-001 placeholder produces a valid ubstudio.qa/v1 record that validate-gates accepts structurally"
+        "A smoke run on the S2-001 placeholder produces a valid ubstudio.qa/v1 record that validate-gates accepts structurally",
+        "All tools run from the S2-001 project-local, exactly pinned binaries (`npx playwright`, `npx lighthouse`, without -y or @version); the run log records `npx playwright --version` = 1.66.0 and the Chromium path used by Lighthouse; every target URL is 127.0.0.1/localhost (no external site in any evidence run)"
       ],
       "required_tests": [
         "Smoke run on the scaffold commit"
@@ -2517,7 +2554,8 @@
         "evidence/performance/"
       ],
       "traceability": [
-        "C-0011-2"
+        "C-0011-2",
+        "S1 retrospective P-08, P-13"
       ]
     },
     {
@@ -2545,7 +2583,8 @@
         "UD-004 F5: light watermark mark spec: mark artwork, size relative to image width, opacity, position options (bottom-right default, bottom-left), safe margin, and appearance at 1080/1440/1920 w and on the OG crop"
       ],
       "out_of_scope": [
-        "Motion specifics (S2-015)"
+        "Motion specifics (S2-015)",
+        "Editing the home section specs approved under S2-019/S1-008 (hero.cinematic, signature.experience, featured.work, collections.strip, teaser.link, contact.cta) or design/prototypes/ui-home/; a needed change goes to the orchestrator as a change request because it would void the S2-019 approval that S2-010/S2-011 build from"
       ],
       "deliverables": [
         "design/ui/pages/{work,collection,project,films}/",
@@ -2583,13 +2622,14 @@
         "design/ui/pages/collection/",
         "design/ui/pages/project/",
         "design/ui/pages/films/",
-        "design/ui/sections/",
+        "design/ui/sections/<type>.md for the 9 S3 types only (work.index, collection.projects, films.index, text.block, story.media, gallery.grid, film.feature, project.credits, project.next) and additive rows in design/ui/sections/README.md",
         "design/prototypes/ui-portfolio/"
       ],
       "traceability": [
         "§11.3 S3 sections (design input)",
         "C-0007-4 input (images per page)",
-        "UD-004 (user scope additions, 2026-12-17)"
+        "UD-004 (user scope additions, 2026-12-17)",
+        "S2 plan §3 (ownership split with S2-019)"
       ]
     },
     {
@@ -2638,7 +2678,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2664,7 +2704,8 @@
       ],
       "scope": [
         "The orchestrator serves the S2 integrated build on the local network (wrangler preview bound to the LAN; no deployment) or, if S3-003 is already approved, a preview URL",
-        "The owner follows a 10-step checklist and reports device model, OS, browser and results"
+        "The owner follows a 10-step checklist and reports device model, OS, browser and results",
+        "Serving on the LAN may need a Windows Defender Firewall inbound rule and binding the preview to a LAN address: a system change made only with the owner's explicit consent at the time, removed after the check; if the owner declines, the record states \"not performed\" (PD-004)"
       ],
       "out_of_scope": [
         "Agents claiming physical-device results",
@@ -2677,7 +2718,8 @@
         "The owner's results are recorded verbatim with device/OS/browser, or the owner declines and the record states \"not performed\" (R-006 stays open)",
         "Checklist covers: first photo visible without waiting, Contact sheet <= 2 taps to each channel, scrolling smooth, tier chosen (debug query flag on non-production builds), reduced motion respected, no overheating within 2 minutes on the home page",
         "Any failure becomes a defect with severity per QUALITY §2",
-        "DEF-S1-003-19 device confirmation: on the Android phone the owner views the Easel transition at Tier 2 and Tier 3 (debug query flag) and states whether the blade shadows look different; 'no visible difference' is recorded verbatim and triggers a planner re-decision of the ADR-0017 amendment 1 mobileT2Route flag (no agent claims this result)"
+        "DEF-S1-003-19 device confirmation: on the Android phone the owner views the Easel transition at Tier 2 and Tier 3 (debug query flag) and states whether the blade shadows look different; 'no visible difference' is recorded verbatim and triggers a planner re-decision of the ADR-0017 amendment 1 mobileT2Route flag (no agent claims this result)",
+        "LAN exposure is recorded: bind address, port, start and stop times, and whether a firewall rule was added with owner consent and removed afterwards; no deployment and no account is used"
       ],
       "required_tests": [
         "Owner-performed checklist"
@@ -2751,7 +2793,8 @@
         "§8.3 flash count on the integrated commit with the binding QA reading (ADR-0017 amendment 1 part G): per field position, increases and decreases separately, at most one transition per field position per frame pair, a flash = two opposing transitions over time; <= 2 flashes per 1000 ms window at every tier (P-burst at minimum, 390 and 1440); literal and method C counts reported; method A > 2 or literal > 3 is a defect",
         "Renderer and routing on the integrated commit: the Tier 1/2 chunk is the raw WebGL2 path (no `three` module in any route graph, budget script) and mobileT2Route is unset (the mobile T2 emulation profile renders the canvas path)",
         "Regression: S2-001..S2-012 test suites all pass on the integrated commit",
-        "Demo script executed and recorded: (1) `npm ci && npm run build && npm run preview`; (2) open / at 390x844 with JS disabled -> photo, nav, Contact visible; (3) enable JS, open the Contact sheet, count taps to each channel; (4) force Tier 1, 2, 3, 4 via the debug flag and toggle OS reduced motion; (5) disable WebGL -> Tier 4 still; (6) run `npm run budgets` and show the per-route table; (7) show the Lighthouse mobile report"
+        "Demo script executed and recorded: (1) `npm ci && npm run build && npm run preview`; (2) open / at 390x844 with JS disabled -> photo, nav, Contact visible; (3) enable JS, open the Contact sheet, count taps to each channel; (4) force Tier 1, 2, 3, 4 via the debug flag and toggle OS reduced motion; (5) disable WebGL -> Tier 4 still; (6) run `npm run budgets` and show the per-route table; (7) show the Lighthouse mobile report",
+        "PD-009: the `npm run build` log on the integrated commit contains no `SKIPPED` prebuild step (tokens, media:seed and headers all ran)"
       ],
       "required_tests": [
         "Full QA suite on the integrated commit hash"
@@ -2777,7 +2820,8 @@
       "traceability": [
         "C-0014-3",
         "Sprint demo requirement",
-        "ADR-0017 amendment 1 (parts E, G)"
+        "ADR-0017 amendment 1 (parts E, G)",
+        "PD-009"
       ]
     },
     {

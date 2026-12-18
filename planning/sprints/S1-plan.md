@@ -78,7 +78,8 @@ S1-004, and the only coupling after that (motion tokens) is one-directional (B â
 - Evidence the reviewer needs: Playwright screenshots captured from the prototypes (browsers installed under S0-008).
   **Refined by the S0 retrospective (PD-005):** creative-reviewer captures the review-evidence screenshots itself into
   `evidence/screenshots/S1-0nn/` from the `artifact_version` under review, with
-  `npx -y playwright@1.66 screenshot --viewport-size="<w>,<h>" -b <browser> <url> <file>` (no project install). Designers
+  `npx -y playwright@1.66.0 screenshot --viewport-size="<w>,<h>" -b <browser> <url> <file>` (no project install; pinned to
+  1.66.0 on 2026-12-18 because `@1.66` resolved to 1.66.1, whose browser build is not installed, DEF-S1-006-06). Designers
   may keep working captures in `design/prototypes/<prototype>/screenshots/`; those are not review evidence. Prototypes
   that use ES modules ship a dependency-free `serve.mjs` (`node:http`, `127.0.0.1`) because `file://` blocks module
   scripts and Python is not installed; vendored libraries carry version, source URL and licence in the README. The motion

@@ -1,7 +1,8 @@
 # Dependencies & Critical Path
 
 Owner: product-planner. The graph the machine checks is `tasks.json` (`dependencies`); `validate-studio` rejects unknown
-ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S1-004
+ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S2 plan
+(2026-12-18; S2-003 += S2-002, S2-010 += S2-019; lanes in `sprints/S2-plan.md` §3). Before: S1-004
 (2026-12-17; UD-004 edges for S3-015..017 and S7-007). Previous: S0-007 (2026-12-12). Per-task file ownership is in each task's `owned_paths`.
 
 ## Rules used in the graph
@@ -64,7 +65,7 @@ S2-001 ─┬─► S2-002 ─► S2-009 ─┐
         └─► S2-013 (QA harness) ─────────────────────────────────► S2-017
 Design track (parallel): S2-018 (motion) ∥ S2-019 (ui) first, then S2-014 (ui, S3 pages, after S2-019), S2-015 (motion, S3 motion)
 ```
-Parallel lanes once S2-001 is done (each lane has disjoint `owned_paths`; use worktrees):
+Parallel lanes once S2-001 is done — **superseded by `sprints/S2-plan.md` §3 (2026-12-18)**; kept for history:
 - L1 builder: S2-002 → S2-009 (`scripts/check-budgets.mjs`, `src/motion/` runtime)
 - L2 builder: S2-004 → S2-005 (`src/sections/definitions`, `src/lib/richtext`, `src/lib/security/sanitise`)
 - L3 builder: S2-006, then S2-008 (`scripts/process-seed-media.mjs`, `src/components/Picture.astro`, `src/lib/security/headers.ts`)
@@ -140,3 +141,16 @@ deployment, optional for sprint closure).
   (S2-018 → S2-009 is off the path: S1-008 → S2-018 → S2-009 → S2-012 is shorter than S1-008 → S1-010 → S2-003 → S2-010 →
   S2-011 → S2-012). Slack note: S2-018 has a creative gate (up to 4 attempts); if it slips past S2-011, it becomes the
   path to S2-012.
+
+## S2 plan dependency changes (2026-12-18)
+- **S2-003 += S2-002**: the S2-003 font AC ("total woff2 <= 80 KB, one preload <= 30 KB") reads the budget script output.
+- **S2-010 += S2-019**: ui-home v1.1 changes the footer DRAFT-tag rule and the skip link over the demo banner, which
+  S2-010 builds in `src/components/shell/`. Before this change, S2-011 claimed those parts but did not own the files.
+- Wiring rule (no edge): S2-009 does not edit layouts, pages or renderers; S2-012 wires the tier bootstrap into
+  `signature-experience.astro` after S2-011, so S2-009 runs in parallel with S2-010/S2-011.
+- Lanes (S2-plan §3): B1 S2-004 → S2-007 → S2-010 → S2-011 → S2-012 (critical); B2 S2-002 → S2-003 → S2-009;
+  B3 S2-006 → S2-005 → S2-008; Q S2-013 then QA gates, then S2-017; M S2-018 → S2-015; U S2-019 → S2-014.
+  Shared root files follow PD-009.
+- `node scripts/validate-studio.mjs`: 105 tasks, dependencies valid, no cycles. Project critical path recomputed from
+  tasks.json: unchanged at 43 tasks (S1-010 → S2-003 → S2-010 → S2-011 → S2-012 → S2-017 → S3-004 …). Inside S2, by
+  effort: S2-001 → S2-004 → S2-007 → S2-010 → S2-011 → S2-012 → S2-017 → S2-016.
