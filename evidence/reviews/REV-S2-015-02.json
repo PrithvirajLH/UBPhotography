@@ -1,0 +1,148 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S2-015-02",
+  "type": "creative_review",
+  "task_id": "S2-015",
+  "artifact": "design/motion/portfolio.md (portfolio-motion-v2)",
+  "artifact_version": "67ddcb4",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-18T08:23:55Z",
+  "evidence_inspected": [
+    "`git diff --quiet 67ddcb4 -- design/motion/portfolio.md`: clean",
+    "git diff e208943..67ddcb4 -- design/motion/portfolio.md (every hunk read; 968 lines at v2)",
+    "§0.1 token table diffed e208943 vs 67ddcb4: identical except the following section heading. Every ms value in the removed vs added lines was compared: no token, variant or timing value changed. New numbers are restatements (120/300/360 in the R1 argument) or unit-case inputs (20, 1010)",
+    "evidence/reviews/REV-S2-015-01.json/.md (defects, rulings and re-review conditions)",
+    "design/motion/tiers.md §2.1-§2.3 and §7.1 (allowStart / nextAllowed), budgets.md §3/§3.1, design/design-system/components/viewer.md §3-§4 (DA-3, DA-6 context)",
+    "Reviewer hand-trace of the §0.5 VL pseudo-code (natural-end vs finish() race and promise double-record) and of unit cases V-L1 to V-L5 against allowStart/nextAllowed: all expected values reproduce",
+    "Recomputed §2.5 reading table: V3 DPR 3 9.7 MB; reading I 21.7 / 25.9 / 19.8 / 23.7 / 40.4 / 64.9 / 52.9 / 77.4 MB: all match",
+    "No screenshots: a spec-only revision with no rendered surface (re-review conditions in REV-S2-015-01)"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "excluded_categories_reason": "client_conversion and admin_usability do not apply to a motion specification document (same as REV-S2-015-01).",
+  "scores": {
+    "original_art_direction": {
+      "score": 18,
+      "max": 20,
+      "notes": "Unchanged from v1, as intended. v2 adds no new motion and keeps the restrained D1 Salon exhibition language and the Easel gesture parity. The same deduction applies: the character comes from restraint more than invention."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "The fixed caption reservation removes the outgoing-photo crop, so the photo area never changes size between items. Remaining observation, routed to DA-6 and the UI lane: reserving the tallest caption of the gallery (up to ~140 px) shrinks every photograph in that gallery because of one long caption. A lower cap with 'More' may serve the photographs better. The interim fallback argument is imperfect (DEF-S2-015-08)."
+    },
+    "mobile_ux": {
+      "score": 19,
+      "max": 20,
+      "notes": "X1 now gives visible feedback (the pressed tile) and drops the open if the visitor moves on. The guard is evaluated once per instance, so the cadence never flips mid-browse. Both memory readings are shown with their mobile consequence and a flagged proposal M (390 phones keep fades). Small deduction: a <1 s silent wait remains for the rare re-open pattern, accepted under X1."
+    },
+    "motion_craftsmanship": {
+      "score": 14,
+      "max": 15,
+      "notes": "The tier read contract is now defined (data-tier values and writers, the ub:tier event, a 'pending' state, and T4 or no-WAAPI mapped to 'still'). The Stage B host on non-Easel pages has a byte account (0.9 KB initial route). The normative VL pseudo-code is correct, including the natural-end race. Unit cases V-L1 to V-L5 are given, with a negative case, and five new test hooks. Deductions (low): DA-5 does not cover the Easel shell's import of the reveal controller (DEF-S2-015-09), and P-grid does not cover successive overlapping batches (DEF-S2-015-10)."
+    },
+    "accessibility": {
+      "score": 9,
+      "max": 10,
+      "notes": "E4 now writes status -> polite -> replaced text node in the step's task, with a MutationObserver test hook and an E6 film re-announcement. moveFocusIfStill guards every deferred focus move (X1, F3, F6). X1 is declared, bounded (<1000 ms), justified by SC 2.3.1 and part G, and tested. Small deduction: aria-busy on the list has uneven screen-reader support, so the pressed state and the eventual focus move carry the feedback. That is acceptable for a <1 s wait."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 92.9,
+  "verdict": "APPROVED",
+  "acceptance_criteria_check": {
+    "AC1_adr0017_variants_and_tokens_only": "met (the §0.1 token table is unchanged; no variant or timing changed in v2)",
+    "AC2_interruptible_and_reduced_motion_equivalent": "met; strengthened by §0.2 (T4 and no-WAAPI -> still; no WAAPI call under still)",
+    "AC3_nothing_over_viewed_photo_and_focus_within_100ms": "met with one declared exception, X1, which the reviewer confirms: SC 2.3.1 (level A) and ADR-0017 Amendment 1 part G outrank the task timing criterion; the wait is bounded at <1000 ms, occurs only in an open/close-or-step/re-open-within-1 s pattern, shows a visible pressed state, is cancelled if focus leaves, and is tested (§11 item 9)",
+    "AC4_390_first": "met",
+    "AC5_creative_review": "met by this record",
+    "AC6_UD004_F1": "met (unchanged)",
+    "AC7_UD004_F4": "met; the E4 announcement is fixed (§3.2, §3.3, §11 item 10). It depends on S3-011 providing at least a synchronous onChange (Q1), which the planner must carry into the S3-011 AC"
+  },
+  "prior_defects_status": {
+    "DEF-S2-015-01": "verified: §3.2 E4 steps 1-6 in the step's task; text node replaced after the aria-live change; preferred onBeforeChange hook or synchronous-onChange fallback (§3.3); §11 item 10; E6 re-announces the film position",
+    "DEF-S2-015-02": "verified: moveFocusIfStill (§0.4) applied to X1, F3 (activeElement read before the pill is removed) and F6; X1 declared in §0.4 and §14 with data-pending, aria-busy and drop-on-leave; §11 items 8-9",
+    "DEF-S2-015-03": "verified: §0.2 read contract and mode() (data-tier 4 and !animate -> still; pending); Stage B host for non-Easel pages (a 0.1 KB hook plus lazy motion-lite); §10.1 initial route 0.9 / 1.8 KB, within ADR-0017 part C; DA-5; §11 item 12. Residual: DEF-S2-015-09 (low)",
+    "DEF-S2-015-04": "verified as a flagged proposal, which meets the REV-01 condition: both readings tabulated (numbers recomputed); proposal M with sound reasons; guard formula with both branches (§2.6); PN-1 / Q6 flagged for the planner. PN-1 must be recorded before S3-011 starts; this is a downstream dependency, not a condition of this approval",
+    "DEF-S2-015-05": "verified: normative finish -> record -> check pseudo-code in §0.5 (correct, including the natural-end and finished-promise race); V-L1 to V-L5 reproduce (V-L1 third request at 1010 ms)",
+    "DEF-S2-015-06": "verified for the design: the fixed caption reservation is adopted (§2.1, V3) with DA-6 and §11 item 14. Residual on the interim fallback: DEF-S2-015-08 (low)",
+    "DEF-S2-015-07": "verified: the width-independent R1 argument holds (any two fades in a sequence overlap, so the union of each sign is contiguous); P-grid at 390 and 1440 including a fast 3-row batch; F6 labelled assumption A-F6 with a P-yt QA pattern. Residual: DEF-S2-015-10 (low)"
+  },
+  "looser_criteria_check": "None found. R1 and F6 per-transition statements still gate on method A <= 2 and literal <= 3. The F6 '<= 2 transitions if A-F6 fails' is a stated contingency inside the same bound, not a relaxation. The X1 exception was conditioned in REV-S2-015-01 and is now declared. The viewer-chunk motion estimate rises from 0.7 to 0.9 KB, which is a planning estimate inside the lazy chunk; initial-route JS stays within part C.",
+  "notes_on_new_requests": {
+    "DA-5": "Appropriate; tiers.md is the right home and has the same owner. It implies the Stage A bootstrap writes data-tier (a few bytes inside its 0.8 KB) and must also cover the Easel-shell side (DEF-S2-015-09). It must land before S3-010 and S3-011 build against the contract.",
+    "DA-6": "Appropriate; viewer.md §4 is owned by ui-ux-designer and coordinated with S2-014. Reviewer recommendation for the UI lane: weigh a lower reservation cap (for example 3 lines + 'More') against 'tallest caption up to ~7 lines', so one long caption does not shrink every photograph of a gallery at 390."
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-015-01", "severity": "medium", "status": "verified",
+      "location": "design/motion/portfolio.md §3.2 E4, §3.3, §11 item 10",
+      "description": "E4 lost the manual-step position announcement (REV-S2-015-01).",
+      "required_correction": "Done in v2.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-02", "severity": "medium", "status": "verified",
+      "location": "design/motion/portfolio.md §0.4 X1, V1 VL row, §4 F3/F6, §11 items 8-9, §14 row 3",
+      "description": "Unconditional deferred focus moves; undeclared AC3 exception (REV-S2-015-01).",
+      "required_correction": "Done in v2.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-03", "severity": "medium", "status": "verified",
+      "location": "design/motion/portfolio.md §0.2, §1.1 A1/A5, §10.1, §12.2 DA-5, §11 item 12",
+      "description": "Undefined data-tier; T4 without reduce mapped to full; no Stage B host (REV-S2-015-01).",
+      "required_correction": "Done in v2.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-04", "severity": "medium", "status": "verified",
+      "location": "design/motion/portfolio.md §2.5, §2.6, §10.3, §12.2 PN-1, §13 Q6",
+      "description": "T3 memory readings not reconciled (REV-S2-015-01).",
+      "required_correction": "Done in v2 as a flagged proposal. The orchestrator obtains the PN-1 planner note before S3-011.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-05", "severity": "low", "status": "verified",
+      "location": "design/motion/portfolio.md §0.5, §11 item 11",
+      "description": "VL ordering not normative (REV-S2-015-01).",
+      "required_correction": "Done in v2.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-06", "severity": "low", "status": "verified",
+      "location": "design/motion/portfolio.md §2.1, V3, DA-6, §11 item 14",
+      "description": "Caption-height crop (REV-S2-015-01).",
+      "required_correction": "Done in v2 (reservation adopted). The interim-fallback residual is tracked as DEF-S2-015-08.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-07", "severity": "low", "status": "verified",
+      "location": "design/motion/portfolio.md §1.3 R1, §9.1, §9.2, §4 F6",
+      "description": "R1 only argued at 390; F6 unlabelled assumption (REV-S2-015-01).",
+      "required_correction": "Done in v2. The successive-batch residual is tracked as DEF-S2-015-10.", "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-08", "severity": "low", "status": "open",
+      "location": "design/motion/portfolio.md §2.1 'Interim bound if S2-014 does not adopt the reservation'",
+      "description": "The interim argument is per-pixel ('the cut replaces that pixel's fade'), but part G counts per field position with increase and decrease masks. A field straddling the clipped band can see an instant band change (≥ 25 % of a 129.9 x 97.5 field when the caption grows by ≥ ~25 px over a full-height photo) at frame 0, then the opposite-signed fade over frames 1-12. That is up to 2 transitions per field per change, not 1, so under VL a window could reach more than 3.",
+      "required_correction": "Either make the fixed caption reservation (DA-6) a hard prerequisite of S3-011 and delete the interim path, or count the interim case as 2 transitions per change and state how VL keeps literal ≤ 3 (for example, apply the caption change in the frame the fade completes). Next spec version; it does not block this approval because the adopted design has no crop.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-09", "severity": "low", "status": "open",
+      "location": "design/motion/portfolio.md §1.1 A1 ('imported from the shell controller's Stage B callback'), §12.2 DA-5",
+      "description": "On Easel pages, the reveal controller (motion-lite) is imported by the Easel shell controller, which is code specified by signature-spec/tiers.md and built in S2-009, inside the ≤ 1 KB shell budget. DA-5 covers only the non-Easel host, so the shell-side import and its bytes are not requested from the owning spec.",
+      "required_correction": "Extend DA-5, or add a DA against signature-spec.md / tiers.md, so the shell's Stage B callback imports motion-lite (or its reveal part) under the same rules, with its byte impact stated within the 1 KB shell. Both paths must share one selectTier.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-10", "severity": "low", "status": "open",
+      "location": "design/motion/portfolio.md §1.3 R1 Flash ('at a static scroll position at most one batch is running'), §9.2 P-grid",
+      "description": "Two IO batches started less than 660 ms apart (scroll a row, then another, then stop) can both run after the scroll stops; batches more than 660 ms apart produce separate same-sign runs in the same field. The R1 argument and P-grid cover only one batch, or one combined 3-row batch.",
+      "required_correction": "Extend the argument to successive batches inside 1000 ms, and add P-grid case (c): scroll one row, wait ~400 ms and ~700 ms (two variants), scroll another row, stop; at 390 and 1440; method A ≤ 2, literal ≤ 3.",
+      "responsible_agent": "motion-designer"
+    }
+  ],
+  "re_review_requirements": "None for S2-015 at 67ddcb4; this approval binds to 67ddcb4 only. Any later edit to portfolio.md (including fixes for DEF-S2-015-08..10, which are low and may be scheduled into the next spec version or S3 build tasks) requires re-review. Downstream conditions for the orchestrator and planner, not conditions of this approval: (1) PN-1 is recorded on ADR-0017 part A before S3-011 starts; (2) the Q1 controller requirements (at least a synchronous onChange, preferably onBeforeChange with source; whenReady) are added to the S3-011 AC; (3) DA-5 lands before S3-010 and S3-011; DA-6 is coordinated with S2-014.",
+  "report": "evidence/reviews/REV-S2-015-02.md"
+}
