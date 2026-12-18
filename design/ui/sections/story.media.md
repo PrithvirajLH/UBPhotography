@@ -1,0 +1,55 @@
+# story.media — layouts and states
+
+Spec version: **ui-portfolio-v1** (S2-014, attempt 1), draft for creative review. Specimen: `design/prototypes/ui-portfolio/s-story-media.html`. Component: `components/matted-print.md`. Chapterable in project docs.
+
+## 1. Fields (content model §4.3 #9)
+`items` (1–3 MediaRef, image or film video; **P**), `caption_display` (`below` · `none`; PD-008 removed `overlay`, upcast to `below`). Each item brings `alt_text`, `caption`, `credit`, `focal_point`, `crops`.
+- Layout ↔ item count: `full-bleed`, `inset`, `offset-left`, `offset-right` use **1** item; `pair` **2**; `triptych` **3**. Studio offers only the layouts that match the count; a stored mismatch renders the first n items the layout takes (extra items are not shown, Studio warns).
+- A film item renders as a 16:9 poster print with the Play pill below it (`film.feature.md` facade, without title/synopsis).
+
+## 2. Layouts (390 designed first)
+| Layout | 320 | 390 (origin) | 768 | 1024 | 1440 / 1920 |
+|---|---|---|---|---|---|
+| **full-bleed** (1, whole frame) | mat 12 spans the viewport, photo whole frame (intrinsic), never cropped | photo 366 wide (3:2 → 366 × 244) | mat 16, viewport wide | in the 1344 container, mat 18 | as 1024 |
+| **inset** (default; 1) | 4:5 print 280 wide (mat 12) | 350 wide, photo 326 × 408 | 75 % of the track, centred | cols 4–9 | as 1024 |
+| **offset-left** (1) | as inset | as inset (350) | 75 % aligned left | print cols 2–7, wall label cols 9–11 bottom-aligned | as 1024 |
+| **offset-right** (1) | as inset | as inset | 75 % aligned right | print cols 6–11, wall label cols 2–4 right-aligned | as 1024 |
+| **pair** (2) | 2 × 4:5, mat 8, gutter 12 (photos 118 wide) | 2 × 169 (photos 153 × 191) | gutter 16 | cols 2–11, gutter 24 | as 1024 |
+| **triptych** (3) | **1 + 2**: first print full width (4:5), two below as a pair | same (first 350, then 2 × 169) | 3 in a row, gutter 16 | 3 across cols 1–12, gutter 24 | as 1024 |
+
+- **Full-bleed height cap:** the whole-frame print never exceeds the viewport under the header and the chip bar: `max-height: calc(100svh − 200px)`; a wide frame keeps the container width, a tall frame narrows and centres (mat shrink-wraps). So a landscape at 1440 × 900 is 1050 × 700, not 1344 × 896.
+- **Triptych at 390 is "1 + 2", not 3 × 109** (matted-print.md lists 3 × 109). Three 93 px photographs are too small to read on a phone; the 1 + 2 arrangement keeps every photo ≥ 153 px wide. Raised as **CR-4** for the design-system owner (S2-020); the DOM order is unchanged.
+- **offset-left/right at < 1024 equal inset** (as matted-print.md says); the asymmetry is a desktop composition.
+
+### 2.1 Wall label
+One label under the group (beside the print for offset-* at ≥ 1024): each caption in `type.body` (17), credits in `type.fine` `--muted`. With 2–3 items each caption starts with its position word: pair "**Left:** / **Right:**" (true at every width); triptych "**First:** / **Second:** / **Third:**" (reading order, true in both the 1 + 2 and the 3-across arrangements). `caption_display = none` removes captions **and keeps credits** (licence attribution and the PLACEHOLDER tag must stay visible).
+
+### 2.2 Chapter start
+First section of a chapter: chapter heading block above the prints (text.block.md §2.1), 24 px gap to the print.
+
+## 3. Themes and motion
+- Theme: `surface.wall` (default), `surface.smoke`, `surface.ink` (the mat stays paper on ink; edge 16.34:1).
+- Motion (verbatim, `variants.md` §3): **`none`, `reveal.exposure`, `drift.depth`**. Exposure: every `<picture>` in the section together, then the label; drift: the print wrapper, ±8 / ±16 px, never the image inside the mat (`portfolio.md` §1.2–1.3). A film item freezes drift on play (F7).
+
+## 4. States
+| State | Behaviour |
+|---|---|
+| loading | boxes final from `width`/`height` (4:5 via `aspect-ratio`, whole frame via the attribute ratio); `dominant_color` until decode; lazy below the fold; CLS 0 |
+| error | `dominant_color` stays; alt text is still exposed; the label shows as normal |
+| empty | cannot publish (items P) |
+| not tappable | story prints do not open the viewer (only `gallery.grid` does). No hover change on photos |
+
+## 5. Keyboard, touch, ARIA
+- `<section>` labelled by its chapter heading when it starts a chapter, otherwise `aria-label="Photographs"`. One `<figure>` with the images (each with its own `alt`) and one `<figcaption>`.
+- No focus stops unless a film item is present (its Play pill).
+
+## 6. Responsive images
+- 4:5 prints: focal-point crop (`crops["4:5"]` or `focal_point`), `sizes="(min-width:1024px) 42vw, (min-width:768px) 75vw, 300px"` (pair 45vw/30vw; triptych first item full). **The 300px below 768 is a deliberate density cap**: a DPR 2.75 phone fetches the 828 w (ADR-0014 ≤ 100 KB), not 1080 w; 828 for a 326 px print is 2.5×, visually identical on phones (measured page weights in `pages/project/README.md` §6).
+- Full-bleed: whole frame, `sizes="(min-width:1440px) 1344px, (min-width:768px) calc(100vw - 24px), 300px"`.
+- **Open question OQ-1** (pipeline): if 4:5 crops are drawn with `object-position` from the shared landscape ladder (C-0008-6, no extra encode), a 326 × 408 crop at DPR 2.75 needs a source ≥ 1122 px tall, i.e. the 1920 w landscape file (~200 KB). The prototype uses true 4:5 encodes. The planner/builder should decide between per-aspect encodes and height-aware `sizes` before S3-010.
+
+## 7. Content limits
+items 1–3; caption T1 300 each (wraps; with 3 long captions the label is long, never clipped); credit T1 120; alt T1 250.
+
+## 8. Tokens
+`image.mat.base|md|lg|pair`, `image.aspect.print|wide|film`, `elevation.print.rest(.lg)`, `type.body`, `type.fine`, `layout.gutter.*`, `layout.container.max`, `motion["variant.driftDepth.range"]`, `--wait`.

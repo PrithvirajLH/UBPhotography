@@ -57,3 +57,21 @@ Studio never offers a removed value. In the prototype, `s-teaser.html` keeps one
 ## 4. Content limits honoured by the layouts
 
 The layouts are drawn at the content model's maximum lengths. A T1 60-character title wraps to at most 3 lines at 320. A T2 300/4 body is at most 4 paragraphs. None of these is truncated with an ellipsis: titles wrap, and the layouts grow taller. The exceptions are the chapter chips (S3-015), which truncate at `size.chip.maxWidth` and show the full label in the chapter heading.
+
+## 5. S3 portfolio section types (S2-014, ui-portfolio-v1; additive rows)
+
+Draft for creative review (S2-014 attempt 1). Specimen pages live in `design/prototypes/ui-portfolio/`. Motion lists are copied verbatim from `design/motion/variants.md` §3; theme lists from content model §14.5. Page compositions: `design/ui/pages/{work,collection,project,films}/`.
+
+| Section type | Layouts (default first) | Motion (variants.md §3) | Theme (default first) | Spec | Specimen page |
+|---|---|---|---|---|---|
+| `work.index` | grid, list | `none`, `reveal.stagger` | wall, smoke, ink | [work.index.md](work.index.md) | `s-work-index.html`, `work.html`, `work-list.html`, `work-empty.html` |
+| `collection.projects` | grid, list, mosaic | `none`, `reveal.stagger` | wall, smoke, ink | [collection.projects.md](collection.projects.md) | `s-collection-projects.html`, `collection.html` |
+| `films.index` | feature-first, grid, list | `none`, `reveal.stagger` | ink, smoke | [films.index.md](films.index.md) | `s-films-index.html`, `films.html` |
+| `text.block` | standard, narrow, two-column | `none`, `reveal.fade` | wall, smoke, ink | [text.block.md](text.block.md) | `s-text-block.html` |
+| `story.media` | inset, full-bleed, offset-left, offset-right, pair, triptych | `none`, `reveal.exposure`, `drift.depth` | wall, smoke, ink | [story.media.md](story.media.md) | `s-story-media.html` |
+| `gallery.grid` (+ viewer) | uniform, masonry, filmstrip, editorial | `none`, `reveal.stagger` | wall, smoke, ink | [gallery.grid.md](gallery.grid.md), viewer: `../pages/project/viewer.md` | `s-gallery-grid.html`, `project.html?viewer=…` |
+| `film.feature` | inset, full-bleed | `none`, `reveal.fade` | ink, smoke | [film.feature.md](film.feature.md), states: `../pages/films/player-states.md` | `s-film-feature.html`, `film-states.html` |
+| `project.credits` | list, columns | `none`, `reveal.fade` | wall, smoke, ink | [project.credits.md](project.credits.md) | `s-project-credits.html` |
+| `project.next` | banner, card | `none`, `reveal.exposure` | wall, smoke, ink | [project.next.md](project.next.md) | `s-project-next.html` |
+
+Notes for these rows: the §2 shared rules apply unchanged (no text on photographs, wall labels, closed motion sets, states, placeholders). Chapterable types (content model §13.1): `text.block`, `story.media`, `gallery.grid`, `film.feature`; their chapter-start treatment is in `text.block.md` §2.1. Chapter chips are never truncated (they wrap to two lines at 240 px, `chapter-bar.md` §1); the §4 sentence above that says they truncate predates ds-v1.1 and is reported for the S2-020 owner rather than edited here.

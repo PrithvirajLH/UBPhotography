@@ -1,0 +1,37 @@
+# collection.projects — layouts and states
+
+Spec version: **ui-portfolio-v1** (S2-014, attempt 1), draft for creative review. Specimen: `design/prototypes/ui-portfolio/s-collection-projects.html`; template: `collection.html`. Component: `components/project-card.md`.
+
+## 1. Fields (content model §4.3 #6)
+`heading` (T1 80, default "Stories in this collection"), `show_count` (bool). Pinned on every collection page (max 1). Items come from the collection's `project_order` (projects not listed are appended by date, newest first). Each card shows cover, "No. nn", category, title, year, location, credit.
+- `show_count` adds "4 stories" in `type.label`, `--muted`, under the heading (a derived number, never typed by the owner).
+
+## 2. Layouts (390 designed first)
+| Layout | 320 | 390 (origin) | 768 | 1024 | 1440 / 1920 |
+|---|---|---|---|---|---|
+| **grid** (default) | one column, cover 256 × 320 | one column, card 350, cover 326 × 408, 48 apart | 2 columns, mat 8 | 3 columns, mat 12 | as 1024 |
+| **list** | index rows 96 tall (as work.index list) | same | number 48, thumb 80 × 100 | 12-col row | same |
+| **mosaic** | one column (no tiny tiles) | one column | 2 columns, first card spans both | the approved featured.work mosaic: first card cols 1–7 over two rows, next two cols 8–12 (`elevation.print.rest.lg` on the first) | same |
+
+- Mosaic with 1 item renders as grid; with 2 items the second fills cols 8–12 alone. Items 4+ continue as the 3-column grid under the mosaic block.
+
+## 3. Themes and motion
+- Theme: `surface.wall` (default), `surface.smoke`, `surface.ink`.
+- Motion (verbatim, `variants.md` §3): **`none`, `reveal.stagger`**. Mosaic: the large first card is item 0 (`portfolio.md` §1.2).
+
+## 4. States
+| State | Behaviour |
+|---|---|
+| default / loading | as work.index (covers on `dominant_color`, CLS 0) |
+| one project | one card; `show_count` reads "1 story" |
+| **empty** | a collection with 0 published projects: the section renders the heading and "Stories for this collection are being hung. Meanwhile, see all work." with a "See all work" link (it is pinned, so it never vanishes). Studio warns before publishing an empty collection |
+| hover / focus / active | `project-card.md` §3 |
+
+## 5. Keyboard, touch, ARIA
+As work.index §5. `<ol role="list">`. No paging: a collection lists all its projects (categories are expected to hold ≤ 40; beyond 48 the S3 builder applies work.index paging with the same control).
+
+## 6. Content limits
+heading T1 80; items 0–200; titles wrap, never truncate.
+
+## 7. Tokens
+As work.index §7 plus `elevation.print.rest.lg`.

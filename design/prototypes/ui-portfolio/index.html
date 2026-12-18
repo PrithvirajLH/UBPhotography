@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-IN" class="no-js" data-motion="auto" data-tier="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Portfolio prototype hub · PLACEHOLDER · UB Photography (S2-014 prototype)</title>
+<script>/* Stage A bootstrap stand-in (tiers.md §2.1; portfolio.md §0.2 read contract): JS flag, reduced motion, tier before first paint */
+(function(d){var h=d.documentElement,q=location.search;h.className='js';
+try{if(q.indexOf('motion=reduce')>-1||localStorage.getItem('ub.motion')==='reduce'||matchMedia('(prefers-reduced-motion: reduce)').matches){h.setAttribute('data-motion','reduce');h.setAttribute('data-tier','4')}}catch(e){}})(document);</script>
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+<p class="demo-banner" data-banner><b>PLACEHOLDER</b> · Demo site · brand facts and demo photographs are not UB Photography’s</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-surface="wall">
+  <a class="wordmark" href="index.html" aria-label="UB Photography (placeholder wordmark), home"><span class="wm-ub">UB</span><span class="wm-rule" aria-hidden="true"></span><span class="wm-sub">Photography</span></a>
+  <nav class="nav-main" aria-label="Main"><a href="work.html">Work</a><a href="films.html">Films</a><a href="index.html#out-of-scope">Services</a><a href="index.html#out-of-scope">About</a></nav>
+  <a class="btn-primary btn-contact" href="#contact" data-open-sheet aria-haspopup="dialog" aria-controls="contact-sheet" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5l1.3-3.6A7.9 7.9 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></svg><span>Contact</span></a>
+  <button class="btn-icon btn-menu" type="button" data-open-menu aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span class="vh">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h17M3.5 16h17"/></svg></button>
+</header>
+<main id="main" tabindex="-1">
+<header class="sec-head"><p class="room t-label">S2-014 · ui-portfolio-v1</p><h1 class="t-xl" id="hub-h">Portfolio prototype</h1><p class="intro">D1 Salon designs for the S3 portfolio, built 390 px first. Every brand fact is a PLACEHOLDER; photographs are CC0 demo images. Specs live in design/ui/pages/ and design/ui/sections/.</p></header>
+<section class="hub" aria-labelledby="hub-t" data-surface="wall"><h2 class="t-m" id="hub-t">Templates</h2><ul role="list" class="hub-list">
+<li><a href="work.html">Work index (grid, H1)</a> · <a href="work-list.html">list</a> · <a href="work-empty.html">empty</a></li>
+<li><a href="collection.html">Collection: Landscapes and travel</a></li>
+<li><a href="project.html">Project story No. 01, six chapters, viewer, film</a> · <a href="project-2ch.html">2 chapters</a> · <a href="project-12ch.html">12 chapters × 40 characters</a></li>
+<li><a href="films.html">Films (feature-first)</a> · <a href="film-states.html">film player states</a></li>
+<li>Viewer states: <a href="project.html?viewer=g-reception:2">open</a> · <a href="project.html?viewer=g-reception:2&amp;play=1">playing</a> · <a href="project.html?viewer=g-reception:14&amp;ended=1">ended</a> · <a href="project.html?viewer=g-reception:7">long caption (More)</a> · <a href="project.html?viewer=g-reception:7&amp;more=1">expanded</a> · <a href="project.html?viewer=g-reception:8">film item</a> · <a href="project.html?viewer=g-reception:3&amp;zoom=1">zoomed</a> · <a href="project.html?viewer=g-reception:5&amp;err=1">error</a> · <a href="project.html?viewer=g-reception:0">first item</a></li>
+<li>Watermark: <a href="wm-1080.html">1080 w</a> · <a href="wm-1920.html">1920 w</a> · <a href="wm-og.html">OG crop</a></li>
+</ul>
+<h2 class="t-m" id="out-of-scope">Section specimens</h2><ul role="list" class="hub-list">
+<li><a href="s-work-index.html">work.index</a></li><li><a href="s-collection-projects.html">collection.projects</a></li><li><a href="s-films-index.html">films.index</a></li><li><a href="s-text-block.html">text.block</a></li><li><a href="s-story-media.html">story.media</a></li><li><a href="s-gallery-grid.html">gallery.grid</a></li><li><a href="s-film-feature.html">film.feature</a></li><li><a href="s-project-credits.html">project.credits</a></li><li><a href="s-project-next.html">project.next</a></li>
+</ul><p class="t-fine muted">Services and About are not part of S2-014; their nav links point here. Query aids: ?motion=reduce, ?eager=1, ?audit=1, ?focusmap=1.</p></section>
+</main>
+<footer class="site-footer" data-surface="wall">
+  <div class="foot-inner">
+    <div>
+      <a class="wordmark" href="index.html" aria-label="UB Photography (placeholder wordmark), home"><span class="wm-ub">UB</span><span class="wm-rule" aria-hidden="true"></span><span class="wm-sub">Photography</span></a>
+      <p class="foot-fine">Typographic wordmark <span class="ph">PLACEHOLDER</span> until the owner supplies a logo. Photography and films · serving city and region <span class="ph">PLACEHOLDER</span></p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer"><ul role="list"><li><a href="work.html">Work</a></li><li><a href="films.html">Films</a></li><li><a href="index.html#out-of-scope">Services</a></li><li><a href="index.html#out-of-scope">About</a></li><li><a href="#contact" data-open-sheet aria-haspopup="dialog" aria-controls="contact-sheet" aria-expanded="false">Contact</a></li><li><a href="#main"><span class="fl">Privacy</span><span class="ph">Draft</span></a></li><li><a href="#main"><span class="fl">Image copyright</span><span class="ph">Draft</span></a></li></ul></nav>
+    <div>
+      <p class="foot-contact"><span>WhatsApp, Call and Email: +91 XXXXX XXXXX · owner email <span class="ph">PLACEHOLDER</span></span></p>
+      <p class="foot-fine">Instagram · YouTube <span class="ph">Placeholder handles</span></p>
+      <div class="foot-group"><button class="mswitch" type="button" role="switch" aria-checked="false" data-motion-switch aria-describedby="fms-hint"><span class="lbl">Reduce motion</span><span class="track" aria-hidden="true"><span class="thumbk"></span></span><span class="state" aria-hidden="true">Off</span></button><p class="mswitch-hint" id="fms-hint">Turns off moving effects on this site.</p></div>
+    </div>
+    <div class="foot-wide">
+      <p class="foot-fine">Demo photographs: CC0 1.0 via Wikimedia Commons (originally Unsplash); photographers are credited on each image. They are not UB Photography’s work <span class="ph">PLACEHOLDER</span>.</p>
+      <p class="foot-fine">© 2026 copyright holder <span class="ph">PLACEHOLDER</span></p>
+    </div>
+  </div>
+</footer>
+<dialog class="sheet" id="contact-sheet" aria-labelledby="sheet-title" data-surface="paper">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head"><h2 id="sheet-title">Start a conversation</h2><button class="btn-icon" type="button" data-close><span class="vh">Close</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
+  <ul class="channels" role="list"><li><a class="channel is-primary" href="#contact" data-ph-channel="WhatsApp"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5l1.3-3.6A7.9 7.9 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></svg></span><span><span class="cname">WhatsApp</span><span class="cdet">Usually the quickest reply · +91 XXXXX XXXXX <span class="ph">PLACEHOLDER</span></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a class="channel" href="#contact" data-ph-channel="Call"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span><span><span class="cname">Call</span><span class="cdet">+91 XXXXX XXXXX · call hours <span class="ph">PLACEHOLDER</span></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a class="channel" href="#contact" data-ph-channel="Inquiry form"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><span class="cname">Send an inquiry</span><span class="cdet">A short form, about a minute</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a class="channel" href="#contact" data-ph-channel="Email"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/><path d="M4 6.5l8 6 8-6"/></svg></span><span><span class="cname">Email</span><span class="cdet">owner email address <span class="ph">PLACEHOLDER</span></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li></ul>
+  <p class="note" role="status" aria-live="polite" data-note></p>
+  <p class="foot">Serving city and region <span class="ph">PLACEHOLDER</span> · typical reply time <span class="ph">PLACEHOLDER</span></p>
+</dialog>
+<dialog class="menu" id="site-menu" aria-label="Menu" data-surface="paper">
+  <div class="menu-head"><span class="wordmark" aria-hidden="true"><span class="wm-ub">UB</span><span class="wm-rule" aria-hidden="true"></span><span class="wm-sub">Photography</span></span><button class="btn-icon" type="button" data-close><span class="vh">Close menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
+  <nav aria-label="Menu"><ul role="list"><li><a href="work.html" data-close-nav>Work</a></li><li><a href="films.html" data-close-nav>Films</a></li><li><a href="index.html#out-of-scope" data-close-nav>Services</a></li><li><a href="index.html#out-of-scope" data-close-nav>About</a></li><li><a href="#contact" data-close-nav data-open-sheet>Contact</a></li></ul></nav>
+  <p class="menu-chan"><a class="btn-line" href="#contact" data-ph-channel="WhatsApp">WhatsApp</a><a class="btn-line" href="#contact" data-ph-channel="Call">Call</a><a class="btn-line" href="#contact" data-ph-channel="Email">Email</a></p>
+  <p class="note" role="status" aria-live="polite" data-note></p>
+  <p class="menu-social">Instagram · YouTube <span class="ph">Placeholder handles</span></p>
+  <button class="mswitch" type="button" role="switch" aria-checked="false" data-motion-switch aria-describedby="mms-hint"><span class="lbl">Reduce motion</span><span class="track" aria-hidden="true"><span class="thumbk"></span></span><span class="state" aria-hidden="true">Off</span></button><p class="mswitch-hint" id="mms-hint">Turns off moving effects on this site.</p>
+</dialog>
+<script src="js/shell.js" defer></script>
+<script src="js/portfolio.js" defer></script>
+</body>
+</html>
