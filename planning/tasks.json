@@ -1312,16 +1312,20 @@
       "accessibility": "Specifies focus order, visible focus (>= 3:1), contrast (WCAG 2.2 AA, ratios listed), target sizes >= 24 CSS px (aim 44), reduced-motion and Tier 4 states, screen-reader text for imagery.",
       "performance": "States the LCP element and its rendition budget (ADR-0014), image counts per view at 390 px, font budget and motion cost per tier.",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "3a2b7a7",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
         "design/ui/pages/home/",
         "design/ui/shell/",
         "design/ui/sections/",
-        "design/prototypes/ui-home/"
+        "design/prototypes/ui-home/",
+        "design/design-system/tokens.json",
+        "design/design-system/tokens.md",
+        "design/design-system/components/",
+        "design/design-system/tools/"
       ],
       "traceability": [
         "UD-001",

@@ -85,6 +85,10 @@
     "S1-006": {
       "creative": 1,
       "history": []
+    },
+    "S1-008": {
+      "creative": 1,
+      "history": []
     }
   },
   "last_checkpoint": "8d3469a",
@@ -104,7 +108,7 @@
   ],
   "next_actions": [
     "Creative review S1-006 attempt 1 at da1e8eb; then planner ADR-0017 part E (renderer) + spec v3 deltas (10 items incl. DEF-S1-005-08, Q-F1 flash counting reading)",
-    "S1-008 homepage + ds-v1.1 patch running; then creative review (incl. design-system re-review)",
+    "Creative review S1-008 attempt 1 at 3a2b7a7 (includes ds-v1.1 design-system re-review)",
     "S1-010 integration after S1-006, S1-008, ADR-0017 part E",
     "Builder concurrence pending on ADR-0017 parts A/D/E (with S2-009) and F (with S2-004)",
     "Owner questions: (1) keep salon.stone + neel options? (2) placeholder testimonials in public builds or designs only (default designs only)"
@@ -124,7 +128,8 @@
     "2026-12-17: S1-002 committed cf6d43a; designer full-page captures (*-full-*.png, ~33 MB) git-ignored.",
     "2026-12-17: user said \"D1\" and \"add those recommended features\" (chapters, cover story, WhatsApp share, slideshow, optional watermark).",
     "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
-    "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json."
+    "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json.",
+    "2026-12-18: S1-008 designer working PNGs (~90 MB) git-ignored; measure.json committed."
   ],
-  "updated_at": "2026-12-17T19:57:57.358Z"
+  "updated_at": "2026-12-18T05:45:29.226Z"
 }
