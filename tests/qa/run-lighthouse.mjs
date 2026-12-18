@@ -22,7 +22,7 @@ try {
   if (enc !== 'gzip' && enc !== 'br') throw new Error('Refusing to run Lighthouse: response is not gzip/brotli compressed');
   const results = [];
   for (let i = 1; i <= runs; i++) {
-    const jsonPath = path.join(outDir, `lh-mobile-${i}.json`); const htmlPath = path.join(outDir, `lh-mobile-${i}.html`);
+    const jsonPath = path.join(outDir, `lh-mobile-${i}.json`);
     const r = await runAsync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['lighthouse', url, '--form-factor=mobile', '--output=json', '--output=html',
       `--output-path=${path.join(outDir, `lh-mobile-${i}`)}`, '--chrome-flags=--headless=new', '--quiet'],
       { env: { ...process.env, CHROME_PATH: chrome } });

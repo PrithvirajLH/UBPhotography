@@ -23,7 +23,8 @@ export function assertBuildOutput(dir = ASSETS) {
   (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
-      e.isDirectory() ? walk(p) : files.push(path.relative(dir, p).split(path.sep).join('/'));
+      if (e.isDirectory()) walk(p);
+      else files.push(path.relative(dir, p).split(path.sep).join('/'));
     }
   })(dir);
   if (files.length === 0) throw new Error(`Build output directory has zero files: ${dir}`);

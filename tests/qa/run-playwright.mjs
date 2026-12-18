@@ -1,6 +1,6 @@
 // Starts the compressing static server (or astro preview with --server preview), runs the QA Playwright suite, stops the server.
 // Usage: node tests/qa/run-playwright.mjs [--port 4397] [--server static|preview] [-- <extra playwright args>]
-import { ROOT, startCompressingServer, startPreview, waitFor, killTree, runAsync } from './lib/common.mjs';
+import { startCompressingServer, startPreview, waitFor, killTree, runAsync } from './lib/common.mjs';
 const i = process.argv.indexOf('--'); const extra = i > 0 ? process.argv.slice(i + 1) : [];
 const own = i > 0 ? process.argv.slice(2, i) : process.argv.slice(2);
 const arg = (n, d) => { const k = own.indexOf('--' + n); return k >= 0 ? own[k + 1] : d; };
