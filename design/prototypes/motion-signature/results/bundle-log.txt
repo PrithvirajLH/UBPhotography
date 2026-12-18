@@ -1,8 +1,8 @@
-served (unbundled) gzip KB: { shell: 21.29, t3: 2.73, t12raw: 6.64, t12three: 193.1 }
+served (unbundled) gzip KB: { shell: 21.89, t3: 2.73, t12raw: 6.64, t12three: 193.1 }
 ┌──────────────────────────────────────────────────────────────┬──────────┬────────┬──────────┐
 │ (index)                                                      │ minBytes │ gzipKB │ brotliKB │
 ├──────────────────────────────────────────────────────────────┼──────────┼────────┼──────────┤
-│ t4-shell (shell.js + core.js; includes the prototype panel a │ 19655    │ 8.26   │ 7.47     │
+│ t4-shell (shell.js + core.js; includes the prototype panel a │ 19799    │ 8.29   │ 7.5      │
 │ core.js alone (shared runtime: geometry, lamp, machine, limi │ 13892    │ 5.65   │ 5.16     │
 │ t3 chunk (t3.js, core external)                              │ 3189     │ 1.57   │ 1.4      │
 │ t1/2 raw WebGL2 chunk (t12-raw + common + glsl, core externa │ 11094    │ 4.7    │ 4.2      │

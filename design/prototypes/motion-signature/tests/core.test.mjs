@@ -127,7 +127,7 @@ test('limiter L1-L7', () => {
   assert.equal(C.allowStart(5000, [0, 100]), true); assert.equal(C.allowStart(5001, [0, 100, 5000]), true);
   assert.equal(C.allowStart(5002, [0, 100, 5000, 5001]), false); assert.equal(C.nextAllowed(5002, [0, 100, 5000, 5001]), 6000); // L5
   assert.equal(C.allowStart(1200, [0, 600]), true); // L6: wall clock, nothing paused
-  assert.equal(C.t4Allowed(249.9, 0), false); assert.equal(C.t4Allowed(250, 0), true); // L7
+  assert.equal(C.t4Allowed(333.9, 0), false); assert.equal(C.t4Allowed(334, 0), true); // L7 (v3: 334 ms, PN-2)
 });
 
 /* ---------- worked examples (spec 5.5) and the flash model ---------- */
@@ -287,3 +287,32 @@ test('v3 overlap of the top and left shadows: aS = 1 - (1 - a0 occT)(1 - a0 occL
 });
 
 test('v3 retained decoded images: bound 2 (budgets.md 3.1)', () => { assert.equal(C.TOK.retainedMax, 2); });
+
+/** Pure simulation of the Tier 4 rule for tests: request times -> applied swap frame times (frame period f, latest wins). */
+function t4Simulate(requests, f = 1000 / 60, until = null) {
+  const R = requests.slice().sort((a, b) => a - b); const end = until ?? (R.length ? R[R.length - 1] + 2000 : 0);
+  const swaps = []; let last = null, pending = false, k = 0;
+  for (let n = 0; n * f <= end + 1e-9; n++) {
+    const t = n * f; while (k < R.length && R[k] <= t + 1e-9) { pending = true; k++; }
+    if (pending && C.t4Allowed(t, last)) { swaps.push(t); last = t; pending = false; }
+  }
+  return swaps;
+}
+
+test('v4 Tier 4 rule (PN-2, DEF-S2-018-03): requests every 250 ms -> swaps 350 ms apart at 60 Hz, <= 3 in any half-open 1000 ms window', () => {
+  assert.equal(C.TOK.t4Spacing, 334);
+  const win = (sw) => Math.max(0, ...sw.map((t) => sw.filter((s) => s >= t - 1e-9 && s < t + 1000 - 1e-9).length));
+  for (const f of [1000 / 60, 1000 / 90, 1000 / 120, 1000 / 144, 1000 / 30]) {
+    for (const I of [16.667, 100, 167, 250, 267, 300, 334, 350]) {
+      const req = Array.from({ length: Math.ceil(6000 / I) }, (_, i) => i * I);
+      const sw = t4Simulate(req, f);
+      assert.ok(win(sw) <= 3, `f=${f.toFixed(2)} I=${I}: ${win(sw)} swaps in a window`);
+      for (let i = 1; i < sw.length; i++) assert.ok(sw[i] - sw[i - 1] >= 334 - 1e-6);
+    }
+  }
+  // the old-rule case: requests at 0/250/500/750 -> swaps at 0, 350, 700 and the 4th is deferred to 1050 (outside [0, 1000))
+  const sw = t4Simulate([0, 250, 500, 750], 1000 / 60).map((t) => Math.round(t));
+  assert.deepEqual(sw, [0, 350, 700, 1050]);
+  // an isolated request (nothing in the previous 334 ms) is applied on the next frame
+  assert.deepEqual(t4Simulate([5], 1000 / 60).map((t) => +t.toFixed(2)), [16.67]);
+});

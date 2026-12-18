@@ -1,4 +1,4 @@
-// core.js - pure logic shared by every tier of the Easel prototype (S1-006, motion-proto-v2 for S2-018).
+// core.js - pure logic shared by every tier of the Easel prototype (motion-proto-v3, S2-018).
 // No DOM, no GL, no timers: everything here is a function of its inputs, so tests/core.test.mjs can run it in Node.
 // Spec: design/motion/signature-spec.md at motion-spec-v3 (S2-018); tiers.md, motion-tokens.md at bff462f.
 // v3: the completion Hermite clamps its start slope to [0, 3] (spec 5.1, DEF-S1-005-08); desktop geometry is derived
@@ -16,7 +16,7 @@ export const TOK = Object.freeze({
   retainedMax: 2, // budgets.md 3.1 v3: decoded images retained (the shown print + one prefetched or pending target)
   lamp: { xOfW: -0.5, yOfH: -0.5, zU: 160, rU: 160 }, sigmaRatio: 0.266, easelHeightU: 1,
   alphaShadow: 0.20, falloffMax: 10 / 255, gradMax: 6 / 255, chamfer: 1.5,
-  windowMaxStarts: 2, windowMs: 1000, t4Spacing: 250,
+  windowMaxStarts: 2, windowMs: 1000, t4Spacing: 334, // v3 (PN-2, DEF-S2-018-03): t4.swap.minSpacingMs 250 -> 334, measured between the FRAME timestamps that apply swaps
   swapPaintMs: 17, // prototype rule: >= 1 frame between the DOM swap and the first uncovered pixel (spec 4.1 "one or more frames")
   mat: [251, 249, 244], wall: [242, 238, 230]
 });
@@ -190,6 +190,10 @@ export function nextAllowed(t, S, maxStarts = TOK.windowMaxStarts, ms = TOK.wind
   if (S.length < maxStarts) return t;
   return Math.max(t, S[S.length - maxStarts] + ms);
 }
+/** Tier 4 swap rule (spec 5.2 v4, tiers.md 3, token t4.swap.minSpacingMs = 334): a swap is applied only inside a frame
+ *  callback whose timestamp t is >= 334 ms after the frame timestamp of the previous swap. Because 3 x 334 > 1000, at most
+ *  3 swaps start in any half-open 1000 ms window, whatever the refresh rate (60 Hz quantises the spacing to 350 ms).
+ *  A request that arrives earlier is deferred, and the latest request wins. */
 export const t4Allowed = (t, last) => last == null || t >= last + TOK.t4Spacing;
 export const t4Next = (t, last) => (last == null ? t : Math.max(t, last + TOK.t4Spacing));
 

@@ -1,21 +1,21 @@
 {
  "label": "prototype measurement (gzip -9; KB = 1024 B); pre-signal for C-0005-1 / C-0005-2, not the build gate",
- "measuredAt": "2026-12-18T07:18:08.953Z",
+ "measuredAt": "2026-12-18T08:46:58.346Z",
  "servedUnbundled": {
   "shell": {
    "files": [
     {
      "file": "js/shell.js",
-     "raw": 34623,
-     "gzip": 12388
+     "raw": 35459,
+     "gzip": 12759
     },
     {
      "file": "js/core.js",
-     "raw": 26417,
-     "gzip": 9414
+     "raw": 26965,
+     "gzip": 9658
     }
    ],
-   "gzipKB": 21.29
+   "gzipKB": 21.89
   },
   "t3": {
    "files": [
@@ -75,9 +75,9 @@
  },
  "esbuildBundled": {
   "t4-shell (shell.js + core.js; includes the prototype panel and __ubPerf, which production gates out)": {
-   "minBytes": 19655,
-   "gzipKB": 8.26,
-   "brotliKB": 7.47
+   "minBytes": 19799,
+   "gzipKB": 8.29,
+   "brotliKB": 7.5
   },
   "core.js alone (shared runtime: geometry, lamp, machine, limiter, selectTier, FrameWindow)": {
    "minBytes": 13892,

@@ -1,0 +1,10 @@
+t1-three-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=1261 median 16.70 p95 16.80 mean 16.68 ms >33.4: 0.0% cpu p95 2.00 drawing 21.0 s / wall 30.7 s tap handler p95 3.19 max 7.60 ms
+t1-raw-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=1268 median 16.70 p95 16.80 mean 16.67 ms >33.4: 0.0% cpu p95 0.90 drawing 21.1 s / wall 31.1 s tap handler p95 2.52 max 6.90 ms
+t2-three-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=1263 median 16.70 p95 16.70 mean 16.67 ms >33.4: 0.0% cpu p95 1.60 drawing 21.0 s / wall 30.9 s tap handler p95 2.25 max 9.30 ms
+t2-raw-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=1259 median 16.70 p95 16.70 mean 16.75 ms >33.4: 0.1% cpu p95 1.30 drawing 21.1 s / wall 30.7 s tap handler p95 2.30 max 4.60 ms
+t3-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=1172 median 16.70 p95 16.80 mean 16.99 ms >33.4: 0.4% cpu p95 2.14 drawing 19.9 s / wall 30.7 s tap handler p95 2.22 max 12.00 ms
+t4-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=0 median NaN p95 NaN mean NaN ms >33.4: 0.0% cpu p95 NaN drawing 0.0 s / wall 83.7 s tap handler p95 2.12 max 4.80 ms
+t2-three-6x desktop emulation, 6x CPU, 390x844 @DPR 2.75 (diagnostic) n=1267 median 16.70 p95 16.80 mean 16.68 ms >33.4: 0.1% cpu p95 2.37 drawing 21.1 s / wall 34.7 s tap handler p95 2.86 max 3.60 ms
+t2-raw-6x desktop emulation, 6x CPU, 390x844 @DPR 2.75 (diagnostic) n=1260 median 16.70 p95 16.71 mean 16.73 ms >33.4: 0.1% cpu p95 1.20 drawing 21.1 s / wall 38.3 s tap handler p95 3.28 max 4.00 ms
+t1-three-desktop-1x desktop emulation, 1x CPU, 1440x900 @DPR 2 n=1252 median 16.70 p95 16.70 mean 16.67 ms >33.4: 0.0% cpu p95 0.50 drawing 20.9 s / wall 26.9 s tap handler p95 1.50 max 2.70 ms
+t1-raw-desktop-1x desktop emulation, 1x CPU, 1440x900 @DPR 2 n=1253 median 16.70 p95 16.70 mean 16.67 ms >33.4: 0.0% cpu p95 0.40 drawing 20.9 s / wall 27.0 s tap handler p95 1.25 max 3.30 ms

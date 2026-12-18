@@ -1,4 +1,4 @@
-T1 raw: n=48 (retargets 18, dropped 2) to close start median 39.3 p95 220.0 max 220.0 | to first drawn frame median 48.1 p95 233.1 max 237.1 ms | > 253 ms: 0
-T2 raw: n=47 (retargets 18, dropped 2) to close start median 38.5 p95 220.0 max 220.0 | to first drawn frame median 47.7 p95 233.2 max 233.6 ms | > 253 ms: 0
-T2 three: n=46 (retargets 18, dropped 2) to close start median 44.2 p95 220.0 max 220.0 | to first drawn frame median 49.6 p95 231.7 max 233.4 ms | > 253 ms: 0
-T3 raw: n=45 (retargets 18, dropped 2) to close start median 0.0 p95 220.0 max 220.0 | to first drawn frame median 16.5 p95 233.3 max 234.1 ms | > 253 ms: 0
+T1 raw: n=43 (retargets 17, dropped 2) to close start median 36.3 p95 220.0 max 220.0 | to first drawn frame median 49.1 p95 233.1 max 234.1 ms | > 253 ms: 0
+T2 raw: n=45 (retargets 17, dropped 2) to close start median 46.0 p95 220.0 max 220.0 | to first drawn frame median 50.3 p95 233.0 max 233.2 ms | > 253 ms: 0
+T2 three: n=44 (retargets 16, dropped 2) to close start median 49.8 p95 220.0 max 220.0 | to first drawn frame median 63.8 p95 233.3 max 234.1 ms | > 253 ms: 0
+T3 raw: n=45 (retargets 18, dropped 2) to close start median 0.0 p95 220.0 max 220.0 | to first drawn frame median 18.3 p95 232.7 max 233.7 ms | > 253 ms: 0

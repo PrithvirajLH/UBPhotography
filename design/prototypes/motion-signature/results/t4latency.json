@@ -1,0 +1,905 @@
+{
+ "measuredAt": "2026-12-18T08:38:22.166Z",
+ "label": "desktop emulation (Chromium 1.66.0, ANGLE D3D11, 390x844 @2.75, CPU 4x), real clock",
+ "scenarios": [
+  {
+   "scenario": "isolated-cold",
+   "requests": 6,
+   "swaps": 6,
+   "deferrals": 0,
+   "ack": {
+    "n": 6,
+    "mean": 11.91666666567312,
+    "median": 12.299999998509747,
+    "p90": 15.649999999999636,
+    "p95": 15.774999997019222,
+    "p99": 15.87499999463489,
+    "max": 15.899999994038808
+   },
+   "ackMax": 15.899999994038808,
+   "swapLatency": {
+    "n": 6,
+    "mean": 28.599999999999998,
+    "median": 28.95,
+    "p90": 32.35,
+    "p95": 32.475,
+    "p99": 32.575,
+    "max": 32.6
+   },
+   "minSpacingMs": 1483.3,
+   "maxSwapsPerWindow": 1,
+   "latestWins": true,
+   "shownAtEnd": 6,
+   "latestAtEnd": 6,
+   "swapOrder": "1 2 3 4 5 6",
+   "counterMatchesRequest": true,
+   "perRequest": [
+    {
+     "t": 2188.5,
+     "target": 1,
+     "decodeMs": 7.1,
+     "swapMinusDecodeMs": 19.4,
+     "counter": "2 of 7",
+     "ackMs": 9.9,
+     "swapMs": 26.5,
+     "superseded": false
+    },
+    {
+     "t": 3699.6,
+     "target": 2,
+     "decodeMs": 7.2,
+     "swapMinusDecodeMs": 24.9,
+     "counter": "3 of 7",
+     "ackMs": 15.4,
+     "swapMs": 32.1,
+     "superseded": false
+    },
+    {
+     "t": 5200.2,
+     "target": 3,
+     "decodeMs": 10.9,
+     "swapMinusDecodeMs": 20.5,
+     "counter": "4 of 7",
+     "ackMs": 14.7,
+     "swapMs": 31.4,
+     "superseded": false
+    },
+    {
+     "t": 6691,
+     "target": 4,
+     "decodeMs": 9.1,
+     "swapMinusDecodeMs": 14.8,
+     "counter": "5 of 7",
+     "ackMs": 7.2,
+     "swapMs": 23.9,
+     "superseded": false
+    },
+    {
+     "t": 8198.9,
+     "target": 5,
+     "decodeMs": 7.6,
+     "swapMinusDecodeMs": 25,
+     "counter": "6 of 7",
+     "ackMs": 15.9,
+     "swapMs": 32.6,
+     "superseded": false
+    },
+    {
+     "t": 9689.7,
+     "target": 6,
+     "decodeMs": 7.7,
+     "swapMinusDecodeMs": 17.4,
+     "counter": "7 of 7",
+     "ackMs": 8.4,
+     "swapMs": 25.1,
+     "superseded": false
+    }
+   ]
+  },
+  {
+   "scenario": "isolated-warm",
+   "requests": 12,
+   "swaps": 12,
+   "deferrals": 0,
+   "ack": {
+    "n": 12,
+    "mean": 12.099999999006892,
+    "median": 14.399999998509884,
+    "p90": 15.850000000597356,
+    "p95": 15.944999998660023,
+    "p99": 15.988999997348401,
+    "max": 15.999999997020495
+   },
+   "ackMax": 15.999999997020495,
+   "swapLatency": {
+    "n": 12,
+    "mean": 12.1,
+    "median": 14.4,
+    "p90": 15.850000000000001,
+    "p95": 15.945,
+    "p99": 15.989,
+    "max": 16
+   },
+   "minSpacingMs": 1483.2,
+   "maxSwapsPerWindow": 1,
+   "latestWins": true,
+   "shownAtEnd": 6,
+   "latestAtEnd": 6,
+   "swapOrder": "5 6 5 6 5 6 5 6 5 6 5 6",
+   "counterMatchesRequest": true,
+   "perRequest": [
+    {
+     "t": 11203.6,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 11.1,
+     "counter": "6 of 7",
+     "ackMs": 11.1,
+     "swapMs": 11.1,
+     "superseded": false
+    },
+    {
+     "t": 12716.9,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 14.4,
+     "counter": "7 of 7",
+     "ackMs": 14.4,
+     "swapMs": 14.4,
+     "superseded": false
+    },
+    {
+     "t": 14216.5,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 14.7,
+     "counter": "6 of 7",
+     "ackMs": 14.7,
+     "swapMs": 14.7,
+     "superseded": false
+    },
+    {
+     "t": 15715.9,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 15.3,
+     "counter": "7 of 7",
+     "ackMs": 15.3,
+     "swapMs": 15.3,
+     "superseded": false
+    },
+    {
+     "t": 17215.2,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 16,
+     "counter": "6 of 7",
+     "ackMs": 16,
+     "swapMs": 16,
+     "superseded": false
+    },
+    {
+     "t": 18704.2,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 10.2,
+     "counter": "7 of 7",
+     "ackMs": 10.2,
+     "swapMs": 10.2,
+     "superseded": false
+    },
+    {
+     "t": 20215.6,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 15.4,
+     "counter": "6 of 7",
+     "ackMs": 15.4,
+     "swapMs": 15.4,
+     "superseded": false
+    },
+    {
+     "t": 21706.4,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 7.8,
+     "counter": "7 of 7",
+     "ackMs": 7.8,
+     "swapMs": 7.8,
+     "superseded": false
+    },
+    {
+     "t": 23215,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 15.9,
+     "counter": "6 of 7",
+     "ackMs": 15.9,
+     "swapMs": 15.9,
+     "superseded": false
+    },
+    {
+     "t": 24713.7,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 0.4,
+     "counter": "7 of 7",
+     "ackMs": 0.4,
+     "swapMs": 0.4,
+     "superseded": false
+    },
+    {
+     "t": 26204.5,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 9.6,
+     "counter": "6 of 7",
+     "ackMs": 9.6,
+     "swapMs": 9.6,
+     "superseded": false
+    },
+    {
+     "t": 27716.3,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 14.4,
+     "counter": "7 of 7",
+     "ackMs": 14.4,
+     "swapMs": 14.4,
+     "superseded": false
+    }
+   ]
+  },
+  {
+   "scenario": "burst-100",
+   "requests": 30,
+   "swaps": 10,
+   "deferrals": 9,
+   "ack": {
+    "n": 30,
+    "mean": 12.656666667063472,
+    "median": 14.599999999998545,
+    "p90": 15.809999994338067,
+    "p95": 15.900000001936496,
+    "p99": 15.971000005959432,
+    "max": 16.00000000595901
+   },
+   "ackMax": 16.00000000595901,
+   "swapLatency": {
+    "n": 10,
+    "mean": 77.19000000000001,
+    "median": 56.300000000000004,
+    "p90": 102.91999999999992,
+    "p95": 201.1099999999998,
+    "p99": 279.66200000000003,
+    "max": 299.3
+   },
+   "minSpacingMs": 349.9,
+   "maxSwapsPerWindow": 3,
+   "latestWins": true,
+   "shownAtEnd": 1,
+   "latestAtEnd": 1,
+   "swapOrder": "0 3 0 3 0 3 0 3 0 1",
+   "counterMatchesRequest": true,
+   "perRequest": [
+    {
+     "t": 29257.9,
+     "target": 0,
+     "decodeMs": 7.3,
+     "swapMinusDecodeMs": 15.5,
+     "counter": "1 of 7",
+     "ackMs": 6.1,
+     "swapMs": 22.8,
+     "superseded": false
+    },
+    {
+     "t": 29366,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "2 of 7",
+     "ackMs": 14.7,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 29465.3,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "3 of 7",
+     "ackMs": 15.3,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 29566.6,
+     "target": 3,
+     "decodeMs": 0.5,
+     "swapMinusDecodeMs": 80.2,
+     "counter": "4 of 7",
+     "ackMs": 14,
+     "swapMs": 80.7,
+     "superseded": false
+    },
+    {
+     "t": 29665,
+     "target": 4,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "5 of 7",
+     "ackMs": 15.6,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 29765.5,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "6 of 7",
+     "ackMs": 15.2,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 29866.6,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "7 of 7",
+     "ackMs": 14,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 29964.9,
+     "target": 0,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 32.4,
+     "counter": "1 of 7",
+     "ackMs": 15.8,
+     "swapMs": 32.4,
+     "superseded": false
+    },
+    {
+     "t": 30074.8,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "2 of 7",
+     "ackMs": 5.8,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 30162.8,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "3 of 7",
+     "ackMs": 1.1,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 30266.7,
+     "target": 3,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 80.6,
+     "counter": "4 of 7",
+     "ackMs": 13.9,
+     "swapMs": 80.6,
+     "superseded": false
+    },
+    {
+     "t": 30362.8,
+     "target": 4,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "5 of 7",
+     "ackMs": 1.1,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 30465,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "6 of 7",
+     "ackMs": 15.6,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 30564.7,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "7 of 7",
+     "ackMs": 15.9,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 30664.6,
+     "target": 0,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 32.7,
+     "counter": "1 of 7",
+     "ackMs": 16,
+     "swapMs": 32.7,
+     "superseded": false
+    },
+    {
+     "t": 30766.1,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "2 of 7",
+     "ackMs": 14.5,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 30861.8,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "3 of 7",
+     "ackMs": 2.1,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 30966.2,
+     "target": 3,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 81.1,
+     "counter": "4 of 7",
+     "ackMs": 14.4,
+     "swapMs": 81.1,
+     "superseded": false
+    },
+    {
+     "t": 31066.5,
+     "target": 4,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "5 of 7",
+     "ackMs": 14.1,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 31166.1,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "6 of 7",
+     "ackMs": 14.4,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 31265.3,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "7 of 7",
+     "ackMs": 15.2,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 31365.9,
+     "target": 0,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 31.3,
+     "counter": "1 of 7",
+     "ackMs": 14.7,
+     "swapMs": 31.3,
+     "superseded": false
+    },
+    {
+     "t": 31465.2,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "2 of 7",
+     "ackMs": 15.3,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 31558.4,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "3 of 7",
+     "ackMs": 5.5,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 31667.3,
+     "target": 3,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 79.9,
+     "counter": "4 of 7",
+     "ackMs": 13.3,
+     "swapMs": 79.9,
+     "superseded": false
+    },
+    {
+     "t": 31764.9,
+     "target": 4,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "5 of 7",
+     "ackMs": 15.6,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 31865.7,
+     "target": 5,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "6 of 7",
+     "ackMs": 14.9,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 31965.4,
+     "target": 6,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "7 of 7",
+     "ackMs": 15.2,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 32066.1,
+     "target": 0,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 31.1,
+     "counter": "1 of 7",
+     "ackMs": 14.5,
+     "swapMs": 31.1,
+     "superseded": false
+    },
+    {
+     "t": 32164.6,
+     "target": 1,
+     "decodeMs": 5.8,
+     "swapMinusDecodeMs": 293.5,
+     "counter": "2 of 7",
+     "ackMs": 15.9,
+     "swapMs": 299.3,
+     "superseded": false
+    }
+   ]
+  },
+  {
+   "scenario": "alt-250",
+   "requests": 12,
+   "swaps": 8,
+   "deferrals": 7,
+   "ack": {
+    "n": 12,
+    "mean": 14.333333334822479,
+    "median": 15.399999998509884,
+    "p90": 16.150000005366746,
+    "p95": 16.29000000059896,
+    "p99": 16.377999995353747,
+    "max": 16.399999994042446
+   },
+   "ackMax": 16.399999994042446,
+   "swapLatency": {
+    "n": 8,
+    "mean": 103.31249999999999,
+    "median": 114.95,
+    "p90": 215.63,
+    "p95": 216.01500000000001,
+    "p99": 216.323,
+    "max": 216.4
+   },
+   "minSpacingMs": 349.9,
+   "maxSwapsPerWindow": 3,
+   "latestWins": true,
+   "shownAtEnd": 1,
+   "latestAtEnd": 1,
+   "swapOrder": "2 1 2 1 2 1 2 1",
+   "counterMatchesRequest": true,
+   "perRequest": [
+    {
+     "t": 33694.8,
+     "target": 2,
+     "decodeMs": 8.9,
+     "swapMinusDecodeMs": 10.1,
+     "counter": "3 of 7",
+     "ackMs": 2.4,
+     "swapMs": 19,
+     "superseded": false
+    },
+    {
+     "t": 33948.6,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 115.2,
+     "counter": "2 of 7",
+     "ackMs": 15.2,
+     "swapMs": 115.2,
+     "superseded": false
+    },
+    {
+     "t": 34197.4,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 216.4,
+     "counter": "3 of 7",
+     "ackMs": 16.4,
+     "swapMs": 216.4,
+     "superseded": false
+    },
+    {
+     "t": 34448.3,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "2 of 7",
+     "ackMs": 15.4,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 34697.6,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "3 of 7",
+     "ackMs": 16.2,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 34948.8,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 14.9,
+     "counter": "2 of 7",
+     "ackMs": 14.9,
+     "swapMs": 14.9,
+     "superseded": false
+    },
+    {
+     "t": 35199.1,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 114.7,
+     "counter": "3 of 7",
+     "ackMs": 14.6,
+     "swapMs": 114.7,
+     "superseded": false
+    },
+    {
+     "t": 35448.4,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 215.3,
+     "counter": "2 of 7",
+     "ackMs": 15.4,
+     "swapMs": 215.3,
+     "superseded": false
+    },
+    {
+     "t": 35698.9,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "3 of 7",
+     "ackMs": 14.8,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 35948,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "2 of 7",
+     "ackMs": 15.7,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 36198.3,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 15.4,
+     "counter": "3 of 7",
+     "ackMs": 15.4,
+     "swapMs": 15.4,
+     "superseded": false
+    },
+    {
+     "t": 36448.1,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 115.6,
+     "counter": "2 of 7",
+     "ackMs": 15.6,
+     "swapMs": 115.6,
+     "superseded": false
+    }
+   ]
+  },
+  {
+   "scenario": "alt-267",
+   "requests": 12,
+   "swaps": 8,
+   "deferrals": 8,
+   "ack": {
+    "n": 12,
+    "mean": 12.50833333482357,
+    "median": 15.250000002983143,
+    "p90": 15.970000005959445,
+    "p95": 16.00000000595901,
+    "p99": 16.00000000595901,
+    "max": 16.00000000595901
+   },
+   "ackMax": 16.00000000595901,
+   "swapLatency": {
+    "n": 8,
+    "mean": 125.4625,
+    "median": 123.6,
+    "p90": 249.03,
+    "p95": 249.065,
+    "p99": 249.093,
+    "max": 249.1
+   },
+   "minSpacingMs": 349.9,
+   "maxSwapsPerWindow": 3,
+   "latestWins": true,
+   "shownAtEnd": 1,
+   "latestAtEnd": 1,
+   "swapOrder": "2 1 2 1 2 1 2 1",
+   "counterMatchesRequest": true,
+   "perRequest": [
+    {
+     "t": 37973,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 7.3,
+     "counter": "3 of 7",
+     "ackMs": 7.3,
+     "swapMs": 7.3,
+     "superseded": false
+    },
+    {
+     "t": 38247.6,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 82.7,
+     "counter": "2 of 7",
+     "ackMs": 16,
+     "swapMs": 82.7,
+     "superseded": false
+    },
+    {
+     "t": 38515.3,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 165,
+     "counter": "3 of 7",
+     "ackMs": 15,
+     "swapMs": 165,
+     "superseded": false
+    },
+    {
+     "t": 38781.3,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 249,
+     "counter": "2 of 7",
+     "ackMs": 15.7,
+     "swapMs": 249,
+     "superseded": false
+    },
+    {
+     "t": 39047.6,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "3 of 7",
+     "ackMs": 16,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 39314.8,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "2 of 7",
+     "ackMs": 15.5,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 39576.4,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 3.8,
+     "counter": "3 of 7",
+     "ackMs": 3.8,
+     "swapMs": 3.8,
+     "superseded": false
+    },
+    {
+     "t": 39847.9,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 82.3,
+     "counter": "2 of 7",
+     "ackMs": 15.6,
+     "swapMs": 82.3,
+     "superseded": false
+    },
+    {
+     "t": 40115.8,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 164.5,
+     "counter": "3 of 7",
+     "ackMs": 14.4,
+     "swapMs": 164.5,
+     "superseded": false
+    },
+    {
+     "t": 40381.1,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": 249.1,
+     "counter": "2 of 7",
+     "ackMs": 15.7,
+     "swapMs": 249.1,
+     "superseded": false
+    },
+    {
+     "t": 40643.6,
+     "target": 2,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "3 of 7",
+     "ackMs": 3.3,
+     "swapMs": null,
+     "superseded": true
+    },
+    {
+     "t": 40918.4,
+     "target": 1,
+     "decodeMs": 0,
+     "swapMinusDecodeMs": null,
+     "counter": "2 of 7",
+     "ackMs": 11.8,
+     "swapMs": null,
+     "superseded": false
+    }
+   ]
+  }
+ ],
+ "checks": {
+  "ackLe100": true,
+  "isolatedWarmSwapLe250": true,
+  "isolatedColdSwapLe250PlusDecode": true,
+  "spacingGe334": true,
+  "le3PerWindow": true,
+  "latestWins": true,
+  "counterMatches": true
+ }
+}

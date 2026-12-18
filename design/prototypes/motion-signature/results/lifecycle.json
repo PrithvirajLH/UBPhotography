@@ -1,10 +1,54 @@
 {
- "measuredAt": "2026-12-18T07:36:44.617Z",
+ "measuredAt": "2026-12-18T12:52:12.925Z",
  "label": "desktop emulation (Chromium 1.66.0 build 1259, real GPU via ANGLE D3D11)",
  "disposal": [
   {
    "renderer": "three",
    "tier": 2,
+   "cycles": 50,
+   "mountedFirst": {
+    "programs": 2,
+    "geometries": 2,
+    "textures": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "buildMs": 0.4000000059604645
+   },
+   "mountedLast": {
+    "programs": 2,
+    "geometries": 2,
+    "textures": 0,
+    "drawCalls": 2,
+    "triangles": 10,
+    "buildMs": 0.19999998807907104
+   },
+   "afterDisposeNonZero": 0,
+   "afterDisposeExample": {
+    "programs": 0,
+    "geometries": 0,
+    "textures": 0
+   },
+   "weakRefs": 100,
+   "aliveBeforeGc": 100,
+   "aliveAfterGc": 0,
+   "canvasesInDom": 1,
+   "heapBefore": 10000000,
+   "heapAfter": 10000000,
+   "heapDeltaKB": 0,
+   "contextWarnings": 0,
+   "registryBeforeCycles": {
+    "programs": 2,
+    "geometries": 0,
+    "textures": 0,
+    "drawCalls": 0,
+    "triangles": 0,
+    "buildMs": 2
+   },
+   "pass": true
+  },
+  {
+   "renderer": "three",
+   "tier": 1,
    "cycles": 50,
    "mountedFirst": {
     "programs": 2,
@@ -20,7 +64,7 @@
     "textures": 0,
     "drawCalls": 2,
     "triangles": 10,
-    "buildMs": 0.09999999403953552
+    "buildMs": 0.29999999701976776
    },
    "afterDisposeNonZero": 0,
    "afterDisposeExample": {
@@ -47,50 +91,6 @@
    "pass": true
   },
   {
-   "renderer": "three",
-   "tier": 1,
-   "cycles": 50,
-   "mountedFirst": {
-    "programs": 2,
-    "geometries": 2,
-    "textures": 0,
-    "drawCalls": 2,
-    "triangles": 10,
-    "buildMs": 0.5
-   },
-   "mountedLast": {
-    "programs": 2,
-    "geometries": 2,
-    "textures": 0,
-    "drawCalls": 2,
-    "triangles": 10,
-    "buildMs": 0.3999999910593033
-   },
-   "afterDisposeNonZero": 0,
-   "afterDisposeExample": {
-    "programs": 0,
-    "geometries": 0,
-    "textures": 0
-   },
-   "weakRefs": 100,
-   "aliveBeforeGc": 100,
-   "aliveAfterGc": 0,
-   "canvasesInDom": 1,
-   "heapBefore": 10000000,
-   "heapAfter": 10000000,
-   "heapDeltaKB": 0,
-   "contextWarnings": 0,
-   "registryBeforeCycles": {
-    "programs": 2,
-    "geometries": 0,
-    "textures": 0,
-    "drawCalls": 0,
-    "triangles": 0,
-    "buildMs": 1.7000000029802322
-   },
-   "pass": true
-  },
-  {
    "renderer": "raw",
    "tier": 2,
    "cycles": 50,
@@ -109,7 +109,7 @@
      "buffers": 3,
      "vaos": 2
     },
-    "buildMs": 3.8999999910593033
+    "buildMs": 2.0999999940395355
    },
    "mountedLast": {
     "programs": 2,
@@ -126,7 +126,7 @@
      "buffers": 3,
      "vaos": 2
     },
-    "buildMs": 6.799999997019768
+    "buildMs": 6.700000002980232
    },
    "afterDisposeNonZero": 0,
    "afterDisposeExample": {
@@ -158,7 +158,7 @@
      "buffers": 3,
      "vaos": 2
     },
-    "buildMs": 16.299999997019768
+    "buildMs": 36.1000000089407
    },
    "pass": true
   },
@@ -181,7 +181,7 @@
      "buffers": 3,
      "vaos": 2
     },
-    "buildMs": 16.200000002980232
+    "buildMs": 8.699999988079071
    },
    "mountedLast": {
     "programs": 2,
@@ -198,7 +198,7 @@
      "buffers": 3,
      "vaos": 2
     },
-    "buildMs": 8.799999997019768
+    "buildMs": 4.700000002980232
    },
    "afterDisposeNonZero": 0,
    "afterDisposeExample": {
@@ -230,7 +230,7 @@
      "buffers": 3,
      "vaos": 2
     },
-    "buildMs": 32.29999999701977
+    "buildMs": 36.79999999701977
    },
    "pass": true
   }
@@ -268,7 +268,7 @@
       "ctxLost": false,
       "lossCount": 0,
       "cap": null,
-      "initMs": 10.700000002980232,
+      "initMs": 14.599999994039536,
       "t3BuildMs": 0
      },
      "phase": "covering",
@@ -303,8 +303,8 @@
       "ctxLost": true,
       "lossCount": 1,
       "cap": null,
-      "initMs": 10.700000002980232,
-      "t3BuildMs": 2.7999999970197678
+      "initMs": 14.599999994039536,
+      "t3BuildMs": 2.5999999940395355
      },
      "phase": "covering",
      "shown": 0,
@@ -339,8 +339,8 @@
       "ctxLost": true,
       "lossCount": 1,
       "cap": null,
-      "initMs": 10.700000002980232,
-      "t3BuildMs": 1.7999999970197678
+      "initMs": 14.599999994039536,
+      "t3BuildMs": 1.800000011920929
      },
      "phase": "rest",
      "shown": 1,
@@ -368,15 +368,15 @@
        "textures": 0,
        "drawCalls": 0,
        "triangles": 0,
-       "buildMs": 0.5
+       "buildMs": 0.20000000298023224
       },
       "canvases": 1,
       "drawing": null,
       "ctxLost": false,
       "lossCount": 1,
       "cap": null,
-      "initMs": 10.700000002980232,
-      "t3BuildMs": 1.7999999970197678
+      "initMs": 14.599999994039536,
+      "t3BuildMs": 1.800000011920929
      },
      "phase": "rest",
      "shown": 1,
@@ -404,15 +404,15 @@
        "textures": 0,
        "drawCalls": 2,
        "triangles": 10,
-       "buildMs": 0.5
+       "buildMs": 0.20000000298023224
       },
       "canvases": 1,
       "drawing": "canvas",
       "ctxLost": false,
       "lossCount": 1,
       "cap": null,
-      "initMs": 10.700000002980232,
-      "t3BuildMs": 1.7999999970197678
+      "initMs": 14.599999994039536,
+      "t3BuildMs": 1.800000011920929
      },
      "phase": "covering",
      "shown": 1,
@@ -440,15 +440,15 @@
        "textures": 0,
        "drawCalls": 2,
        "triangles": 10,
-       "buildMs": 0.5
+       "buildMs": 0.20000000298023224
       },
       "canvases": 1,
       "drawing": "t3",
       "ctxLost": true,
       "lossCount": 2,
       "cap": null,
-      "initMs": 10.700000002980232,
-      "t3BuildMs": 1.6000000089406967
+      "initMs": 14.599999994039536,
+      "t3BuildMs": 2.7999999970197678
      },
      "phase": "covering",
      "shown": 1,
@@ -574,14 +574,14 @@
         "buffers": 3,
         "vaos": 2
        },
-       "buildMs": 2.6000000089406967
+       "buildMs": 2.4000000059604645
       },
       "canvases": 1,
       "drawing": "canvas",
       "ctxLost": false,
       "lossCount": 0,
       "cap": null,
-      "initMs": 8.400000005960464,
+      "initMs": 6.5,
       "t3BuildMs": 0
      },
      "phase": "covering",
@@ -625,8 +625,8 @@
       "ctxLost": true,
       "lossCount": 1,
       "cap": null,
-      "initMs": 8.400000005960464,
-      "t3BuildMs": 2.0999999940395355
+      "initMs": 6.5,
+      "t3BuildMs": 2
      },
      "phase": "covering",
      "shown": 0,
@@ -670,8 +670,8 @@
       "ctxLost": true,
       "lossCount": 1,
       "cap": null,
-      "initMs": 8.400000005960464,
-      "t3BuildMs": 2.0999999940395355
+      "initMs": 6.5,
+      "t3BuildMs": 2
      },
      "phase": "rest",
      "shown": 1,
@@ -708,15 +708,15 @@
         "buffers": 6,
         "vaos": 4
        },
-       "buildMs": 9.5
+       "buildMs": 18.899999991059303
       },
       "canvases": 1,
       "drawing": null,
       "ctxLost": false,
       "lossCount": 1,
       "cap": null,
-      "initMs": 8.400000005960464,
-      "t3BuildMs": 2.0999999940395355
+      "initMs": 6.5,
+      "t3BuildMs": 2
      },
      "phase": "rest",
      "shown": 1,
@@ -753,15 +753,15 @@
         "buffers": 6,
         "vaos": 4
        },
-       "buildMs": 9.5
+       "buildMs": 18.899999991059303
       },
       "canvases": 1,
       "drawing": "canvas",
       "ctxLost": false,
       "lossCount": 1,
       "cap": null,
-      "initMs": 8.400000005960464,
-      "t3BuildMs": 2.0999999940395355
+      "initMs": 6.5,
+      "t3BuildMs": 2
      },
      "phase": "covering",
      "shown": 1,
@@ -805,8 +805,8 @@
       "ctxLost": true,
       "lossCount": 2,
       "cap": null,
-      "initMs": 8.400000005960464,
-      "t3BuildMs": 1.7000000029802322
+      "initMs": 6.5,
+      "t3BuildMs": 1.3999999910593033
      },
      "phase": "covering",
      "shown": 1,

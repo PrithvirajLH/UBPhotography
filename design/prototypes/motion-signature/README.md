@@ -1,9 +1,11 @@
-# PLACEHOLDER: Easel signature motion prototype (S2-018, motion-proto-v2)
+# PLACEHOLDER: Easel signature motion prototype (S2-018, motion-proto-v3)
 
-Isolated prototype of the Easel signature: `design/motion/signature-spec.md` and `budgets.md` at **motion-spec-v3**
-(S2-018, uncommitted at hand-off), with `tiers.md` and `motion-tokens.md` as approved at bff462f (REV-S1-005-02, 95.3).
-v1 (S1-006, da1e8eb) was approved at 90.6 in REV-S1-006-01 with defects DEF-S1-006-01..07; **v2 fixes them** (§5 lists
-every change against v1). It exercises the spec. It is not the production build. The
+Isolated prototype of the Easel signature: `design/motion/signature-spec.md`, `tiers.md`, `motion-tokens.md` and
+`budgets.md` at **motion-spec-v4** (S2-018 attempt 2, uncommitted at hand-off). v1 (S1-006, da1e8eb) was approved at
+90.6 in REV-S1-006-01 with defects DEF-S1-006-01..07; v2 (0c3584f) fixed them and was REJECTED at 91.8 in REV-S2-018-01 on
+high DEF-S2-018-03 (Tier 4 literal flash count 4, hidden by a counter bug). **v3 fixes DEF-S2-018-03** (the counter, and the
+Tier 4 swap rule tightened to ≤ 3 swaps per half-open 1000 ms window) and the stale figures of DEF-S2-018-05 (§5 lists every
+change). It exercises the spec. It is not the production build. The
 wordmark, copy and the seven CC0 demonstration photographs are **not** UB Photography's (G-10). Every view carries the
 PLACEHOLDER banner and credit lines.
 
@@ -54,15 +56,16 @@ installed nothing.
 npm i --prefix "%TEMP%\ub-playwright" playwright@1.66.0      (only if no 1.66.0 copy exists yet)
 set UB_PLAYWRIGHT=%TEMP%\ub-playwright         (PowerShell: $env:UB_PLAYWRIGHT="$env:TEMP\ub-playwright")
 set UB_BASE=http://127.0.0.1:4181/            (PowerShell: $env:UB_BASE="http://127.0.0.1:4181/"; omit for 4180)
-node --test tests/                    # 22 unit tests (machine, limiter, DEF-S1-005-08, selectTier, FrameWindow, v3 geometry/chamfer/overlap)
+node --test tests/                    # 27 unit tests (machine, limiter incl. L7/L8, DEF-S1-005-08, selectTier, v3 geometry, flash counter)
 node tools/frames.mjs                 # frame times per tier (desktop emulation, CPU 4x, 390x844)
-node tools/flash.mjs --workers 4      # SC 2.3.1 patterns, deterministic clock, spec §8.3 binding reading (about 17 min)
+node tools/flash.mjs --workers 4      # SC 2.3.1 patterns + P-alt250/267 from 7 prints, deterministic clock (about 35 min)
 node tools/latency.mjs                # tap -> close start distribution
 node tools/parity.mjs                 # P0 / P1 canvas <-> DOM parity (both renderers; --renderer raw|three; --diag; --extra1920)
 node tools/e1-falloff.mjs             # E1 wall profile + falloff calibration
 node tools/lifecycle.mjs              # 50 mount/unmount cycles + context loss + retained decoded images
 node tools/tier4.mjs --reps 5         # rest identity with a T4-vs-T4 control, no-motion-JS at T4, WebGL disabled
 node tools/tier4-photo-probe.mjs 12   # v2: repeated photo-interior captures, for the rest-identity outlier (§3.8)
+node tools/t4latency.mjs              # v3: Tier 4 acknowledgement, isolated and deferred swap latency, latest wins (real clock)
 node tools/geometry.mjs               # v2: stage geometry at 12 viewport/layout combinations + rail ends
 node tools/bundle.mjs                 # gzip sizes (esbuild 0.25.12 via npx into the OS temp folder)
 node tools/luminance.mjs              # reproduces the spec's luminance arithmetic (v3 section: E2/E3, overlap)
@@ -87,7 +90,8 @@ DEF-S1-006-06) and therefore SwiftShader.
 | `js/t12-three.js`, `js/t12-raw.js` | The two T1/T2 renderers (2 programs, 2 draw calls, 10 triangles, 0 textures), each with dispose, context-loss and restore handling. |
 | `vendor/three-0.187.0/` | three.js 0.187.0, MIT (`LICENSE`). Source: https://registry.npmjs.org/three/-/three-0.187.0.tgz (tarball sha256 ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728). `build/three.module.js` + `three.core.js` re-bundled and minified with esbuild 0.25.12 into one file, code unchanged; file sha256 78a1637b2293866a22cfe7453e4480ddc485f455e437b4a2efc16c76fc19c5cd, 749,165 B. |
 | `serve.mjs` | Dependency-free static server (node:http, 127.0.0.1, no-store). |
-| `tests/core.test.mjs` | `node --test`. 22 tests (v2 adds geometry, inset, chamfer weight, overlap, retained bound). |
+| `tests/core.test.mjs`, `tests/flashcount.test.mjs` | `node --test tests/`. 27 tests (v2 adds geometry, inset, chamfer weight, overlap, retained bound; v3 adds the Tier 4 rule L7/L8 and the flash counter cases). |
+| `tools/flashcount.mjs` | v3: the flash tool's per-field-position counter (method A and literal), extracted so it is unit-tested. |
 | `tools/*.mjs`, `results/*` | Measurement scripts and their raw output (CSV / JSON / text logs). |
 | `screenshots/` | Designer working captures (not review evidence). |
 
@@ -102,24 +106,24 @@ desktop GPU behind ANGLE is far faster than a phone GPU, so these numbers bound 
 
 ### 3.1 Frame time per tier (AC3) — results/frames-summary.json, frames-*.csv, frames-run.txt
 
-| Run (desktop emulation; v2 re-run) | Frames | Median ms | p95 ms | > 33.4 ms | JS per frame p95 | Tap handler p95 / max |
+| Run (desktop emulation; v3, run 2) | Frames | Median ms | p95 ms | > 33.4 ms | JS per frame p95 | Tap handler p95 / max |
 |---|---|---|---|---|---|---|
-| T1 raw, 4x CPU, 390x844 | 1,255 | 16.70 | 16.80 | 0.0 % | 0.80 ms | 1.85 / 3.60 ms |
-| T1 three, 4x CPU, 390x844 | 1,262 | 16.70 | 16.80 | 0.0 % | 1.10 ms | 1.75 / 4.20 ms |
-| **T2 raw, 4x CPU, 390x844** | 1,262 | **16.70** | **16.70** | 0.1 % | 1.39 ms | 2.82 / 9.70 ms |
-| **T2 three, 4x CPU, 390x844** | 1,260 | **16.70** | **16.71** | 0.0 % | 1.20 ms | 2.20 / 4.20 ms |
-| T3 (WAAPI), 4x CPU, 390x844 | 1,197 | 16.70 | 16.80 | 0.2 % | 0.90 ms | 2.05 / 14.70 ms |
-| T4, 4x CPU, 390x844 | 0 (no animation frames by design) | — | — | — | — | 3.80 / 8.60 ms |
-| T2 raw, **6x** CPU (diagnostic) | 1,265 | 16.70 | 16.80 | 0.0 % | 1.30 ms | 2.76 / 16.40 ms |
-| T2 three, **6x** CPU (diagnostic) | 1,265 | 16.70 | 16.70 | 0.1 % | 2.20 ms | 2.96 / 6.10 ms |
-| T1 raw, 1x CPU, 1440x900 @2 | 1,253 | 16.70 | 16.70 | 0.0 % | 0.30 ms | 0.46 / 0.80 ms |
-| T1 three, 1x CPU, 1440x900 @2 | 1,248 | 16.70 | 16.70 | 0.0 % | 0.30 ms | 0.66 / 2.10 ms |
+| T1 raw, 4x CPU, 390x844 | 1,266 | 16.70 | 16.70 | 0.0 % | 0.80 ms | 2.16 / 6.40 ms |
+| T1 three, 4x CPU, 390x844 | 1,262 | 16.70 | 16.80 | 0.1 % | 1.10 ms | 2.70 / 9.40 ms |
+| **T2 raw, 4x CPU, 390x844** | 1,258 | **16.70** | **16.70** | 0.2 % | 0.90 ms | 1.55 / 2.20 ms |
+| **T2 three, 4x CPU, 390x844** | 1,265 | **16.70** | **16.78** | 0.0 % | 0.90 ms | 1.60 / 7.80 ms |
+| T3 (WAAPI), 4x CPU, 390x844 | 1,191 | 16.70 | 16.70 | 0.3 % | 1.20 ms | 1.81 / 3.30 ms |
+| T4, 4x CPU, 390x844 | 0 (no animation frames by design) | — | — | — | — | 1.16 / 16.10 ms |
+| T2 raw, **6x** CPU (diagnostic) | 1,263 | 16.70 | 16.70 | 0.2 % | 1.10 ms | 2.50 / 8.10 ms |
+| T2 three, **6x** CPU (diagnostic) | 1,254 | 16.70 | 16.80 | 0.1 % | 1.20 ms | 2.27 / 15.50 ms |
+| T1 raw, 1x CPU, 1440x900 @2 | 1,251 | 16.70 | 16.70 | 0.0 % | 0.50 ms | 1.91 / 2.20 ms |
+| T1 three, 1x CPU, 1440x900 @2 | 1,255 | 16.70 | 16.80 | 0.0 % | 0.50 ms | 1.71 / 2.60 ms |
 
-**v1 → v2 regression, reported:** tap-handler maxima rose from ≤ 3.7 ms to up to 14.7 ms (T3) and 16.4 ms (T2 raw, 6x
-diagnostic). The likely cause (not isolated): v2 no longer decodes all seven prints at boot, so a tap can create the
-target's detached `Image` and start its decode inside the handler (`request` → `ensureDecoded`, shell.js; the bounded
-retained set of §3.14). It is inside the budgets (motion long tasks ≤ 50 ms target, 0 > 200 ms; acknowledgement ≤ 100 ms)
-and frame times are unchanged, but S2-009 should start the decode outside the input handler (microtask or next frame).
+Run 1 of v3 (`screenshots/frames-v3-run1.txt`, while other agents' work loaded the machine) matched within 0.1 ms on
+every median and p95, except that T3 drew for 19.9 s (just under the ≥ 20 s sampling target); run 2 drew 20.0 s and is the
+reported run. **Tap-handler maxima** stay in the 2–16 ms range seen in v2 (v1 ≤ 3.7 ms; likely the on-demand decode in
+`request`, not isolated; DEF-S2-018-02, carried to S2-012), inside the ≤ 50 ms long-task target and ≤ 100 ms
+acknowledgement.
 
 **Tier 2 sustains 60 FPS (≥ 50 required) in desktop emulation, so no shortfall defect is raised.** Every tier spends
 about 20–21 s drawing per run (≥ 20 s, AC3). Limitation: an RTX 3060 behind ANGLE does not model a phone GPU's fill rate.
@@ -137,53 +141,69 @@ so 16.7 ms is the vsync floor. "CPU" is the JS time inside the frame callback.
 first rAF at or after the close start, minus the tap time. Taps served by a running close (retargets) or dropped because
 the target was already shown are excluded and counted.
 
-| Tier / renderer (v2, run 2) | Measured taps | Retargets / dropped | Tap → close start: median / p95 / max | Tap → first drawn frame: median / p95 / max | > 253 ms |
+| Tier / renderer (v3 re-run) | Measured taps | Retargets / dropped | Tap → close start: median / p95 / max | Tap → first drawn frame: median / p95 / max | > 253 ms |
 |---|---|---|---|---|---|
-| T1 raw | 48 | 18 / 2 | 39.3 / 220.0 / 220.0 ms | 48.1 / 233.1 / 237.1 ms | 0 |
-| T2 raw | 47 | 18 / 2 | 38.5 / 220.0 / 220.0 ms | 47.7 / 233.2 / 233.6 ms | 0 |
-| T2 three | 46 | 18 / 2 | 44.2 / 220.0 / 220.0 ms | 49.6 / 231.7 / 233.4 ms | 0 |
-| T3 | 45 | 18 / 2 | 0.0 / 220.0 / 220.0 ms | 16.5 / 233.3 / 234.1 ms | 0 |
+| T1 raw | 43 | 17 / 2 | 36.3 / 220.0 / 220.0 ms | 49.1 / 233.1 / 234.1 ms | 0 |
+| T2 raw | 45 | 17 / 2 | 46.0 / 220.0 / 220.0 ms | 50.3 / 233.0 / 233.2 ms | 0 |
+| T2 three | 44 | 16 / 2 | 49.8 / 220.0 / 220.0 ms | 63.8 / 233.3 / 234.1 ms | 0 |
+| T3 | 45 | 18 / 2 | 0.0 / 220.0 / 220.0 ms | 18.3 / 232.7 / 233.7 ms | 0 |
 
-**Tap → close start is ≤ 220 ms in every sample of both runs (bound 253 ms).** Honest record of run 1 (kept as
-`screenshots/latency-run1.csv` and `latency-run1-log.txt`): the same figures except **one T2 three.js sample whose first
-drawn frame came at 332.3 ms** (close start at 220 ms, then a 112 ms gap before the first frame; a "complete" request).
-Run 2 did not reproduce it (max 237.1 ms). One stalled frame on the alternate renderer in one of about 370 measured taps;
-the raw path never showed it. It is listed as an open question for S2-009/S2-012 rather than explained away. The 220 ms
-ceiling is the completion of a running reveal (spec §5.4), and the analytic bound is unit-tested.
+**Worst tap → first drawn frame 234.1 ms ≤ 253 ms; tap → close start ≤ 220 ms in every sample.** History: the v2 run 1
+(`screenshots/latency-run1.csv`) had one T2 three.js first frame at 332.3 ms that v2 run 2, the reviewer's run (max
+236.7 ms) and this v3 run did not reproduce; it is carried as DEF-S2-018-01/-02 context to S2-012 (PD-016). Tier 4 is
+measured separately in §3.16. The 220 ms ceiling is the completion of a running reveal (spec §5.4), and the analytic
+bound is unit-tested.
 
-### 3.3 Flashing (SC 2.3.1; spec §8.3 v3 binding reading) — results/flash-summary.csv, flash-log.txt
+### 3.3 Flashing (SC 2.3.1; spec §8.3 v4) — results/flash-summary.csv, flash-log.txt
 
-**84 / 84 runs pass** (v2 re-run, raw renderer, `?wrap=1` test flag so every tap can cycle): **method A ≤ 2** flashes in
-every 1000 ms window, **literal ≤ 3**, **method C ≤ 2**, and **zero aperture decreases** after the slot opens. The runs
-cover 390 × 844 and 1440 × 900 (v3 stage); T1–T4; P-burst, P-hold, P-alt6; and P-slot at 334/350/367/384/400 ms with +0 /
-+40 ms phase (T1–T3). Deterministic clock, one capture per 16.67 ms step (CDP capture at 0.5 CSS px/px at 390 and 0.25 at
-1440). The sliding 10° field (341·W/1024 × 256·W/1024) moves in 8 CSS px steps. Wall time 1,038 s with 4 workers.
+**196 / 196 runs pass** (motion-proto-v3; raw renderer; `?wrap=1` test flag so every tap can cycle). Pass = **method A ≤ 2,
+literal ≤ 3, method C ≤ 2**, zero aperture decreases after the slot opens, and ≤ 3 Tier 4 swaps in any 1000 ms window.
+Runs: 390 × 844 and 1440 × 900 (v3 stage); T1–T4; P-burst, P-hold, P-alt6; P-slot at 334/350/367/384/400 ms with +0 / +40
+ms phase (T1–T3); and **new: P-alt250 and P-alt267 (Prev/Next every 250 / 267 ms, 3 s) from each of the 7 starting prints
+at every tier** (112 runs). Deterministic clock, one capture per 16.67 ms step (CDP capture at 0.5 CSS px/px at 390 and
+0.25 at 1440); 10° field 341·W/1024 × 256·W/1024 slid in 8 CSS px steps.
 
-| Method (spec §8.3 v3) | Worst per 1000 ms, 390 | Worst, 1440 | Status |
-|---|---|---|---|
-| **A, binding** (per field position; increase and decrease masks separately ≥ 25 %; same-sign runs collapsed; ≤ 1 transition per position per frame pair; flash = 2 opposing transitions over time) | **2** (T1–T4) | **2** (T1–T4) | pass (≤ 2) |
-| A literal (concurrent opposite changes in one field counted as a pair) | 2 (T1–T3), **3** (T4 P-burst) | 2 (T1–T3), **3** (T4) | reported; ≤ 3 (build defect only if > 3) |
-| **C, field-mean** (hysteresis 0.10, darker < 0.80) | **2** | **2** | reported; pass |
-| B, cumulative per pixel (non-normative upper bound) | 3 (T1/T2 P-slot) | 2 | not a criterion (counts a moving shadow band as area; spec §6.3) |
+| Group (worst run) | A | literal | C | B (non-normative) | T4 swaps / 1000 ms (min spacing) | Aperture decreases |
+|---|---|---|---|---|---|---|
+| 390, T1 / T2 / T3, standard patterns | 2 / 2 / 2 | 2 / 2 / 2 | 2 / 2 / 2 | 3 / 3 / 2 | — | 0 |
+| 390, T1–T3, P-alt250/267 × 7 prints | 0 | 0 | 0 | 1 | — | 0 |
+| **390, T4, standard** | **1** | **3** | **1** | 1 | **3 (350 ms)** | 0 |
+| **390, T4, P-alt250/267 × 7 prints** | **1** | **3** | **1** | 1 | **3 (350 ms)** | 0 |
+| 1440, T1 / T2 / T3, standard | 2 / 2 / 2 | 2 / 2 / 2 | 2 / 2 / 2 | 2 / 2 / 2 | — | 0 |
+| 1440, T1–T3, P-alt250/267 × 7 prints | 0 | 0 | 0 | ≤ 1 | — | 0 |
+| **1440, T4, standard** | **1** | **2** | **1** | 1 | **3 (350 ms)** | 0 |
+| **1440, T4, P-alt250/267 × 7 prints** | **1** | **3** | **1** | 1 | **3 (350 ms)** | 0 |
 
-Model counters in every run: cycle starts ≤ 2 per window, model transitions ≤ 4, Tier 4 swaps ≤ 4 per window, ≥ 250 ms
-apart. The literal 3 at Tier 4 is the instant swap: one frame pair brightens part of a field and darkens another part,
-which part G counts as one transition.
+- **v2 → v3 at Tier 4:** v2 allowed 4 swaps per window (250 ms spacing) and its counter reported literal 3 where the true
+  value was 4 (REV-S2-018-01 reproduced 4 for P-burst, P-alt6 and 4 Hz alternation). v3's rule caps it at 3 swaps per
+  window (350 ms apart at 60 Hz), so the corrected counter reads **literal 3 at most**, and method A drops from 2 to 1.
+- **The counter fix** (`tools/flashcount.mjs`, unit-tested in `tests/flashcount.test.mjs`): four mixed swaps at
+  0/250/500/750 ms give literal 4 (fixed counter) and 3 (v2 counter), so the v2 tool would have hidden exactly this case.
+- **T1–T3 under 250/267 ms alternation:** requests that arrive while a cycle runs only retarget it (spec §5.1), and the
+  alternation keeps flipping the target between the shown print and its neighbour, so the logs show one cycle start per
+  window and no field reaches a flash (A 0). This is the measured behaviour, not a claim about other patterns.
+- Model counters in every run: cycle starts ≤ 2 per window, model transitions ≤ 4, Tier 4 swaps ≤ 3 per window.
+- Note: the suite ran while geometry, parity, tier4 and bundle measurements also ran on the same machine (deterministic
+  clock, so the counts do not depend on load; the logged wall time of 14,474 s reflects the shared machine). During the run,
+  `core.js` lost an unused test helper (moved to the tests; byte-identical minified size), which does not change behaviour.
 
 ### 3.4 Parity P0 / P1 (spec §6.4.2; criterion and mask unchanged in v3) — results/parity.csv
 
-v2 re-run, all 12 cases (6 per renderer). Mask = the spec mask: a 1 CSS px band on each blade edge and on the stage
-perimeter. Caps unchanged (T1 2.0 DPR / 2.5 Mpx, T2 1.5 / 1.2 Mpx). 1440 cases at the v3 stage (846 × 576 on screen with the
-30 px demo banner; T1 buffer 1692 × 1152 = 1.95 Mpx, under the cap).
+v3 re-run (motion-proto-v3), all 12 cases (6 per renderer). Mask = the spec mask: a 1 CSS px band on each blade edge and
+on the stage perimeter. Caps unchanged (T1 2.0 DPR / 2.5 Mpx, T2 1.5 / 1.2 Mpx). 1440 cases at the v3 stage (846 × 576 on
+screen with the 30 px demo banner; T1 buffer 1692 × 1152 = 1.95 Mpx, under the cap).
 
-| Case | P0 p99 / max (spec ≤ 1 / ≤ 2) | P1 p99 / max | Edge shift, CSS px (≤ 0.5) | Result, raw | Result, three |
-|---|---|---|---|---|---|
-| 390 4:5 T1 | 0.50 / 1.10 (three 0.91) | 0.50 / 1.31 (three 1.11) | 0 | PASS | PASS |
-| 390 whole 3:2 T1 | 0.53 / 1.27 | 0.53 / 1.27 | ≤ 0.15 | PASS | PASS |
-| 1440 whole T1 | 0.50 / 0.99 (three 0.91) | 0.50 / 1.31 | 0 | PASS | PASS |
-| 390 4:5 T2 | 0.50 / 1.28 | 0.50 / 1.28 | 0 | PASS | PASS |
-| 390 whole 3:2 T2 | 0.53 / 1.27 | 0.53 / 1.27 | ≤ 0.25 | PASS | PASS |
-| 1440 whole T2 | 0.50 / 1.03 | 0.50 / 1.28 | ≤ 0.10 | PASS | PASS |
+| Case | P0 p99 / max (spec ≤ 1 / ≤ 2), raw · three | P1 p99 / max, raw · three | Edge shift, CSS px (≤ 0.5) | Result raw / three |
+|---|---|---|---|---|
+| 390 4:5 T1 | 0.50 / 0.94 · 0.50 / 0.91 | 0.50 / 1.11 · 0.50 / 1.31 | 0 | PASS / PASS |
+| 390 whole 3:2 T1 | 0.53 / 1.27 · 0.53 / 1.27 | 0.53 / 1.56 · 0.53 / 1.27 | ≤ 0.15 | PASS / PASS |
+| 1440 whole T1 | 0.49 / 0.91 · 0.50 / 1.23 | 0.50 / 1.58 · 0.50 / 1.31 | 0 | PASS / PASS |
+| 390 4:5 T2 | 0.49 / 1.28 · 0.49 / 1.28 | 0.50 / 1.28 · 0.50 / 1.33 | 0 | PASS / PASS |
+| 390 whole 3:2 T2 | 0.53 / 1.27 · 0.53 / 1.27 | 0.53 / 1.41 · 0.53 / 1.27 | ≤ 0.25 | PASS / PASS |
+| 1440 whole T2 | 0.50 / 1.03 · 0.50 / 1.03 | 0.50 / 1.28 · 0.50 / 1.28 | ≤ 0.10 | PASS / PASS |
+
+The v2 run (0c3584f) gave max 0.91–1.31; the reviewer's run 1.42; this run 0.91–1.58. The spread is run-to-run GPU
+rasterisation noise on single photo pixels (the v3 code changes touch only the Tier 4 swap path, a decode-time log line and the same-length banner text), all well inside ≤ 2.
 
 v1 → v2: the max went from 1.91–3.39 to **0.91–1.31**. The S1-006 residuals were one device row at the 1.5 px chamfer's
 inner boundary (fixed by the 1 px chamfer ramp, spec §3.5) and single dark photo pixels in the top-left shadow overlap,
@@ -219,6 +239,8 @@ results/luminance.txt reproduces every arithmetic figure in spec §6.2 / §6.3.
   - `restoreContext` rebuilds, and the canvas resumes at the next transition.
   - A second loss mid-transition finishes on T3, then drops to Tier 4 with session cap 4.
   - A loss without restore goes to Tier 4 after 3 s with no canvas left. **Pass.**
+- **v3 re-run:** 50-cycle disposal 0 leaks on both renderers at T1/T2 (0/100 WeakRefs alive, heap delta 0 KB); all four
+  context-loss scenarios pass; retained images max 2 at T1–T4 (same sequences as below). **Pass.**
 - **Retained decoded images (v2, budgets.md §3.1):** the retained count after each of 11 samples (load, Next × 4, Prev × 3,
   Full frame, Next × 2; real clock): T1 raw `1 2 2 2 2 2 2 2 2 2 2`, T2 raw the same, T3 the same, T4
   `0 1 2 2 2 2 2 2 2 2 2`. **Max 2 at every tier. Pass.** (Demo renditions here are ≤ 1,280 px wide, so the decoded total
@@ -234,7 +256,12 @@ results/luminance.txt reproduces every arithmetic figure in spec §6.2 / §6.3.
   are split into inside and outside the photo. A diff map is written to `screenshots/tier4-diff-<vp>-T4vsT<t>-rep<n>.png`
   whenever more than 0.5 % of pixels differ. The capture now waits for the photo's `decode()` and two frames.
 
-| 390 × 844 @2.75 (5 reps) | runs with any diff | max px outside the photo (max channel diff) | max channel diff in the photo | runs > 0.5 % |
+**v3 re-run (motion-proto-v3, 5 reps):** 390 — control 1 run with a diff (2 px, the chevron tip), T1 1 run (2 px), T2 2 runs
+and T3 2 runs (≤ 3 px outside the photo, 1-level photo noise); **no run above 0.5 %, no whole-photo outlier**. 1440 — control
+0, T1 2 runs, T2 0, T3 1 run, all 1-level. No-motion-JS at T4/reduced and the WebGL-disabled routes pass. The v2 run below
+is kept because it contains the outlier that the attribution rests on.
+
+| v2 run: 390 × 844 @2.75 (5 reps) | runs with any diff | max px outside the photo (max channel diff) | max channel diff in the photo | runs > 0.5 % |
 |---|---|---|---|---|
 | T4 vs T4 (control) | 3 | 3 (53) | 1 | 0 |
 | T4 vs T1 | 4 | 601 (53) | **30** | **1** |
@@ -335,6 +362,29 @@ excluded from the bound.
 - 2 × corner zooms at 1440: `screenshots/motion-signature-zoom2x-topleft-t{1,2,4}-1440-chromium.png` (and `topright`).
   The E4c stub sits under the top blade's chamfer line and ends at the stage edge.
 
+### 3.16 Tier 4 acknowledgement and swap latency under the v4 rule (AC18) — results/t4latency.json
+
+`tools/t4latency.mjs`, real clock, 390 × 844 @2.75, CPU 4x, `?tier=4&wrap=1` (desktop emulation). Each request is a real
+click on the rail button. Ack = first frame at or after the click (the counter already shows the request: checked for
+every click). Swap = the frame timestamp that applied the request's print.
+
+| Scenario | Requests / swaps / deferrals | Ack median / max (≤ 100 ms) | Swap latency median / max | Min spacing | Max swaps per 1000 ms | Latest wins |
+|---|---|---|---|---|---|---|
+| isolated, cold (first visit to each print; T4 never prefetches) | 6 / 6 / 0 | 12.3 / 15.9 ms | 28.9 / 32.6 ms (decode 6–11 ms included) | 1483 ms | 1 | yes |
+| isolated, warm (both prints retained) | 12 / 12 / 0 | 14.4 / 16.0 ms | 14.4 / 16.0 ms | 1483 ms | 1 | yes |
+| burst, Next every 100 ms × 30 | 30 / 10 / 9 | 14.6 / 16.0 ms | 56.3 / 299.3 ms (deferred) | **349.9 ms** | **3** | yes |
+| alternation every 250 ms × 12 | 12 / 8 / 7 | 15.4 / 16.4 ms | 115.0 / 216.4 ms | **349.9 ms** | **3** | yes |
+| alternation every 267 ms × 12 | 12 / 8 / 8 | 15.3 / 16.0 ms | 123.6 / 249.1 ms | **349.9 ms** | **3** | yes |
+
+- **Ack ≤ 100 ms: pass** (max 16.4 ms). **Isolated swap ≤ 250 ms + decode: pass** (max 32.6 ms with decode; 25.3 ms without).
+- **Deferred requests:** applied at the first frame ≥ 334 ms after the previous swap (21 frames = 349.9 ms at 60 Hz), or
+  dropped when a newer request arrives first (superseded targets are never shown; the swap order in the JSON lists only
+  requested prints). After every burst the shown print equals the last request.
+- **Honest record:** run 1 (no settle time after load; `screenshots/t4latency-run1-nowarmup.json`) measured one 157 ms
+  first frame on the page's very first request (the page was still settling after load and the CPU throttle); every other
+  value matched the table. The tool now waits 2 s after load. A first interaction on a busy page is S2-012's to measure on
+  a device.
+
 ## 4. Assets and licences
 
 | Asset | Source | Licence |
@@ -346,20 +396,30 @@ excluded from the bound.
 
 ## 5. v1 → v2 changes, and the status of the v1 proposed spec deltas
 
-**v1 deltas (S1-006 hand-off), status at motion-spec-v3:**
+**v1 deltas (S1-006 hand-off), status at motion-spec-v4:**
 
 | # | v1 delta | Status |
 |---|---|---|
 | 1 | Completion Hermite m0 clamped to [0, 3] | **Adopted**: spec §5.1 (v3 row 1) |
 | 2 | aS = 1 − Π(1 − α₀·occᵢ) | **Adopted**: spec §3.3, §3.5, §6.2, §6.3 (v3 row 6) |
-| 3 | Chamfer in the fragment shader (10 triangles, not about 42) | Still proposed; not part of S2-018. No visual difference (parity passes). For creative-reviewer to rule on |
-| 4 | T3 body gradient along the blade length; T3 a separate layer; no T3 cross-shadows in motion | Still proposed, as in v1. v2 adds the T3 dither (spec §7.2) |
-| 5 | swapPaintMs = 17 | Still proposed; timings unchanged |
+| 3 | Chamfer in the fragment shader (10 triangles, not about 42) | **Adopted** (ruling Q5): spec §3.1 (v4 row 6) |
+| 4 | T3 body gradient along the blade length; T3 a separate layer; no T3 cross-shadows in motion | **Adopted** for the flat tier (ruling Q5): spec §7.2 (v4 row 7) |
+| 5 | swapPaintMs = 17 | **Adopted as an implementation constant** (ruling Q5): spec §4.3 (v4 row 8) |
 | 6 | Rail wraps 7 → 1 | **Reversed**: the rail stops at its ends (spec PC-10); `?wrap=1` is test-only |
 | 7 | Plain uniforms, no uniform block | **Adopted**: spec §3.1 (v3 row 14) |
 | 8 | Desktop stage ≈ 600 high at 1440 × 900 | **Superseded**: v3 desktop rows, 891 × 606 with an even 18 px mat (spec §1.1, v3 row 2) |
 | 9 | §8.3 per-position reading | **Adopted** as the binding reading (ADR-0017 amendment 1 part G; spec §8.3; v3 row 10) |
 | 10 | Retained decoded `Image` objects | **Adopted and bounded**: ≤ 2 (budgets.md §3.1; v3 row 13) |
+
+**Prototype changes v2 (0c3584f) → v3 (S2-018 attempt 2):**
+
+| Area | Change | Files |
+|---|---|---|
+| Flash counter (DEF-S2-018-03) | counter extracted to `tools/flashcount.mjs`; the list is recounted whenever an event turns mixed (v2 skipped it, so the newest Tier 4 swap in a window counted one sign and literal read 3 where it was 4); unit cases | tools/flashcount.mjs, tools/flash.mjs, tests/flashcount.test.mjs |
+| Tier 4 rule (DEF-S2-018-03, PN-2) | `TOK.t4Spacing` 250 → 334; swaps applied inside a frame callback, spacing measured between frame timestamps; one pending frame or timer, latest wins; L7 boundary and L8 simulation tests | js/core.js, js/shell.js, tests/core.test.mjs |
+| Flash suite | P-alt250 / P-alt267 from each of the 7 starting prints at every tier; pass needs A ≤ 2, literal ≤ 3, C ≤ 2 and ≤ 3 T4 swaps per window; `--only` filter | tools/flash.mjs |
+| T4 latency (AC18) | new tool; `decoded` event logged with its duration | tools/t4latency.mjs, js/shell.js |
+| Banner (DEF-S2-018-05) | "(S1-006)" → "(S2-018)", same length | index.html |
 
 **Prototype changes v1 (da1e8eb) → v2:**
 

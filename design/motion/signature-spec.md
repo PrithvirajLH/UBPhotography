@@ -1,11 +1,11 @@
 # S1-005 / S2-018 — Signature specification: "The Easel" (Concept C)
 
-- **Task:** S2-018 (spec revision; created under S1-005) · **Owner:** motion-designer · **Version:** **motion-spec-v3** ·
-  **Date:** 2026-12-18 · **Status:** ready for creative re-review (S2-018 gate, attempt 1 of 4), together with
-  `design/prototypes/motion-signature/` at motion-proto-v2.
-- **Supersedes:** motion-spec-v2 (`bff462f`, REV-S1-005-02, 95.3, approved), which superseded v1 (`6dbbddd`). **§0.0 is the
-  v2 → v3 change table**: every criterion, formula, mask and number that changed, with the defect it resolves. No
-  acceptance criterion and no budget number is loosened. §0.1 and §0.2 are kept for history.
+- **Task:** S2-018 (spec revision; created under S1-005) · **Owner:** motion-designer · **Version:** **motion-spec-v4** ·
+  **Date:** 2026-12-18 · **Status:** ready for creative re-review (S2-018 gate, attempt 2 of 4), together with
+  `design/prototypes/motion-signature/` at motion-proto-v3, `tiers.md` v4, `motion-tokens.md` v4 and `budgets.md` v4.
+- **Supersedes:** motion-spec-v3 (`0c3584f`, REV-S2-018-01, REJECTED 91.8 on high DEF-S2-018-03), which revised v2
+  (`bff462f`, REV-S1-005-02, 95.3, approved). **§0.0 is the v3 → v4 change table**; §0.0a is the v2 → v3 table (still
+  applies). No acceptance criterion and no budget number is loosened. §0.1 and §0.2 are kept for history.
 - **Renderer:** raw WebGL2 is the primary Tier 1/2 path (ADR-0017 amendment 1 part E). "three.js" below names the
   fallback of part E4 only; the GLSL is the same on both.
 - **Builds on:** `design/motion/concepts.md` §1 and §4 at `8ed9a9e` (approved, REV-S1-003-03, 94.1), ADR-0016 (D1 "Salon" +
@@ -27,7 +27,31 @@
 
 ## 0. Change logs
 
-### 0.0 v2 → v3 (S2-018: REV-S1-006-01, REV-S1-005-02, REV-S1-007-01, REV-S1-008-01, ADR-0017 amendment 1)
+### 0.0 v3 → v4 (S2-018 attempt 2: REV-S2-018-01, ADR-0017 PN-2, PD-016)
+Same columns as §0.0a. "Looser?" says whether any rule became looser. None did.
+
+| # | Resolves | Kind | v3 (0c3584f) | v4 | Sections / files | Looser? |
+|---|---|---|---|---|---|---|
+| 1 | **DEF-S2-018-03** (high) | criterion (**tightening**, ADR-0017 PN-2 on part A) and **token** | T4: swaps ≥ 250 ms apart (`t4.swap.minSpacingMs` 250), claimed "≤ 2 opposing pairs"; up to 4 swaps per window → literal 4 | **One rule everywhere:** a T4 swap is applied only in a frame whose timestamp is ≥ **334 ms** after the frame that applied the previous swap → **≤ 3 swaps start in any half-open 1000 ms window** after frame quantisation (60 Hz: 350 ms). Earlier requests deferred, latest wins. **Token changed for S2-020 to republish: `t4.swap.minSpacingMs` 250 → 334** (tokens.json `motion.flash.t4SwapMinSpacingMs`). No other token value changed | §5.2, §5.4, §7.3; tiers.md §4 "Cycle", "Flash limiter", §6, §7.1 L7 + new L8; motion-tokens.md §3, §8; core.js `TOK.t4Spacing`, `t4Allowed` (L8 simulation in tests/core.test.mjs); shell.js T4 path | **No (tighter)** |
+| 2 | DEF-S2-018-03 | latency text | "Tier 4: ≤ 250 ms plus decode" | Unchanged for an **isolated** request (PN-2). New text for a request inside the 334 ms spacing: deferred to the first allowed frame (≤ 334 ms + 1 frame after the previous swap), latest wins; acknowledgement still ≤ 100 ms | §5.4; tiers.md §6 | No (the isolated bound is unchanged; deferral is the consequence of row 1, stated and measured) |
+| 3 | DEF-S2-018-03 | criterion (**tightening**) | §8.3 pass: method A ≤ 2 binding; literal and C "reported" (literal > 3 a build defect) | Pass for every pattern: **A ≤ 2, literal ≤ 3 and C ≤ 2**, plus ≤ 3 T4 swaps per window; patterns add **P-alt250/P-alt267 from each of the 7 starting prints** at every tier | §8.3 | **No (tighter)** |
+| 4 | DEF-S2-018-03 | tool (prototype) | `flash.mjs` `perPos()` did not recount when an event turned mixed (literal 3 reported where 4) | Counter extracted to `tools/flashcount.mjs`, recounted on every change; unit cases: 4 swaps at 0/250/500/750 → literal 4 (fixed) vs 3 (v1 counter) | README §3.3, tests/flashcount.test.mjs | No |
+| 5 | DEF-S2-018-05 | number (stale) | E4c area "2 × 12 × 4 px" / "2 × 48 px²" | **2 × 12 × 5 px = 2 × 60 px² at 390** (0.95 % of a field), 2 × 18 × 8 px at 1440; conclusion (not a transition) unchanged | §1.2, §6.2, §6.3 | No |
+| 6 | DEF-S2-018-05 / Δ3 | text, number | §3.1: chamfers as 4 quads per blade, "≈ 10 tris per blade, ≈ 40 total" | **10 triangles in total** (2 ShadowLight + 8 blade quads); the chamfer band is computed in the fragment shader (prototype delta 3, accepted). budgets.md §1 "Triangles" estimate ≈ 42 → 10; its ceiling ≤ 200 is unchanged | §3.1; budgets.md §1 | No |
+| 7 | DEF-S2-018-05 / Δ4 | text | §7.2 silent on layering and T3 cross-shadows | T3 blades are a separate layer over the unchanged rest DOM; E5 along the body length; no E4c in motion at T3 (delta 4, accepted for the flat tier) | §7.2 | No |
+| 8 | Δ5 (ruling Q5) | text (implementation constant) | not stated | `swapPaintMs` = 17: reveal start ≥ swap + 17 ms; not a token; no timing change when the swap is on time | §4.3 | No |
+| 9 | DEF-S2-018-05 | number (stale) | budgets §2 note "11.0 KB" | **11.9 KB** (measured motion-proto-v2/v3) | budgets.md §2 | No |
+| 10 | DEF-S2-018-06 | text (case and method added; **not a gate condition**) | §6.4 cases: 390 and 1440 | Adds the **1920 × 1080 @2 T1** case, the device-pixel-aligned buffer-scale method (k = DPR·n/(n+1), edge snap), cap **2.5 Mpx unchanged**; prototype 0.55 px reported as a known residual; the ≤ 0.5 px pass is verified on the built scene in S2-012 | §6.4 | No (criterion, mask and cap unchanged) |
+| 11 | DA-1 (PD-016) | text | §8.2: Play/Pause 44 × 44 in the viewer's bottom bar | **96 × 44, first in the viewer's top toolbar (viewer.md §1)** | §8.2 | No (larger target) |
+| 12 | DA-2 (PD-016) | text | motion-tokens §7 "Live-region announcements: settled states only" | Adds: for the viewer, the settled state is the **accepted logical position**, announced ≤ 100 ms after the request even if pixels are deferred; intermediate pixels never announced | motion-tokens.md §7 | No |
+| 13 | DA-4 (PD-016) | text | "programmatic changes only" (§7 Viewer slide, §3 `flash.window.*`) | "every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier"; viewer entries are completion times | motion-tokens.md §3, §7 | No (covers more events; completion times are stricter) |
+| 14 | DA-5 + DEF-S2-015-09 (PD-016) | text (contract) | tiers.md had no read contract | **§2.0 tier read contract** as portfolio.md §0.2 at 67ddcb4 (`data-tier` ∈ {pending, 4, 3, 2, 1}, writers, `ub:tier`, Stage A writes 4 for A4 cap 4 and A5, Stage B host ≤ 0.1 KB hook + lazy motion-lite), plus: on Easel pages the shell imports the same motion-lite, **one shared selectTier**, inside the 0.8 KB + 1 KB = 1.8 KB budgets (ADR-0017 part C, unchanged) | tiers.md §2.0 | No |
+| 15 | banner (DEF-S2-018-05) | prototype text | "(S1-006)" | "(S2-018)" (same length, so the banner height and the measured geometry are unchanged) | index.html | No |
+
+**Unchanged in v4:** every other token value; the T1–T3 limiter (2 starts per (t − 1000, t]); the parity criterion, mask
+and caps; budgets §1; the geometry of §1.1; §8.3 part G reading itself.
+
+### 0.0a v2 → v3 (S2-018: REV-S1-006-01, REV-S1-005-02, REV-S1-007-01, REV-S1-008-01, ADR-0017 amendment 1)
 "Kind" says what the reviewer must check: **criterion** (a pass/fail rule), **formula**, **mask**, **number**, **visual**
 (what renders), **text** (wording only, nothing renders differently). The last column says whether any rule became
 looser. None did.
@@ -51,7 +75,7 @@ looser. None did.
 
 **Unchanged in v3 (re-checked):** every timing and token (`motion-tokens.md`), the limiter and latency derivation (§5.2–§5.5),
 the lamp and penumbra formulas (§3.3), the 390 geometry and rail placement (§1.1 stage-full, §1.3), E1 at 390, the falloff
-and E5 caps (§6.2), every `budgets.md` §1 number, tiers.md.
+and E5 caps (§6.2), every `budgets.md` §1 budget (only the triangle estimate is corrected, v4 row 6), tiers.md.
 
 ### 0.1 v1 → v2 (REV-S1-005-01)
 | Defect | Sev | v2 change | Sections |
@@ -157,7 +181,7 @@ its demo banner):**
 | **E2 Contact line** (bottom edge) | Optional, 1 px, α 0.10–0.18. **Recommended: off**, because E1 now carries the bottom edge | DOM | **1.51:1 at α 0.14** against the mat: black α 0.14 composited in encoded sRGB over the wall `#F2EEE6` gives `#D0CDC6` (v3; v2 said 1.46, which does not reproduce; REV-S1-007-01) |
 | **E3 Frame-edge hairline** (top edge) | 1 px, α 0.10–0.14 (or `rule` `#D6CFC0`). Recommended α 0.10. The top edge is lamp-side, so it carries no shadow | DOM | **1.38:1 against the mat** at α 0.10: black α 0.10 composited in encoded sRGB over the wall `#F2EEE6` gives `#DAD6CF` (1.376:1; v3; v2's 1.34 is α ≈ 0.09; REV-S1-007-01). `rule`: 1.47:1. Where a layout draws the hairline inside the stage over the mat, the same α gives `#E2E0DC`, 1.25:1 |
 | **E4 Blade-edge shadows on the photo** (analytic) | **top:** o 3.20, σ 2.15, α at the edge 0.186, extent 7.4 px · **left:** o 1.30, σ 1.07, α at the edge 0.178, extent 3.4 px · **bottom, right:** 0 (cast away from the photo, under the blade) | DOM at rest: one element over the photo window with the two profiles as masks (v3, §3.5); the canvas in motion | Area 2.3 % of the stage (§6.3). Where top and left overlap: aS = 1 − (1 − α_T)(1 − α_L), 0.331 at the rest corner pixel, ≤ 0.36 in motion (§6.2) |
-| **E4c Cross-shadows** (lower blade tops at the two top corners) | Top blade onto the left and right blades: o 1.59, σ 1.07, α₀ 0.20 (390); o 2.02, σ 2.14 (1440). Strip height ⌈o + 2.5σ + 0.5⌉ = 5 px at 390, 8 px at 1440 (v2: a fixed 6). **v3 (REV-S1-008-01): always paired with the top blade's chamfer line over the same span** (row "Chamfer lines" below); omit both or neither | DOM corner strips at rest; the canvas in motion | 2 × 12 × 4 px at 390 |
+| **E4c Cross-shadows** (lower blade tops at the two top corners) | Top blade onto the left and right blades: o 1.59, σ 1.07, α₀ 0.20 (390); o 2.02, σ 2.14 (1440). Strip height ⌈o + 2.5σ + 0.5⌉ = 5 px at 390, 8 px at 1440 (v2: a fixed 6). **v3 (REV-S1-008-01): always paired with the top blade's chamfer line over the same span** (row "Chamfer lines" below); omit both or neither | DOM corner strips at rest; the canvas in motion | 2 × 12 × 5 px at 390 (v4: was "× 4", DEF-S2-018-05); 2 × 18 × 8 px at 1440 |
 | **Chamfer lines** (v3: static values published) | The blades' inner bevels, `0.92 + 0.08·N·L` as a black α = 1 − factor, linear along each line (left → right, top → bottom). Mean width 1.5 px: weight 1 for the first 1.0 px from the inner edge, linear to 0 at 2.0 px (§3.5). **390:** top 0.050 → 0.056, left 0.046 → 0.055, bottom 0.002 → 0.012, right 0.003 → 0.019. **1440:** top 0.041 → 0.051, left 0.047 → 0.052, bottom 0.004 → 0.020, right 0.001 → 0.008. Other geometries: computed by the shared rest function (§3.5) | DOM at rest (every tier, Tier 4 included); the canvas in motion | The top line runs the full stage width, across the E4c corners |
 | **E5 Lamp gradient on blade tops** | Darkening only, from the top-left to the bottom-right, α 0 → ≤ 6/255 | DOM and the canvas, identical | ΔL ≤ 0.050 on `#FBF9F4` |
 
@@ -283,13 +307,19 @@ Scene
 ├─ Camera: orthographic, top-down, 1 unit = 1 CSS px of the stage; static (no camera path)
 ├─ ShadowLight   full-canvas quad (2 tris). Premultiplied black α: Gaussian-edge shadows of the 4 blades on the
 │                paper/photo plane (§3.5), falloff, dither, cap. Does NOT draw E1 (DOM, outside the canvas).   draw 1
-└─ Blades ×4     one instanced mesh: bevelled thin box seen from above = top quad + 4 chamfer quads
-                 (≈ 10 tris per blade, ≈ 40 total). Per instance: rect, height h, pair id. Opaque:
-                 top = mat + E5 + cross-shadow (E4c in motion); chamfers = N·L; rim (T1); grain (T1).            draw 2
+└─ Blades ×4     one instanced unit quad (2 tris per blade, 8 total). Per instance: rect, height h, pair id.
+                 The fragment shader draws the bevelled box seen from above: top = mat + E5 + cross-shadow (E4c in
+                 motion); the 45° chamfer band (§3.5, with its 1 px ramp) = N·L; rim (T1); grain (T1). Opaque.  draw 2
+Total: 2 draw calls, 10 triangles (2 + 8), 0 textures.
 Uniforms: uBlade[4] (x0,y0,x1,y1,h), uLamp (x,y,z,R), uShadowA (= 0.20), uFalloffA (≤ 10/255 × ramp),
           uGradA (≤ 6/255), uRim (0..1 ramp, T1), uGrain (0..1 ramp, T1), uMat (sRGB bytes), uDitherSeed
 ```
 - No textures, shadow maps, post-processing or render targets.
+- **Chamfer in the fragment shader (v4; prototype delta 3, accepted in REV-S2-018-01 ruling Q5).** v1–v3 described the
+  chamfers as 4 extra quads per blade (≈ 42 triangles in total). The approved prototype computes the chamfer band per
+  fragment from the distance to the blade's inner edge, on one quad per blade: **10 triangles in total**. The look is the
+  same (parity passes with the unchanged mask, §6.4), with fewer vertices and no geometry seams. The DOM rest look is
+  unchanged (§3.5).
 - **Draw order:** ShadowLight, then Blades.
 - **Raw WebGL2 (the primary path, ADR-0017 amendment 1 part E):** 2 programs, 1 quad buffer, 1 unit-quad buffer, 1 instance
   buffer of 4 × 6 floats, 2 VAOs, plain uniforms (no uniform block is needed for 2 programs; prototype delta 7). The scene
@@ -421,6 +451,10 @@ Close 0–240, closed hold 240–280, slot 280–352, no dwell, open 352–720 (
 600–720. Edge strips carry the static rest profile while moving (`tiers.md` §4).
 
 ### 4.3 Decode and network rules
+- **Implementation constant (v4; prototype delta 5, accepted in REV-S2-018-01 ruling Q5): `swapPaintMs` = 17.** The reveal
+  may start only at max(close end + `easel.hold.closed` 40, the burst/decode hold end, swap time + 17 ms), so at least one
+  frame paints the new image under full cover even when the swap happens late in the hold. It is not a token: it changes
+  no timing when the swap happens on time (240 + 17 < 280), and the builder keeps it as a named constant beside the machine.
 - **Prefetch:** n + 1 in the direction of travel, after `load` + idle, while the stage is visible, within the speculative
   cap (`budgets.md` §5).
 - **Decode before the swap:** a detached `Image` with the same `srcset`/`sizes`, then `decode()`. The swap happens at
@@ -474,9 +508,20 @@ Close 0–240, closed hold 240–280, slot 280–352, no dwell, open 352–720 (
 > This is a **sliding window, not a refill bucket.** There is no fractional token state. A start becomes available
 > again exactly 1000 ms after the start it replaces.
 
-- **Tier 4:** a swap may occur at time t only if t ≥ (last swap) + `t4.swap.minSpacingMs` = **250** ms. That gives ≤ 4
-  swaps in any half-open 1000 ms window, so ≤ 2 opposing pairs.
-- **Unit cases:** L1–L7 in `tiers.md` §7.1. L3 distinguishes the two models: with starts at 0, 512 and 1024 and a request
+- **Tier 4 (v4, tightened; DEF-S2-018-03, ADR-0017 PN-2):** a swap is applied only inside a frame callback whose
+  timestamp t satisfies **t ≥ t_last + `t4.swap.minSpacingMs` = 334 ms**, where t_last is the timestamp of the frame that
+  applied the previous swap. Because 3 × 334 = 1002 > 1000, **at most 3 swaps start in any half-open 1000 ms window
+  [t, t + 1000) after frame quantisation**, at any refresh rate (at 60 Hz the spacing quantises to 21 frames = 350 ms; at
+  120 Hz to 341.7 ms). A request that arrives inside the spacing is **deferred** to the first allowed frame; while it
+  waits, newer requests replace it (**latest wins**), and a superseded target is never shown. The acknowledgement
+  (counter, Full frame pressed state, rail ends) is not deferred (§5.4).
+  - *Why (v3 was wrong):* v3 allowed swaps ≥ 250 ms apart and claimed "≤ 2 opposing pairs". Under part G rule 2 a swap
+    that brightens part of a field and darkens another part is one transition for method A but a **pair for the literal
+    count**, so swaps at 0 / 250 / 500 / 750 gave **literal 4** (above §8.3 rule 6's ≤ 3). The prototype's flash tool
+    hid it (a recount bug, fixed in motion-proto-v3). With ≤ 3 swaps per window the literal count is ≤ 3 and method A
+    ≤ 2 (measured: A 1, literal 3 under 250/267 ms alternation; README §3.3).
+- **Unit cases:** L1–L8 in `tiers.md` §7.1 (L7 the 334 ms boundary; L8 the 0/250/500/750 request case → swaps at 0, 350,
+  700, 1050). L3 distinguishes the two models: with starts at 0, 512 and 1024 and a request
   at 1336, a sliding window allows 1512, where a refill bucket would give 2000.
 
 ### 5.3 Flash count, derived
@@ -508,7 +553,12 @@ Derivation:
 - **At rest the limiter is always free:** s_{n−1} − s_{n−2} ≥ 500 and T ≥ s_{n−1} + 720, so s_{n−2} + 1000 − T < 0.
 - A request in covering waits **0**: the running close already serves it.
 - **Acknowledgement** (counter and pressed state) happens in the input handler and shows in the next frame (≤ 100 ms).
-- **Tier 4:** ≤ 250 ms plus decode time (network-bound, reported separately).
+- **Tier 4 (v4):** an **isolated** request (no swap applied in the previous 334 ms) is swapped on the next frame after its
+  decode: **≤ 250 ms plus decode time** (decode is network-bound and reported separately; the v3 target is unchanged, as
+  ADR-0017 PN-2 states). A request inside the 334 ms spacing is **deferred** (§5.2): it is swapped at the first allowed
+  frame, at most 334 ms + 1 frame after the previous swap, unless a newer request supersedes it. Its acknowledgement is
+  still immediate (≤ 100 ms). Measured (desktop emulation): ack ≤ 16.4 ms in every scenario; isolated swap ≤ 32.6 ms
+  including decode; deferred swaps ≤ 299 ms after their request; latest wins in every burst (README §3.16).
 
 ### 5.5 Worked examples: the slot-aligned alternating pattern (the DEF-S1-005-01 case)
 **Tier 3, Prev/Next alternating every 350 ms (taps at 0, 350, 700, 1050, 1400, 1750):**
@@ -558,7 +608,7 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | **Rim** (T1) | Lamp-facing chamfers (opaque) | colour ≤ `#FFFFFF` | — | 0.052 | 1.5 px strips |
 | **Blade shadows E4 / in motion** | Photo | **α₀ 0.20** (v1: 0.24) | 0.604 | 0.396 | **Area-bounded** (§6.3) |
 | **Shadow overlap (v3, delta 2)** | Photo, the photo-window (or slot) corner where the top and left shadows overlap | **aS = 1 − (1 − α_T)(1 − α_L) ≤ 1 − 0.8² = 0.36** (rest corner pixel 0.331) | 0.367 | **0.633** | **Area-bounded:** ≤ 11.5 × 5.1 px at 390 (inside a 12 × 12 CSS px square), ≤ 18.4 × 11.0 px at 1440 (§6.3) |
-| **Cross-shadow E4c** | Lower blade tops, top corners | **α₀ 0.20** (v1: 0.14) | — | 0.375 on the mat | Area-bounded: 2 × 12 × 4 px |
+| **Cross-shadow E4c** | Lower blade tops, top corners | **α₀ 0.20** (v1: 0.14) | — | 0.375 on the mat | Area-bounded: 2 × 12 × 5 px at 390 (v4: was × 4), 2 × 18 × 8 px at 1440 |
 | **E1, E3** | Wall | per §1.2 | — | — | Static at every tier; never animated |
 
 ### 6.3 Area proof per 10° field (DEF-S1-005-01, -06)
@@ -577,7 +627,7 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | Slot opening (47 × 183) | 47 × 97.5 = 4,583 = **36.2 %** | yes | **Part of the cycle's uncover**: the aperture only grows (§5.1), so it is not a separate transition |
 | Moving shadow bands (top ≤ 10.3 px + left ≤ 4.6 px at a corner) | 129.9 × 10.3 + 4.6 × 87.2 = 1,739 = **13.7 %** | no | Not a flash, at any frequency |
 | E4 at rest (top 7.4, left 3.4) | 10.0 % (static) | no | Not a change |
-| Cross-shadow corners | ≤ 2 × 48 px² | no | — |
+| Cross-shadow corners | ≤ 2 × 60 px² at 390 (12 × 5; v4: was 2 × 48) = 0.95 % of the field; ≤ 2 × 144 px² at 1440 = 0.17 % | no | — |
 | **Shadow overlap corner (v3, delta 2)** where aS rises from ≤ 0.20 to ≤ 0.36 | ≤ 11.5 × 5.1 = **59 px²** (bands at mid-travel, the largest o); the overlap adds more than 0.01 α over only 40 px². That is **0.47 % of the field, 1.9 % of the 25 % area condition** | no | Not a transition at any frequency. It also lies inside the moving-band area above, so the union is unchanged (13.7 %). Field-mean view (method C): even if the whole corner went from 0 to 0.36 on white in one frame, the field mean changes by 59 × 0.633 / 12,663 = **0.003**, under the 0.10 magnitude threshold |
 | Falloff | any area | — | Magnitude ≤ 0.087 < 0.10, so never a transition |
 | Tier 4 swap | whole stage | yes | Counted: ≤ 4 swaps per window (§5.2) |
@@ -604,6 +654,19 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
      1.5 / 1.2 Mpx unchanged). The 1440 cases use the v3 geometry. motion-proto-v2 meets it in all six cases on both
      renderers (README §3.4, `results/parity.csv`). An "edge + chamfer" mask column is still printed for comparison
      with S1-006 only; it is not the criterion.
+   - **1920 × 1080 @2, T1: recorded case (v4, DEF-S2-018-06; not a condition of the S2-018 gate).** At 1920 × 1080 the
+     production stage is 1101 × 746 CSS px, 3.29 Mpx at DPR 2, so the **2.5 Mpx T1 cap binds (unchanged)** and the buffer
+     runs at DPR √(2.5 / 3.29) × 2 ≈ 1.74, then is resampled onto the device grid. Same P0/P1 criterion and mask.
+     - **Method (binding for the build): device-pixel-aligned buffer scale.** When the cap binds, choose the buffer scale
+       k = buffer px per CSS px so that the stage's device-pixel box maps onto whole buffer pixels at the blade edges:
+       k = DPR · n/(n + 1) with the largest integer n for which (stage_w·k)·(stage_h·k) ≤ 2.5 Mpx (at 1920, DPR 2: n = 7 gives
+       k = 1.75 and 1927 × 1306 = 2.52 Mpx, over the cap; n = 6 gives k ≈ 1.714 and 1887 × 1279 = 2.41 Mpx, used). In the
+       shader, snap each blade's inner edge to the buffer-pixel boundary nearest its device position, so the canvas edge
+       lands within half a buffer pixel (0.5/k ≈ 0.29 CSS px) of the DOM edge. Alternative with the same effect: draw the handoff
+       frames (P0 and P1) at the DOM's device DPR in a one-frame scissor of the four edge bands. The cap is never raised.
+     - **Prototype result (known residual, motion-proto-v3, `results/parity-1920.csv`):** T2 passes; T1 meets ΔE00 (p99
+       0.41, max 1.24) but its P0 bottom edge shifts **0.55 CSS px** (> 0.5) because the prototype uses a plain fractional
+       scale. **The ≤ 0.5 CSS px pass at 1920 is verified on the built scene in S2-012** (PD-016).
 3. **E1 profile:** sample the wall below the stage at d = 0.5, 2, 4 and 6 px and compare with the §1.2 table (±0.02 α).
 
 ---
@@ -628,6 +691,13 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
   bottom and right, × 6/255) as a 1-D strip of black α error-diffused to whole 1/255 steps at device resolution (a
   1-pixel-wide image repeated across the body, `image-rendering: pixelated`). A body is scaled only across its strip, where
   the strip is constant, so the dither survives the animation. Generated once per layout (≤ 1 ms; no WebGL).
+- **Layering and cross-shadows (v4; prototype delta 4, accepted for the flat tier in REV-S2-018-01 ruling Q5).** The T3
+  blades are **a separate layer above the rest DOM** (the rest composition stays in place underneath and is never
+  animated); the layer is shown for the transition and removed at rest. The E5 gradient runs **along each body's
+  length** (above), so scaling across the body never distorts it. **T3 draws no E4c cross-shadows in motion**: the
+  corners show the chamfer lines only while the blades move; the rest DOM's E4c (under the opaque T3 blades) is seen again
+  when the layer is removed at rest.
+  This is what makes T3 read as flat panels (README §3.10) and keeps the module ≤ 8 KB.
 - **Timing:** pairs staggered 40 ms. Closed hold, slot and open as in §4.2.
 - **Falloff:** a 32 × 40 px radial-gradient element (α ≤ 10/255) scaled to the stage. Opacity 1 → 0 over 420 ms.
 - **Layers:** `will-change: transform` only during transitions. ≤ 1.6 MB of layers at DPR 2.75 (`budgets.md` §3).
@@ -637,7 +707,8 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
   - Never reversed. A velocity discontinuity is accepted at T3.
 
 ### 7.3 Tier 4 (`easel.still`)
-- The rest composition (§1.2, §1.3) with instant one-step swaps after off-screen decode, ≥ 250 ms apart.
+- The rest composition (§1.2, §1.3) with instant one-step swaps after off-screen decode, under the v4 swap rule (§5.2:
+  ≥ 334 ms apart in frame time, ≤ 3 per half-open 1000 ms window, latest wins).
 - 0 KB of motion JS. The ≤ 1 KB shell controller computes the rest values (§3.5).
 
 ---
@@ -662,7 +733,7 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | Entry reveals (`reveal.*`, `entrance.hang`) | ≤ 1.2 s, once | On entry or first paint | Not required |
 | `drift.depth` | Only while the visitor scrolls | No | Not required |
 | Grain | Inside a transition | No | — |
-| **Viewer slideshow (P21 / F4)** | Until stopped or the last item | Visitor-started, then advances by itself (5 s default, 4–8 s) | **Play/Pause toggle** (44 × 44, text and icon, "Pause slideshow" / "Play slideshow") in the viewer's bottom bar at 390, in the right-thumb zone, never over the photo, first in the bar's Tab order. A manual Prev/Next or swipe stops it. Escape closes and stops. `document.hidden` pauses. No animated progress bar. Under reduced motion: instant swaps, and Play stays available. APG live-region behaviour. Details: S2-015 |
+| **Viewer slideshow (P21 / F4)** | Until stopped or the last item | Visitor-started, then advances by itself (5 s default, 4–8 s) | **Play/Pause toggle, 96 × 44, first in the viewer's top toolbar (`viewer.md` §1)** (text and icon, "Pause slideshow" / "Play slideshow"), never over the photo, first in the toolbar's Tab order (v4, DA-1; v3 said 44 × 44 in the bottom bar). A manual Prev/Next or swipe stops it. Escape closes and stops. `document.hidden` pauses. No animated progress bar. Under reduced motion: instant swaps, and Play stays available. APG live-region behaviour. Details: S2-015 |
 | **Ambient muted loop** (`hero.cinematic.ambient_video`) | Loops | Yes | **Pause button** (44 × 44, "Pause background video") in the label row directly under the media at 390, never over the video. It persists for the session. Never at T3/T4, with Save-Data, or under reduced motion |
 
 ### 8.3 Flashing (SC 2.3.1): the check method (amended for DEF-S1-005-01; v3: binding counting reading, DEF-S1-006-04)
@@ -700,9 +771,11 @@ S2-017) and the prototype tools count this way ("method A"):
 | P-hold: held → key (repeat ignored) | same | same | 5 s |
 | P-alt6: alternating Prev/Next at 6/s | same | same | 5 s |
 | **P-slot (new): alternating Prev/Next at 334, 350, 367, 384 and 400 ms intervals.** The first tap is at rest, so every second tap lands in the slot, dwell or open of the previous cycle (§5.5). For each interval, also run with a +40 ms phase so taps land in the dwell | same | **T1, T2, T3** (T4 uses the swap spacing) | 10 s per interval |
+| **P-alt250 / P-alt267 (v4, DEF-S2-018-03):** alternating Prev/Next every 250 ms and every 267 ms, from **each of the 7 starting prints** | same | T1, T2, T3, T4 | 3 s each |
 
-- **Pass for every pattern: method A ≤ 2 flashes in any 1000 ms window**, with the literal count ≤ 3 and method C reported
-  alongside (the prototype tool also requires C ≤ 2). The WCAG limit of 3 is reported alongside. P-slot must also log zero
+- **Pass for every pattern: method A ≤ 2 flashes in any 1000 ms window, literal ≤ 3 and method C ≤ 2** (v4: all three
+  are pass conditions in the prototype tool and in S2-012/S2-017 QA; the literal and C counts are still reported for
+  every run), plus **≤ 3 Tier 4 swaps in any 1000 ms window** (§5.2). The WCAG limit of 3 is reported alongside. P-slot must also log zero
   slot re-closures (an aperture decrease after `slot` start).
 - **Rail ends (v3):** the patterns tap Next or Prev many times; because the rail stops at its ends (PC-10), the prototype
   tools run them with the test-only `?wrap=1` flag, so every tap can start or retarget a cycle (the stricter case).
@@ -795,3 +868,9 @@ S2-017) and the prototype tools count this way ("method A"):
 | **v3: prototype delta 10** | `budgets.md` §3.1 |
 | **v3: REV-S1-007-01 E-table** | §1.2 (E2, E3) |
 | **v3: REV-S1-008-01 E4c, stage inset** | §1.2 (E4c + chamfer lines), §1.1 (stage-inset) |
+| **v4: DEF-S2-018-03** | §5.2, §5.4, §7.3, §8.3; tiers.md §4, §6, §7.1 L7/L8; motion-tokens.md §3 |
+| **v4: DEF-S2-018-05** | §1.2, §6.2, §6.3 (E4c 5 px); §3.1 (10 triangles, Δ3); §7.2 (Δ4); §4.3 (Δ5); budgets.md §2 (11.9 KB) |
+| **v4: DEF-S2-018-06** | §6.4 (1920 case and method) |
+| **v4: DA-1** | §8.2 |
+| **v4: DA-2, DA-4** | motion-tokens.md §7, §3 |
+| **v4: DA-5 + DEF-S2-015-09** | tiers.md §2.0 |

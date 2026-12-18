@@ -20,12 +20,16 @@
 // Binding reading (spec 8.3 v3 = ADR-0017 amendment 1 part G): method A per field position, at most one transition per
 // position per frame pair, a flash = two opposing transitions over time; pass = A <= 2 in every 1000 ms window. The literal
 // count (concurrent opposite changes paired) and method C are reported alongside; literal > 3 would be a defect.
-// Usage: node tools/flash.mjs [--quick] [--vp 390|1440] [--tier N] [--workers 4]
+// v3 (S2-018 attempt 2): the counter lives in tools/flashcount.mjs (unit-tested; DEF-S2-018-03 recount fix); P-alt250/267
+// from each of the 7 starting prints at every tier; pass also requires <= 3 Tier 4 swaps in any 1000 ms window (PN-2).
+// Usage: node tools/flash.mjs [--quick] [--vp 390|1440] [--tier N] [--workers 4] [--only <pattern prefix>]
 import { launch, open, save, csv, decodePNG, relL } from './lib.mjs';
+import { addEvent, countEvents } from './flashcount.mjs';
 
 const FRAME = 1000 / 60;
 const argv = process.argv.slice(2); const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 const QUICK = argv.includes('--quick');
+const ONLY = arg('--only', null); // e.g. --only P-alt (pattern-name prefix)
 const VPS = { 390: { w: 390, h: 844, scale: 0.5, mobile: true }, 1440: { w: 1440, h: 900, scale: 0.25 } };
 
 function patterns(tier) {
@@ -38,6 +42,9 @@ function patterns(tier) {
     const taps = [{ t: 0, kind: 'next' }]; for (let i = 1; i * I + ph < 10000; i++) taps.push({ t: i * I + ph, kind: i % 2 ? 'prev' : 'next' });
     P.push({ name: `P-slot-${I}+${ph}`, dur: 10000, taps });
   }
+  // v3 (DEF-S2-018-03, AC17): Prev/Next alternations every 250 ms and 267 ms from each of the 7 starting prints (3 s each)
+  for (const I of [250, 267]) for (let f = 0; f < 7; f++) P.push({ name: `P-alt${I}-f${f}`, frame: f, dur: 3000, taps: Array.from({ length: Math.floor(3000 / I) }, (_, i) => ({ t: i * I, kind: i % 2 ? 'prev' : 'next' })) });
+  if (ONLY) return P.filter((p) => p.name.startsWith(ONLY));
   return QUICK ? P.filter((p) => ['P-burst', 'P-slot-334+0', 'P-slot-350+40'].includes(p.name)).map((p) => ({ ...p, dur: Math.min(p.dur, 4000) })) : P;
 }
 
@@ -106,17 +113,12 @@ class Analyzer {
     for (let p = 0; p < this.pos.length; p++) {
       const [x, y] = this.pos[p]; const x1 = Math.min(w, x + fw), y1 = Math.min(this.h, y + fh);
       if (ii[y1 * W1 + x1] - ii[y * W1 + x1] - ii[y1 * W1 + x] + ii[y * W1 + x] < need) continue;
-      const a = this.aEv[p]; const prev = a[a.length - 1];
+      const a = this.aEv[p];
       // concurrent opposite changes in one field (e.g. one photo swap: part brighter, part darker) are ONE transition of
-      // either sign ('mixed', 2), not a pair; the literal count (lit) pairs them and is reported alongside.
-      if (prev && prev.t === t) { if (prev.sign !== sign) { prev.sign = 2; prev.lit = true; } continue; }
-      a.push({ t, sign }); while (a.length && a[0].t <= t - 1000 + 1e-6) a.shift();
-      // a run of same-sign events is ONE transition still in progress (a sweep crossing the 25 % threshold on consecutive
-      // frames), so runs collapse before pairing
-      const runs = []; for (const e of a) if (!runs.length || e.sign === 2 || runs[runs.length - 1] !== e.sign) runs.push(e.sign);
-      let pairs = 0, last = 0; for (const sg of runs) { if (last && (sg === 2 || last === 2 || sg === -last)) { pairs++; last = 0; } else last = sg; }
-      const lruns = []; for (const e of a) for (const sg of e.lit ? [1, -1] : [e.sign]) if (!lruns.length || lruns[lruns.length - 1] !== sg) lruns.push(sg);
-      let lit = 0; last = 0; for (const sg of lruns) { if (last && sg === -last) { lit++; last = 0; } else last = sg; }
+      // either sign ('mixed', 2) for method A and a pair for the literal count (part G rule 2). v2 (DEF-S2-018-03): the
+      // list is recounted whenever it changes, including when an event turns mixed (v1 skipped that recount).
+      if (!addEvent(a, t, sign)) continue;
+      const { pairs, lit } = countEvents(a);
       if (pairs > this.worstA.k) this.worstA = { k: pairs, t, pos: this.pos[p].map((v) => v * this.css), ev: a.map((e) => `${e.t.toFixed(0)}${e.sign === 2 ? "x" : e.sign > 0 ? "+" : "-"}`).join(" ") };
       if (lit > (this.worstAlit ?? 0)) this.worstAlit = lit;
     }
@@ -155,7 +157,7 @@ async function runOne(browser, vpKey, tier, pat) {
   const vp = VPS[vpKey];
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: !!vp.mobile, hasTouch: !!vp.mobile });
   const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page);
-  await open(page, `tier=${tier}&clock=manual&renderer=raw&wrap=1`); // v2: raw WebGL2 is the primary path (ADR-0017 am. 1 E); wrap=1 is the test-only flag so P-burst keeps cycling past print 7
+  await open(page, `tier=${tier}&clock=manual&renderer=raw&wrap=1&frame=${pat.frame ?? 0}`); // v2: raw WebGL2 is the primary path (ADR-0017 am. 1 E); wrap=1 is the test-only flag so P-burst keeps cycling past print 7
   await page.evaluate(() => { __ubPerf.clock.step(16.667); window.__t0 = __ubPerf.clock.now(); __ubPerf.reset(); });
   const pw = Math.round(vp.w * vp.scale), ph = Math.round(vp.h * vp.scale);
   const an = new Analyzer(pw, ph, 1 / vp.scale, vp.w);
@@ -187,8 +189,8 @@ async function runOne(browser, vpKey, tier, pat) {
   const A = an.resultA();
   return {
     viewport: vpKey, tier, pattern: pat.name, frames: steps + 1, flashesC: an.worstC.k, flashesC_at: an.worstC.t, flashesB_upperBound: an.worstB.k, flashesB_at: an.worstB.t, flashesA: A.worstFlashesPerWindow, flashesA_at: A.worstFlashesAt, flashesA_detail: A.worstDetail, flashesA_literal: A.literalConcurrentPairs, viewportWidePairs_v1: A.viewportWideSignPairs_v1, transitionsA: A.worstTransitionsPerWindow,
-    startsPerWindow: winMax(S), modelTransitionsPerWindow: winMax([...S, ...U].sort((a, b) => a - b)), t4SwapsPerWindow: winMax(swaps), cycles: S.length, apertureDecreases: decreases,
-    pass: A.worstFlashesPerWindow <= 2 && A.literalConcurrentPairs <= 3 && an.worstC.k <= 2 && decreases === 0, // ADR-0017 am. 1 part G: method A <= 2 binds; literal > 3 is a defect; C corroborates
+    startsPerWindow: winMax(S), modelTransitionsPerWindow: winMax([...S, ...U].sort((a, b) => a - b)), t4SwapsPerWindow: winMax(swaps), t4MinSpacingMs: swaps.length > 1 ? +Math.min(...swaps.slice(1).map((t, i) => t - swaps[i])).toFixed(1) : '', t4Swaps: swaps.length, cycles: S.length, apertureDecreases: decreases,
+    pass: A.worstFlashesPerWindow <= 2 && A.literalConcurrentPairs <= 3 && an.worstC.k <= 2 && decreases === 0 && winMax(swaps) <= 3, // ADR-0017 am. 1 part G: method A <= 2 binds; literal > 3 is a defect; C corroborates
     wcagLimit3: A.worstFlashesPerWindow <= 3 && an.worstC.k <= 3
   };
 }
@@ -208,5 +210,5 @@ await Promise.all(Array.from({ length: workers }, async () => {
 await browser.close();
 results.sort((a, b) => a.viewport.localeCompare(b.viewport) || a.tier - b.tier || a.pattern.localeCompare(b.pattern));
 const head = Object.keys(results[0]);
-save(QUICK ? 'flash-quick.csv' : 'flash-summary.csv', csv([head, ...results.map((r) => head.map((h) => r[h] ?? ''))]));
+save(QUICK ? 'flash-quick.csv' : ONLY ? `flash-${ONLY}.csv` : 'flash-summary.csv', csv([head, ...results.map((r) => head.map((h) => r[h] ?? ''))]));
 console.log(`\n${results.filter((r) => r.pass).length}/${results.length} pass; worst flashes A ${Math.max(...results.map((r) => r.flashesA))}, C ${Math.max(...results.map((r) => r.flashesC))}, B upper bound ${Math.max(...results.map((r) => r.flashesB_upperBound))}; aperture decreases ${results.reduce((a, r) => a + r.apertureDecreases, 0)}`);

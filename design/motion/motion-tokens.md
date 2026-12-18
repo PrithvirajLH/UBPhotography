@@ -1,7 +1,15 @@
 # S1-005 — Motion tokens (values for S1-007 to publish)
 
-- **Version:** motion-spec-v2 · **Owner of values:** motion-designer · **Publisher:** ui-ux-designer, in
+- **Version:** **motion-spec-v4** (S2-018 attempt 2) · **Owner of values:** motion-designer · **Publisher:** ui-ux-designer, in
   `design/design-system/tokens.json` (S1-007; HANDOFF-CONTRACTS "Motion ↔ UI").
+- **v4 changes** (S2-018; no v3 of this file existed, the number follows signature-spec). **For S2-020 to republish:**
+
+  | Change | Token | Old → new | Source |
+  |---|---|---|---|
+  | **Changed (tightening)** | `t4.swap.minSpacingMs` (tokens.json `motion.flash.t4SwapMinSpacingMs`) | **250 → 334 ms**, now measured between the frame timestamps that apply swaps, so ≤ 3 swaps start in any half-open 1000 ms window | DEF-S2-018-03, ADR-0017 PN-2 |
+  | Wording only | §3 `flash.window.*` description; §7 "Viewer slide" and "Live-region announcements" rows | no value changes | DA-2, DA-4 (PD-016; `portfolio.md` §0.4 / §0.5) |
+
+  **No other token value changed** (the 2 / 1000 ms window values, every duration, easing and alpha are as in v2).
 - **v2 changes** (REV-S1-005-01):
 
   | Change | Tokens | Defect |
@@ -79,9 +87,9 @@
 | `easel.rim` (T1) | Blinn–Phong exponent 32, output ≤ `#FFFFFF` | |
 | `easel.grain` (T1) | ±1.5 % encoded, moving blades only | → 0 in the convergence |
 | `easel.rest.edge` (E1–E5, E4c) | derived values in `signature-spec.md` §1.2. Computed at runtime from the lamp and geometry (§3.5) and written as CSS custom properties | S1-007 publishes the 390 defaults as elevation tokens: E1 `3.7px 4.6px 2.1px 0 rgba(0,0,0,.20)` |
-| `flash.window.maxStarts` | 2 | Sliding window: a cycle may start at t only if fewer than 2 starts lie in (t − `flash.window.ms`, t]. Wall clock, never paused (spec §5.2). Tiers 1–3 |
+| `flash.window.maxStarts` | 2 | Sliding window: an event may start at t only if fewer than 2 recorded events lie in (t − `flash.window.ms`, t]. Wall clock, never paused (spec §5.2). **Easel (Tiers 1–3):** the events are cycle starts. **Viewer (v4 wording, DA-4):** it covers **every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier** (`portfolio.md` §0.5 at 67ddcb4), and the viewer records **completion times** (the frame a fade finishes, or the frame of an instant cut or close), which can only make the window stricter |
 | `flash.window.ms` | 1000 | — |
-| `t4.swap.minSpacingMs` | 250 ms | Tier 4 swap spacing |
+| `t4.swap.minSpacingMs` | **334 ms** (v4; was 250) | Tier 4 swap spacing, measured between the **frame timestamps** that apply swaps: a swap is applied only in a frame ≥ 334 ms after the frame of the previous swap, so **≤ 3 swaps start in any half-open 1000 ms window** after frame quantisation (60 Hz gives 350 ms). Earlier requests are deferred; the latest wins (spec §5.2, tiers.md §4) |
 | `gesture.edge` / `.commit` / `.ratio` / `.time` / `.abort.dy` | 20 px / 32 px / 1.5 / 500 ms / 24 px | Swipe (spec §2.2) |
 
 ## 4. Sequencing, ownership and interruption rules
@@ -154,9 +162,9 @@
 | Easel counter / Full frame pressed | Next frame (`dur.ack`) | Next frame |
 | Chapter chip jump (F1) | `scrollIntoView({behavior: 'smooth'})`: user-initiated, native | `behavior: 'auto'` |
 | Viewer open from a plate | 240 ms opacity on the viewer layer. The thumbnail does not fly in (no FLIP over the photo) | Instant |
-| Viewer slide (slideshow or manual) | 200 ms cross-fade; manual steps use the same sliding-window rule as the Easel (≤ 2 starts in any (t − 1000, t] window, programmatic changes only) | Instant |
+| Viewer slide (slideshow or manual) | 200 ms cross-fade. The same sliding-window rule as the Easel (≤ 2 in any (t − 1000, t] window) applies to **every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier** (`portfolio.md` §0.5, the viewer limiter VL; v4, DA-4). Viewer entries are **completion times** | Instant (the limiter still applies to instant cuts) |
 | Form error summary | No motion; focus moves (UI pattern) | Same |
-| Live-region announcements | Settled states only | Same |
+| Live-region announcements | Settled states only. **For the viewer (v4, DA-2), the settled state is the accepted logical position:** it is announced ≤ 100 ms after the request, in the same task, even while the pixels are deferred (fade, decode or the viewer limiter VL); intermediate pixels and superseded requests are never announced (`portfolio.md` §0.4) | Same |
 
 ## 8. Suggested `tokens.json` shape (for the UI lane; the structure is S1-007's call)
 ```json
@@ -170,7 +178,7 @@
                "converge": 120, "complete": 220, "staggerPair": 40, "holdBurst": 333, "holdDecode": 800,
                "lamp": { "xOfW": -0.5, "yOfH": -0.5, "zU": 160, "rU": 160 }, "sigmaRatio": 0.266, "easelHeightU": 1,
                "alpha": { "falloffMax255": 10, "shadow": 0.20, "gradientMax255": 6 } },
-    "flash": { "windowMaxStarts": 2, "windowMs": 1000, "t4SwapMinSpacingMs": 250 }
+    "flash": { "windowMaxStarts": 2, "windowMs": 1000, "t4SwapMinSpacingMs": 334 }
   }
 }
 ```

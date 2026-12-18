@@ -1,4 +1,4 @@
-// shell.js - the Easel controller for every tier (S1-006 prototype; motion-proto-v2 for S2-018).
+// shell.js - the Easel controller for every tier (motion-proto-v3, S2-018).
 // Tier 4 needs only this file + core.js (instant swaps). Tier 3 lazily imports t3.js; Tier 1/2 lazily imports t12-<renderer>.js.
 // URL (every state is reproducible; PD-005):
 //   ?tier=1|2|3|4 (alias ?motion=)  force a tier (QA override)       ?reduced=1  reduced motion -> Tier 4
@@ -117,7 +117,7 @@ function ensureDecoded(tg) {
   const k = keyOf(tg); if (decoded.has(k)) { const r = decoded.get(k); decoded.delete(k); decoded.set(k, r); return r.p; } // LRU touch
   const im = new Image(); im.decoding = 'async'; im.sizes = `${winFor(tg).w}px`; im.srcset = srcsetFor(tg); im.src = srcFor(tg);
   const rec = { ok: false, failed: false, p: null, im };
-  rec.p = im.decode().then(() => { rec.ok = true; }, () => { rec.failed = true; });
+  const t0 = clock.now(); rec.p = im.decode().then(() => { rec.ok = true; log('decoded', { i: tg.i, full: !!tg.full, ms: clock.now() - t0 }); }, () => { rec.failed = true; });
   decoded.set(k, rec); trimDecoded(); return rec.p;
 }
 function retainedInfo() {
@@ -197,7 +197,7 @@ function makeMachine(forTier) {
 
 let raf = null, wakeId = null, drawing = null, frameIdx = 0, prevTs = null, cycleId = null, lastCycleStats = null, seed = 0;
 let ctxLost = false, lossCount = 0, restoreTimer = null, capTo4AtRest = false;
-let t4Last = null, t4Timer = null;
+let t4Last = null, t4Timer = null, t4Raf = null; // t4Last = FRAME timestamp of the last applied Tier 4 swap (v3)
 const frameWindow = new C.FrameWindow();
 
 function kick() { if (raf == null) raf = clock.raf(frame); }
@@ -270,24 +270,31 @@ function request(tg, how) {
   const t = clock.now();
   latest = tg; ack(tg);
   log('request', { i: tg.i, full: tg.full, how });
-  if (tier === 4 || !M) return t4Request(tg);
+  if (tier === 4 || !M) return t4Request();
   const kind = M.request(t, tg);
   perf.latency.push({ t, kind, phase: M.phase });
   if (kind === 'noop') { announce(shown); return; }
   if (!isDecoded(tg)) ensureDecoded(tg);
   scheduleWake(); kick();
 }
-function t4Request(tg) {
-  if (t4Timer != null) { clock.clear(t4Timer); t4Timer = null; }
-  const go = () => {
-    t4Timer = null; const t = clock.now();
-    if (!C.t4Allowed(t, t4Last)) { t4Timer = clock.after(C.t4Next(t, t4Last) - t, go); return; }
-    const target = latest; if (shown && keyOf(target) === keyOf(shown)) { announce(shown); return; }
-    const doSwap = () => { t4Last = clock.now(); applyFrame(target); setCaption(target); announce(target); log('t4swap', { i: target.i }); trimDecoded(); };
-    if (isDecoded(target)) doSwap();
-    else ensureDecoded(target).then(() => { if (keyOf(latest) === keyOf(target)) doSwap(); else go(); });
-  };
-  go();
+// Tier 4 (v3, spec 5.2 v4 / PN-2): the acknowledgement (counter, Full frame state, rail ends) is immediate in request().
+// The swap itself is applied inside a frame callback, and only when that frame's timestamp is >= t4.swap.minSpacingMs
+// (334 ms) after the frame that applied the previous swap, so at most 3 swaps start in any half-open 1000 ms window after
+// frame quantisation. Earlier requests are deferred; one pending frame or timer at a time; the latest request wins.
+function t4Request() {
+  if (t4Raf != null || t4Timer != null) return; // already scheduled: it reads `latest` when it runs
+  t4Raf = clock.raf(t4Frame);
+}
+function t4Frame(ts) {
+  t4Raf = null;
+  const target = latest;
+  if (shown && keyOf(target) === keyOf(shown)) { announce(shown); return; }
+  if (!C.t4Allowed(ts, t4Last)) {
+    t4Timer = clock.after(Math.max(0, C.t4Next(ts, t4Last) - clock.now()), () => { t4Timer = null; t4Raf = clock.raf(t4Frame); });
+    log('t4defer', { i: target.i, until: C.t4Next(ts, t4Last) }); return;
+  }
+  if (!isDecoded(target)) { ensureDecoded(target).then(() => { if (t4Raf == null && t4Timer == null) t4Raf = clock.raf(t4Frame); }); return; }
+  t4Last = ts; applyFrame(target); setCaption(target); announce(target); log('t4swap', { i: target.i, ts }); trimDecoded();
 }
 function step(d) {
   const i = latest.i + d;

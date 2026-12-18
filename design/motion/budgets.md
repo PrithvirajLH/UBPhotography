@@ -1,6 +1,8 @@
 # S1-005 / S2-018 — Motion budgets per tier (numeric)
 
-- **Version:** **motion-spec-v3** · **Owner:** motion-designer · **Date:** 2026-12-18 · **v3 deltas (S2-018):** (1) new §3.1,
+- **Version:** **motion-spec-v4** · **Owner:** motion-designer · **Date:** 2026-12-18 · **v4 delta (S2-018 attempt 2):** §2 v3
+  note: the raw WebGL2 prototype figure is corrected from 11.0 to the measured **11.9 KB** gzip, and the §1 triangle
+  estimate from ≈ 42 to the measured 10 (DEF-S2-018-05); no budget (ceiling) changes. · **v3 deltas (S2-018):** (1) new §3.1,
   the retained decoded-image bound (prototype delta 10): **≤ 2 retained decoded images**, counted inside the ADR-0017 part A
   all-inclusive texture-memory and JS-heap rows, which do not change; (2) §3's desktop column is re-derived for the v3 stage
   (891 × 606 at 1440 × 900, signature-spec §1.1): 17.3 MB, and the 20.0 MB cap-bound figure still holds as the desktop worst
@@ -26,7 +28,7 @@
 | CPU work per transition frame (update + draw submit) | — | ≤ 2 ms (unthrottled), ≤ 6 ms at 4× CPU | same | ≤ 1 ms (WAAPI setup only at phase changes) | ≤ 50 ms per swap task |
 | GPU time per frame (where timer queries exist) | — | ≤ 8 ms (390, DPR 2) | ≤ 4 ms (DPR 1.5) | — | — |
 | Draw calls per frame | ≤ 100 / ≤ 50 / ≤ 15 / — | **2** (≤ 3 with contingency) | **2** (≤ 3) | 0 WebGL | 0 |
-| Triangles | — | ≈ 42 (≤ 200) | ≈ 42 (≤ 200) | — | — |
+| Triangles | — | 10 (≤ 200; v4: was "≈ 42" before the chamfer moved into the fragment shader, signature-spec §3.1) | 10 (≤ 200) | — | — |
 | Shader fragment cost | — | ShadowLight ≤ 48 ALU (estimate 42), blades ≤ 32 ALU (estimate 30), **0 texture fetches**, ≤ 2.0 fragments/px overdraw | ≤ 40 / ≤ 20 ALU (v1: 32; erf edges, v2), 0 fetches, ≤ 2.0 overdraw | — | — |
 | Post-processing passes / render targets | — | 0 / 0 | 0 / 0 | — | — |
 | **Texture memory** (strict: GPU and decoded image memory caused by the motion layer, §3) | ≤ 128 / ≤ 64 / ≤ 16 MB / — | mobile ≤ 6.4 MB; desktop ≤ 20.4 MB | ≤ 3.4 MB (mobile); ≤ 9.6 MB (desktop) | ≤ 1.8 MB of layers (≤ 8.8 MB with the prefetched bitmap) | 0 |
@@ -59,7 +61,8 @@
 | Total at T4 | **0** | 0 | |
 
 **v3 note (ADR-0017 amendment 1 E1/E2):** the raw WebGL2 path is the production path, gated at **≤ 40 KB gzip** for the
-built Tier 1/2 chunk (prototype: 11.0 KB, README §3.9). The three.js column applies only under the E4 fallback, with the
+built Tier 1/2 chunk (prototype motion-proto-v2/v3: **11.9 KB** = t3 1.57 + t12-raw 4.70 + core 5.65, results/bundle.json,
+README §3.9; v4 corrects the v3 text's 11.0, which was the motion-proto-v1 figure, DEF-S2-018-05). The three.js column applies only under the E4 fallback, with the
 212 KB gate.
 
 **Re-open trigger (ADR-0005, PD-003):** if S2-009 measures more than 212 KB, the builder and motion-designer reduce scope

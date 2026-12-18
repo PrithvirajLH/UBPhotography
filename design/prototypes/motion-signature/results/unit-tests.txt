@@ -1,31 +1,38 @@
   uncapped overshoot reproduced: 1.537 px
-✔ stage geometry table (spec 1.1) (0.9445ms)
-✔ one lamp: offsets, sigma and edge alpha at 390, 4:5 (spec 1.2 / 3.3) (0.3222ms)
-✔ E1 profile on the wall (spec 1.2 table, +/-0.001) (0.1382ms)
-✔ 7-stop CSS approximation error <= 0.004 alpha (spec 3.5) (1.3843ms)
-✔ erf polynomial accuracy (|error| <= 1.5e-7) (0.1009ms)
-✔ easing: ease.blade.open starts at slope 5.25 and stays in [0,1] (0.8851ms)
-✔ DEF-S1-005-08: uncapped Hermite overshoots for a tap at the start of the open (reproduces the defect) (2.0623ms)
-✔ DEF-S1-005-08: a tap at the start of the open never overshoots or reverses (capped slope) (14.8643ms)
-✔ DEF-S1-005-08: no tap anywhere in the reveal (1 ms grid) decreases the aperture (136.6016ms)
-✔ limiter L1-L7 (0.2441ms)
-✔ worked example: T1/T2 alternating every 334 ms -> S = {0, 554, 1222, 1890} (0.6015ms)
-✔ worked example: T3 alternating every 350 ms -> S = {0, 570, 1270, 1970} (0.2289ms)
-✔ P-slot (334-400 ms, +0/+40 phase) and P-burst / P-alt6: <= 2 starts and <= 4 transitions per window, aperture monotone while revealing (16.93ms)
-✔ latency: tap -> close start <= 220 ms (analytic), <= 253 ms with 2 frames of quantisation (5.3614ms)
-✔ selectTier cases 1-11 (0.3605ms)
-✔ runtime rule cases 12, 13, 16 (0.2246ms)
-✔ case 19: a request during slot, dwell or open never decreases the aperture; next close at max(completion end, limiter) (0.1651ms)
-✔ v3 desktop geometry: W derived from H, even 18 px mat, 24 px gap (spec 1.1, DEF-S1-006-01) (0.4047ms)
-✔ v3 stage-inset below 600: W = viewport - 2 x 20 (spec 1.1, PC-5) (0.0937ms)
-✔ v3 chamfer weight: 1 up to 1.0 px, linear to 0 at 2.0 px, mean width 1.5 px (spec 3.5, DEF-S1-006-02) (0.2732ms)
-✔ v3 overlap of the top and left shadows: aS = 1 - (1 - a0 occT)(1 - a0 occL) <= 0.36 (spec 3.3 / 6.2, delta 2) (0.0788ms)
-✔ v3 retained decoded images: bound 2 (budgets.md 3.1) (0.0189ms)
-ℹ tests 22
+✔ stage geometry table (spec 1.1) (0.9533ms)
+✔ one lamp: offsets, sigma and edge alpha at 390, 4:5 (spec 1.2 / 3.3) (0.2423ms)
+✔ E1 profile on the wall (spec 1.2 table, +/-0.001) (0.1193ms)
+✔ 7-stop CSS approximation error <= 0.004 alpha (spec 3.5) (1.4743ms)
+✔ erf polynomial accuracy (|error| <= 1.5e-7) (0.1149ms)
+✔ easing: ease.blade.open starts at slope 5.25 and stays in [0,1] (0.8963ms)
+✔ DEF-S1-005-08: uncapped Hermite overshoots for a tap at the start of the open (reproduces the defect) (1.9463ms)
+✔ DEF-S1-005-08: a tap at the start of the open never overshoots or reverses (capped slope) (15.3009ms)
+✔ DEF-S1-005-08: no tap anywhere in the reveal (1 ms grid) decreases the aperture (137.833ms)
+✔ limiter L1-L7 (0.26ms)
+✔ worked example: T1/T2 alternating every 334 ms -> S = {0, 554, 1222, 1890} (0.5775ms)
+✔ worked example: T3 alternating every 350 ms -> S = {0, 570, 1270, 1970} (0.2423ms)
+✔ P-slot (334-400 ms, +0/+40 phase) and P-burst / P-alt6: <= 2 starts and <= 4 transitions per window, aperture monotone while revealing (17.2777ms)
+✔ latency: tap -> close start <= 220 ms (analytic), <= 253 ms with 2 frames of quantisation (5.3472ms)
+✔ selectTier cases 1-11 (0.3416ms)
+✔ runtime rule cases 12, 13, 16 (0.2285ms)
+✔ case 19: a request during slot, dwell or open never decreases the aperture; next close at max(completion end, limiter) (0.3348ms)
+✔ v3 desktop geometry: W derived from H, even 18 px mat, 24 px gap (spec 1.1, DEF-S1-006-01) (0.1989ms)
+✔ v3 stage-inset below 600: W = viewport - 2 x 20 (spec 1.1, PC-5) (0.0796ms)
+✔ v3 chamfer weight: 1 up to 1.0 px, linear to 0 at 2.0 px, mean width 1.5 px (spec 3.5, DEF-S1-006-02) (0.2607ms)
+✔ v3 overlap of the top and left shadows: aS = 1 - (1 - a0 occT)(1 - a0 occL) <= 0.36 (spec 3.3 / 6.2, delta 2) (0.0714ms)
+✔ v3 retained decoded images: bound 2 (budgets.md 3.1) (0.0165ms)
+✔ v4 Tier 4 rule (PN-2, DEF-S2-018-03): requests every 250 ms -> swaps 350 ms apart at 60 Hz, <= 3 in any half-open 1000 ms window (1.1424ms)
+  4 swaps / 1000 ms: literal 4, method A 2 (fixed counter)
+  v1 counter on the same events: literal 3 (the undercount)
+✔ DEF-S2-018-03: four mixed T4 swaps at 0/250/500/750 ms (the old 250 ms rule) give literal 4, method A 2 (0.6685ms)
+✔ DEF-S2-018-03: the v1 counter undercounted the same case as literal 3 (reproduces the defect) (0.1215ms)
+✔ the v4 Tier 4 rule: swaps at 0/350/700 (the 4th deferred to 1050) give literal 3, method A 1 in every window (0.0665ms)
+✔ counter basics: same-sign runs collapse; a single swap is one transition (no flash); window is (t-1000, t] (0.3755ms)
+ℹ tests 27
 ℹ suites 0
-ℹ pass 22
+ℹ pass 27
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 245.1737
+ℹ duration_ms 265.8923

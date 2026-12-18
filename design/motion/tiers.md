@@ -1,6 +1,11 @@
 # S1-005 — Adaptive rendering tiers 1–4: selection, runtime rule, Tier 4
 
-- **Version:** motion-spec-v2 · **Owner:** motion-designer · **Date:** 2026-12-18 · v2: rule "D1" renamed "DK1" (DEF-S1-005-06); limiter unit cases §7.1 (DEF-S1-005-02); §4 rows aligned with the one-lamp model (DEF-S1-005-03).
+- **Version:** **motion-spec-v4** (S2-018 attempt 2) · **Owner:** motion-designer · **Date:** 2026-12-18 · **v4 (no v3 of this
+  file existed; the number follows signature-spec):** (1) **Tier 4 swap rule tightened** (DEF-S2-018-03, ADR-0017 PN-2):
+  `t4.swap.minSpacingMs` 250 → **334 ms**, measured between the frame timestamps that apply swaps, so **at most 3 swaps
+  start in any half-open 1000 ms window** after frame quantisation (§4 rows "Cycle" and "Flash limiter", §6, §7.1 L7/L8);
+  (2) **new §2.0, the tier read contract** (DA-5, as `portfolio.md` §0.2 at 67ddcb4) plus the Easel-page shell import of
+  `motion-lite` with one shared `selectTier` (DEF-S2-015-09). Nothing else changed; nothing is loosened. · v2: rule "D1" renamed "DK1" (DEF-S1-005-06); limiter unit cases §7.1 (DEF-S1-005-02); §4 rows aligned with the one-lamp model (DEF-S1-005-03).
 - **Binding inputs:** MOTION-STANDARDS §2 (tiers, selection, runtime, user control) and §5; ADR-0005 (`TierController`:
   pure and unit-tested, with capability signals, a rolling ~2 s frame time and hysteresis); ADR-0014; UD-001.
 - **Companion:** `signature-spec.md` §7 gives the rendering per tier. `budgets.md` gives the numbers each tier must meet.
@@ -17,6 +22,37 @@ Every tier keeps the same content, navigation, photo access, Contact, readabilit
 (MOTION §2 "All"). The photograph is the native-density DOM `<img>` at every tier and every moment.
 
 ## 2. Initial selection (no UA sniffing; the pure function `selectTier(signals) → {tier, reasons[]}`)
+
+### 2.0 The tier read contract (v4; DA-5 from `portfolio.md` §0.2 at 67ddcb4, extended for DEF-S2-015-09)
+Other code never re-runs selection; it reads the result from `<html>` and listens for one event. This table is the
+contract, word for word as `portfolio.md` §0.2 at 67ddcb4 defines it:
+
+| Attribute or event on `<html>` / `document` | Values | Written by | When |
+|---|---|---|---|
+| `data-motion` | `auto` · `reduce` | Stage A head bootstrap (§2.1), the site switch (§5), the TierController | Before first paint; on a live change |
+| `data-tier` | `pending` · `4` · `3` · `2` · `1` | **Stage A** writes `4` for A1–A3 (with `data-motion="reduce"`), **`4` for A4 cap = 4 and for A5 no WAAPI** (with `data-motion="auto"`), else the A4 cap if it is 3, else `pending`. **Stage B** replaces `pending` with `3` (B1–B3, or cap 3) or `2` ("T1/T2 candidate"; on a page with no Easel, Stage C never runs, and nothing outside the Easel differs between T1 and T2). **Stage C** and the runtime rule (§3) write `1`/`2`/`3`/`4` on an Easel page, including a context-loss cap to 4 | As stated; never removed |
+| `ub:tier` (`CustomEvent` on `document`, `detail: {tier, reasons}`) | — | Whoever writes `data-tier` | After every write |
+
+- **Readers** derive their motion mode when a transition starts, never cached at load: `still` if `data-motion` is absent
+  (no JS), `data-motion="reduce"`, `prefers-reduced-motion: reduce`, `data-tier="4"` or no `Element.prototype.animate`;
+  `t3` for `data-tier="3"`; `pending` for `"pending"`; `full` for `"2"`/`"1"` (`portfolio.md` §0.2 `mode()`).
+- **Where Stage B runs.**
+  - **Pages without an Easel** (Work, collection, Films, most project stories): the page's deferred module carries a
+    **Stage B hook of ≤ 0.1 KB gzip**: when `data-motion="auto"` and `data-tier="pending"`, `load` →
+    `requestIdleCallback(…, {timeout: 3000})` → `import()` the lazy **`motion-lite`** module (≤ 0.8 KB gzip planning
+    figure). It evaluates B1–B3 with `selectTier`, writes `data-tier` (`3` or `2`) and dispatches `ub:tier`. The hook
+    counts in the initial route; `motion-lite` does not. Under `reduce` or `data-tier="4"` the hook does nothing and
+    `motion-lite` is never fetched.
+  - **Pages with an Easel (v4, DEF-S2-015-09):** the Easel's shell controller (≤ 1 KB gzip, S2-009) hosts Stage B. It
+    imports **the same `motion-lite` module**, at the same moment and under the same conditions as the hook, so there is
+    **one shared `selectTier`** (Stage B and the A4 cap in `motion-lite`; Stage C's C1–C3 / M1 / M2 / DK1 rules live in the
+    same pure function and are evaluated with the probe results inside the lazy T1/T2 chunk, which imports it from
+    `motion-lite`). The shell adds only the `import()` call and the `ub:tier` listener; `motion-lite` is lazy and
+    outside both budgets.
+  - **Budgets (ADR-0017 part C, unchanged):** Stage A bootstrap ≤ 0.8 KB gzip (including its `data-tier` writes) + shell
+    controller ≤ 1 KB gzip = **1.8 KB** total; the ≤ 0.1 KB hook exists only on pages without an Easel, which have no shell
+    controller. Stage A's A1–A5 must run inline before first paint, so they are the one place the rules are written twice;
+    S2-009 adds a unit test that the inline Stage A and `selectTier` agree on every A1–A5 case of §7.
 
 ### 2.1 Stage A: inline head bootstrap (≤ 0.8 KB gzip, synchronous, before first paint; in the 60 KB initial-route budget)
 Rules are evaluated in order, and the first match wins:
@@ -146,8 +182,8 @@ The upgrade applies at the next rest, and the session counts it.
 | Falloff | α ≤ 10/255 analytic | same | radial gradient element α ≤ 10/255 | none |
 | Shadows | one-lamp Gaussian edges (contact-hardening), E4c cross-shadows | same | static rest profile on the translating edge strips | static rest profile (E4, E4c) |
 | Closed hold (swap under full cover) | 40 ms | 40 ms | 40 ms | — |
-| Cycle | 768 ms | 768 ms | 720 ms | instant swap, ≥ 250 ms apart |
-| Flash limiter | sliding window: ≤ 2 cycle starts in (t − 1000, t] | same | same | swaps ≥ 250 ms apart |
+| Cycle | 768 ms | 768 ms | 720 ms | instant swap; swaps ≥ 334 ms apart (frame timestamps; v4) |
+| Flash limiter | sliding window: ≤ 2 cycle starts in (t − 1000, t] | same | same | **v4 (PN-2):** a swap is applied only in a frame whose timestamp is ≥ `t4.swap.minSpacingMs` = 334 ms after the frame that applied the previous swap, so **≤ 3 swaps start in any half-open 1000 ms window** (60 Hz quantises the spacing to 350 ms); earlier requests are deferred, latest wins (signature-spec §5.2) |
 | `reveal.*` / `entrance.hang` | full | full | reduced (`variants.md`) | none |
 | `drift.depth` | ✓ (CSS view timeline) | ✓ | — | — |
 
@@ -173,7 +209,10 @@ Tier 4 **is** the rest composition that every tier comes back to. It is not a re
 - **Behaviour:**
   - Prev, Next and Full frame swap in one step after off-screen decode.
   - The counter and pressed state update in ≤ 100 ms.
-  - Swaps are ≥ 250 ms apart and the latest request wins.
+  - **Swaps follow the v4 rule (§4 "Flash limiter"): ≥ 334 ms apart in frame time, so ≤ 3 in any half-open 1000 ms
+    window.** A request inside that spacing is deferred, and the latest request wins (superseded targets are never shown).
+    An isolated request (no swap in the previous 334 ms) is applied on the next frame after decode (≤ 250 ms + decode,
+    signature-spec §5.3).
   - `dominant_color` appears only on a decode failure or a 3 s timeout.
   - A polite announcement reports the settled frame. Focus stays on the button.
 - **No JS:** frame 0, plus a native `<details>` "All n prints" with lazy matted prints (concepts §1.3).
@@ -217,4 +256,5 @@ max(t, S[n−2] + 1000).
 | L4 | [0, 500] | t = 999.9 / t = 1000.0 | deny / allow | — | half-open window boundary |
 | L5 | [0, 100] | t = 5000, 5001, 5002 | allow, allow, deny until 6000 | same | recovery after idle (control) |
 | L6 | [0, 600] | t = 1200, while the document is hidden during 700–1100 | allow at 1200 (wall clock) | — | the clock is never paused |
-| L7 (T4) | last swap at 0 | t = 249.9 / 250.0 | deny / allow | — | swap spacing |
+| L7 (T4, v4) | last swap applied in the frame at 0 | frame t = 333.9 / 334.0 | deny / allow | — | swap spacing (334 ms) |
+| **L8 (T4, v4)** | requests at 0, 250, 500, 750 (the old rule's 4-per-window case), frames every 16.667 ms | applied swap frames | **0, 350, 700, 1050**: the 4th is deferred out of [0, 1000); ≤ 3 swaps in every half-open 1000 ms window at 30/60/90/120/144 Hz for request intervals 16.7–350 ms | — | DEF-S2-018-03 (literal count ≤ 3) |
