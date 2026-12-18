@@ -1,0 +1,14 @@
+32a33
+>   if (process.env.T4ALT) { for (let f = 0; f < 7; f++) for (const I of [250, 267]) P.push({ name: `P-alt${I}-f${f}`, frame: f, dur: 3000, taps: Array.from({ length: Math.floor(3000 / I) }, (_, i) => ({ t: i * I, kind: i % 2 ? 'prev' : 'next' })) }); return P; }
+112c113
+<       if (prev && prev.t === t) { if (prev.sign !== sign) { prev.sign = 2; prev.lit = true; } continue; }
+---
+>       if (prev && prev.t === t) { if (prev.sign !== sign) { prev.sign = 2; prev.lit = true; const lr = []; for (const e of a) for (const sg of e.lit ? [1, -1] : [e.sign]) if (!lr.length || lr[lr.length - 1] !== sg) lr.push(sg); let l2 = 0, la = 0; for (const sg of lr) { if (la && sg === -la) { l2++; la = 0; } else la = sg; } if (l2 > (this.worstAlit ?? 0)) this.worstAlit = l2; } continue; }
+158c159
+<   await open(page, `tier=${tier}&clock=manual&renderer=raw&wrap=1`); // v2: raw WebGL2 is the primary path (ADR-0017 am. 1 E); wrap=1 is the test-only flag so P-burst keeps cycling past print 7
+---
+>   await open(page, `tier=${tier}&clock=manual&renderer=raw&wrap=1&frame=${pat.frame ?? 0}`); // v2: raw WebGL2 is the primary path (ADR-0017 am. 1 E); wrap=1 is the test-only flag so P-burst keeps cycling past print 7
+211c212
+< save(QUICK ? 'flash-quick.csv' : 'flash-summary.csv', csv([head, ...results.map((r) => head.map((h) => r[h] ?? ''))]));
+---
+> save(QUICK ? 'flash-quick.csv' : (process.env.T4ALT ? 'flash-t4alt-fixed.csv' : 'flash-summary.csv'), csv([head, ...results.map((r) => head.map((h) => r[h] ?? ''))]));

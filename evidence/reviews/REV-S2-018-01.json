@@ -1,0 +1,149 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S2-018-01",
+  "type": "creative_review",
+  "task_id": "S2-018",
+  "artifact": "design/motion/signature-spec.md + design/motion/budgets.md (motion-spec-v3) and design/prototypes/motion-signature/ (motion-proto-v2), served by the prototype's serve.mjs from a clean `git archive 0c3584f` copy at http://127.0.0.1:4182/",
+  "artifact_version": "0c3584f",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-18T08:19:11Z",
+  "evidence_inspected": [
+    "`git diff --quiet 0c3584f -- design/motion/ design/prototypes/motion-signature/` clean at start. At the end the only path differing is design/motion/portfolio.md, which is not an S2-018 file (S2-015, e208943). signature-spec, budgets, tiers, motion-tokens, variants and the whole prototype are unchanged versus 0c3584f. Every run served a `git archive 0c3584f` copy, and all tool outputs went to that copy, never to the artifact",
+    "Spec v3 read in full against v2: the §0.0 change table (14 rows), §1.1-§1.3, §3.1, §3.5, §5.1-§5.3, §6.2-§6.4 and §8.3; `git diff bff462f 0c3584f -- design/motion/` (only signature-spec.md and budgets.md changed); v2 §6.4 text compared verbatim; budgets.md v3 §2 note and new §3.1",
+    "No criterion was loosened. Checked: the parity mask code in tools/parity.mjs `compare()` is identical to da1e8eb; T1/T2 CAPS in t12-common.js are identical to da1e8eb; the limiter tokens (windowMaxStarts 2, windowMs 1000, t4Spacing 250) are identical; the §6.4 criterion text is identical apart from the explicit restatement; budgets §1 rows are unchanged",
+    "node --test tests/: 22/22 pass, uncapped overshoot reproduced at 1.537 px (evidence/screenshots/S2-018/repro/unit-tests-rev.txt)",
+    "Reviewer re-runs of the designer tools (real GPU, ANGLE D3D11, Playwright 1.66.0, desktop emulation), in evidence/screenshots/S2-018/repro/: geometry 24/24 plus rail ends (geometry-run.txt); parity 12/12 PASS with the unchanged spec mask, max ΔE00 1.42, edge shift ≤ 0.25 (parity-rev.csv); parity --extra1920 (parity-1920-rev.csv); luminance (luminance-rev.txt, byte-identical to results/luminance.txt); e1-falloff (e1-run.txt); lifecycle (lifecycle-run.txt); tier4 --reps 5 (tier4-run.txt); latency (latency-run.txt); frames t1-raw-4x, t2-raw-4x, t3-4x (frames-run.txt); full flash, 84/84 PASS as the tool counts (flash-run.txt, flash-summary-rev.csv)",
+    "Reviewer flash variant (scratch copy only; diff in repro/flash-reviewer-variant.diff). Step 1: T4 alternation at 250 and 267 ms from each of the 7 starting prints at 390 and 1440, unchanged counter (flash-t4alt-run.txt). Step 2: the same with the literal count recomputed when a same-frame opposite sign makes an event mixed (flash-t4alt-fixed-run.txt). Step 3: the designer's standard T4 patterns with the corrected counter (flash-t4std-fixed-run.txt)",
+    "Independent arithmetic: E3 at α 0.10 over #F2EEE6 gives #DAD6CF, 1.376:1 against #FBF9F4; E2 at α 0.14 gives #D0CDC6, 1.509:1 (1.512 unrounded); overlap max 1 − 0.8² = 0.36; §1.1 worked values recomputed at 1440, 1024, 768, 390 inset, 360 inset and 320 inset",
+    "Reviewer captures (evidence/screenshots/S2-018/, reviewer-capture.mjs, capture-log.json): easel-rest-t{1,2,3,4}-1440, easel-rest-t2-1024, easel-rest-t2-1920, easel-rest-t1-375 and easel-rest-t4-375 (@3), easel-rest-t2-390, easel-inset-t4-320, easel-inset-t2-390, frozen easel-f120-t1-1440, easel-f360-t1-1440, easel-f360-t3-1440, easel-f360-t2-390",
+    "AC9: closed stage at 1440 (freeze 260), easel-closed-t{1,2,3}-1440-chromium.png and -gain24.png. Measured: after a 9 px smooth, the largest step beyond the linear trend is 0.23 level (T1), 0.04 (T2) and 0.18 (T3); no visible band at ×1",
+    "AC10: 2x corner zooms easel-zoom2x-{topleft,topright}-t{1,2,4}-1440-chromium.png and sheet-zoom2x-corners-1440-x3.png; designer capture screenshots/motion-signature-zoom2x-topleft-t1-1440-chromium.png also inspected",
+    "Rail start at 390 (T2): a CDP touch swipe toward the previous print, Tab to Prev and Enter all leave '1 of 7'. Prev has aria-disabled=true with no disabled attribute, and the focus ring is visible (easel-rail-start-prev-focus-390-chromium.png, capture-log.json)",
+    "node design/design-system/tools/check-tokens.mjs: exit 1 only on the expected 'design/motion/ differs from bff462f' (PD-012, S2-020). Contrast: 238 pairs, 215 with a requirement, 0 failures",
+    "Context read: docs/QUALITY-STANDARDS.md, docs/MOTION-STANDARDS.md, docs/EVIDENCE-SCHEMA.md, planning/tasks.json S2-018 / S2-019 / S2-020 / S2-009 / S2-012, ADR-0017 amendment 1 (parts E and G), REV-S1-006-01, REV-S1-008-01, design/ui/sections/signature.experience.md §2 (S1-008 at 3a2b7a7), prototype README §1-§5 and results/*",
+    "Not performed: a screen reader spot check; any physical device; the bundle re-measurement (it downloads esbuild through npx), for which results/bundle.json and README §3.9 were read only"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "excluded_categories_reason": "client_conversion and admin_usability do not apply to a motion specification and prototype (QUALITY-STANDARDS §1 applicability table, motion prototype row).",
+  "scores": {
+    "original_art_direction": {
+      "score": 19,
+      "max": 20,
+      "notes": "The 1440 composition is now the D1 print: an 846 × 576 stage (891 × 606 in production) with even 18 px mats, centred, 24 px under the header, and the rail aligned to the stage edges (easel-rest-t1-1440). The v1 light-box look is gone. The E4c corner now reads as a raised top blade over a lower side blade: the full-width chamfer line sits above the stub, and the stub ends at the stage edge (sheet-zoom2x-corners-1440-x3). E5 banding is gone. Deduction (-1): the approved UI lane still specifies the 1200 × 596 pillarboxed desktop stage, so the two approved specs disagree until the UI adopts v3 (DEF-S2-018-04)."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "The photograph is never moved, tinted or cropped, and at desktop the print now owns the stage (855 × 570 production window, +1.8 % over S1-008). The swap happens under full cover. The wall label follows the settled print. Deduction (-1): the T1 page intermittently resamples the whole photo differently at rest (designer 1 of 12 loads, max 30 levels). I did not reproduce it in 5 reps, but it is unexplained photo-integrity noise to clear in the build (DEF-S2-018-07)."
+    },
+    "mobile_ux": {
+      "score": 19,
+      "max": 20,
+      "notes": "Rail ends now follow easel-rail: aria-disabled, focusable, no-op on tap, Enter, keys and swipe, verified by tool and by hand. stage-inset is exact at 320 (280, rail content 20-300), 360 and 390. No horizontal scroll at any measured width. Tap to first drawn frame max 236.7 ms in my run (0 over 253). Frames at 60 FPS with T3 at 0.3 % over 33.4 ms. The 375 and 390 first viewports are complete. Deduction (-1): on-device feel is still unproven (honestly labelled), and tap-handler maxima rose against v1 (DEF-S2-018-02, already recorded; my run max 7.8 ms)."
+    },
+    "motion_craftsmanship": {
+      "score": 14,
+      "max": 15,
+      "notes": "Parity now passes 12/12 with the unchanged mask and caps (my max 1.42, against v1's 3.39). The fixes are physically motivated: a 1 px chamfer arris and one masked E4 element. The completion is monotone and specified. Three.js and raw WebGL2 are equivalent. The dither is static, so it cannot shimmer. Deduction (-1): at 1920 × 1080 the T1 cap binds again and P0 edge shift is 0.55 px (reproduced). This is outside the AC cases but is a required viewport, and production at 1920 is larger still (DEF-S2-018-06)."
+    },
+    "accessibility": {
+      "score": 7,
+      "max": 10,
+      "notes": "Good: reduced motion goes to T4 with 0 motion JS; WebGL-off renders complete; the canvas is aria-hidden; the rail ends are honest and keep focus; §8.3 now states the binding reading. Deduction (-3): Tier 4, the tier photosensitive and reduced-motion visitors get, produces a literal count of 4 at 390 and 1440 when counted correctly. Spec v3 §8.3 rule 6 and its pass rule cap the literal count at 3 ('literal > 3 fails SC 2.3.1 outright'). The prototype's flash tool undercounts by one, so README §3.3 and results/flash-summary.csv report 3 (DEF-S2-018-03, high). Screen reader spot check not performed."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 91.8,
+  "verdict": "REJECTED",
+  "verdict_reason": "The score of 91.8 (78/85) clears 90, but DEF-S2-018-03 is high, and any open critical or high defect blocks approval (QUALITY-STANDARDS §1).",
+  "acceptance_criteria_check": [
+    {"ac": 1, "item": "DEF-S1-005-08 rule in spec; unit tests", "status": "met", "evidence": "§5.1 states m = clamp(D·v₀/Δ, 0, 3) ⇔ m₀ = min(D·v₀, 3(1 − p₀)); 22/22 tests pass, 1.537 px reproduced, 0 decreases; 0 aperture decreases in all 84 flash runs"},
+    {"ac": 2, "item": "1440 even mat ≤ 2 px, gap ≥ 24, §1.1 matches, reviewer re-capture", "status": "met", "evidence": "geometry-run.txt row 20/21: 846 × 576 at y 126 (72 header + 30 banner + 24), mats 18/18/18/18; §1.1 row matches; easel-rest-t{1..4}-1440. Consistency with S1-008: see ruling Q6 and DEF-S2-018-04"},
+    {"ac": 3, "item": "parity 6 cases, spec mask, caps unchanged", "status": "met", "evidence": "parity-rev.csv 12/12 PASS, P0/P1 max ≤ 1.42, p99 ≤ 0.533, shift ≤ 0.25; mask code and CAPS identical to da1e8eb; §0.0 row 7"},
+    {"ac": 4, "item": "rail does not wrap; wrap only behind a test flag", "status": "met", "evidence": "geometry-run.txt railEnds (T2, T3, T4); reviewer swipe, Enter and focus check; ?wrap=1 documented as test-only in README §1 and spec PC-10"},
+    {"ac": 5, "item": "§8.3 binding reading; method A ≤ 2 everywhere; literal and C reported", "status": "not met", "evidence": "Text met, method A ≤ 2 met (84/84, 2 at most), C ≤ 2 met. But the literal count is misreported: the corrected count gives 4 at T4 P-burst (390, 1440) and P-alt6 (390), and 4 for every 4 Hz alternation at 390. That breaks the §8.3 pass rule 'literal ≤ 3' (DEF-S2-018-03)"},
+    {"ac": 6, "item": "Delta 2 overlap formula, 0.36, area, under the event threshold; luminance.txt", "status": "met", "evidence": "§3.3, §3.5, §6.2, §6.3; luminance-rev.txt identical; 59 px² at 390 (factor 53 under the 25 % area), field-mean 0.003. '§1.5' in the AC is a task-text error; see ruling Q1"},
+    {"ac": 7, "item": "Delta 10 retained images bound and memory fit", "status": "met", "evidence": "budgets.md §3.1: ≤ 2; 11.7/14.0 MB at 390, 19.7/44.2 MB at 1440 @2; fits the part A rows (T3 15.8 of 16 MB); lifecycle-run.txt max 2 at every tier"},
+    {"ac": 8, "item": "E-table E3 1.38, E2 1.51, method stated", "status": "met", "evidence": "§1.2 states encoded-sRGB compositing; my arithmetic gives 1.376 and 1.509"},
+    {"ac": 9, "item": "README §3.8 flake attribution, T4-vs-T4 control, diff maps; pin 1.66.0; no E5 banding at 1440", "status": "met", "evidence": "README §3.8 rewritten with the control; tier4-run.txt control behaves like the canvas tiers; pin in README §1 and captures.mjs l.11; easel-closed-t{1,2,3}-1440 plus the measured step ≤ 0.23 level"},
+    {"ac": 10, "item": "E4c no longer reads as an 18 px overhang; 2x zoom in the designer captures", "status": "met", "evidence": "sheet-zoom2x-corners-1440-x3.png; designer screenshots/motion-signature-zoom2x-topleft-t{1,2,4}-1440"},
+    {"ac": 11, "item": "Stage inset below 600 with 320/360/390 values; prototype matches at 320 and 390", "status": "met", "evidence": "§1.1 rows; geometry-run.txt rows 2/3, 6/7, 10/11; easel-inset-t4-320, easel-inset-t2-390"},
+    {"ac": 12, "item": "Regression re-run, labelled, within bounds", "status": "met, except bundle not re-measured by the reviewer", "evidence": "frames 60 FPS; latency ≤ 236.7 ms; E1 diff ≤ 0.002; falloff 0.914; 50 cycles 0 leaks; context loss to T3, then T4; Tier 4 routing; bundle read only (11.9 KB raw, 7.2 KB T3, 157.7 KB three)"},
+    {"ac": 13, "item": "Creative ≥ 90 with no open critical/high", "status": "not met", "evidence": "91.8 with DEF-S2-018-03 high open"},
+    {"ac": 14, "item": "Reviewer screenshots in evidence/screenshots/S2-018/ from 0c3584f", "status": "met", "evidence": "this folder"}
+  ],
+  "carried_defects": [
+    {"id": "DEF-S1-005-08", "status": "verified", "note": "Spec §5.1 now normative; tests and flash runs confirm."},
+    {"id": "DEF-S1-006-01", "status": "verified", "note": "Even 18 px mat and 24 px gap at 1440 measured and seen. The UI-lane follow-up is DEF-S2-018-04."},
+    {"id": "DEF-S1-006-02", "status": "verified", "note": "12/12 pass with the unchanged mask and caps. The 1920 residual is DEF-S2-018-06."},
+    {"id": "DEF-S1-006-03", "status": "verified", "note": "Ends conform to easel-rail; wrap is test-only."},
+    {"id": "DEF-S1-006-04", "status": "open", "note": "The §8.3 text is verified, but the re-run that must report the literal count alongside misreports it (3 instead of 4 at T4). Closes with DEF-S2-018-03."},
+    {"id": "DEF-S1-006-05", "status": "verified", "note": "Attribution corrected with a T4-vs-T4 control and diff maps; my 5 reps agree."},
+    {"id": "DEF-S1-006-06", "status": "verified", "note": "playwright@1.66.0 pinned in README §1 and tools/captures.mjs."},
+    {"id": "DEF-S1-006-07", "status": "verified", "note": "No visible E5 banding at 1440 at any tier (measured)."}
+  ],
+  "rulings": {
+    "Q1_AC6_section_1_5": "Acceptable. Neither v2 nor v3 has a §1.5, so the AC text is wrong. The threshold the designer used (§6.3 'event threshold used throughout (§8.3)': ΔL ≥ 0.10, darker < 0.80, ≥ 25 % of a 10° field) is the WCAG general flash threshold the AC means. Both the area and the field-mean arguments are shown and reproduced. The planner should correct the AC reference; no defect against the artifact.",
+    "Q2_1920_T1_edge_shift_0_55": "Reproduced (P0 bottom edge 0.55 px; ΔE00 within limits). Outside the AC cases, but 1920 is a required viewport and the production stage there (1101 × 746, 3.29 Mpx at DPR 2) is above the cap. Low defect DEF-S2-018-06. The 2.5 Mpx cap must not be raised. Fix by device-pixel-aligned buffer scaling or a matched handoff DPR, and add a 1920 case to §6.4.",
+    "Q3_T1_whole_photo_resampling": "Not reproduced in my 5 reps (T4 vs T1 at 390: max 1 level in the photo). It does not come from the motion layer, but it is unexplained photo-integrity variance on the T1 page. Low defect DEF-S2-018-07, carried to S2-012 as a ≥ 12-load photo-identity check on the build and on a device.",
+    "Q4_T3_seam_1_5_levels": "Accepted, no defect. At ×1 my measurement shows no step beyond 0.18 level inside the bodies. The 1.5-level difference sits on the closed seam, which carries the chamfer line anyway; it is visible only at ×24.",
+    "Q5_v1_deltas_3_4_5": "None blocks. Δ3 (chamfer in the fragment shader, 10 triangles) is accepted as implementation latitude, because parity passes on both renderers; §3.1 still says '≈ 10 tris per blade, ≈ 40 total' and must be aligned (DEF-S2-018-05). Δ4: the length-wise T3 gradient is already in §7.2. The separate T3 layer and no T3 cross-shadows in motion are accepted for the flat tier (T2/T3 legibility judged distinguishable in REV-S1-006-01) and must be written into §7.2 at the next revision. Δ5 (swapPaintMs = 17) is accepted as an implementation constant inside the 40 ms closed hold; no spec change is needed.",
+    "Q6_cross_lane_UI_rows": "Not a conflict with the S1-008 composition's intent. v3 keeps the D1 §7 print, the 18 px mat and the 72 px header, and corrects the pillarbox the S1-008 desktop hero inherited from v2. It does conflict with the approved S1-008 spec text: signature.experience.md §2 rows 1024/1440/1920 (1200 × 596 at 1440, x 120), `sizes` min(1164px, 100vw − 132px), and E4c 'mat × 6' with the chamfer lines omitted at rest. S2-019's scope does not touch these rows, so it does not conflict with S2-019, but it does not resolve the divergence either. The builder must not get two contradictory approved specs: medium defect DEF-S2-018-04, assigned to product-planner to schedule.",
+    "Orchestrator_item_T4_literal_count": "Claim confirmed, and worse than stated. §5.2 and tiers.md allow T4 swaps ≥ 250 ms apart, so 4 swaps fit in a half-open 1000 ms window (for example 250, 500, 750 and 1000 in (0, 1000]). A swap that both brightens and darkens ≥ 25 % of one field is one transition under method A but a pair under the literal count, so 4 such swaps give literal 4. The prototype reports 3 because of a counting-order bug in tools/flash.mjs perPos(): when the second sign of a swap arrives in the same frame, the event is marked mixed and the code continues without recounting, so the newest swap in each window counts with only one sign. With only that recount fixed (scratch copy): 4 Hz alternation gives literal 4 for all 7 starting prints at 390; the designer's own P-burst gives 4 at 390 and 1440; P-alt6 gives 4 at 390. Method A stays 2 and C stays 2. No faster input is needed: the 250 ms spacing saturates at 4 swaps per window. This breaks §8.3 rule 6 and the pass rule, at the tier reserved for reduced-motion users: high defect DEF-S2-018-03."
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-018-03",
+      "severity": "high",
+      "status": "open",
+      "location": "signature-spec.md §5.2 (Tier 4 bullet: '≥ 250 ms … ≤ 4 swaps … so ≤ 2 opposing pairs') against §8.3 rule 6 and the §8.3 pass rule (literal ≤ 3); tiers.md §5/§6 and L7; motion-tokens.md t4.swap.minSpacingMs = 250; prototype js/core.js TOK.t4Spacing; tools/flash.mjs perPos() (same-frame mixed branch does not recount `lit`); README §3.3 and results/flash-summary.csv (T4 literal 3). 390 × 844 and 1440 × 900, Tier 4",
+      "description": "Under v3's own binding reading, Tier 4 reaches a literal count of 4 in a 1000 ms window (corrected counter: P-burst at 390 and 1440, P-alt6 at 390, and every 250/267 ms alternation at 390), above the 3 that §8.3 rule 6 calls a defect and an outright SC 2.3.1 failure. The prototype tool undercounts by one, so the hand-off reports literal 3 and '84/84 pass'. The §5.2 derivation ('≤ 4 swaps, so ≤ 2 opposing pairs') holds only for method A. This affects the reduced-motion tier.",
+      "required_correction": "(1) Fix tools/flash.mjs so a same-frame opposite sign that makes an event mixed re-evaluates the literal count, and add a unit case (4 mixed swaps 250 ms apart → literal 4). (2) Tighten Tier 4 so at most 3 swaps fit in any half-open 1000 ms window: t4.swap.minSpacingMs ≥ 334 ms, measured after frame quantisation, or a T4 sliding window of ≤ 3 swaps per 1000 ms. This is a tightening, so no user decision is needed, but tiers.md and motion-tokens.md lie outside S2-018's owned_paths and need a planner scope note. (3) Restate §5.2 with the literal-count bound, re-check the latency/acknowledgement figures for T4, and re-run the full flash suite plus 4 Hz alternations from every starting print at 390 and 1440 with the corrected counter: method A ≤ 2, literal ≤ 3, C ≤ 2 for every tier. Correct README §3.3 and the results.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-018-04",
+      "severity": "medium",
+      "status": "open",
+      "location": "design/ui/sections/signature.experience.md §2 (rows 1024/1440/1920: 1200 × 596 at x 120, photo 840 × 560), the `sizes` line (min(1164px, 100vw − 132px)), and §3 E4c 'mat × 6' with no chamfer lines at rest (S1-008 at 3a2b7a7); against signature-spec v3 §1.1 (891 × 606, even 18 px mat, 24 px gap) and §1.2 (E4c 8 px at 1440, always paired with the chamfer line)",
+      "description": "Once v3 is approved, the motion spec and the approved UI home spec give the builder contradictory desktop stage geometry, image `sizes` and E4c rules. S2-019's scope does not include adopting them.",
+      "required_correction": "Product-planner schedules a UI patch before S2-011/S2-012: in S2-019 by a scope note, or as a new task. ui-ux-designer adopts the v3 ≥ 1024 rows, sets `sizes` to the photo-window width (855px at 1440), and draws E4c with the top chamfer line (or omits both), with 1440 captures and a creative re-review.",
+      "responsible_agent": "product-planner"
+    },
+    {
+      "id": "DEF-S2-018-05",
+      "severity": "low",
+      "status": "open",
+      "location": "signature-spec.md §1.2 E4c row ('2 × 12 × 4 px at 390'), §6.2 ('2 × 12 × 4 px') and §6.3 ('≤ 2 × 48 px²'), against the v3 strip height of 5 px at 390; §3.1 '≈ 10 tris per blade, ≈ 40 total' against the prototype's 10 triangles; budgets.md §2 v3 note 'prototype: 11.0 KB' against README §3.9 11.9 KB; prototype banner text '(S1-006)'",
+      "description": "Stale figures after the v3 changes. The area-bounded conclusions still hold (2 × 12 × 5 = 120 px²).",
+      "required_correction": "Correct the figures in the next spec revision (together with DEF-S2-018-03), and write v1 deltas Δ3 and Δ4 (T3 separate layer, no T3 cross-shadows in motion) into §3.1 and §7.2.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-018-06",
+      "severity": "low",
+      "status": "open",
+      "location": "results/parity-1920.csv; repro/parity-1920-rev.csv: 1920 × 1080 @2, T1 raw, P0 bottom edge shift 0.55 CSS px (limit 0.5); spec §6.4 capture list (390 and 1440 only)",
+      "description": "Where the 2.5 Mpx cap binds (production stage at 1920 is 3.29 Mpx at DPR 2), the T1 buffer is resampled and the handoff edge misses ±0.5 px by 0.05 for one frame. Not visible, but 1920 is a required viewport.",
+      "required_correction": "Keep the cap. Choose the T1 buffer scale so stage edges land on device pixels (or use a matched handoff DPR) when the cap binds. Add 1920 × 1080 @2 to the §6.4 capture cases, and show it passing in the prototype or at S2-012.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-018-07",
+      "severity": "low",
+      "status": "open",
+      "location": "README §3.8; screenshots/tier4-diff-390-T4vsT1-rep4.png; results/tier4-photo-probe.json: T1 page at 390 × 844 @2.75, at rest",
+      "description": "Intermittent (1 of 12, then 0 of 12; 0 of 5 in my run) whole-photo resampling difference, max 30 levels, only on the T1 page. The photograph should be identical at rest on every tier.",
+      "required_correction": "At S2-012, assert T1 vs T4 photo identity (≤ 1 level) over ≥ 12 cold loads in Chromium and on a device. If it recurs, keep the photo's raster path independent of the canvas sibling (no layer promotion or filter change on the img).",
+      "responsible_agent": "fullstack-builder"
+    }
+  ],
+  "re_review_requirements": "Re-review attempt 2 (next REV-S2-018-02) at a new artifact_version must show: (1) DEF-S2-018-03 fixed: corrected tools/flash.mjs with a unit case; the tightened T4 spacing or window in spec §5.2 (plus tiers.md and motion-tokens.md under a planner scope note) and in core.js; a full flash re-run plus 250/267 ms alternations from all 7 starting prints at 390 and 1440 with method A ≤ 2, literal ≤ 3 and C ≤ 2 at every tier; README §3.3 and results corrected; T4 latency and acknowledgement re-checked. (2) DEF-S2-018-05 figures corrected. (3) Unchanged items re-run only if their files change, but the geometry, parity and rail-end results must be re-run at the new version. The reviewer will re-capture 1440 rest and a T4 burst. DEF-S2-018-04 is planner work and does not block this gate. DEF-S2-018-06 and -07 may be carried to S2-012 if not fixed here.",
+  "report": "evidence/reviews/REV-S2-018-01.md"
+}

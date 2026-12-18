@@ -1,0 +1,4 @@
+t1-raw-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=1266 median 16.70 p95 16.70 mean 16.67 ms >33.4: 0.0% cpu p95 1.70 drawing 21.1 s / wall 30.2 s tap handler p95 3.38 max 4.20 ms
+t2-raw-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=1262 median 16.70 p95 16.79 mean 16.67 ms >33.4: 0.0% cpu p95 1.20 drawing 21.0 s / wall 30.0 s tap handler p95 3.44 max 7.80 ms
+t3-4x desktop emulation, 4x CPU, 390x844 @DPR 2.75 n=1189 median 16.70 p95 16.80 mean 16.83 ms >33.4: 0.3% cpu p95 1.30 drawing 20.0 s / wall 33.3 s tap handler p95 2.02 max 2.50 ms
+EXIT 0

@@ -1,0 +1,16 @@
+390 T4 P-alt267-f0    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (22 s)
+390 T4 P-alt267-f1    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (22 s)
+390 T4 P-alt250-f1    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (22 s)
+390 T4 P-alt250-f0    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (22 s)
+390 T4 P-alt250-f3    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (40 s)
+390 T4 P-alt250-f2    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (41 s)
+390 T4 P-alt267-f2    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (41 s)
+390 T4 P-alt267-f3    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (41 s)
+390 T4 P-alt267-f4    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (57 s)
+390 T4 P-alt250-f4    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (59 s)
+390 T4 P-alt250-f5    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (60 s)
+390 T4 P-alt267-f5    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (60 s)
+390 T4 P-alt250-f6    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (71 s)
+390 T4 P-alt267-f6    frames 211 | flashes A 2 (literal 4) C 2 (B upper bound 2) (A transitions/window 8) | starts/window 0 model transitions/window 0 swaps/window 4 | aperture decreases 0 | FAIL  (72 s)
+
+0/14 pass; worst flashes A 2, C 2, B upper bound 2; aperture decreases 0

@@ -1,0 +1,593 @@
+{
+ "base": "http://127.0.0.1:4182/",
+ "log": [
+  {
+   "name": "rest-t1-1440",
+   "q": "tier=1",
+   "w": 1440,
+   "h": 900,
+   "dpr": 1,
+   "stage": [
+    297,
+    126,
+    846,
+    576
+   ],
+   "photo": [
+    315,
+    144,
+    810,
+    540
+   ],
+   "header": [
+    0,
+    30,
+    1440,
+    72
+   ],
+   "rail": [
+    297,
+    714,
+    846,
+    44
+   ],
+   "scrollW": 1440,
+   "innerW": 1440
+  },
+  {
+   "name": "rest-t2-1440",
+   "q": "tier=2",
+   "w": 1440,
+   "h": 900,
+   "dpr": 1,
+   "stage": [
+    297,
+    126,
+    846,
+    576
+   ],
+   "photo": [
+    315,
+    144,
+    810,
+    540
+   ],
+   "header": [
+    0,
+    30,
+    1440,
+    72
+   ],
+   "rail": [
+    297,
+    714,
+    846,
+    44
+   ],
+   "scrollW": 1440,
+   "innerW": 1440
+  },
+  {
+   "name": "rest-t3-1440",
+   "q": "tier=3",
+   "w": 1440,
+   "h": 900,
+   "dpr": 1,
+   "stage": [
+    297,
+    126,
+    846,
+    576
+   ],
+   "photo": [
+    315,
+    144,
+    810,
+    540
+   ],
+   "header": [
+    0,
+    30,
+    1440,
+    72
+   ],
+   "rail": [
+    297,
+    714,
+    846,
+    44
+   ],
+   "scrollW": 1440,
+   "innerW": 1440
+  },
+  {
+   "name": "rest-t4-1440",
+   "q": "tier=4",
+   "w": 1440,
+   "h": 900,
+   "dpr": 1,
+   "stage": [
+    297,
+    126,
+    846,
+    576
+   ],
+   "photo": [
+    315,
+    144,
+    810,
+    540
+   ],
+   "header": [
+    0,
+    30,
+    1440,
+    72
+   ],
+   "rail": [
+    297,
+    714,
+    846,
+    44
+   ],
+   "scrollW": 1440,
+   "innerW": 1440
+  },
+  {
+   "name": "rest-t1-375",
+   "q": "tier=1",
+   "w": 375,
+   "h": 812,
+   "dpr": 3,
+   "stage": [
+    0,
+    122,
+    375,
+    463
+   ],
+   "photo": [
+    12,
+    134,
+    351,
+    439
+   ],
+   "header": [
+    0,
+    66,
+    375,
+    56
+   ],
+   "rail": [
+    0,
+    597,
+    375,
+    44
+   ],
+   "scrollW": 375,
+   "innerW": 375
+  },
+  {
+   "name": "rest-t4-375",
+   "q": "tier=4",
+   "w": 375,
+   "h": 812,
+   "dpr": 3,
+   "stage": [
+    0,
+    122,
+    375,
+    463
+   ],
+   "photo": [
+    12,
+    134,
+    351,
+    439
+   ],
+   "header": [
+    0,
+    66,
+    375,
+    56
+   ],
+   "rail": [
+    0,
+    597,
+    375,
+    44
+   ],
+   "scrollW": 375,
+   "innerW": 375
+  },
+  {
+   "name": "rest-t2-390",
+   "q": "tier=2",
+   "w": 390,
+   "h": 844,
+   "dpr": 2.75,
+   "stage": [
+    0,
+    104,
+    390,
+    482
+   ],
+   "photo": [
+    12,
+    116,
+    366,
+    458
+   ],
+   "header": [
+    0,
+    48,
+    390,
+    56
+   ],
+   "rail": [
+    0,
+    598,
+    390,
+    44
+   ],
+   "scrollW": 390,
+   "innerW": 390
+  },
+  {
+   "name": "inset-t4-320",
+   "q": "tier=4&layout=inset",
+   "w": 320,
+   "h": 568,
+   "dpr": 2,
+   "stage": [
+    20,
+    122,
+    280,
+    321
+   ],
+   "photo": [
+    41,
+    134,
+    238,
+    297
+   ],
+   "header": [
+    0,
+    66,
+    320,
+    56
+   ],
+   "rail": [
+    0,
+    455,
+    320,
+    44
+   ],
+   "scrollW": 320,
+   "innerW": 320
+  },
+  {
+   "name": "inset-t2-390",
+   "q": "tier=2&layout=inset",
+   "w": 390,
+   "h": 844,
+   "dpr": 2.75,
+   "stage": [
+    20,
+    104,
+    350,
+    432
+   ],
+   "photo": [
+    32,
+    116,
+    326,
+    408
+   ],
+   "header": [
+    0,
+    48,
+    390,
+    56
+   ],
+   "rail": [
+    0,
+    548,
+    390,
+    44
+   ],
+   "scrollW": 390,
+   "innerW": 390
+  },
+  {
+   "name": "rest-t2-1920",
+   "q": "tier=2",
+   "w": 1920,
+   "h": 1080,
+   "dpr": 1,
+   "stage": [
+    432,
+    126,
+    1056,
+    716
+   ],
+   "photo": [
+    450,
+    144,
+    1020,
+    680
+   ],
+   "header": [
+    0,
+    30,
+    1920,
+    72
+   ],
+   "rail": [
+    432,
+    854,
+    1056,
+    44
+   ],
+   "scrollW": 1920,
+   "innerW": 1920
+  },
+  {
+   "name": "rest-t2-1024",
+   "q": "tier=2",
+   "w": 1024,
+   "h": 768,
+   "dpr": 1,
+   "stage": [
+    166,
+    126,
+    692,
+    473
+   ],
+   "photo": [
+    184,
+    144,
+    656,
+    437
+   ],
+   "header": [
+    0,
+    30,
+    1024,
+    72
+   ],
+   "rail": [
+    166,
+    611,
+    692,
+    44
+   ],
+   "scrollW": 1024,
+   "innerW": 1024
+  },
+  {
+   "name": "f120-t1-1440",
+   "q": "tier=1&clock=manual&freeze=120",
+   "w": 1440,
+   "h": 900,
+   "dpr": 1,
+   "stage": [
+    297,
+    126,
+    846,
+    576
+   ],
+   "photo": [
+    315,
+    144,
+    810,
+    540
+   ],
+   "header": [
+    0,
+    30,
+    1440,
+    72
+   ],
+   "rail": [
+    297,
+    714,
+    846,
+    44
+   ],
+   "scrollW": 1440,
+   "innerW": 1440
+  },
+  {
+   "name": "f360-t1-1440",
+   "q": "tier=1&clock=manual&freeze=360",
+   "w": 1440,
+   "h": 900,
+   "dpr": 1,
+   "stage": [
+    297,
+    126,
+    846,
+    576
+   ],
+   "photo": [
+    316,
+    144,
+    809,
+    540
+   ],
+   "header": [
+    0,
+    30,
+    1440,
+    72
+   ],
+   "rail": [
+    297,
+    714,
+    846,
+    44
+   ],
+   "scrollW": 1440,
+   "innerW": 1440
+  },
+  {
+   "name": "f360-t3-1440",
+   "q": "tier=3&clock=manual&freeze=360",
+   "w": 1440,
+   "h": 900,
+   "dpr": 1,
+   "stage": [
+    297,
+    126,
+    846,
+    576
+   ],
+   "photo": [
+    316,
+    144,
+    809,
+    540
+   ],
+   "header": [
+    0,
+    30,
+    1440,
+    72
+   ],
+   "rail": [
+    297,
+    714,
+    846,
+    44
+   ],
+   "scrollW": 1440,
+   "innerW": 1440
+  },
+  {
+   "name": "f360-t2-390",
+   "q": "tier=2&clock=manual&freeze=360",
+   "w": 390,
+   "h": 844,
+   "dpr": 2.75,
+   "stage": [
+    0,
+    104,
+    390,
+    482
+   ],
+   "photo": [
+    12,
+    116,
+    366,
+    458
+   ],
+   "header": [
+    0,
+    48,
+    390,
+    56
+   ],
+   "rail": [
+    0,
+    598,
+    390,
+    44
+   ],
+   "scrollW": 390,
+   "innerW": 390
+  },
+  {
+   "name": "rail-start-390",
+   "before": "Full frame 1 of 7",
+   "afterSwipe": "Full frame 1 of 7",
+   "drawingAfterSwipe": false,
+   "focusedLabel": "Previous print",
+   "ariaDisabled": "true",
+   "disabledAttr": false,
+   "afterEnter": "Full frame 1 of 7"
+  }
+ ],
+ "band": [
+  {
+   "tier": 1,
+   "w": 846,
+   "h": 576,
+   "median_g": 246,
+   "row25": {
+    "min": "243.9",
+    "max": "249.8",
+    "smoothedLevelChanges": 31,
+    "longestSmoothedRunPx": 214,
+    "rawStripLongestFlatRunPx": 9
+   },
+   "row50": {
+    "min": "242.4",
+    "max": "248.6",
+    "smoothedLevelChanges": 21,
+    "longestSmoothedRunPx": 183,
+    "rawStripLongestFlatRunPx": 7
+   },
+   "row75": {
+    "min": "242.6",
+    "max": "248.9",
+    "smoothedLevelChanges": 49,
+    "longestSmoothedRunPx": 243,
+    "rawStripLongestFlatRunPx": 7
+   }
+  },
+  {
+   "tier": 2,
+   "w": 846,
+   "h": 576,
+   "median_g": 246,
+   "row25": {
+    "min": "245.0",
+    "max": "248.6",
+    "smoothedLevelChanges": 5,
+    "longestSmoothedRunPx": 284,
+    "rawStripLongestFlatRunPx": 172
+   },
+   "row50": {
+    "min": "243.2",
+    "max": "247.6",
+    "smoothedLevelChanges": 5,
+    "longestSmoothedRunPx": 251,
+    "rawStripLongestFlatRunPx": 157
+   },
+   "row75": {
+    "min": "243.6",
+    "max": "247.0",
+    "smoothedLevelChanges": 7,
+    "longestSmoothedRunPx": 291,
+    "rawStripLongestFlatRunPx": 186
+   }
+  },
+  {
+   "tier": 3,
+   "w": 846,
+   "h": 576,
+   "median_g": 246,
+   "row25": {
+    "min": "245.0",
+    "max": "249.0",
+    "smoothedLevelChanges": 33,
+    "longestSmoothedRunPx": 273,
+    "rawStripLongestFlatRunPx": 41
+   },
+   "row50": {
+    "min": "240.7",
+    "max": "245.7",
+    "smoothedLevelChanges": 14,
+    "longestSmoothedRunPx": 243,
+    "rawStripLongestFlatRunPx": 41
+   },
+   "row75": {
+    "min": "243.0",
+    "max": "247.0",
+    "smoothedLevelChanges": 33,
+    "longestSmoothedRunPx": 273,
+    "rawStripLongestFlatRunPx": 41
+   }
+  }
+ ]
+}
