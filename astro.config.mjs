@@ -9,5 +9,12 @@ export default defineConfig({
   // ADR-0003 / ADR-0018 / PD-010: no SESSION KV and no IMAGES binding; images are not transformed at runtime.
   session: false,
   adapter: cloudflare({ imageService: 'passthrough' }),
+  security: {
+    csp: {
+      algorithm: 'SHA-256',
+      scriptDirective: { resources: ["'self'"] },
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+    },
+  },
   devToolbar: { enabled: false },
 });
