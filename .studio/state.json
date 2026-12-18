@@ -108,8 +108,16 @@
       ]
     },
     "S2-001": {
-      "qa": 1,
-      "history": []
+      "qa": 2,
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "76cfaf6",
+          "verdict": "FAIL",
+          "record": "evidence/qa/QA-S2-001-01.json",
+          "summary": "17/18 pass; TC-17 bindings"
+        }
+      ]
     },
     "S2-018": {
       "creative": 1,
@@ -179,5 +187,5 @@
     "2026-12-18 INCIDENT (orchestrator): commit 6b0726c (S2-001 in_review) used git commit -a and swept in-progress S2-018 tracked edits under design/motion/ and design/prototypes/motion-signature/ (work-in-progress, not a review version). History not rewritten. S2-018 review binds only to the commit made at its hand-back. Rule from now on: orchestrator commits list explicit paths only, never -a, while agents run.",
     "2026-12-18: S2-015 designer doc-alignment requests DA-1..4 and open Q1/Q2/Q5 (S3-011 whenReady, caption height, viewer prefetch) to route to planner after review; CL-2 chapter bar 54 vs <=48 px ACs (S2-014/S3-015)."
   ],
-  "updated_at": "2026-12-18T08:07:34.899Z"
+  "updated_at": "2026-12-18T08:07:52.649Z"
 }

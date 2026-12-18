@@ -1618,9 +1618,9 @@
       "mandatory": true,
       "artifact_version": "76cfaf6",
       "evidence": {},
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
-      "attempt_count": 0,
+      "attempt_count": 1,
       "owned_paths": [
         "package.json",
         "package-lock.json",
@@ -8521,6 +8521,28 @@
       "report": "evidence/reviews/REV-S2-019-01.json",
       "found_in": "091ed4d",
       "carried_to": "S2-020"
+    },
+    {
+      "id": "DEF-S2-001-01",
+      "task_id": "S2-001",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-001-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "docs/technical/licences.md lines 3-5 state 636 packages but npm run licences prints 635; allowlist sentence omits BlueOak-1.0.0, CC0-1.0, 0BSD (also retitle to accepted per ADR-0002 Amendment 1 with CC0-bundle and sharp build-time conditions).",
+      "report": "evidence/qa/QA-S2-001-01.json",
+      "found_in": "76cfaf6"
+    },
+    {
+      "id": "DEF-S2-001-02",
+      "task_id": "S2-001",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-001-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Built .cloudflare/output/v1/workers/default/worker.config.json declares SESSION (kv) and IMAGES bindings from adapter defaults; build logs Enabling sessions with Cloudflare KV; astro.config.mjs lacks session:false. Conflicts with ADR-0003 (sessions off) and ADR-0018/PD-010 (session:false, imageService passthrough).",
+      "report": "evidence/qa/QA-S2-001-01.json",
+      "found_in": "76cfaf6"
     }
   ]
 }
