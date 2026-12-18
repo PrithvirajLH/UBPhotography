@@ -1,0 +1,32 @@
+{
+  "probed_at": "2026-12-18T13:20:20.672Z",
+  "preview_pid": 27072,
+  "rows": [
+    {
+      "url": "http://127.0.0.1:4399/",
+      "accept_encoding": "br, gzip",
+      "status": 200,
+      "content_encoding": null,
+      "content_type": "text/html; charset=utf-8",
+      "transferred_bytes": 1550
+    },
+    {
+      "url": "http://127.0.0.1:4399/",
+      "accept_encoding": "gzip",
+      "status": 200,
+      "content_encoding": null,
+      "content_type": "text/html; charset=utf-8",
+      "transferred_bytes": 1550
+    },
+    {
+      "url": "http://127.0.0.1:4399/",
+      "accept_encoding": "identity",
+      "status": 200,
+      "content_encoding": null,
+      "content_type": "text/html; charset=utf-8",
+      "transferred_bytes": 1550
+    }
+  ],
+  "astro_preview_compresses": false,
+  "decision": "astro preview does NOT compress: Lighthouse uses the local compressing static server"
+}

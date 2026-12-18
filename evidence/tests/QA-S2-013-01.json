@@ -1,0 +1,164 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-013-01",
+  "type": "qa_report",
+  "task_id": "S2-013",
+  "artifact_version": "cbb13a6",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-18T13:56:10.807Z",
+  "environment": {
+    "kind": "emulation",
+    "os": "Windows 11 Pro 10.0.26300 (main working tree, not a fresh checkout)",
+    "node": "v26.15.0",
+    "browsers": [
+      "chromium-1259",
+      "firefox-1586",
+      "webkit-2405"
+    ],
+    "viewports": [
+      320,
+      360,
+      375,
+      390,
+      414,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "network": "localhost only; unthrottled for Playwright; Lighthouse simulated mobile throttling",
+    "cpu_throttle": "Lighthouse simulate default (4x) for the Lighthouse run only",
+    "physical_devices": []
+  },
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Harness uses project-local pinned packages and S0-008 browsers; documented commands",
+      "criterion": "S2-013 AC1",
+      "expected": "Runners use npx playwright 1.66.0 / npx lighthouse, no downloads; README documents commands from a clean checkout",
+      "actual": "npx playwright --version = 1.66.0; npx lighthouse --version = 13.8.0; browsers chromium-1259, firefox-1586, webkit-2405 launched from ms-playwright cache. NOTE: executed in the main working tree (HEAD moved to c16df94 during the run), NOT in a fresh git worktree/npm ci; the clean-checkout path is documented but not itself executed",
+      "status": "pass",
+      "evidence": [
+        "evidence/performance/S2-013/lighthouse-run.log",
+        "tests/qa/README.md"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "astro preview compression recorded",
+      "criterion": "C-0011-2",
+      "expected": "Run log records whether astro preview returns compressed responses",
+      "actual": "astro preview (workerd) returned NO content-encoding for Accept-Encoding br,gzip and gzip; 1550 bytes transferred for / in all three requests",
+      "status": "pass",
+      "evidence": [
+        "evidence/performance/S2-013/preview-compression.json",
+        "evidence/performance/S2-013/astro-preview.log"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Lighthouse runs on compressed response; content-encoding asserted in log",
+      "criterion": "C-0011-2",
+      "expected": "Local compressing static server over build output; log shows content-encoding br; run exits 0",
+      "actual": "content-encoding: br, 465 bytes transferred (1550 raw); lighthouse exit 0; perf 99, a11y 100, LCP 0.61 s, CLS 0, TBT 109.5 ms (simulated mobile)",
+      "status": "pass",
+      "evidence": [
+        "evidence/performance/S2-013/lighthouse-run.log",
+        "evidence/performance/S2-013/lighthouse-summary.json",
+        "evidence/performance/S2-013/lh-mobile-1.report.json"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Lighthouse refuses uncompressed target",
+      "criterion": "C-0011-2",
+      "expected": "Pointing Lighthouse at astro preview (no compression) must abort before Lighthouse runs",
+      "actual": "Aborted: \"Refusing to run Lighthouse: response is not gzip/brotli compressed\", exit 1",
+      "status": "pass",
+      "evidence": [
+        "evidence/performance/S2-013/negative-lighthouse-run.log",
+        "evidence/performance/S2-013/negative-lighthouse-uncompressed.log"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Build output guard: missing directory and zero files fail",
+      "criterion": "S2-013 note (ADR-0018)",
+      "expected": "assertBuildOutput throws on missing dir and on empty dir",
+      "actual": "missing dir -> \"Build output directory missing\", zero files -> \"has zero files\" (exit 3 harness); real output has 2 files and passes",
+      "status": "pass",
+      "evidence": [
+        "evidence/performance/S2-013/negative-selftest.log"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Lighthouse uses Playwright Chromium via CHROME_PATH; localhost only",
+      "criterion": "S2-013 AC5",
+      "expected": "CHROME_PATH = ms-playwright chromium-1259; no external URL accepted",
+      "actual": "CHROME_PATH C:\\Users\\user\\AppData\\Local\\ms-playwright\\chromium-1259\\chrome-win64\\chrome.exe; UA HeadlessChrome/160.0.0.0; assertLocal rejected https://example.com/ (exit 4); all servers bound 127.0.0.1",
+      "status": "pass",
+      "evidence": [
+        "evidence/performance/S2-013/lighthouse-run.log",
+        "evidence/performance/S2-013/negative-selftest.log"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Playwright 27 projects (chromium/firefox/webkit x 9 viewports) smoke + axe WCAG 2.2 AA on placeholder",
+      "criterion": "S2-013 scope; accessibility",
+      "expected": "81 tests (3 specs-cases x 27 projects) pass, zero failures",
+      "actual": "81 passed (4.0 min), exit 0, 0 failed/flaky/skipped; axe tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa, 0 violations on /",
+      "status": "pass",
+      "evidence": [
+        "evidence/performance/S2-013/playwright-full.log",
+        "evidence/performance/S2-013/playwright-full.json"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Emulation labelling; TBT never reported as INP",
+      "criterion": "S2-013 AC3",
+      "expected": "Records and summaries label emulation; INP \"not measurable in lab\"",
+      "actual": "lighthouse-summary.json label states emulation and that INP is not measurable in lab; record environment.kind = emulation; field = null; no INP value anywhere",
+      "status": "pass",
+      "evidence": [
+        "evidence/performance/S2-013/lighthouse-summary.json",
+        "evidence/tests/QA-S2-013-01.json"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Record builder yields valid ubstudio.qa/v1; structural acceptance by gate logic",
+      "criterion": "S2-013 AC4",
+      "expected": "Record passes the checkQaGate structural rules (counts add up, tester, environment, no open defects)",
+      "actual": "this record produced by tests/qa/make-record.mjs; see report for validate-gates structural check result",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/QA-S2-013-01.json"
+      ]
+    }
+  ],
+  "performance": {
+    "lab": {
+      "lighthouse_performance": 99,
+      "lighthouse_accessibility": 100,
+      "lcp_s": 0.61,
+      "cls": 0,
+      "tbt_ms": 109.5,
+      "report": "evidence/performance/S2-013/lh-mobile-1.report.json",
+      "note": "harness self-test on S2-001 placeholder; emulation, TBT is a lab proxy, INP not measurable in lab"
+    },
+    "field": null,
+    "fps": null
+  },
+  "defects": [],
+  "verdict": "PASS",
+  "report": "evidence/tests/QA-S2-013-01.md"
+}
