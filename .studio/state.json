@@ -2,8 +2,12 @@
   "schema": "ubstudio.state/v1",
   "project": "UB Photography",
   "phase": "sprint_active",
-  "current_sprint": "S1",
-  "active_tasks": [],
+  "current_sprint": "S2",
+  "active_tasks": [
+    "S2-001",
+    "S2-018",
+    "S2-019"
+  ],
   "blocked_tasks": [],
   "gate_attempts": {
     "S0-004": {
@@ -102,9 +106,18 @@
           "record": "evidence/reviews/REV-S1-008-01.json"
         }
       ]
+    },
+    "S2-001": {
+      "history": []
+    },
+    "S2-018": {
+      "history": []
+    },
+    "S2-019": {
+      "history": []
     }
   },
-  "last_checkpoint": "f8adbcf",
+  "last_checkpoint": "76439cf",
   "release_status": "not_ready",
   "environment": {
     "claude_code_version": "2.1.346",
@@ -120,10 +133,10 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "Then S1 retrospective (planner) and close S1; S2 activation (planner sprint plan)",
-    "S2-018 (motion spec v3 + prototype fixes) and S2-019 (design patch) are ready; schedule within S2",
-    "Apply planner-proposed edits: S0-content-model §3.4 catalogue_no, §4.3 overlay removal, §14.7 (planner); S1-plan line 81 pin (planner); S0-adr-concurrence C-0005-1/3 note (builder, with S2-009)",
-    "Owner questions: (1) keep salon.stone + neel? (2) placeholder testimonials in public builds? (3) Wi-Fi viewing servers for phone? (4) real contact details + portrait"
+    "S2 wave 1 running: S2-001 scaffold (fullstack-builder) -> QA; S2-018 motion spec v3 + prototype fixes (motion-designer) -> creative re-review; S2-019 homepage design patch (ui-ux-designer) -> creative re-review",
+    "Then S2-015 (after S2-018) and S2-014 (after S2-019); builder lanes B1/B2/B3 after S2-001 QA pass (S2-plan §3)",
+    "Owner questions: S2-016 device check + LAN firewall consent; Wi-Fi viewing servers; stone/neel (default keep); placeholder testimonials in builds (default hidden); real contact details + portrait",
+    "Proposed: add P-08/P-13 to docs/AGENT-WORKFLOW.md"
   ],
   "open_user_decisions": [
     "Domain name: owner has none; registration is a future purchase decision (needed for R2 custom domain + Resend sending domain)",
@@ -142,7 +155,8 @@
     "2026-12-17: user said \"remove 2, 3\": cover-story opening and WhatsApp share dropped; WhatsApp contact channel unaffected.",
     "2026-12-17: user said \"yes add placeholder testimonials\" (S1-008 homepage design, PLACEHOLDER-labelled; real ones owner-supplied with consent before S4). S1-002 creative APPROVED 90.0 at cf6d43a (REV-S1-002-01, commit 1b92835); mark done after planner releases tasks.json.",
     "2026-12-18: S1-008 designer working PNGs (~90 MB) git-ignored; measure.json committed.",
-    "2026-12-18: reviewer reported npx playwright@1.66 now resolves to 1.66.1 (browser not installed); pin playwright@1.66.0 in briefs; no browser download without user consent."
+    "2026-12-18: reviewer reported npx playwright@1.66 now resolves to 1.66.1 (browser not installed); pin playwright@1.66.0 in briefs; no browser download without user consent.",
+    "2026-12-18: S1 closed at 76439cf; S2 activated (plan planning/sprints/S2-plan.md)."
   ],
-  "updated_at": "2026-12-18T06:32:19.378Z"
+  "updated_at": "2026-12-18T06:46:01.225Z"
 }

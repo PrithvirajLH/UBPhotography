@@ -22,19 +22,19 @@
       "id": "S1",
       "name": "Creative direction & motion prototypes",
       "goal": "Three visual directions and three motion concepts, the selected signature direction (ADR-0016), signature motion spec with tiers/budgets/tokens (ADR-0017), design system tokens and components, mobile-first homepage and shell designs, Tier 1-4 motion prototypes; creative approval >= 90 on each.",
-      "status": "active",
+      "status": "closed",
       "mandatory": true,
       "plan": "planning/sprints/S1-plan.md",
-      "retrospective": null,
-      "checkpoint_commit": null
+      "retrospective": "planning/retrospectives/S1-retrospective.md",
+      "checkpoint_commit": "76439cf"
     },
     {
       "id": "S2",
       "name": "Foundation & cinematic homepage slice",
       "goal": "Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, registry, sanitisation, security headers) and the cinematic homepage vertical slice across motion tiers on the static seed adapter; dual-track S3 designs.",
-      "status": "planned",
+      "status": "active",
       "mandatory": true,
-      "plan": null,
+      "plan": "planning/sprints/S2-plan.md",
       "retrospective": null,
       "checkpoint_commit": null
     },
@@ -1618,7 +1618,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "ready",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2891,7 +2891,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "ready",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2967,7 +2967,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "ready",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -7841,8 +7841,10 @@
       "summary": "The −0.14 EV bound (factor 0.9075, max change 0.0925 < 0.10) is a linear-light figure. A premultiplied black-alpha canvas is composited over the DOM on gamma-encoded sRGB values, so an alpha of 0.0925 would give a linear factor of ≈ 0.808 (≈ 19 % darkening of bright pixels), above the 0.10 threshold. The doc does not state the alpha in compositing space. The same applies to the stated shadow and g",
       "report": "evidence/reviews/REV-S1-003-03.json",
       "found_in": "8ed9a9e",
-      "status": "open",
-      "carried_to": "S1-005"
+      "status": "verified",
+      "carried_to": "S1-005",
+      "verified_in": "6dbbddd",
+      "verification_note": "Verified in evidence/reviews/REV-S1-005-01.md lines 45-46 (DEF-18 conditional on DEF-S1-005-02, resolved by approval at bff462f); per S1 retrospective P-11"
     },
     {
       "id": "DEF-S1-003-18",
@@ -7853,8 +7855,10 @@
       "summary": "The worst-case wait is measured from the end of the 120 ms completion, not from the tap. Example: tap at 241 ms (cycle 1 reveal) → cycle 2 starts ≈ 361 ms; tap at ≈ 602 ms (cycle 2 reveal) → reveal completes ≈ 722 ms → next token at 1000 ms. That is ≈ 400 ms from tap to blade motion, above the Q7 target of ≤ 300 ms, not ≤ 280 ms.",
       "report": "evidence/reviews/REV-S1-003-03.json",
       "found_in": "8ed9a9e",
-      "status": "open",
-      "carried_to": "S1-005"
+      "status": "verified",
+      "carried_to": "S1-005",
+      "verified_in": "bff462f",
+      "verification_note": "Verified in evidence/reviews/REV-S1-005-01.md lines 45-46 (DEF-18 conditional on DEF-S1-005-02, resolved by approval at bff462f); per S1 retrospective P-11"
     },
     {
       "id": "DEF-S1-003-19",
