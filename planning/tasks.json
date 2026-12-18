@@ -2712,9 +2712,9 @@
       "mandatory": true,
       "artifact_version": "e208943",
       "evidence": {},
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
-      "attempt_count": 0,
+      "attempt_count": 1,
       "owned_paths": [
         "design/motion/portfolio.md"
       ],
@@ -8543,6 +8543,83 @@
       "summary": "Built .cloudflare/output/v1/workers/default/worker.config.json declares SESSION (kv) and IMAGES bindings from adapter defaults; build logs Enabling sessions with Cloudflare KV; astro.config.mjs lacks session:false. Conflicts with ADR-0003 (sessions off) and ADR-0018/PD-010 (session:false, imageService passthrough).",
       "report": "evidence/qa/QA-S2-001-01.json",
       "found_in": "76cfaf6"
+    },
+    {
+      "id": "DEF-S2-015-01",
+      "task_id": "S2-015",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Slideshow learns of manual step only via onChange; slide region already written while aria-live=off; manual step position never announced (AC7). Add pre-change hook or change source, or set polite and rewrite in same task; §11 test hook.",
+      "report": "evidence/reviews/REV-S2-015-01.json",
+      "found_in": "e208943"
+    },
+    {
+      "id": "DEF-S2-015-02",
+      "task_id": "S2-015",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Late unconditional focus moves (VL-deferred open up to ~1 s, F3 first frame, F6 iframe load) can steal focus; V1 delay exceeds AC3 100 ms while §14 marks met. Guard focus to trigger/body; declare flash-safety exception with aria-busy + test hook.",
+      "report": "evidence/reviews/REV-S2-015-01.json",
+      "found_in": "e208943"
+    },
+    {
+      "id": "DEF-S2-015-03",
+      "task_id": "S2-015",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "mode() reads html[data-tier] which tiers.md never defines; Tier 4 states without data-motion=reduce resolve to full (no-WAAPI would call element.animate); Stage B / controller import location unspecified on S3 pages without Easel.",
+      "report": "evidence/reviews/REV-S2-015-01.json",
+      "found_in": "e208943"
+    },
+    {
+      "id": "DEF-S2-015-04",
+      "task_id": "S2-015",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-01)",
+      "responsible_agent": "motion-designer + product-planner",
+      "summary": "Viewer memory guard checks only transient layer vs T3 16 MB; ADR-0017 part A all-inclusive reading adds current+next decoded photos (~21.7-25.9 MB at 390). Show both readings, propose one, planner dated note before S3-011.",
+      "report": "evidence/reviews/REV-S2-015-01.json",
+      "found_in": "e208943"
+    },
+    {
+      "id": "DEF-S2-015-05",
+      "task_id": "S2-015",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "§0.5 VL bound <=3 requires finish-then-check order, not stated; check-then-finish allows literal 4. Add normative pseudo-code + unit case.",
+      "report": "evidence/reviews/REV-S2-015-01.json",
+      "found_in": "e208943"
+    },
+    {
+      "id": "DEF-S2-015-06",
+      "task_id": "S2-015",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Taller caption instantly crops outgoing photo during fade (uncounted luminance change). Bound analytically or adopt fixed caption reservation (Q2, coordinate S2-014).",
+      "report": "evidence/reviews/REV-S2-015-01.json",
+      "found_in": "e208943"
+    },
+    {
+      "id": "DEF-S2-015-07",
+      "task_id": "S2-015",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-015-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "R1 flash argument covers 390 only; >=1024 aggregate case not argued; F6 near-neutral YouTube swap unlabelled assumption.",
+      "report": "evidence/reviews/REV-S2-015-01.json",
+      "found_in": "e208943"
     }
   ]
 }

@@ -136,8 +136,16 @@
       ]
     },
     "S2-015": {
-      "creative": 1,
-      "history": []
+      "creative": 2,
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "e208943",
+          "verdict": "REJECTED",
+          "score": 89.4,
+          "record": "evidence/reviews/REV-S2-015-01.json"
+        }
+      ]
     }
   },
   "last_checkpoint": "76439cf",
@@ -185,7 +193,8 @@
     "2026-12-18: check-tokens.mjs hard-checks design/motion unchanged since bff462f; fails while S2-018 edits motion (expected). After S2-018 approval, design-system tool baseline needs updating (ds patch). Also: skip-link.md placement and matted-print.md Play pill wording to align in next ds patch (S2-019 open q 1,4).",
     "2026-12-18: S2-001 orchestrator re-run at 76cfaf6: lint 0, vitest 15/15, licences 635 scanned, build exit 0 (3 SKIPPED). Builder deviations routed to planner: wrangler.jsonc -> cloudflare.config.ts (adapter 15), licence allowlist +BlueOak/CC0/0BSD, cloudflare.config.ts ownership, session:false, build output .cloudflare/output/v1 not dist, 5 moderate npm audit.",
     "2026-12-18 INCIDENT (orchestrator): commit 6b0726c (S2-001 in_review) used git commit -a and swept in-progress S2-018 tracked edits under design/motion/ and design/prototypes/motion-signature/ (work-in-progress, not a review version). History not rewritten. S2-018 review binds only to the commit made at its hand-back. Rule from now on: orchestrator commits list explicit paths only, never -a, while agents run.",
-    "2026-12-18: S2-015 designer doc-alignment requests DA-1..4 and open Q1/Q2/Q5 (S3-011 whenReady, caption height, viewer prefetch) to route to planner after review; CL-2 chapter bar 54 vs <=48 px ACs (S2-014/S3-015)."
+    "2026-12-18: S2-015 designer doc-alignment requests DA-1..4 and open Q1/Q2/Q5 (S3-011 whenReady, caption height, viewer prefetch) to route to planner after review; CL-2 chapter bar 54 vs <=48 px ACs (S2-014/S3-015).",
+    "2026-12-18: REV-S2-015-01 rulings: Q3 guard stays; DA-1 viewer.md wins (signature-spec §8.2 to align next version); DA-2 portfolio §0.4 wins (motion-tokens wording); DA-3 motion-tokens wins (viewer.md §3 loading row fix by ui-ux-designer); DA-4 portfolio wins (motion-tokens §7 + viewer.md §9 wording). Route to S2-020 / planner."
   ],
-  "updated_at": "2026-12-18T08:07:52.649Z"
+  "updated_at": "2026-12-18T08:12:51.278Z"
 }
