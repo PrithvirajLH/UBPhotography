@@ -2931,9 +2931,9 @@
       "accessibility": "Binding §8.3 flash reading (SC 2.3.1); rail ends keep focus stable and 'n of m' honest; reduced motion -> Tier 4 unchanged (R-030).",
       "performance": "No ADR-0017 part A number changes; all prototype measurements re-run and labelled desktop emulation (R-002).",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "0c3584f",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -8426,6 +8426,28 @@
       "report": "evidence/reviews/REV-S1-008-01.json",
       "found_in": "3a2b7a7",
       "carried_to": "S2-019"
+    },
+    {
+      "id": "DEF-S2-018-01",
+      "task_id": "S2-018",
+      "severity": "low",
+      "status": "open",
+      "found_by": "motion-designer (self-reported, AC12 regression re-run)",
+      "responsible_agent": "motion-designer",
+      "summary": "One non-reproduced T2 three.js (alternate renderer) tap-to-first-frame sample at 332.3 ms (> 253 ms bound) in latency run 1 (close start 220 ms, then 112 ms stall); run 2 max 237.1 ms; raw renderer never showed it. Re-check at S2-009/S2-012; start decodes outside the input handler.",
+      "report": "design/prototypes/motion-signature/screenshots/latency-run1.csv",
+      "found_in": "0c3584f"
+    },
+    {
+      "id": "DEF-S2-018-02",
+      "task_id": "S2-018",
+      "severity": "low",
+      "status": "open",
+      "found_by": "motion-designer (self-reported, AC12 regression re-run)",
+      "responsible_agent": "motion-designer",
+      "summary": "Tap-handler maxima rose from <= 3.7 ms (v1) to 14.7 ms (T3) and 16.4 ms (T2 raw, 6x diagnostic), likely on-demand decode in request(); within <= 50 ms long-task and <= 100 ms acknowledgement budgets. S2-009 to move decode out of the handler.",
+      "report": "design/prototypes/motion-signature/results/frames-summary.json",
+      "found_in": "0c3584f"
     }
   ]
 }
