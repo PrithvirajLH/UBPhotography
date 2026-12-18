@@ -2710,9 +2710,9 @@
       "accessibility": "Reduced-motion equivalents for every transition (R-030).",
       "performance": "CSS/WAAPI only (0 KB library JS).",
       "mandatory": true,
-      "artifact_version": "e208943",
+      "artifact_version": "67ddcb4",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [

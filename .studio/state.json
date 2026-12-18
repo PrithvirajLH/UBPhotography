@@ -165,6 +165,7 @@
   ],
   "next_actions": [
     "S2 wave 1 running: S2-001 scaffold (fullstack-builder) -> QA; S2-018 motion spec v3 + prototype fixes (motion-designer) -> creative re-review; S2-019 homepage design patch (ui-ux-designer) -> creative re-review",
+    "Planner PN-1: ADR-0017 part A memory reading for viewer transitions (proposal M, layer-only) before S3-011; plus route S2-015 DA-1..DA-6 doc-alignment requests",
     "Planner: add ACs to S2-020 for DEF-S2-019-01/02 (carried; owned_paths extended by orchestrator) and make S2-004/S2-009 depend on S2-020 (DEF-02 must land before motion lists are bound); also route S2-015 DA-1..4/Q1/Q2/Q5 and CL-2 after S2-015 review",
     "Relay in builder briefs: ADR-0018 decisions 2/4 concurrence + cloudflare.config.ts (S2-008); PD-011 no-repeat rule (S2-011); sharp build-time scan (S2-006); docs/technical/licences.md retitle to ADR-0002 Amendment 1 (S2-001 rework or next licences.md change); S0-adr-concurrence C-0013-1/C-0011-2 note (builder task); check ARCHITECTURE-PRINCIPLES for wrangler.jsonc",
     "Then S2-015 (after S2-018) and S2-014 (after S2-019); builder lanes B1/B2/B3 after S2-001 QA pass (S2-plan §3)",
@@ -197,5 +198,5 @@
     "2026-12-18: REV-S2-015-01 rulings: Q3 guard stays; DA-1 viewer.md wins (signature-spec §8.2 to align next version); DA-2 portfolio §0.4 wins (motion-tokens wording); DA-3 motion-tokens wins (viewer.md §3 loading row fix by ui-ux-designer); DA-4 portfolio wins (motion-tokens §7 + viewer.md §9 wording). Route to S2-020 / planner.",
     "2026-12-18: S2-001 rework at 7d57e13: orchestrator re-run build log 0 Enabling lines, default worker config ASSETS only, vitest 17/17."
   ],
-  "updated_at": "2026-12-18T08:13:37.743Z"
+  "updated_at": "2026-12-18T08:21:43.709Z"
 }
