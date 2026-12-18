@@ -1616,9 +1616,9 @@
       "accessibility": "Base layout with lang, skip link and landmarks; axe 0 serious/critical on the placeholder page.",
       "performance": "Placeholder page ships 0 KB client JS; build output compressible.",
       "mandatory": true,
-      "artifact_version": "76cfaf6",
+      "artifact_version": "7d57e13",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [

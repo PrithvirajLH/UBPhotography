@@ -194,7 +194,8 @@
     "2026-12-18: S2-001 orchestrator re-run at 76cfaf6: lint 0, vitest 15/15, licences 635 scanned, build exit 0 (3 SKIPPED). Builder deviations routed to planner: wrangler.jsonc -> cloudflare.config.ts (adapter 15), licence allowlist +BlueOak/CC0/0BSD, cloudflare.config.ts ownership, session:false, build output .cloudflare/output/v1 not dist, 5 moderate npm audit.",
     "2026-12-18 INCIDENT (orchestrator): commit 6b0726c (S2-001 in_review) used git commit -a and swept in-progress S2-018 tracked edits under design/motion/ and design/prototypes/motion-signature/ (work-in-progress, not a review version). History not rewritten. S2-018 review binds only to the commit made at its hand-back. Rule from now on: orchestrator commits list explicit paths only, never -a, while agents run.",
     "2026-12-18: S2-015 designer doc-alignment requests DA-1..4 and open Q1/Q2/Q5 (S3-011 whenReady, caption height, viewer prefetch) to route to planner after review; CL-2 chapter bar 54 vs <=48 px ACs (S2-014/S3-015).",
-    "2026-12-18: REV-S2-015-01 rulings: Q3 guard stays; DA-1 viewer.md wins (signature-spec §8.2 to align next version); DA-2 portfolio §0.4 wins (motion-tokens wording); DA-3 motion-tokens wins (viewer.md §3 loading row fix by ui-ux-designer); DA-4 portfolio wins (motion-tokens §7 + viewer.md §9 wording). Route to S2-020 / planner."
+    "2026-12-18: REV-S2-015-01 rulings: Q3 guard stays; DA-1 viewer.md wins (signature-spec §8.2 to align next version); DA-2 portfolio §0.4 wins (motion-tokens wording); DA-3 motion-tokens wins (viewer.md §3 loading row fix by ui-ux-designer); DA-4 portfolio wins (motion-tokens §7 + viewer.md §9 wording). Route to S2-020 / planner.",
+    "2026-12-18: S2-001 rework at 7d57e13: orchestrator re-run build log 0 Enabling lines, default worker config ASSETS only, vitest 17/17."
   ],
-  "updated_at": "2026-12-18T08:12:51.278Z"
+  "updated_at": "2026-12-18T08:13:37.743Z"
 }
