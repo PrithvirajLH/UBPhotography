@@ -3605,7 +3605,7 @@
       "accessibility": "More keeps a >= 44 px tall target with aria-expanded/aria-controls inside the reservation (WCAG 2.2 SC 2.5.8, aim 44 px); the PLACEHOLDER tag survives the ellipsis; the Tier 4 swap rule keeps <= 2 flashes per second (SC 2.3.1, MOTION-STANDARDS); no contrast pair changes.",
       "performance": "n/a (no shipped asset change); the Easel elevation values are CSS-only shadows already budgeted in signature-spec v4.",
       "evidence": {},
-      "status": "ready",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
