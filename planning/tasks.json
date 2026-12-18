@@ -9159,7 +9159,7 @@
       "found_by": "orchestrator (integrated main 3a5165f)",
       "responsible_agent": "fullstack-builder",
       "summary": "R-061 threshold hit: tests/unit/s2-001/boundaries.test.ts and tests/unit/sanitise/lint.test.ts time out at 5000 ms (TestTimeoutError, no assertion failure) in consecutive full vitest runs on 3a5165f under parallel-agent load; isolated rerun 10/10 pass. Fix in S2-021 (explicit per-test timeout and/or shared ESLint instance; no assertion removed, no rule disabled); S2-021 owned_paths should include tests/unit/sanitise/lint.test.ts (timeout only).",
-      "report": "evidence/tests/S2-008/orchestrator-integrated-vitest-3a5165f.log",
+      "report": "evidence/tests/S2-008/orchestrator-integrated-vitest-3a5165f.txt",
       "found_in": "3a5165f"
     }
   ]

@@ -1,0 +1,7 @@
+# Orchestrator runs on integrated main 3a5165f, 2026-12-18 (machine loaded by parallel agents)
+run 1: Test Files 2 failed | 27 passed (29); Tests 2 failed | 855 passed (857) - boundaries.test.ts + sanitise/lint.test.ts
+run 2: identical; failure reason: TestTimeoutError: Test timed out in 5000ms (x2), no assertion errors
+isolated rerun of both files: 10/10 passed
+run 3 (below): 
+ Test Files  29 passed (29)
+      Tests  857 passed (857)
