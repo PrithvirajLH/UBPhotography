@@ -44,3 +44,9 @@ planning/.tmp/
 # Designer full-page working captures (large; regenerable via README capture command; not review evidence)
 design/prototypes/*/screenshots/*.png
 # S1-008 designer working captures (~90 MB; regenerable via design/prototypes/ui-home/tools/capture; not review evidence)
+
+# S2-001 scaffold output
+.wrangler/
+.astro/
+.dev.vars
+.cloudflare/

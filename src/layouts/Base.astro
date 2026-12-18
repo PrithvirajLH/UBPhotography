@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'UB Photography' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; }
+      .skip-link { position: absolute; left: 0.5rem; top: -4rem; padding: 0.5rem 1rem; background: #000; color: #fff; }
+      .skip-link:focus { top: 0.5rem; }
+      header, main, footer { padding: 1rem; max-width: 60rem; margin: 0 auto; }
+      a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+      <p><strong>UB Photography</strong></p>
+      <nav aria-label="Primary"><a href="/">Home</a></nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <p>Foundation placeholder. Real design lands in later S2 tasks.</p>
+    </footer>
+  </body>
+</html>
