@@ -1,0 +1,20 @@
+served (unbundled) gzip KB: { shell: 21.29, t3: 2.73, t12raw: 6.64, t12three: 193.1 }
+┌──────────────────────────────────────────────────────────────┬──────────┬────────┬──────────┐
+│ (index)                                                      │ minBytes │ gzipKB │ brotliKB │
+├──────────────────────────────────────────────────────────────┼──────────┼────────┼──────────┤
+│ t4-shell (shell.js + core.js; includes the prototype panel a │ 19655    │ 8.26   │ 7.47     │
+│ core.js alone (shared runtime: geometry, lamp, machine, limi │ 13892    │ 5.65   │ 5.16     │
+│ t3 chunk (t3.js, core external)                              │ 3189     │ 1.57   │ 1.4      │
+│ t1/2 raw WebGL2 chunk (t12-raw + common + glsl, core externa │ 11094    │ 4.7    │ 4.2      │
+│ t1/2 three.js chunk (t12-three + common + glsl + tree-shaken │ 598069   │ 150.49 │ 124.22   │
+│ three 0.187.0 full module (reference)                        │ 748652   │ 186.94 │ 152.46   │
+└──────────────────────────────────────────────────────────────┴──────────┴────────┴──────────┘
+{
+  'T4 motion JS (spec: 0 KB motion; shell controller <= 1 KB in production)': 'no T3/T1/2 module is fetched; only the shell (see the t4-shell row)',
+  'T3 total = t3 chunk (core counted in the shell)': 1.57,
+  'T1/2 total, raw WebGL2 = t3 + t12 raw (spec: T3 module also loaded at T1/2)': 6.27,
+  'T1/2 total, three.js = t3 + t12 three': 152.06,
+  'T1/2 total incl. core.js, raw': 11.92,
+  'T1/2 total incl. core.js, three.js': 157.71,
+  'with GSAP': 'not measured: GSAP not used and not tried (motion-tokens.md 6)'
+}

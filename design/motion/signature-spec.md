@@ -148,7 +148,7 @@ its demo banner):**
     the receiving surface from the casting edge.
   - CSS `box-shadow` blur radius b corresponds to σ = b/2 (CSS Backgrounds 3). A spread s adds to o.
   - Contrast is computed after compositing black at α **in encoded sRGB** (`out = dst × (1 − α)` on the 8-bit values,
-    §6.1), with the WCAG formula. Linear-light compositing would give lower figures (E3 1.22:1), so encoded is the stated
+    §6.1), with the WCAG formula. Linear-light compositing would give lower figures (E3 1.21:1, E2 1.27:1), so encoded is the stated
     method and the figures below are reproduced by `tools/luminance.mjs` (`results/luminance.txt`).
 
 | Edge | Definition (one lamp; values at 390, 4:5) | Element and tiers | Result |

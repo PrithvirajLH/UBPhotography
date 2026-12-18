@@ -102,24 +102,30 @@ desktop GPU behind ANGLE is far faster than a phone GPU, so these numbers bound 
 
 ### 3.1 Frame time per tier (AC3) — results/frames-summary.json, frames-*.csv, frames-run.txt
 
-| Run (desktop emulation) | Frames | Median ms | p95 ms | > 33.4 ms | JS per frame p95 | Tap handler p95 / max |
+| Run (desktop emulation; v2 re-run) | Frames | Median ms | p95 ms | > 33.4 ms | JS per frame p95 | Tap handler p95 / max |
 |---|---|---|---|---|---|---|
-| T1 three, 4x CPU, 390x844 | 1,259 | 16.70 | 16.80 | 0.0 % | 1.00 ms | 1.00 / 1.50 ms |
-| T1 raw, 4x CPU, 390x844 | 1,266 | 16.70 | 16.70 | 0.0 % | 1.00 ms | 0.95 / 2.20 ms |
-| **T2 three, 4x CPU, 390x844** | 1,260 | **16.70** | **16.70** | 0.0 % | 1.00 ms | 1.16 / 1.60 ms |
-| **T2 raw, 4x CPU, 390x844** | 1,258 | **16.70** | **16.70** | 0.1 % | 0.72 ms | 1.00 / 1.70 ms |
-| T3 (WAAPI), 4x CPU, 390x844 | 1,202 | 16.70 | 16.70 | 0.0 % | 0.80 ms | 1.06 / 1.40 ms |
-| T4, 4x CPU, 390x844 | 0 (no animation frames by design) | — | — | — | — | 1.97 / 3.70 ms |
-| T2 three, **6x** CPU (diagnostic) | 1,260 | 16.70 | 16.70 | 0.0 % | 1.60 ms | 1.45 / 2.20 ms |
-| T2 raw, **6x** CPU (diagnostic) | 1,267 | 16.70 | 16.70 | 0.0 % | 1.30 ms | 1.40 / 1.70 ms |
-| T1 three, 1x CPU, 1440x900 @2 | 1,246 | 16.70 | 16.70 | 0.0 % | 0.40 ms | 0.50 / 0.90 ms |
-| T1 raw, 1x CPU, 1440x900 @2 | 1,249 | 16.70 | 16.80 | 0.0 % | 0.30 ms | 0.46 / 0.80 ms |
+| T1 raw, 4x CPU, 390x844 | 1,255 | 16.70 | 16.80 | 0.0 % | 0.80 ms | 1.85 / 3.60 ms |
+| T1 three, 4x CPU, 390x844 | 1,262 | 16.70 | 16.80 | 0.0 % | 1.10 ms | 1.75 / 4.20 ms |
+| **T2 raw, 4x CPU, 390x844** | 1,262 | **16.70** | **16.70** | 0.1 % | 1.39 ms | 2.82 / 9.70 ms |
+| **T2 three, 4x CPU, 390x844** | 1,260 | **16.70** | **16.71** | 0.0 % | 1.20 ms | 2.20 / 4.20 ms |
+| T3 (WAAPI), 4x CPU, 390x844 | 1,197 | 16.70 | 16.80 | 0.2 % | 0.90 ms | 2.05 / 14.70 ms |
+| T4, 4x CPU, 390x844 | 0 (no animation frames by design) | — | — | — | — | 3.80 / 8.60 ms |
+| T2 raw, **6x** CPU (diagnostic) | 1,265 | 16.70 | 16.80 | 0.0 % | 1.30 ms | 2.76 / 16.40 ms |
+| T2 three, **6x** CPU (diagnostic) | 1,265 | 16.70 | 16.70 | 0.1 % | 2.20 ms | 2.96 / 6.10 ms |
+| T1 raw, 1x CPU, 1440x900 @2 | 1,253 | 16.70 | 16.70 | 0.0 % | 0.30 ms | 0.46 / 0.80 ms |
+| T1 three, 1x CPU, 1440x900 @2 | 1,248 | 16.70 | 16.70 | 0.0 % | 0.30 ms | 0.66 / 2.10 ms |
+
+**v1 → v2 regression, reported:** tap-handler maxima rose from ≤ 3.7 ms to up to 14.7 ms (T3) and 16.4 ms (T2 raw, 6x
+diagnostic). The likely cause (not isolated): v2 no longer decodes all seven prints at boot, so a tap can create the
+target's detached `Image` and start its decode inside the handler (`request` → `ensureDecoded`, shell.js; the bounded
+retained set of §3.14). It is inside the budgets (motion long tasks ≤ 50 ms target, 0 > 200 ms; acknowledgement ≤ 100 ms)
+and frame times are unchanged, but S2-009 should start the decode outside the input handler (microtask or next frame).
 
 **Tier 2 sustains 60 FPS (≥ 50 required) in desktop emulation, so no shortfall defect is raised.** Every tier spends
 about 20–21 s drawing per run (≥ 20 s, AC3). Limitation: an RTX 3060 behind ANGLE does not model a phone GPU's fill rate.
 The T2 buffer (585 × 723 @1.5) and the 2-draw-call scene must be re-measured on a physical mid-range Android (S2-009 /
-QA). The T4 run's long wall time (92 s for about 27 s of script) is timer scheduling under CDP throttling while the page
-is idle. The tap handlers stay ≤ 3.7 ms.
+QA). The T4 run's long wall time (86 s for about 27 s of script) is timer scheduling under CDP throttling while the page
+is idle.
 
 Method: a warm-up tap, then 20 taps at 1/s and 50 taps at 10/s, then 1.5 s. Every rAF interval while a transition is
 drawing is recorded, excluding the first 2 frames of each transition (spec §10). The headless compositor runs at 60 Hz,
@@ -131,15 +137,19 @@ so 16.7 ms is the vsync floor. "CPU" is the JS time inside the frame callback.
 first rAF at or after the close start, minus the tap time. Taps served by a running close (retargets) or dropped because
 the target was already shown are excluded and counted.
 
-| Tier / renderer | Measured taps | Retargets / dropped | Tap → close start: median / p95 / max | Tap → first drawn frame: median / p95 / max | > 253 ms |
+| Tier / renderer (v2, run 2) | Measured taps | Retargets / dropped | Tap → close start: median / p95 / max | Tap → first drawn frame: median / p95 / max | > 253 ms |
 |---|---|---|---|---|---|
-| T1 three | 46 | 19 / 2 | 36.4 / 220.0 / 220.0 ms | 48.4 / 232.8 / 233.1 ms | 0 |
-| T2 three | 44 | 19 / 2 | 39.6 / 220.0 / 220.0 ms | 48.9 / 233.3 / 234.2 ms | 0 |
-| T2 raw | 47 | 18 / 2 | 46.3 / 220.0 / 220.0 ms | 52.9 / 233.8 / 235.1 ms | 0 |
-| T3 | 45 | 16 / 2 | 0.0 / 220.0 / 220.0 ms | 16.8 / 232.5 / 233.7 ms | 0 |
+| T1 raw | 48 | 18 / 2 | 39.3 / 220.0 / 220.0 ms | 48.1 / 233.1 / 237.1 ms | 0 |
+| T2 raw | 47 | 18 / 2 | 38.5 / 220.0 / 220.0 ms | 47.7 / 233.2 / 233.6 ms | 0 |
+| T2 three | 46 | 18 / 2 | 44.2 / 220.0 / 220.0 ms | 49.6 / 231.7 / 233.4 ms | 0 |
+| T3 | 45 | 18 / 2 | 0.0 / 220.0 / 220.0 ms | 16.5 / 233.3 / 234.1 ms | 0 |
 
-**Worst case 235.1 ms ≤ 253 ms.** The 220 ms ceiling is the completion of a running reveal (spec §5.4), and the
-analytic bound is unit-tested.
+**Tap → close start is ≤ 220 ms in every sample of both runs (bound 253 ms).** Honest record of run 1 (kept as
+`screenshots/latency-run1.csv` and `latency-run1-log.txt`): the same figures except **one T2 three.js sample whose first
+drawn frame came at 332.3 ms** (close start at 220 ms, then a 112 ms gap before the first frame; a "complete" request).
+Run 2 did not reproduce it (max 237.1 ms). One stalled frame on the alternate renderer in one of about 370 measured taps;
+the raw path never showed it. It is listed as an open question for S2-009/S2-012 rather than explained away. The 220 ms
+ceiling is the completion of a running reveal (spec §5.4), and the analytic bound is unit-tested.
 
 ### 3.3 Flashing (SC 2.3.1; spec §8.3 v3 binding reading) — results/flash-summary.csv, flash-log.txt
 
@@ -186,13 +196,13 @@ is 1056 × 716 on screen (3.0 Mpx at DPR 2), so the T1 cap binds and the buffer 
 shift only: P0 bottom edge 0.55 px** (ΔE00 p99 0.41, max 1.24, both within limits). This is the v1 1440 cause moved to
 1920. It is reported as an open question, not hidden; the AC cases are 390 and 1440.
 
-### 3.5 E1 wall profile (spec §6.4.3) — results/e1-falloff.json
+### 3.5 E1 wall profile (spec §6.4.3) — results/e1-falloff.json (v2 re-run, unchanged)
 
 Sampled α below the stage at d = 0.5 / 2 / 4 / 6 CSS px gives **0.200 / 0.198 / 0.137–0.138 / 0.018–0.019** against
 the spec table 0.200 / 0.198 / 0.139 / 0.017. That is a worst difference of 0.002 (tolerance ±0.02), at DPR 4 and 2.75 and
 at T4 and T2. **Pass.**
 
-### 3.6 Falloff calibration (spec §6.4.1) — results/e1-falloff.json
+### 3.6 Falloff calibration (spec §6.4.1) — results/e1-falloff.json (v2 re-run: white 0.9144 at T2, 0.9141 at T1)
 
 At the falloff peak, on the calibration print near the stage's bottom-right: white L_after / L_before = **0.914**
 (T2, T1, three and raw; spec ≥ 0.9075, expected 0.913), with ΔL 0.086. Grey 119 gives ΔL 0.010 and black 0. **Pass.**
@@ -209,6 +219,10 @@ results/luminance.txt reproduces every arithmetic figure in spec §6.2 / §6.3.
   - `restoreContext` rebuilds, and the canvas resumes at the next transition.
   - A second loss mid-transition finishes on T3, then drops to Tier 4 with session cap 4.
   - A loss without restore goes to Tier 4 after 3 s with no canvas left. **Pass.**
+- **Retained decoded images (v2, budgets.md §3.1):** the retained count after each of 11 samples (load, Next × 4, Prev × 3,
+  Full frame, Next × 2; real clock): T1 raw `1 2 2 2 2 2 2 2 2 2 2`, T2 raw the same, T3 the same, T4
+  `0 1 2 2 2 2 2 2 2 2 2`. **Max 2 at every tier. Pass.** (Demo renditions here are ≤ 1,280 px wide, so the decoded total
+  is 1.34 MB; budgets.md §3.1 gives the production estimate.)
 
 ### 3.8 Tier 4 and routing (AC2) — results/tier4.json, tier4-photo-probe.json
 
@@ -244,20 +258,19 @@ At 1440 × 900: control 0 diffs in 5 runs; T1 1 run with 1-level differences; T2
 
 ### 3.9 Bundle (AC4, "prototype measurement") — results/bundle.json
 
-gzip -9, KB = 1024 B. esbuild 0.25.12, `--bundle --splitting --minify`, tree-shaken:
+gzip -9, KB = 1024 B. esbuild 0.25.12, `--bundle --splitting --minify`, tree-shaken (v2 re-run):
 
-| Chunk | gzip KB | Budget (budgets.md §1) |
+| Chunk | gzip KB | Budget |
 |---|---|---|
-| T1/T2 three.js path: t3 1.22 + t12-three incl. tree-shaken three 150.15 + core 5.41 | **156.8** | ≤ 250, target ≤ 212 (planning 183) |
-| T1/T2 raw WebGL2 path: t3 1.22 + t12-raw 4.38 + core 5.41 | **11.0** | planning ~29 |
-| T3: t3 1.22 + core 5.41 | **6.6** | ≤ 8 |
-| T4 shell as prototyped (shell.js + core.js entry chunk) | 7.8 | production ≤ 1 KB controller; **not representative**: it carries the panel, HUD, `__ubPerf` and the machine |
+| **T1/T2 raw WebGL2 path (primary)**: t3 1.57 + t12-raw 4.70 + core 5.65 | **11.9** | ≤ 40 (ADR-0017 amendment 1 E2) |
+| T1/T2 three.js path (E4 alternate): t3 1.57 + t12-three incl. tree-shaken three 150.49 + core 5.65 | 157.7 | ≤ 212 (E4) |
+| T3: t3 1.57 + core 5.65 | **7.2** | ≤ 8 |
+| T4 shell as prototyped (shell.js + core.js entry chunk) | 8.3 | production ≤ 1 KB controller; **not representative**: it carries the panel, HUD, `__ubPerf` and the machine |
 | three 0.187.0 full module (reference) | 186.9 | — |
 
-As served, unbundled: shell + core 19.0; t3 2.0; t12 raw 6.3; t12 three with the whole vendored three.js 192.7.
-
-**ADR-0017 (Q3) input:** both paths render identically (parity rows are the same for three and raw) at the same frame cost.
-Raw WebGL2 saves about 146 KB gzip.
+As served, unbundled: shell + core 21.3; t3 2.7; t12 raw 6.6; t12 three with the whole vendored three.js 193.1.
+v1 → v2: t3 +0.35 KB (the dither strip generator), core +0.24 KB (desktop geometry, chamfer weight), t12-raw +0.32 KB
+(chamfer ramp, dither). T3 keeps 0.8 KB of headroom under 8 KB. Both renderers still render identically (§3.4).
 
 ### 3.10 DEF-S1-003-19: Tier 2 vs Tier 3 legibility at 390
 
@@ -331,18 +344,35 @@ excluded from the bound.
 | Instrument Serif 400, Instrument Sans (variable) woff2 | copied from `design/prototypes/ui-directions/assets/fonts` | SIL OFL 1.1 (`assets/fonts/OFL-*.txt`) |
 | three.js 0.187.0 | npm registry tarball (see §2) | MIT (`vendor/three-0.187.0/LICENSE`) |
 
-## 5. Implementation choices that differ from the spec text (proposed spec deltas; spec files not edited)
+## 5. v1 → v2 changes, and the status of the v1 proposed spec deltas
 
-1. DEF-S1-005-08: the completion Hermite m0 is clamped to [0, 3].
-2. Shadow combination: aS = 1 − Π(1 − α₀·occᵢ), which equals the CSS layering, instead of α₀·(1 − Π(1 − occᵢ)) (the spec
-   claims "same as CSS", but the formula differs where shadows overlap).
-3. Chamfer in the fragment shader: 10 triangles in total instead of about 42.
-4. The T3 body gradient runs along the blade's length. T3 is a separate layer from the rest DOM. T3 has no
-   cross-shadows in motion.
-5. swapPaintMs = 17 (revealStart = max(closeEnd + 40, holdUntil, swapAt + 17)).
-6. Rail navigation wraps around (7 → 1).
-7. Plain uniforms, not a uniform block (WebGL2 UBO not needed for 2 programs).
-8. Desktop stage height is about 600 at 1440 × 900 by the spec's formula. The spec text says 800.
-9. The §8.3 frame-pair method needs the per-position, same-sign-run reading written down (§3.3 above).
-10. The visible `<img>` uses `decoding="sync"` at swap, and decoded `Image` objects are retained. Without this, a Tier 4
-    swap back to a previously shown print painted one blank frame: an unreferenced decoded bitmap had been evicted.
+**v1 deltas (S1-006 hand-off), status at motion-spec-v3:**
+
+| # | v1 delta | Status |
+|---|---|---|
+| 1 | Completion Hermite m0 clamped to [0, 3] | **Adopted**: spec §5.1 (v3 row 1) |
+| 2 | aS = 1 − Π(1 − α₀·occᵢ) | **Adopted**: spec §3.3, §3.5, §6.2, §6.3 (v3 row 6) |
+| 3 | Chamfer in the fragment shader (10 triangles, not about 42) | Still proposed; not part of S2-018. No visual difference (parity passes). For creative-reviewer to rule on |
+| 4 | T3 body gradient along the blade length; T3 a separate layer; no T3 cross-shadows in motion | Still proposed, as in v1. v2 adds the T3 dither (spec §7.2) |
+| 5 | swapPaintMs = 17 | Still proposed; timings unchanged |
+| 6 | Rail wraps 7 → 1 | **Reversed**: the rail stops at its ends (spec PC-10); `?wrap=1` is test-only |
+| 7 | Plain uniforms, no uniform block | **Adopted**: spec §3.1 (v3 row 14) |
+| 8 | Desktop stage ≈ 600 high at 1440 × 900 | **Superseded**: v3 desktop rows, 891 × 606 with an even 18 px mat (spec §1.1, v3 row 2) |
+| 9 | §8.3 per-position reading | **Adopted** as the binding reading (ADR-0017 amendment 1 part G; spec §8.3; v3 row 10) |
+| 10 | Retained decoded `Image` objects | **Adopted and bounded**: ≤ 2 (budgets.md §3.1; v3 row 13) |
+
+**Prototype changes v1 (da1e8eb) → v2:**
+
+| Area | Change | Files |
+|---|---|---|
+| Geometry (DEF-S1-006-01) | v3 desktop formula (W from H, even 18 px mat, 24 px gap under the header); `?layout=inset` below 600 | core.js, shell.js, easel.css |
+| Parity (DEF-S1-006-02) | 1 px chamfer ramp in the shader and the DOM (2 px masked chamfer boxes); E4 at rest is one masked element; trailing transparent gradient stops | glsl.js, t12-*.js, t3.js, easel.css, index.html, core.js |
+| Rail ends (DEF-S1-006-03) | aria-disabled ends, focusable, no-op; `?wrap=1` test-only | shell.js, easel.css |
+| Flash method (DEF-S1-006-04) | tool header and pass rule state part G; runs use `?wrap=1` | tools/flash.mjs |
+| Rest identity (DEF-S1-006-05) | 5 reps with a T4-vs-T4 control, in/out-of-photo split, diff maps, decode guard; photo probe tool | tools/tier4.mjs, tools/tier4-photo-probe.mjs |
+| CLI pin (DEF-S1-006-06) | `playwright@1.66.0` | tools/captures.mjs, README |
+| Banding (DEF-S1-006-07) | static ±0.5/255 shader dither; error-diffused T3 body strips | glsl.js, t3.js, easel.css |
+| E4c (REV-S1-008-01) | strip height ⌈o + 2.5σ + 0.5⌉; paired with the chamfer line | core.js, easel.css |
+| Retained images (delta 10) | bounded LRU of 2, n + 1 prefetch in the direction of travel, none at T4 | shell.js, core.js |
+| Renderer | raw WebGL2 is now the default (`?renderer=three` for the alternate), per ADR-0017 amendment 1 E | shell.js |
+| Tools | new geometry.mjs, zoom.mjs, tier4-photo-probe.mjs; parity `--diag`, `--renderer`, `--extra1920`; lifecycle retained check; latency/frames use `?wrap=1` | tools/ |
