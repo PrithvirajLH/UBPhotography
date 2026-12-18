@@ -38,11 +38,13 @@ h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
 
 /* ---------- the Easel stage (spec 1) ---------- */
 .easel-figure{margin:0}
+/* v3 (spec 1.1): >= 1024 a 24 px gap between the header and the stage (--gapTop from the geometry; 0 below 1024) */
+.hero{padding-top:var(--gapTop,0px)}
 .easel{--W:390px;--H:482px;--eT:12px;--eB:470px;--eL:12px;--eR:378px;--pw:366px;--ph:458px;--gradA:.02353;
   --e1:3.680px 4.551px 2.142px 0 rgba(0,0,0,.2);
-  --strip-top:linear-gradient(to bottom,rgba(0,0,0,.1988) -2.188px,rgba(0,0,0,.1866) -.033px,rgba(0,0,0,.1547) 1.584px,rgba(0,0,0,.1) 3.2px,rgba(0,0,0,.0453) 4.816px,rgba(0,0,0,.0134) 6.433px,rgba(0,0,0,.0012) 8.588px);
-  --strip-left:linear-gradient(to right,rgba(0,0,0,.1988) -1.378px,rgba(0,0,0,.1866) -.307px,rgba(0,0,0,.1547) .497px,rgba(0,0,0,.1) 1.3px,rgba(0,0,0,.0453) 2.103px,rgba(0,0,0,.0134) 2.906px,rgba(0,0,0,.0012) 3.978px);
-  --strip-cross:linear-gradient(to bottom,rgba(0,0,0,.1988) -1.087px,rgba(0,0,0,.1866) -.016px,rgba(0,0,0,.1547) .787px,rgba(0,0,0,.1) 1.590px,rgba(0,0,0,.0453) 2.393px,rgba(0,0,0,.0134) 3.196px,rgba(0,0,0,.0012) 4.267px);
+  --strip-top:linear-gradient(to bottom,rgba(0,0,0,.1988) -2.188px,rgba(0,0,0,.1866) -.033px,rgba(0,0,0,.1547) 1.584px,rgba(0,0,0,.1) 3.2px,rgba(0,0,0,.0453) 4.816px,rgba(0,0,0,.0134) 6.433px,rgba(0,0,0,.0012) 8.588px,rgba(0,0,0,0) 9.088px);
+  --strip-left:linear-gradient(to right,rgba(0,0,0,.1988) -1.378px,rgba(0,0,0,.1866) -.307px,rgba(0,0,0,.1547) .497px,rgba(0,0,0,.1) 1.3px,rgba(0,0,0,.0453) 2.103px,rgba(0,0,0,.0134) 2.906px,rgba(0,0,0,.0012) 3.978px,rgba(0,0,0,0) 4.478px);
+  --strip-cross:linear-gradient(to bottom,rgba(0,0,0,.1988) -1.087px,rgba(0,0,0,.1866) -.016px,rgba(0,0,0,.1547) .787px,rgba(0,0,0,.1) 1.590px,rgba(0,0,0,.0453) 2.393px,rgba(0,0,0,.0134) 3.196px,rgba(0,0,0,.0012) 4.267px,rgba(0,0,0,0) 4.767px);
   --ch-T:rgba(0,0,0,.05);--ch-B:rgba(0,0,0,.006);--ch-L:rgba(0,0,0,.05);--ch-R:rgba(0,0,0,.006);
   position:relative;width:var(--W);height:var(--H);margin:0 auto;background:var(--mat);box-shadow:var(--e1);overflow:hidden;contain:layout paint;
   touch-action:pan-y pinch-zoom}
@@ -59,16 +61,24 @@ h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
 .blade-L{left:0;top:0;width:var(--eL);height:var(--H);background-position:0 0;z-index:2}
 .blade-R{left:var(--eR);top:0;right:0;height:var(--H);background-position:calc(-1 * var(--eR)) 0;z-index:2}
 /* E4: one-lamp blade-edge shadows on the photo (top soft, left crisp; bottom/right cast away) */
-.strip-T{left:var(--eL);width:calc(var(--eR) - var(--eL));top:var(--eT);height:16px;background:var(--strip-top);z-index:1}
-.strip-L{left:var(--eL);top:var(--eT);width:10px;height:calc(var(--eB) - var(--eT));background:var(--strip-left);z-index:1}
+/* v3 (DEF-S1-006-02): E4 is ONE element over the photo window, black, with the top and left profiles as two masks combined by
+   mask-composite:add (= source-over = 1 - (1 - aT)(1 - aL), the spec 3.3 / 6.2 overlap formula). The photo is composited once,
+   as it is under the canvas. v2 layered two strips, which rounded each channel twice in the corner (dark photo pixels moved by
+   +-1 level in opposite directions) and left device-pixel seams where boxes met at fractional positions. Each profile ends
+   with a transparent stop, so the mask is 0 beyond o + 2.5 sigma + 0.5 px. */
+.e4{left:var(--eL);top:var(--eT);width:calc(var(--eR) - var(--eL));height:calc(var(--eB) - var(--eT));background:#000;z-index:1;
+  -webkit-mask-image:var(--strip-top),var(--strip-left);mask-image:var(--strip-top),var(--strip-left);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-over;mask-composite:add}
 /* E4c: cross-shadows of the top blade on the lower blade tops */
-.cross-L{left:0;width:var(--eL);top:var(--eT);height:6px;background:var(--strip-cross);z-index:2}
-.cross-R{left:var(--eR);right:0;top:var(--eT);height:6px;background:var(--strip-cross);z-index:2}
-/* 1.5 px chamfers: 0.92 + 0.08 N.L as a black alpha along the edge */
-.ch-T{left:0;width:var(--W);top:calc(var(--eT) - 1.5px);height:1.5px;background:var(--ch-T);z-index:3}
-.ch-B{left:0;width:var(--W);top:var(--eB);height:1.5px;background:var(--ch-B);z-index:3}
-.ch-L{left:calc(var(--eL) - 1.5px);top:0;width:1.5px;height:var(--H);background:var(--ch-L);z-index:2}
-.ch-R{left:var(--eR);top:0;width:1.5px;height:var(--H);background:var(--ch-R);z-index:2}
+/* (v3) the strip height follows the profile (o + 2.5 sigma, rounded up), and the strip is always paired with the top blade's
+   chamfer line across the same span (.ch-T runs the full stage width), so the corner reads as a step, not an overhang (spec 1.2 E4c) */
+.cross-L{left:0;width:var(--eL);top:var(--eT);height:var(--crossH,6px);background:var(--strip-cross);z-index:2}
+.cross-R{left:var(--eR);right:0;top:var(--eT);height:var(--crossH,6px);background:var(--strip-cross);z-index:2}
+/* chamfers: 0.92 + 0.08 N.L as a black alpha along the edge. v3 (DEF-S1-006-02): a 2 px box whose mask is 1 for d <= 1.0 and
+   falls linearly to 0 at d = 2.0 from the blade's inner edge (mean width 1.5 px), the same weight as the shader (spec 3.5) */
+.ch-T{left:0;width:var(--W);top:calc(var(--eT) - 2px);height:2px;background:var(--ch-T);z-index:3;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 1px);mask-image:linear-gradient(to bottom,transparent 0,#000 1px)}
+.ch-B{left:0;width:var(--W);top:var(--eB);height:2px;background:var(--ch-B);z-index:3;-webkit-mask-image:linear-gradient(to bottom,#000 1px,transparent 2px);mask-image:linear-gradient(to bottom,#000 1px,transparent 2px)}
+.ch-L{left:calc(var(--eL) - 2px);top:0;width:2px;height:var(--H);background:var(--ch-L);z-index:2;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 1px);mask-image:linear-gradient(to right,transparent 0,#000 1px)}
+.ch-R{left:var(--eR);top:0;width:2px;height:var(--H);background:var(--ch-R);z-index:2;-webkit-mask-image:linear-gradient(to right,#000 1px,transparent 2px);mask-image:linear-gradient(to right,#000 1px,transparent 2px)}
 
 /* Tier 1/2 canvas: box = stage box, drawn only during transitions */
 .easel-canvas{position:absolute;left:0;top:0;z-index:3;pointer-events:none;visibility:hidden}
@@ -91,23 +101,27 @@ h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
 .t3-bL{transform-origin:0 50%;background-image:linear-gradient(to bottom,rgba(0,0,0,calc(var(--gradA) * .125)),rgba(0,0,0,calc(var(--gradA) * .625)))}
 .t3-bR{left:calc(var(--W) - var(--bw));transform-origin:100% 50%;background-image:linear-gradient(to bottom,rgba(0,0,0,calc(var(--gradA) * .375)),rgba(0,0,0,calc(var(--gradA) * .875)))}
 .t3-ch{z-index:3}
-.t3-cT{width:var(--W);height:1.5px;background:var(--ch-T)}
-.t3-cB{width:var(--W);height:1.5px;background:var(--ch-B)}
-.t3-cL{width:1.5px;height:var(--H);background:var(--ch-L);z-index:2}
-.t3-cR{width:1.5px;height:var(--H);background:var(--ch-R);z-index:2}
+.t3-cT{width:var(--W);height:2px;background:var(--ch-T);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 1px);mask-image:linear-gradient(to bottom,transparent 0,#000 1px)}
+.t3-cB{width:var(--W);height:2px;background:var(--ch-B);-webkit-mask-image:linear-gradient(to bottom,#000 1px,transparent 2px);mask-image:linear-gradient(to bottom,#000 1px,transparent 2px)}
+.t3-cL{width:2px;height:var(--H);background:var(--ch-L);z-index:2;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 1px);mask-image:linear-gradient(to right,transparent 0,#000 1px)}
+.t3-cR{width:2px;height:var(--H);background:var(--ch-R);z-index:2;-webkit-mask-image:linear-gradient(to right,#000 1px,transparent 2px);mask-image:linear-gradient(to right,#000 1px,transparent 2px)}
+/* v3 (DEF-S1-006-07): t3.js replaces the body gradients with 1-D error-diffused strips at device resolution (no 8-bit bands) */
+.t3-body.dith{background-repeat:repeat;image-rendering:pixelated}
 
 /* ---------- rail (spec 1.3): 12 px under the stage, 44 px targets, Next under the right thumb ---------- */
-.rail{display:flex;align-items:center;gap:8px;width:var(--W,390px);max-width:100%;margin:12px auto 0;padding:0 20px}
+.rail{display:flex;align-items:center;gap:8px;width:var(--railW,390px);max-width:100%;margin:12px auto 0;padding:0 var(--railPad,20px)}
 .easel-figure{--W:390px}
 .rail .cluster{display:flex;align-items:center;gap:8px;margin-left:auto}
 .rail button{min-height:44px;min-width:44px;border:1.5px solid var(--text);background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-weight:600;font-size:15px}
 .rail button svg{width:20px;height:20px}
 .rail .nav{padding:0;width:44px}
 .rail button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+/* rail ends (easel-rail.md @3a2b7a7 section 3): aria-disabled, still focusable, glyph color.disabled.text, no pressed feedback */
+.rail .nav[aria-disabled=true]{color:#57514A;cursor:default}
 .rail button.pressed{background:#E6E0D4}
 .rail .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums;font-size:15px;color:var(--text)}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion=reduce]) .rail button{transition:background-color 80ms linear}}
-.label{display:grid;gap:2px;width:var(--W,390px);max-width:100%;margin:10px auto 0;padding:0 var(--m);font-size:14px;line-height:1.4;color:var(--muted)}
+.label{display:grid;gap:2px;width:var(--railW,390px);max-width:100%;margin:10px auto 0;padding:0 var(--railPad,20px);font-size:14px;line-height:1.4;color:var(--muted)}
 .label .no{font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .label .cap{color:var(--text);font-size:15px}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion=reduce]) .label{transition:opacity 150ms cubic-bezier(.25,.1,.25,1)}}

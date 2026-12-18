@@ -1,8 +1,9 @@
-// core.js - pure logic shared by every tier of the Easel prototype (S1-006).
+// core.js - pure logic shared by every tier of the Easel prototype (S1-006, motion-proto-v2 for S2-018).
 // No DOM, no GL, no timers: everything here is a function of its inputs, so tests/core.test.mjs can run it in Node.
-// Spec: design/motion/signature-spec.md, tiers.md, motion-tokens.md at bff462f (motion-spec-v2).
-// Prototype deviation (DEF-S1-005-08, carried): the completion Hermite clamps its start slope to <= 3 (normalised),
-// which makes it monotone. See hermite() and EaselMachine.#complete().
+// Spec: design/motion/signature-spec.md at motion-spec-v3 (S2-018); tiers.md, motion-tokens.md at bff462f.
+// v3: the completion Hermite clamps its start slope to [0, 3] (spec 5.1, DEF-S1-005-08); desktop geometry is derived
+// from H with an even mat and a 24 px gap under the header (spec 1.1, DEF-S1-006-01); stage-inset below 600 is
+// viewport - 2 x 20; the chamfer has a 1 px linear inner ramp (spec 3.5, DEF-S1-006-02).
 
 /* ------------------------------------------------------------------ tokens (motion-tokens.md section 1-3) */
 export const TOK = Object.freeze({
@@ -10,6 +11,9 @@ export const TOK = Object.freeze({
   holdClosed: 40, slot: 72, dwell: { 1: 48, 2: 48, 3: 0 },
   openPair: 328, staggerPair: 40, rampIn: 80, converge: 120, complete: 220, falloffDecay: 420,
   holdBurst: 333, holdDecode: 800, slotW: 0.12, slotH: 0.40, overlap: 2,
+  gapTop: 24, pageMargin: 20, trackMax: 1200, trackMargin: 48, // spec 1.1 v3
+  chamferRamp: 1, // spec 3.5 v3: chamfer weight 1 for d <= 1.0, linear to 0 at d = 2.0 (mean width still 1.5 px)
+  retainedMax: 2, // budgets.md 3.1 v3: decoded images retained (the shown print + one prefetched or pending target)
   lamp: { xOfW: -0.5, yOfH: -0.5, zU: 160, rU: 160 }, sigmaRatio: 0.266, easelHeightU: 1,
   alphaShadow: 0.20, falloffMax: 10 / 255, gradMax: 6 / 255, chamfer: 1.5,
   windowMaxStarts: 2, windowMs: 1000, t4Spacing: 250,
@@ -68,14 +72,31 @@ export const EASE = Object.fromEntries(Object.entries(EASE_DEF).map(([k, v]) => 
 export function hermite(u, m0) { const u2 = u * u, u3 = u2 * u; return m0 * (u3 - 2 * u2 + u) + (-2 * u3 + 3 * u2); }
 export function hermiteD(u, m0) { return m0 * (3 * u * u - 4 * u + 1) + (-6 * u * u + 6 * u); }
 
-/* ------------------------------------------------------------------ geometry (spec 1.1) */
-export function stageGeometry(vw, vh, { banner = 0, track = null } = {}) {
-  const W = vw < 600 ? vw : vw < 1024 ? vw - 80 : Math.min(1200, track ?? vw - 96);
+/* ------------------------------------------------------------------ geometry (spec 1.1, v3) */
+/**
+ * Stage box. Below 1024 (unchanged from v2 for stage-full): W from the viewport, H = min(4:5 window + mats, 78svh - header - banner).
+ * stage-inset below 600 (v3): W = viewport - 2 x 20 (the page margin, PC-5), same H rule.
+ * >= 1024 (v3, DEF-S1-006-01): H first, then W from H for the 3:2 desktop frame, so the mat is even on all four sides:
+ *   H0 = round(78svh - header - banner - gapTop); ph = H0 - 2m; pw = round(1.5 ph); W = pw + 2m; H = ph + 2m.
+ *   If W exceeds the track min(1200, viewport - 96), W = track and H follows from W. gapTop = 24 sits between the header and the stage.
+ */
+export function stageGeometry(vw, vh, { banner = 0, track = null, layout = 'full' } = {}) {
   const m = vw < 768 ? 12 : vw < 1024 ? 16 : 18;
   const header = vw < 1024 ? 56 : 72;
-  const H = Math.round(Math.min((W - 2 * m) * 5 / 4 + 2 * m, 0.78 * vh - header - banner));
+  const gapTop = vw < 1024 ? 0 : TOK.gapTop;
+  let W, H, inset = false;
+  if (vw < 1024) {
+    inset = layout === 'inset' && vw < 600;
+    W = vw < 600 ? (inset ? vw - 2 * TOK.pageMargin : vw) : vw - 80;
+    H = Math.round(Math.min((W - 2 * m) * 5 / 4 + 2 * m, 0.78 * vh - header - banner));
+  } else {
+    const trackW = Math.min(TOK.trackMax, track ?? vw - 2 * TOK.trackMargin);
+    let ph = Math.round(0.78 * vh - header - banner - gapTop) - 2 * m, pw = Math.round(ph * 3 / 2);
+    if (pw + 2 * m > trackW) { pw = trackW - 2 * m; ph = Math.round(pw * 2 / 3); }
+    W = pw + 2 * m; H = ph + 2 * m;
+  }
   const u = clamp(W / 97.5, 4, 8);
-  return { W, H, m, u, header, banner };
+  return { W, H, m, u, header, banner, gapTop, layout: inset ? 'inset' : 'full' };
 }
 
 /** Rest photo window (= inner blade edges) for a frame of aspect w/h, centred, integer CSS px. */
@@ -99,6 +120,8 @@ export function lampOf(g) { return { x: TOK.lamp.xOfW * g.W, y: TOK.lamp.yOfH * 
 /** Offset o, penumbra width w and Gaussian sigma of an edge at height h whose distance from the lamp along its normal is D. */
 export function edgeShadow(D, h, L) { const o = D * h / (L.z - h); const w = L.R * h / (L.z - h); return { o, w, sigma: TOK.sigmaRatio * w }; }
 export const heights = (g) => ({ u: 2 * g.u, l: g.u });
+/** v3 chamfer weight at distance d (CSS px) from the blade's inner edge: 1 for d <= 1.0, linear to 0 at d = 2.0 (spec 3.5). */
+export const chamferWeight = (d) => clamp((TOK.chamfer + TOK.chamferRamp / 2 - d) / TOK.chamferRamp, 0, 1);
 
 /** Chamfer factor 0.92 + 0.08 N.L for a 45 degree chamfer whose outward 2-D normal is n2, at point p and blade height h. */
 export function chamferFactor(n2, p, h, L) {
@@ -113,7 +136,8 @@ const rgba = (a) => `rgba(0,0,0,${a.toFixed(4)})`;
 export function profileStops(s, a0 = TOK.alphaShadow) {
   return [-2.5, -1.5, -0.75, 0, 0.75, 1.5, 2.5].map((k) => { const d = s.o + s.sigma * k; return [d, a0 * Phi(-k)]; });
 }
-export const stopsCss = (stops) => stops.map(([d, a]) => `${rgba(a)} ${d.toFixed(3)}px`).join(',');
+/** v3: a final transparent stop 0.5 px after the last one (as tokens.json easel.e4c), so a profile is 0 beyond its extent. */
+export const stopsCss = (stops) => stops.map(([d, a]) => `${rgba(a)} ${d.toFixed(3)}px`).concat(`rgba(0,0,0,0) ${(stops[stops.length - 1][0] + 0.5).toFixed(3)}px`).join(',');
 const encMul = (rgb, f) => `rgb(${rgb.map((v) => (v * f).toFixed(2)).join(',')})`;
 
 /**
@@ -143,6 +167,7 @@ export function restLook(g, win) {
       '--strip-top': `linear-gradient(to bottom,${stopsCss(profileStops(top))})`,
       '--strip-left': `linear-gradient(to right,${stopsCss(profileStops(left))})`,
       '--strip-cross': `linear-gradient(to bottom,${stopsCss(profileStops(cross))})`,
+      '--crossH': `${Math.ceil(cross.o + 2.5 * cross.sigma + 0.5)}px`,
       '--ch-T': `linear-gradient(to right,${chA(ch.T[0])},${chA(ch.T[1])})`,
       '--ch-B': `linear-gradient(to right,${chA(ch.B[0])},${chA(ch.B[1])})`,
       '--ch-L': `linear-gradient(to bottom,${chA(ch.L[0])},${chA(ch.L[1])})`,

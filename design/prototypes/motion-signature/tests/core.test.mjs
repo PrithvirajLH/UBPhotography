@@ -246,3 +246,44 @@ test('case 19: a request during slot, dwell or open never decreases the aperture
     assert.ok(m.S[1] >= end - 1e-9 && m.S[1] >= C.nextAllowed(end, [m.S[0]]) - 1e-9, `tap ${tap}: second start ${m.S[1]} vs end ${end}`);
   }
 });
+
+/* ---------- motion-spec-v3 (S2-018) ---------- */
+test('v3 desktop geometry: W derived from H, even 18 px mat, 24 px gap (spec 1.1, DEF-S1-006-01)', () => {
+  // production (banner 0) and the prototype's 30 px demo banner at 1440 x 900
+  const cases = [[1440, 900, 0, 891, 606], [1440, 900, 30, 846, 576], [1920, 1080, 0, 1101, 746], [1024, 768, 0, 737, 503], [1280, 800, 0, 774, 528]];
+  for (const [vw, vh, banner, W, H] of cases) {
+    const g = C.stageGeometry(vw, vh, { banner });
+    assert.deepEqual([g.W, g.H, g.m, g.gapTop], [W, H, 18, 24], `${vw}x${vh} banner ${banner}`);
+    const win = C.photoWindow(g, 1280 / 853); // frame 1, 3:2 whole frame
+    const mats = [win.T, g.H - win.B, win.L, g.W - win.R];
+    assert.ok(Math.max(...mats) - Math.min(...mats) <= 2, `${vw}x${vh} mats ${mats}`);
+  }
+  // the track caps W on a very tall window: 1100 x 2000 -> track 1004
+  const tall = C.stageGeometry(1100, 2000); assert.equal(tall.W, 1004); assert.equal(tall.H, Math.round((1004 - 36) * 2 / 3) + 36);
+  // below 1024 nothing changes and there is no gap
+  assert.equal(C.stageGeometry(390, 844).gapTop, 0); assert.equal(C.stageGeometry(768, 1024).H, 743);
+});
+
+test('v3 stage-inset below 600: W = viewport - 2 x 20 (spec 1.1, PC-5)', () => {
+  for (const [vw, vh, W, H] of [[320, 568, 280, 344], [360, 640, 320, 394], [390, 844, 350, 432]]) {
+    const g = C.stageGeometry(vw, vh, { layout: 'inset' }); assert.deepEqual([g.W, g.H, g.layout], [W, H, 'inset'], `${vw}`);
+    const win = C.photoWindow(g, 0.8); assert.equal(win.L, 12, `${vw} left mat`); assert.ok(Math.abs(win.T - 12) <= 1, `${vw} top mat ${win.T}`);
+  }
+  assert.equal(C.stageGeometry(768, 1024, { layout: 'inset' }).layout, 'full'); // >= 600: the UI lane's rule (signature.experience.md)
+});
+
+test('v3 chamfer weight: 1 up to 1.0 px, linear to 0 at 2.0 px, mean width 1.5 px (spec 3.5, DEF-S1-006-02)', () => {
+  near(C.chamferWeight(0), 1, 1e-12); near(C.chamferWeight(1.0), 1, 1e-12); near(C.chamferWeight(1.5), 0.5, 1e-12); near(C.chamferWeight(2.0), 0, 1e-12);
+  let area = 0; for (let d = 0; d < 3; d += 0.001) area += C.chamferWeight(d + 0.0005) * 0.001; near(area, 1.5, 1e-3, 'mean width');
+});
+
+test('v3 overlap of the top and left shadows: aS = 1 - (1 - a0 occT)(1 - a0 occL) <= 0.36 (spec 3.3 / 6.2, delta 2)', () => {
+  const a0 = C.TOK.alphaShadow; near(1 - (1 - a0) * (1 - a0), 0.36, 1e-12);
+  // the v2 text a0 (1 - (1 - occT)(1 - occL)) never exceeds 0.20; the v3 formula equals the CSS layering
+  const g = C.stageGeometry(390, 844), L = C.lampOf(g), h = C.heights(g), win = C.photoWindow(g, 0.8);
+  const top = C.edgeShadow(win.T - L.y, h.u, L), left = C.edgeShadow(win.L - L.x, h.l, L);
+  const at = (dx, dy) => 1 - (1 - a0 * C.Phi((top.o - dy) / top.sigma)) * (1 - a0 * C.Phi((left.o - dx) / left.sigma));
+  near(at(0, 0), 0.331, 0.001, 'rest corner pixel'); assert.ok(at(12, 0) < 0.2 + 1e-3 && at(0, 12) < 0.2 + 1e-3, 'outside 12 x 12 the overlap adds < 0.001');
+});
+
+test('v3 retained decoded images: bound 2 (budgets.md 3.1)', () => { assert.equal(C.TOK.retainedMax, 2); });

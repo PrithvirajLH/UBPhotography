@@ -108,6 +108,7 @@
       ]
     },
     "S2-001": {
+      "qa": 1,
       "history": []
     },
     "S2-018": {
@@ -158,7 +159,8 @@
     "2026-12-18: S1-008 designer working PNGs (~90 MB) git-ignored; measure.json committed.",
     "2026-12-18: reviewer reported npx playwright@1.66 now resolves to 1.66.1 (browser not installed); pin playwright@1.66.0 in briefs; no browser download without user consent.",
     "2026-12-18: S1 closed at 76439cf; S2 activated (plan planning/sprints/S2-plan.md).",
-    "2026-12-18: check-tokens.mjs hard-checks design/motion unchanged since bff462f; fails while S2-018 edits motion (expected). After S2-018 approval, design-system tool baseline needs updating (ds patch). Also: skip-link.md placement and matted-print.md Play pill wording to align in next ds patch (S2-019 open q 1,4)."
+    "2026-12-18: check-tokens.mjs hard-checks design/motion unchanged since bff462f; fails while S2-018 edits motion (expected). After S2-018 approval, design-system tool baseline needs updating (ds patch). Also: skip-link.md placement and matted-print.md Play pill wording to align in next ds patch (S2-019 open q 1,4).",
+    "2026-12-18: S2-001 orchestrator re-run at 76cfaf6: lint 0, vitest 15/15, licences 635 scanned, build exit 0 (3 SKIPPED). Builder deviations routed to planner: wrangler.jsonc -> cloudflare.config.ts (adapter 15), licence allowlist +BlueOak/CC0/0BSD, cloudflare.config.ts ownership, session:false, build output .cloudflare/output/v1 not dist, 5 moderate npm audit."
   ],
-  "updated_at": "2026-12-18T07:26:45.845Z"
+  "updated_at": "2026-12-18T07:28:49.978Z"
 }

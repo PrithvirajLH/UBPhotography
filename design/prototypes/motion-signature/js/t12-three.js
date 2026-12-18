@@ -24,7 +24,7 @@ export function createRenderer({ stage, g, tier, onLost, onRestored }) {
   const U = () => ({
     uStage: { value: new THREE.Vector2() }, uBuf: { value: new THREE.Vector2() }, uEdges: { value: new THREE.Vector4() }, uH: { value: new THREE.Vector2() },
     uLamp: { value: new THREE.Vector4() }, uShadowA: { value: 0 }, uSigmaRatio: { value: 0 }, uSeed: { value: 0 }, uFalloffA: { value: 0 },
-    uMat: { value: new THREE.Vector3() }, uGradA: { value: 0 }, uChamfer: { value: 0 }, uRim: { value: 0 }, uGrain: { value: 0 }
+    uMat: { value: new THREE.Vector3() }, uGradA: { value: 0 }, uChamfer: { value: 0 }, uChamferRamp: { value: 0 }, uRim: { value: 0 }, uGrain: { value: 0 }
   });
   const defines = tier === 1 ? { EASEL_FULL: '' } : { EASEL_LITE: '' };
 

@@ -24,7 +24,7 @@ const browser = await launch();
 const out = {};
 for (const run of RUNS.filter((r) => !only.length || only.includes(r.name))) {
   const ctx = await browser.newContext(run.ctx); const page = await ctx.newPage();
-  await open(page, run.q);
+  await open(page, run.q + '&wrap=1'); // wrap=1: test-only, so 70 Next taps keep producing cycles past print 7 (DEF-S1-006-03)
   const gpu = await gpuName(page);
   await throttle(page, run.cpu);
   // warm-up cycle (shader first use, layer promotion), then reset the counters

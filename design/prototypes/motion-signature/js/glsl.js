@@ -65,7 +65,8 @@ void main(){
 export const BLADE_FRAG = COMMON + /* glsl */`
 uniform vec3 uMat;        // sRGB bytes / 255 (encoded; ColorManagement off)
 uniform float uGradA;     // <= 6/255
-uniform float uChamfer;   // 1.5 CSS px
+uniform float uChamfer;   // 1.5 CSS px (mean width)
+uniform float uChamferRamp; // 1.0 CSS px: linear inner ramp, weight 1 for dist <= uChamfer - ramp/2, 0 at uChamfer + ramp/2 (spec 3.5 v3)
 uniform float uRim;       // 0..1 (T1 ramp)
 uniform float uGrain;     // 0..1 (T1 ramp)
 flat in vec4 vRect; flat in vec2 vHS;
@@ -80,23 +81,28 @@ void main(){
   else if (side == 1) { dist = p.y - vRect.y; n2 = vec2(0.0, -1.0); }
   else if (side == 2) { dist = vRect.z - p.x; n2 = vec2(1.0, 0.0); }
   else { dist = p.x - vRect.x; n2 = vec2(-1.0, 0.0); }
-  if (dist < uChamfer) {
+  // v3 (DEF-S1-006-02): the chamfer's inner boundary is a 1 px linear ramp, identical to the DOM strip's mask, so the canvas
+  // (sampled at its buffer DPR, then resampled) and the DOM (device-pixel raster) agree on that boundary within a fraction of a level.
+  float wC = clamp((uChamfer + 0.5*uChamferRamp - dist)/uChamferRamp, 0.0, 1.0);
+  if (wC > 0.0) {
     vec3 n = normalize(vec3(n2, 1.0));
     vec3 L = normalize(vec3(uLamp.xy - p, uLamp.z - h));
-    c *= 0.92 + 0.08*max(dot(n, L), 0.0);
+    c *= mix(1.0, 0.92 + 0.08*max(dot(n, L), 0.0), wC);
 #ifdef EASEL_FULL
     vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));
-    c = mix(c, vec3(1.0), pow(max(dot(n, Hh), 0.0), 32.0)*uRim);
+    c = mix(c, vec3(1.0), pow(max(dot(n, Hh), 0.0), 32.0)*uRim*wC);
 #endif
   }
 #ifdef EASEL_FULL
-  else { c *= 1.0 + (hash12(floor(p*1.5) + uSeed) - 0.5)*0.03*uGrain; }
+  c *= 1.0 + (hash12(floor(p*1.5) + uSeed) - 0.5)*0.03*uGrain*(1.0 - wC);
 #endif
   if (side >= 2) {
     float d = p.y - uEdges.x;
     if (d > 0.0) { vec2 xS = edgeOS(uEdges.x - uLamp.y, uH.x - uH.y); c *= 1.0 - uShadowA*Phi((xS.x - d)/xS.y); }
   }
-  fragColor = vec4(min(c, vec3(1.0)), 1.0);
+  // v3 (DEF-S1-006-07): static +-0.5/255 dither before 8-bit quantisation, so the E5 gradient (6 levels across the stage) does not band.
+  c += (hash12(gl_FragCoord.xy + 71.0) - 0.5)/255.0;
+  fragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }
 `;
 

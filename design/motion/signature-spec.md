@@ -1,9 +1,13 @@
-# S1-005 — Signature specification: "The Easel" (Concept C)
+# S1-005 / S2-018 — Signature specification: "The Easel" (Concept C)
 
-- **Task:** S1-005 · **Owner:** motion-designer · **Version:** **motion-spec-v2** · **Date:** 2026-12-17 · **Status:** ready for
-  creative re-review (gate attempt 2 of 4).
-- **Supersedes:** motion-spec-v1 (`6dbbddd`, REV-S1-005-01, 87.1, rejected). §0.1 lists every v2 change and maps each
-  defect to the section that fixes it.
+- **Task:** S2-018 (spec revision; created under S1-005) · **Owner:** motion-designer · **Version:** **motion-spec-v3** ·
+  **Date:** 2026-12-18 · **Status:** ready for creative re-review (S2-018 gate, attempt 1 of 4), together with
+  `design/prototypes/motion-signature/` at motion-proto-v2.
+- **Supersedes:** motion-spec-v2 (`bff462f`, REV-S1-005-02, 95.3, approved), which superseded v1 (`6dbbddd`). **§0.0 is the
+  v2 → v3 change table**: every criterion, formula, mask and number that changed, with the defect it resolves. No
+  acceptance criterion and no budget number is loosened. §0.1 and §0.2 are kept for history.
+- **Renderer:** raw WebGL2 is the primary Tier 1/2 path (ADR-0017 amendment 1 part E). "three.js" below names the
+  fallback of part E4 only; the GLSL is the same on both.
 - **Builds on:** `design/motion/concepts.md` §1 and §4 at `8ed9a9e` (approved, REV-S1-003-03, 94.1), ADR-0016 (D1 "Salon" +
   Concept C), ADR-0005 (raw Three.js + GLSL lazy chunk, GSAP optional, CSS/WAAPI for UI), ADR-0014 (budgets), UD-001 (390 px
   touch on mid/low-end Android on Indian 4G is the reference), UD-004 (F4 slideshow), MOTION-STANDARDS §1–§6.
@@ -22,6 +26,32 @@
 ---
 
 ## 0. Change logs
+
+### 0.0 v2 → v3 (S2-018: REV-S1-006-01, REV-S1-005-02, REV-S1-007-01, REV-S1-008-01, ADR-0017 amendment 1)
+"Kind" says what the reviewer must check: **criterion** (a pass/fail rule), **formula**, **mask**, **number**, **visual**
+(what renders), **text** (wording only, nothing renders differently). The last column says whether any rule became
+looser. None did.
+
+| # | Resolves | Kind | v2 (bff462f) | v3 | Sections | Looser? |
+|---|---|---|---|---|---|---|
+| 1 | **DEF-S1-005-08** | formula (constraint added) | Completion: "re-timed … with a velocity-matched cubic Hermite"; the start slope was unbounded, so a fast edge overshot rest by up to 1.537 px and reversed | Normalised start slope **m = clamp(D·v₀/Δ, 0, 3)**, which is m₀ = min(D·v₀, 3(1 − p₀)) in progress units; Fritsch–Carlson makes the curve monotone, so the completion never overshoots or reverses | §5.1 | No (tighter: adds a monotonicity guarantee) |
+| 2 | **DEF-S1-006-01** | formula, number, visual | ≥ 1024: W = min(1200, track), H = min(4:5 formula, 78svh − header − banner). Text said "W = 1200, H = 800". Measured at 1440 × 900: 1200 × 600, 846 × 564 photo, 18 px mats top/bottom vs 177 px at the sides, stage flush under the header | ≥ 1024: **H first, W from H** for the 3:2 desktop frame: H₀ = round(78svh − header − banner − 24), ph = H₀ − 2m, pw = round(1.5·ph), **W = pw + 2m, H = ph + 2m**, capped by the track min(1200, viewport − 96). **Even 18 px mat on all four sides; 24 px gap under the header.** 1440 × 900: **891 × 606**, photo 855 × 570 (prototype with its 30 px demo banner: 846 × 576, photo 810 × 540, measured). The "1200 × 800" text is replaced by the real values | §1.1, §1.2 (desktop E1), §6.4 | No (both new rules are added constraints) |
+| 3 | REV-S1-008-01 / PC-5 | formula, number | Only the full stage was defined below 600 (W = viewport) | **stage-inset below 600: W = viewport − 2 × 20** (the page margin, not the mat): 280 at 320, 320 at 360, 350 at 390; H by the same rule. stage-full is unchanged | §1.1 | No (new variant) |
+| 4 | **DEF-S1-006-02** | visual (chamfer profile) | Chamfer: a hard 1.5 px band, `0.92 + 0.08·N·L` | The chamfer's inner boundary is a **1 px linear ramp**: weight 1 for d ≤ 1.0 px from the blade's inner edge, falling linearly to 0 at d = 2.0 px (mean width still 1.5 px). Same weight in the shader and in the DOM (2 px box with a mask). This removes the 1-device-row disagreement that failed ΔE00 max | §3.5, §7.2 | No |
+| 5 | **DEF-S1-006-02** | visual (DOM structure, same function) | E4 at rest = two layered strips (top 16 px, left 10 px) | E4 at rest = **one element over the photo window** with both profiles as masks combined by `mask-composite: add` (= source-over = item 6's formula). The photo is composited once, as under the canvas. Each 7-stop profile ends with a transparent stop at o + 2.5σ + 0.5 px | §3.5 | No |
+| 6 | Prototype delta 2 | formula, number | §3.3 / §3.5: aS = α₀·(1 − Π(1 − occᵢ)) (max 0.20), described as "the same product CSS produces", which it is not | **aS = 1 − Π(1 − α₀·occᵢ)**, which is what CSS layering and the prototype produce. Maximum **0.36** where the top and left shadows overlap, confined to the photo-window corner: ≤ 11.5 × 5.1 px at 390 (inside a **12 × 12 CSS px** square), ≤ 18.4 × 11.0 px at 1440. Area and luminance proof added | §3.3, §3.5, §6.2, §6.3 | No (the flash criteria are unchanged and still met; the proof is restated) |
+| 7 | **DEF-S1-006-02** | criterion and mask: **unchanged** | P0/P1: ΔE00 p99 ≤ 1, max ≤ 2 over stage pixels outside a 1 px band on each blade edge; edge geometry ±0.5 CSS px; T1 cap ≤ 2.0 DPR / 2.5 Mpx | **Identical.** Stated explicitly so the reviewer can see nothing moved. The 1440 cases now run at the new geometry (891 × 606 is 2.16 Mpx at DPR 2, inside the 2.5 Mpx cap, so T1 renders 1:1 there) | §6.4 | No |
+| 8 | **DEF-S1-006-07** | visual | E5: `uMat·(1 − uGradA·g)`, quantised to 8 bits (1-level bands about 400 px apart at desktop width) | Shader: a static ±0.5/255 dither on blade tops before quantisation (T1 and T2). T3: the body gradients are 1-D error-diffused strips at device resolution. DOM rest mats are unchanged (thin bands, no visible stepping) | §3.5, §7.2 | No |
+| 9 | REV-S1-008-01 (E4c) | visual, text | E4c corner strips 12 × 6 px; chamfer lines had no published static value, so S1-008 omitted them and the stubs read as an 18 px overhang of the top shadow | **E4c is always drawn together with the top blade's chamfer line over the same span** (the line runs the full stage width). Static chamfer values are published (§1.2). A layout that omits the chamfer lines must omit E4c too. The strip height follows the profile (⌈o + 2.5σ + 0.5⌉: 5 px at 390, 8 px at 1440) | §1.2, §3.5 | No |
+| 10 | **DEF-S1-006-04** | criterion (clarified, standard unchanged) | §8.3: "Count opposing pairs in every sliding 1000 ms window" (under-specified: the literal reading gives 3 for Tier 4 P-burst) | §8.3 states the binding reading of ADR-0017 amendment 1 part G (per field position; at most one transition per position per frame pair; a flash is two opposing transitions over time). **≤ 2 flashes per 1000 ms is unchanged.** The literal and method C counts are reported alongside; literal > 3 is a defect | §8.3 | No (the ≤ 2 standard binds unchanged; the literal count is still capped at the WCAG 3) |
+| 11 | **DEF-S1-006-03** | criterion (conformance) | §1.3 silent on the ends; the prototype wrapped 7 → 1 | **PC-10:** the rail never wraps. At print 1 Prev, and at print m Next, are `aria-disabled="true"`, stay focusable and do nothing (easel-rail.md at 3a2b7a7). Wrap-around exists only behind the test-only URL flag `?wrap=1` of the prototype tools | §1.3, §2.1 | No |
+| 12 | REV-S1-007-01 | text (figures) | E3 1.34:1; E2 1.46:1 at α 0.14 | **E3 1.38:1** against the mat; **E2 1.51:1** at α 0.14. Method stated: black composited in **encoded sRGB** over the wall `#F2EEE6`, contrast against the mat `#FBF9F4` | §1.2 | No (no value changes; the figures were understatements) |
+| 13 | Prototype delta 10 | number (new, bounded) | — | Retained decoded images: **≤ 2** (the shown print plus one prefetched or pending target), inside the ADR-0017 part A all-inclusive texture and JS-heap rows | `budgets.md` §3.1 | No (new tighter bound) |
+| 14 | ADR-0017 am. 1 | text | three.js named as the default renderer | Raw WebGL2 named as the primary path; three.js only under part E4 | header, §3.1 | No |
+
+**Unchanged in v3 (re-checked):** every timing and token (`motion-tokens.md`), the limiter and latency derivation (§5.2–§5.5),
+the lamp and penumbra formulas (§3.3), the 390 geometry and rail placement (§1.1 stage-full, §1.3), E1 at 390, the falloff
+and E5 caps (§6.2), every `budgets.md` §1 number, tiers.md.
 
 ### 0.1 v1 → v2 (REV-S1-005-01)
 | Defect | Sev | v2 change | Sections |
@@ -65,25 +95,47 @@
 
 ## 1. Geometry and placement (390 first)
 
-### 1.1 Stage formula
+### 1.1 Stage formula (v3: desktop rows and stage-inset; DEF-S1-006-01, PC-5)
 | Symbol | Rule |
 |---|---|
-| W (stage width) | below 600: the viewport width (0 px side baseboard) · 600–1023: viewport − 2 × 40 (D1 768 margin) · ≥ 1024: min(1200, the track width chosen by the UI lane) |
 | m (mat) | 12 below 768 · 16 from 768 to 1023 · 18 from 1024 |
 | header | 56 below 1024 · 72 from 1024 (D1 §7) |
-| H (stage height) | min((W − 2m)·5/4 + 2m, 78svh − header − banner), rounded. `banner` = 0 in production (see §1.3 for the demo banner) |
+| gap | 0 below 1024 (the stage sits under the header with the E3 hairline) · **24 from 1024**: between the header's bottom edge and the stage |
+| `banner` | 0 in production. Demo builds subtract the PLACEHOLDER banner (§1.3 PC-1b) |
+| **Below 1024 (stage-full, unchanged from v2)** | W = the viewport below 600 (0 px side baseboard), viewport − 2 × 40 from 600 to 1023. **H = min((W − 2m)·5/4 + 2m, 78svh − header − banner)**, rounded |
+| **Below 600, stage-inset (new)** | **W = viewport − 2 × 20.** The 20 is the page margin of PC-4/PC-5 (not the mat), so the rail's content spans exactly the stage. Same H rule, same 12 px mat. From 600 the inset width is the UI lane's (`signature.experience.md` §2) with the same H rule |
+| **From 1024 (new: H first, then W from H)** | H₀ = round(78svh − header − banner − gap); **ph = H₀ − 2m; pw = round(ph·3/2); W = pw + 2m; H = ph + 2m.** If W > track = min(1200, viewport − 2 × 48), then W = track, pw = W − 2m, ph = round(pw·2/3), H = ph + 2m. The 3:2 whole frame (the desktop default) therefore has **an even mat on all four sides**. The stage is centred in the track; the UI lane may align it to the track's left edge (D1 §7 split) without changing W or H |
 | u | clamp(W / 97.5, 4, 8) px |
 
-| Viewport | W | H | Photo window max | 4:5 frame |
-|---|---|---|---|---|
-| **390 × 844** | 390 | **482** | 366 × 458 | **366 × 458** |
-| 375 × 667 | 375 | 463 | 351 × 439 | 351 × 439 |
-| 320 × 568 | 320 | 387 | 296 × 363 | 290 × 363 |
-| 390 × 664 svh¹ | 390 | **462** | 366 × 438 | 350 × 438 |
-| 768 × 1024 | 688 | 743 | 656 × 711 | 569 × 711 |
+**Worked values (production: banner 0; "measured" = the prototype at motion-proto-v2, `results/geometry.json`, which carries
+its demo banner):**
 
-¹ The iPhone Safari small viewport with both toolbars is an **estimate**; S1-006 records the real value.
+| Viewport | Layout | W × H | Photo window (frame) | Mats T / R / B / L | Gap | Measured in the prototype |
+|---|---|---|---|---|---|---|
+| **390 × 844** | full | 390 × **482** | **366 × 458** (4:5) | 12 / 12 / 12 / 12 | 0 | 390 × 482 (48 px banner is within the H cap) |
+| 375 × 667 | full | 375 × 463 | 351 × 439 (4:5) | 12 | 0 | 375 × 398 (banner 66 subtracted) |
+| 320 × 568 | full | 320 × 387 | 290 × 363 (4:5) | 12 / 15 / 12 / 15 | 0 | 320 × 321 (banner 66) |
+| 390 × 664 svh¹ | full | 390 × **462** | 350 × 438 (4:5) | 12 / 20 / 12 / 20 | 0 | — |
+| 768 × 1024 | full | 688 × 743 | 569 × 711 (4:5) | 16 / 59.5 / 16 / 59.5 | 0 | 688 × 713 (banner 30) |
+| **320 × 568** | **inset** | **280** × 344 | 256 × 320 (4:5) | 12 | 0 | **280** × 321 (banner 66), stage x 20–300, rail content 20–300 |
+| **360 × 640** | **inset** | **320** × 394 | 296 × 370 (4:5) | 12 | 0 | 320 × 377 (banner 66) |
+| **390 × 844** | **inset** | **350** × 432 | 326 × 408 (4:5) | 12 | 0 | **350 × 432**, stage x 20–370 |
+| 1024 × 768 | full | 737 × 503 | 701 × 467 (3:2) | 18 | 24 | 692 × 473, mats 18 / 18 / 18 / 18, gap 24 |
+| 1280 × 800 | full | 774 × 528 | 738 × 492 (3:2) | 18 | 24 | 729 × 498, mats 18, gap 24 |
+| **1440 × 900** | full | **891 × 606** | **855 × 570** (3:2) | **18 / 18 / 18 / 18** | **24** | **846 × 576, photo 810 × 540, mats 18 / 18 / 18 / 18, gap 24** (banner 30) |
+| 1920 × 1080 | full | 1101 × 746 | 1065 × 710 (3:2) | 18 | 24 | 1056 × 716, mats 18, gap 24 |
 
+¹ The iPhone Safari small viewport with both toolbars is an **estimate**; S2-016 records the real value on a device.
+
+- **Coordination with the S1-008 home (3a2b7a7).** Its 1440 hero is a 1200 × 596 stage with an 840 × 560 photo (side
+  mats 180). v3 keeps the print at almost the same size (855 × 570, +1.8 %), the same 18 px mat and the same 72 px header,
+  and lets the stage hug the print instead of the track. At 1440 the v3 stage (891) is within 3 px of 8 of the 12 D1
+  columns (8 × 90 + 7 × 24 = 888 on the 1344 track), so the D1 §7 split (print left, text right) or the S1-008 order (wall
+  label and title below) both still fit. The UI lane updates its ≥ 1024 rows and the desktop `sizes` attribute
+  (`min(1164px, 100vw − 132px)` becomes the photo-window width, 855px at 1440) in its next patch; this spec does not edit
+  design/ui.
+- A frame whose aspect is not 3:2 (for example 1280 × 815 at 1440) keeps the fixed stage and gets a wider top and bottom
+  mat. The stage never resizes between frames.
 - The stage height is the same for every frame of a stage (CLS 0). The photo window changes size only under full cover.
 - **The canvas box equals the stage box at every breakpoint** (DEF-S1-005-07). It never extends past the stage, so it can
   never cover the rail, the wall label or a focus ring.
@@ -95,15 +147,18 @@
   - A shadow edge with offset o, blur σ and strength α₀ has the 1-D profile α(d) = α₀·Φ((o − d)/σ), with d measured into
     the receiving surface from the casting edge.
   - CSS `box-shadow` blur radius b corresponds to σ = b/2 (CSS Backgrounds 3). A spread s adds to o.
-  - Contrast is computed after compositing black at α in encoded space (§6.1), with the WCAG formula.
+  - Contrast is computed after compositing black at α **in encoded sRGB** (`out = dst × (1 − α)` on the 8-bit values,
+    §6.1), with the WCAG formula. Linear-light compositing would give lower figures (E3 1.22:1), so encoded is the stated
+    method and the figures below are reproduced by `tools/luminance.mjs` (`results/luminance.txt`).
 
 | Edge | Definition (one lamp; values at 390, 4:5) | Element and tiers | Result |
 |---|---|---|---|
 | **E1 Easel cast shadow** (wall, below the stage) | Easel base height h_e = 1u. o_y = 4.55, o_x = 3.68 (off-screen at 390), σ = 1.07 (CSS blur 2.14), α₀ = 0.20. CSS: `box-shadow: 3.7px 4.6px 2.1px 0 rgba(0,0,0,.20)` on `.easel` | DOM only, **static at every tier**, **never drawn by the canvas**, never animated | See the E1 table below: **1.75:1 against the mat** over the first 2 px |
-| **E2 Contact line** (bottom edge) | Optional, 1 px, α 0.10–0.18. **Recommended: off**, because E1 now carries the bottom edge | DOM | 1.46:1 at α 0.14 (verified in v1) |
-| **E3 Frame-edge hairline** (top edge) | 1 px, α 0.10–0.14 (or `rule` `#D6CFC0`). Recommended α 0.10. The top edge is lamp-side, so it carries no shadow | DOM | 1.34:1 against the mat (`rule`: 1.47:1) |
-| **E4 Blade-edge shadows on the photo** (analytic) | **top:** o 3.20, σ 2.15, α at the edge 0.186, extent 7.4 px · **left:** o 1.30, σ 1.07, α at the edge 0.178, extent 3.4 px · **bottom, right:** 0 (cast away from the photo, under the blade) | DOM edge strips at rest (gradients sampled from the same Φ, §3.5); the canvas in motion | Area 2.3 % of the stage (§6.3) |
-| **E4c Cross-shadows** (lower blade tops at the two top corners) | Top blade onto the left and right blades: o 1.59, σ 1.07, α₀ 0.20, within the 12 × 12 corner squares | DOM corner strips at rest; the canvas in motion | 2 × 12 × 4 px |
+| **E2 Contact line** (bottom edge) | Optional, 1 px, α 0.10–0.18. **Recommended: off**, because E1 now carries the bottom edge | DOM | **1.51:1 at α 0.14** against the mat: black α 0.14 composited in encoded sRGB over the wall `#F2EEE6` gives `#D0CDC6` (v3; v2 said 1.46, which does not reproduce; REV-S1-007-01) |
+| **E3 Frame-edge hairline** (top edge) | 1 px, α 0.10–0.14 (or `rule` `#D6CFC0`). Recommended α 0.10. The top edge is lamp-side, so it carries no shadow | DOM | **1.38:1 against the mat** at α 0.10: black α 0.10 composited in encoded sRGB over the wall `#F2EEE6` gives `#DAD6CF` (1.376:1; v3; v2's 1.34 is α ≈ 0.09; REV-S1-007-01). `rule`: 1.47:1. Where a layout draws the hairline inside the stage over the mat, the same α gives `#E2E0DC`, 1.25:1 |
+| **E4 Blade-edge shadows on the photo** (analytic) | **top:** o 3.20, σ 2.15, α at the edge 0.186, extent 7.4 px · **left:** o 1.30, σ 1.07, α at the edge 0.178, extent 3.4 px · **bottom, right:** 0 (cast away from the photo, under the blade) | DOM at rest: one element over the photo window with the two profiles as masks (v3, §3.5); the canvas in motion | Area 2.3 % of the stage (§6.3). Where top and left overlap: aS = 1 − (1 − α_T)(1 − α_L), 0.331 at the rest corner pixel, ≤ 0.36 in motion (§6.2) |
+| **E4c Cross-shadows** (lower blade tops at the two top corners) | Top blade onto the left and right blades: o 1.59, σ 1.07, α₀ 0.20 (390); o 2.02, σ 2.14 (1440). Strip height ⌈o + 2.5σ + 0.5⌉ = 5 px at 390, 8 px at 1440 (v2: a fixed 6). **v3 (REV-S1-008-01): always paired with the top blade's chamfer line over the same span** (row "Chamfer lines" below); omit both or neither | DOM corner strips at rest; the canvas in motion | 2 × 12 × 4 px at 390 |
+| **Chamfer lines** (v3: static values published) | The blades' inner bevels, `0.92 + 0.08·N·L` as a black α = 1 − factor, linear along each line (left → right, top → bottom). Mean width 1.5 px: weight 1 for the first 1.0 px from the inner edge, linear to 0 at 2.0 px (§3.5). **390:** top 0.050 → 0.056, left 0.046 → 0.055, bottom 0.002 → 0.012, right 0.003 → 0.019. **1440:** top 0.041 → 0.051, left 0.047 → 0.052, bottom 0.004 → 0.020, right 0.001 → 0.008. Other geometries: computed by the shared rest function (§3.5) | DOM at rest (every tier, Tier 4 included); the canvas in motion | The top line runs the full stage width, across the E4c corners |
 | **E5 Lamp gradient on blade tops** | Darkening only, from the top-left to the bottom-right, α 0 → ≤ 6/255 | DOM and the canvas, identical | ΔL ≤ 0.050 on `#FBF9F4` |
 
 **E1 profile on the wall `#F2EEE6` (computed; d = distance below the stage edge):**
@@ -119,8 +174,16 @@
 - The v2 E1 is a crisp, short, lamp-consistent edge. It is gone by 8 px, so it clears the rail (12 px gap) with α < 0.001.
 - **If S1-007 wants it stronger:** raise h_e to 1.5u (o ≈ 6.8, σ ≈ 1.6, still < 0.01 at 12 px). Do not raise α₀ above
   0.20, so that every shadow keeps one strength.
-- **Desktop (≥ 1024; W = 1200, H = 800, u = 8):** E1 shows on the bottom and right edges, with o_y ≈ 7.5, o_x ≈ 11.3 and
-  σ ≈ 2.1. In general, o = (edge − lamp_xy)·h_e/(z_L − h_e).
+- **Desktop (v3; 1440 × 900: W = 891, H = 606, u = 8):** E1 shows on the bottom and right edges, with **o_y = 5.72,
+  o_x = 8.41 and σ = 2.14** (CSS `box-shadow: 8.41px 5.72px 4.28px 0 rgba(0,0,0,.20)`). v2's "W = 1200, H = 800" text gave
+  7.5 / 11.3 for a geometry that never rendered. In general, o = (edge − lamp_xy)·h_e/(z_L − h_e); the controller computes
+  it per geometry (§3.5).
+- **E4c and the chamfer lines (v3, REV-S1-008-01).** At ≥ 1024 the E4c stub spans the whole 18 px side mat under the top
+  blade. Without the top chamfer line above it, nothing shows the step between the top blade and the side blade, and the
+  stub reads as the top shadow running 18 px past the photo. With the line, the corner reads as what it is: a raised top
+  blade casting onto a lower side blade, and the stub ends at the stage edge where the side blade ends. So E4c is
+  published only together with the chamfer lines (static values in the table). Designer captures:
+  `screenshots/motion-signature-zoom2x-topleft-t{1,2,4}-1440-chromium.png`.
 
 **Constraints the UI lane must keep:**
 - (a) The mat is one flat colour plus E5. There is no texture or grain at rest.
@@ -157,6 +220,7 @@
 | PC-7 | "No." = story in the wall label; "n of m" = frame, in the rail only (DEF-S1-002-02) |
 | PC-8 | With 1 frame, no rail. Without JS, the native `<details>` "All n prints" |
 | PC-9 | Full frame is hidden when the frame has no owner crop |
+| **PC-10 (v3, DEF-S1-006-03)** | **The rail never wraps.** On print 1, Prev is `aria-disabled="true"`; on print m, Next is. Both stay focusable (no `disabled` attribute, tabindex unchanged), keep their accessible names, and activating them by tap, click, Enter, Space, ← / → or a swipe does nothing: no cycle, no flash, no counter change, focus stays put (easel-rail.md §3 at 3a2b7a7). The disabled state follows the acknowledged target, so it always agrees with "n of m". Prototype only: the URL flag `?wrap=1` turns wrap-around on for the measurement tools (flash, frames, latency), so long tap bursts keep producing cycles; it is never a visitor path, and production has no wrap without an ADR and an easel-rail re-review. Verified by `tools/geometry.mjs` (`results/geometry.json` → `railEnds`) |
 
 ---
 
@@ -167,6 +231,7 @@
 |---|---|---|---|
 | Next print | Tap **Next**; or swipe left on the stage (§2.2) | Tab to the rail → Enter/Space on Next; or → while focus is in the rail | Click Next |
 | Previous print | Tap **Prev**; or swipe right | Enter/Space on Prev; or ← in the rail | Click Prev |
+| At an end (v3, PC-10) | Prev on print 1 / Next on print m does nothing (aria-disabled, focusable) | same | same |
 | Full frame on/off | Tap **Full frame** (`aria-pressed`) | Enter/Space; or F in the rail | Click Full frame |
 | Reduce motion | Menu or footer "Reduce motion" switch (`tiers.md` §5) | Same switch | Same switch |
 | Contact | Header Contact (always visible) | 3rd Tab stop, before the stage | Click |
@@ -226,8 +291,9 @@ Uniforms: uBlade[4] (x0,y0,x1,y1,h), uLamp (x,y,z,R), uShadowA (= 0.20), uFallof
 ```
 - No textures, shadow maps, post-processing or render targets.
 - **Draw order:** ShadowLight, then Blades.
-- **Raw WebGL2 equivalent (concepts Q3, open):** 2 programs, 1 quad buffer, 1 instance buffer of 4 × 5 floats, 1 uniform
-  block.
+- **Raw WebGL2 (the primary path, ADR-0017 amendment 1 part E):** 2 programs, 1 quad buffer, 1 unit-quad buffer, 1 instance
+  buffer of 4 × 6 floats, 2 VAOs, plain uniforms (no uniform block is needed for 2 programs; prototype delta 7). The scene
+  graph above describes the same two draws; three.js applies only under part E4.
 
 ### 3.2 Blade layout
 | Blade | Pair | Height h | Moves on | Rest inner edge | Closed inner edge |
@@ -251,7 +317,11 @@ Each blade's outer extent reaches the stage edge. The upper pair is drawn above 
 - **Edge profile:** Gaussian with **σ = 0.266 w**, which matches the slope of the v1 smoothstep at its centre (1.5/w).
   - Upper pair σ = 2.15.
   - Lower pair σ = 1.07.
-- **Combination:** `occ = 1 − Π(1 − occ_i)`, which is the same product CSS produces when shadow layers composite.
+- **Combination (v3, prototype delta 2):** **aS = 1 − Π(1 − α₀·occ_i)**: each blade's shadow is a black layer of α₀·occ_i, and
+  layers combine by source-over. This is the product CSS produces when shadow layers composite, and what the shader and the
+  DOM rest look both compute. (v2 wrote α₀·(1 − Π(1 − occ_i)), which caps the overlap at α₀ and is not what CSS does.) Where
+  the top and left shadows overlap at the photo-window corner, aS reaches **0.36** when both are fully on (mid-travel); at
+  rest the corner pixel is 0.331. Area and luminance: §6.2, §6.3.
 
 | Geometry (390, 4:5) | Top (upper) | Left (lower) | Bottom (upper) | Right (lower) |
 |---|---|---|---|---|
@@ -285,39 +355,48 @@ If S1-006's 390 captures of T2 and T3 are judged indistinguishable, mobile Tier 
 **ShadowLight (fragment, per pixel p):**
 1. For each blade i, compute o_i and σ_i from its current geometry (§3.3), then `occ_i = shadowEdge(d_i(p))`, restricted
    to the receiving side and excluding the blade's own footprint.
-2. `aS = uShadowA × (1 − Π(1 − occ_i))`.
+2. `aS = 1 − Π(1 − uShadowA·occ_i)` (v3; max 0.36 where the top and left shadows overlap, §6.2).
 3. `aF = uFalloffA × smoothstep(0.35, 1.0, (|p − lamp_xy| − d_min)/(d_max − d_min))`, darkest at the bottom-right
    corner, the one farthest from the lamp.
 4. `a = 1 − (1 − aS)(1 − aF)`.
-5. Dither ±0.5/255. **Cap after dither** where `aS = 0`: `a ≤ 10/255`.
+5. Dither ±0.5/255 (per frame). **Cap after dither** where `aS = 0`: `a ≤ 10/255`.
 6. Output `vec4(0, 0, 0, a)`.
 - **Cost:** about 42 ALU at T1 and 38 at T2 (4 erf + falloff + dither). 0 fetches.
 
 **Blades (fragment):**
 - **Top faces:** `uMat` bytes × (1 − uGradA·g), where g is linear from the top-left corner to the bottom-right (E5,
   encoded space as in CSS). Then × (1 − uShadowA·occ_cross) (E4c).
-- **Chamfers (45°, 1.5 px at 390):** `0.92 + 0.08·N·L`, applied as encoded darkening. So far-side chamfers (the top and
-  left blades) are slightly darker, and lamp-facing chamfers (bottom and right) match the mat.
-- **T1 only:** rim (Blinn–Phong exponent 32) × `uRim`, output ≤ `#FFFFFF`; grain ±1.5 % × `uGrain` on the top faces.
+- **Chamfers (45°, mean width 1.5 px):** `0.92 + 0.08·N·L`, applied as encoded darkening with a **weight w(d)** (v3,
+  DEF-S1-006-02): `w = clamp(1.5 + 0.5 − d, 0, 1)`, where d is the distance from the blade's inner edge in CSS px, so w = 1
+  for d ≤ 1.0 and falls linearly to 0 at d = 2.0 (`uChamferRamp` = 1). Colour = top × mix(1, 0.92 + 0.08·N·L, w). Far-side
+  chamfers (the top and left blades) are slightly darker; lamp-facing chamfers (bottom and right) almost match the mat.
+  *Why the ramp:* a hard 1.5 px band lands on different device rows in the canvas (sampled at its buffer DPR, then
+  resampled to the device grid) and in the DOM (device-pixel raster). That one row was the whole ΔE00-max failure in
+  S1-006 (2.75–3.39). A 1 px linear ramp is reproduced by bilinear resampling almost exactly, and physically it is the
+  rounded arris between the bevel and the top face.
+- **T1 only:** rim (Blinn–Phong exponent 32) × `uRim` × w, output ≤ `#FFFFFF`; grain ±1.5 % × `uGrain` × (1 − w) on the top faces.
+- **Dither (v3, DEF-S1-006-07):** a static ±0.5/255 offset per device pixel (a hash of `gl_FragCoord`, no seed, so it does
+  not shimmer) is added to every blade pixel before 8-bit output, at T1 and T2. The E5 gradient spans about 6 levels
+  across the stage; without dither it shows 1-level bands (about 400 px apart at desktop width).
 - **Cost:** about 30 ALU at T1 and 18 at T2.
 
 **The DOM rest look is the same function at the rest geometry:**
 | Rest element (DOM, all tiers) | Content |
 |---|---|
 | `.easel` | E1 `box-shadow` (σ = blur/2) |
-| Blade bodies ×4 | `uMat` + E5 `linear-gradient` (the same g, the same α ≤ 6/255) |
-| Edge strip on the top blade (photo side, clipped to the photo-window width, 16 px) | 7-stop gradient of 0.20·Φ((3.20 − d)/2.15) |
-| Edge strip on the left blade (photo side, clipped to the photo-window height) | 0.20·Φ((1.30 − d)/1.07) |
-| Edge strips on the bottom and right blades | chamfer line only (α ≈ 0) |
-| Corner strips on the left and right blade tops (12 × 6 px, under the top blade's edge) | 0.20·Φ((1.59 − d)/1.07) (E4c) |
-| Chamfer lines (1.5 px) | the same `0.92 + 0.08·N·L` values as flat colours |
+| Blade bodies ×4 | `uMat` + E5 `linear-gradient` (the same g, the same α ≤ 6/255). Not dithered: at rest the mats are 12–18 px bands, where 1-level steps are not visible |
+| **E4 (v3): one element over the photo window** | Black, with two masks: the top profile 0.20·Φ((3.20 − d)/2.15) (vertical, from the top edge) and the left profile 0.20·Φ((1.30 − d)/1.07) (horizontal, from the left edge), combined by `mask-composite: add` (source-over, so the corner is 1 − (1 − α_T)(1 − α_L), §3.3). Each profile is the 7-stop gradient plus a transparent stop at the last stop + 0.5 px, so the mask is 0 beyond o + 2.5σ + 0.5. The photo is composited once, as under the canvas. (v2's two layered strips rounded each channel twice in the corner and could leave a device-row seam where boxes met at fractional positions.) |
+| Bottom and right blade edges | chamfer line only (α ≤ 0.02) |
+| Corner strips on the left and right blade tops (side-mat width × ⌈o + 2.5σ + 0.5⌉, under the top blade's edge) | 0.20·Φ((1.59 − d)/1.07) at 390 (E4c). Always with the top chamfer line over the same span |
+| Chamfer lines (v3: 2 px boxes) | the same `0.92 + 0.08·N·L` values as a black α along the line, with a mask equal to w(d): 1 for the first 1 px from the inner edge, linear to 0 at 2 px |
 
 Rest values for other frame aspects and breakpoints come from the same formulas. The controller computes them in JS
 (≤ 0.3 KB, shared by the T4 shell, T3 and T1/2) and writes them as CSS custom properties on the stage. No breakpoint
 table can drift from the shader.
 
-**Colour pipeline:** lighting factors apply in encoded space. The canvas emits the token's sRGB bytes (three.js:
-`ColorManagement.enabled = false`, `RawShaderMaterial`). This is what makes ΔE00 ≤ 1 at handback achievable.
+**Colour pipeline:** lighting factors apply in encoded space. The canvas emits the token's sRGB bytes (raw WebGL2:
+`drawingBufferColorSpace = "srgb"` and no conversion in the shader; three.js under E4: `ColorManagement.enabled = false`,
+`RawShaderMaterial`). This is what makes ΔE00 ≤ 1 at handback achievable.
 
 ---
 
@@ -345,7 +424,8 @@ Close 0–240, closed hold 240–280, slot 280–352, no dwell, open 352–720 (
 - **Prefetch:** n + 1 in the direction of travel, after `load` + idle, while the stage is visible, within the speculative
   cap (`budgets.md` §5).
 - **Decode before the swap:** a detached `Image` with the same `srcset`/`sizes`, then `decode()`. The swap happens at
-  `closed` once the decode has resolved.
+  `closed` once the decode has resolved. The decoded `Image` stays referenced until it is shown or replaced, and at most
+  **2** are retained (the shown print plus one prefetch or pending target; v3, `budgets.md` §3.1).
 - **Pending decode:** the closed hold extends up to 800 ms (`easel.hold.decode`). Then the blades open onto the `lqip`,
   and the photo fades in over 150 ms once decoded.
   - The LQIP is a low-pass version of the same image, so regional mean luminance is preserved and it is not a luminance
@@ -360,13 +440,26 @@ Close 0–240, closed hold 240–280, slot 280–352, no dwell, open 352–720 (
 
 ## 5. Coalescing, flash limiter and latency (DEF-S1-005-01, -02; DEF-S1-003-18)
 
-### 5.1 Phases (v2: the aperture is monotone within a cycle)
+### 5.1 Phases (v2: the aperture is monotone within a cycle; v3: the completion curve is monotone too)
 | Phase | Includes | Aperture | A new request… |
 |---|---|---|---|
 | **Covering** | close (0–240), closed hold (40 ms), decode hold (≤ 800 ms), burst hold | closing or 0 | **retargets**: the latest target wins, with no limiter use and no luminance change. Nothing is uncovered, so nothing can alternate |
 | **Revealing** | slot, slot dwell, open, convergence | **only grows** | starts **completion at once**: the current print's remaining open is re-timed to min(remaining, **220 ms**) with a velocity-matched cubic Hermite, so the blades visibly speed up in the next frame. The next cycle's close starts at **max(completion end, limiter-allowed time)**. **The slot never re-closes.** |
 | **Rest** | — | full | starts a close in the next frame (the limiter always allows it at rest, §5.3) |
 
+- **Completion curve (v3, normative; DEF-S1-005-08).** At a revealing request at time r, each edge k with position x(r),
+  velocity v₀ (px/ms) and rest position x_rest is re-timed over D = min(its remaining open time, 220 ms):
+  - x(t) = x(r) + Δ·h(u), with Δ = x_rest − x(r) and u = (t − r)/D;
+  - h(u) = m·(u³ − 2u² + u) + (3u² − 2u³), a cubic Hermite from (0, 0) with slope m to (1, 1) with slope 0;
+  - **m = clamp(D·v₀/Δ, 0, 3)** (m = 0 if Δ = 0). In progress units, with p₀ the edge's current progress along its open and
+    v₀ in progress per ms, this is **m₀ = min(D·v₀, 3(1 − p₀))**: the start slope matches the edge's velocity unless that
+    would overshoot, and the normalised clamp is [0, 3].
+  - By Fritsch–Carlson, h is monotone on [0, 1] if and only if 0 ≤ m ≤ 3, so **the completion never overshoots rest and
+    never reverses**: the aperture only grows. Without the clamp, a tap at the start of the open (velocity matched to
+    `ease.blade.open`'s 5.25 start slope) overshoots by **1.537 px** and comes back, which is an aperture decrease.
+  - Verified in the prototype: `tests/core.test.mjs` reproduces the uncapped 1.537 px overshoot, shows no overshoot or
+    reversal with the clamp at T1–T3, and a 1 ms tap grid over the whole reveal shows no decrease. Every flash run logs
+    aperture decreases after the slot opens: 0 (README §3.3).
 - **Burst hold:** while requests arrive less than 333 ms apart *during covering*, the blades stay at aperture 0. They
   open once, on the latest target, 333 ms after the last request. Once the slot opens, the burst rule no longer applies.
   Later requests are revealing requests.
@@ -464,6 +557,7 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | **Lamp gradient E5** | Blade tops | ≤ 6/255 | — | **0.050** | Static at rest; sub-pixel drift in motion (unchanged) |
 | **Rim** (T1) | Lamp-facing chamfers (opaque) | colour ≤ `#FFFFFF` | — | 0.052 | 1.5 px strips |
 | **Blade shadows E4 / in motion** | Photo | **α₀ 0.20** (v1: 0.24) | 0.604 | 0.396 | **Area-bounded** (§6.3) |
+| **Shadow overlap (v3, delta 2)** | Photo, the photo-window (or slot) corner where the top and left shadows overlap | **aS = 1 − (1 − α_T)(1 − α_L) ≤ 1 − 0.8² = 0.36** (rest corner pixel 0.331) | 0.367 | **0.633** | **Area-bounded:** ≤ 11.5 × 5.1 px at 390 (inside a 12 × 12 CSS px square), ≤ 18.4 × 11.0 px at 1440 (§6.3) |
 | **Cross-shadow E4c** | Lower blade tops, top corners | **α₀ 0.20** (v1: 0.14) | — | 0.375 on the mat | Area-bounded: 2 × 12 × 4 px |
 | **E1, E3** | Wall | per §1.2 | — | — | Static at every tier; never animated |
 
@@ -484,9 +578,14 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | Moving shadow bands (top ≤ 10.3 px + left ≤ 4.6 px at a corner) | 129.9 × 10.3 + 4.6 × 87.2 = 1,739 = **13.7 %** | no | Not a flash, at any frequency |
 | E4 at rest (top 7.4, left 3.4) | 10.0 % (static) | no | Not a change |
 | Cross-shadow corners | ≤ 2 × 48 px² | no | — |
+| **Shadow overlap corner (v3, delta 2)** where aS rises from ≤ 0.20 to ≤ 0.36 | ≤ 11.5 × 5.1 = **59 px²** (bands at mid-travel, the largest o); the overlap adds more than 0.01 α over only 40 px². That is **0.47 % of the field, 1.9 % of the 25 % area condition** | no | Not a transition at any frequency. It also lies inside the moving-band area above, so the union is unchanged (13.7 %). Field-mean view (method C): even if the whole corner went from 0 to 0.36 on white in one frame, the field mean changes by 59 × 0.633 / 12,663 = **0.003**, under the 0.10 magnitude threshold |
 | Falloff | any area | — | Magnitude ≤ 0.087 < 0.10, so never a transition |
 | Tier 4 swap | whole stage | yes | Counted: ≤ 4 swaps per window (§5.2) |
 
+- **Event threshold used throughout (§8.3):** a transition needs a relative-luminance change ≥ 0.10 with the darker state
+  < 0.80 over ≥ 25 % of a 10° field. The overlap corner exceeds the magnitude but not the area, by a factor of 53 at 390
+  (3,166 / 59). **At 1440** (field 479.5 × 360 = 172,631 px², 25 % = 43,158) the corner is ≤ 18.4 × 11.0 = 202 px² (0.12 %
+  of the field; field-mean change 0.0007). `results/luminance.txt` reproduces these figures (`tools/luminance.mjs`).
 - **Whole-stage figures, for the record:** E4 rest area 4,266 px² = **2.3 %** of the stage (v1's 6,592 was wrong; v1's
   E4 was 3,570 = 1.9 %). The slot is **5.1 %** of the photo window (47 × 183 = 8,601 of 167,628).
 
@@ -500,6 +599,11 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
    - **Pass:** over every stage pixel, outside a 1 px band on each blade edge, ΔE00 ≤ 1 (p99) and ≤ 2 (max). Inside that
      band, blade-edge geometry within ±0.5 CSS px.
    - Captures at 390 (4:5 and 3:2 full frame) and 1440, for T1 and T2.
+   - **v3: the criterion and the mask are unchanged** (p99 ≤ 1, max ≤ 2, outside a 1 CSS px band on each blade edge and
+     on the stage perimeter, which is the blades' outer edge; edge geometry ±0.5 CSS px; T1 cap 2.0 DPR / 2.5 Mpx and T2
+     1.5 / 1.2 Mpx unchanged). The 1440 cases use the v3 geometry. motion-proto-v2 meets it in all six cases on both
+     renderers (README §3.4, `results/parity.csv`). An "edge + chamfer" mask column is still printed for comparison
+     with S1-006 only; it is not the criterion.
 3. **E1 profile:** sample the wall below the stage at d = 0.5, 2, 4 and 6 px and compare with the §1.2 table (±0.02 α).
 
 ---
@@ -518,7 +622,12 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 - **Blade bodies:** solid mat colour plus the E5 gradient along the blade's length, so the gradient is invariant under
   scaling. Sized to the rest mat band and animated with `scaleY()` (top and bottom) or `scaleX()` (left and right) from
   the outer edge.
-- **Edge strips:** 16 px, carrying the static rest profile (§3.5). They translate to follow the inner edge.
+- **Edge strips:** 16 px, carrying the static rest profile (§3.5). They translate to follow the inner edge. Chamfer lines are
+  the 2 px masked boxes of §3.5 (v3).
+- **E5 on the bodies (v3, DEF-S1-006-07):** each body carries its E5 run (g 0.125 → 0.625 for top and left, 0.375 → 0.875 for
+  bottom and right, × 6/255) as a 1-D strip of black α error-diffused to whole 1/255 steps at device resolution (a
+  1-pixel-wide image repeated across the body, `image-rendering: pixelated`). A body is scaled only across its strip, where
+  the strip is constant, so the dither survives the animation. Generated once per layout (≤ 1 ms; no WebGL).
 - **Timing:** pairs staggered 40 ms. Closed hold, slot and open as in §4.2.
 - **Falloff:** a 32 × 40 px radial-gradient element (α ≤ 10/255) scaled to the stage. Opacity 1 → 0 over 420 ms.
 - **Layers:** `will-change: transform` only during transitions. ≤ 1.6 MB of layers at DPR 2.75 (`budgets.md` §3).
@@ -556,7 +665,7 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | **Viewer slideshow (P21 / F4)** | Until stopped or the last item | Visitor-started, then advances by itself (5 s default, 4–8 s) | **Play/Pause toggle** (44 × 44, text and icon, "Pause slideshow" / "Play slideshow") in the viewer's bottom bar at 390, in the right-thumb zone, never over the photo, first in the bar's Tab order. A manual Prev/Next or swipe stops it. Escape closes and stops. `document.hidden` pauses. No animated progress bar. Under reduced motion: instant swaps, and Play stays available. APG live-region behaviour. Details: S2-015 |
 | **Ambient muted loop** (`hero.cinematic.ambient_video`) | Loops | Yes | **Pause button** (44 × 44, "Pause background video") in the label row directly under the media at 390, never over the video. It persists for the session. Never at T3/T4, with Save-Data, or under reduced motion |
 
-### 8.3 Flashing (SC 2.3.1): the check method (amended for DEF-S1-005-01)
+### 8.3 Flashing (SC 2.3.1): the check method (amended for DEF-S1-005-01; v3: binding counting reading, DEF-S1-006-04)
 - **Analytic:**
   - monotone aperture plus the sliding-window limiter, giving ≤ 2 flashes per second (§5.2–§5.3);
   - sub-threshold magnitudes for the falloff and E5 (§6.2);
@@ -568,7 +677,22 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
   - Per pixel, linear L. Mark opposing changes ≥ 0.10 where the darker state is < 0.80.
   - A frame pair is a transition if the marked area is ≥ 25 % of a **viewport-proportional 10° field** (129.9 × 97.5 CSS
     px at 390; 341·W/1024 × 256·W/1024 in general), anywhere in the viewport. The rectangle is slid in 8 px steps.
-  - Count opposing pairs in every sliding 1000 ms window.
+  - Count flashes in every sliding 1000 ms window by the binding reading below.
+
+**Binding counting reading (v3; ADR-0017 amendment 1 part G, as ruled by creative-reviewer in REV-S1-006-01).** QA (S2-012,
+S2-017) and the prototype tools count this way ("method A"):
+1. Count **per 10° field position** (the sliding 341·W/1024 × 256·W/1024 field above). Luminance **increases and decreases
+   are evaluated as separate masks**, each needing ≥ 25 % of the field; a run of same-sign transitions at one position
+   on consecutive frame pairs (one sweep crossing the threshold) collapses to one transition.
+2. One frame pair contributes **at most one transition per field position**. Concurrent opposite changes inside one field
+   in one frame pair (for example a Tier 4 swap that brightens part of a field and darkens another part) are one
+   transition, not a flash by themselves.
+3. A **flash is two opposing transitions over time** at the same field position (WCAG 2.2: "a pair of opposing changes in
+   relative luminance").
+4. **The standard is not lowered: ≤ 2 flashes in any 1000 ms window** (ADR-0017 part A luminance row), inside SC 2.3.1's 3.
+5. The **literal count** (concurrent opposite changes in one field counted as a pair) and the **method C field-mean count**
+   (mean linear L per field position, hysteresis 0.10, darker < 0.80) are **reported alongside every result**.
+6. In the build, **method A > 2 or literal > 3 is a defect** (severity per QUALITY §2; literal > 3 fails SC 2.3.1 outright).
 
 | Pattern | Viewports | Tiers | Duration |
 |---|---|---|---|
@@ -577,8 +701,11 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | P-alt6: alternating Prev/Next at 6/s | same | same | 5 s |
 | **P-slot (new): alternating Prev/Next at 334, 350, 367, 384 and 400 ms intervals.** The first tap is at rest, so every second tap lands in the slot, dwell or open of the previous cycle (§5.5). For each interval, also run with a +40 ms phase so taps land in the dwell | same | **T1, T2, T3** (T4 uses the swap spacing) | 10 s per interval |
 
-- **Pass for every pattern: ≤ 2 flashes in any 1000 ms window.** The WCAG limit of 3 is reported alongside. P-slot must
-  also log zero slot re-closures (an aperture decrease after `slot` start).
+- **Pass for every pattern: method A ≤ 2 flashes in any 1000 ms window**, with the literal count ≤ 3 and method C reported
+  alongside (the prototype tool also requires C ≤ 2). The WCAG limit of 3 is reported alongside. P-slot must also log zero
+  slot re-closures (an aperture decrease after `slot` start).
+- **Rail ends (v3):** the patterns tap Next or Prev many times; because the rail stops at its ends (PC-10), the prototype
+  tools run them with the test-only `?wrap=1` flag, so every tap can start or retarget a cycle (the stricter case).
 - **Optional:** a human runs the free Trace Center PEAT tool on a recording, labelled as such.
 
 ### 8.4 Semantics, focus and Contact (unchanged; verified)
@@ -602,8 +729,9 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 - **When it runs:** on unmount or route change (`pagehide`, `astro:before-swap`); on a downgrade to T3/T4 at rest; when
   reduced motion turns on (immediately); after a failed restore.
 - Listeners and observers use one `AbortController`.
-- **Verification (C-0005-3, S2-012):** after unmount, `renderer.info` reports programs, geometries and textures all 0,
-  and no `WebGL2RenderingContext` is retained.
+- **Verification (C-0005-3 as restated by ADR-0017 amendment 1 E3, S2-012):** after unmount, the GPU registry reports
+  programs, shaders, buffers, vertex arrays, textures, framebuffers and renderbuffers all 0 (three.js under E4:
+  `renderer.info`), and no canvas or `WebGL2RenderingContext` stays reachable (WeakRef check).
 
 ### 9.2 Pause
 - **Render on demand:** 0 rAF callbacks at rest.
@@ -644,7 +772,7 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | AC6 Disposal, pause, context loss | §9 |
 | AC7 GSAP vs WAAPI/own tween | `motion-tokens.md` §6 |
 | AC8 Variants | `variants.md` |
-| AC9 Creative review | pending (attempt 2) |
+| AC9 Creative review | v2 approved (REV-S1-005-02, 95.3); v3 pending (S2-018) |
 | DEF-S1-005-01 | §5.1, §5.3–§5.5, §6.3, §8.3 |
 | DEF-S1-005-02 | §5.2; `tiers.md` §7.1; `motion-tokens.md` §3 |
 | DEF-S1-005-03 | §1.2, §3.3–§3.5, §4.1, §6.4 |
@@ -657,3 +785,13 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | DEF-S1-003-19 (S1-005 part) | §3.4 |
 | DEF-S1-002-01 / -09 (inputs) | §1.2 / §1.3 |
 | Texture reading | `budgets.md` §5 |
+| **v3: DEF-S1-005-08** | §5.1 (completion curve) |
+| **v3: DEF-S1-006-01** | §1.1 (desktop rows), §1.2 (desktop E1) |
+| **v3: DEF-S1-006-02** | §3.5 (chamfer ramp, single-element E4), §6.4 (criterion and mask unchanged) |
+| **v3: DEF-S1-006-03** | §1.3 PC-10, §2.1 |
+| **v3: DEF-S1-006-04** | §8.3 (binding reading) |
+| **v3: DEF-S1-006-07** | §3.5 (shader dither), §7.2 (T3 strips) |
+| **v3: prototype delta 2** | §3.3, §3.5, §6.2, §6.3 |
+| **v3: prototype delta 10** | `budgets.md` §3.1 |
+| **v3: REV-S1-007-01 E-table** | §1.2 (E2, E3) |
+| **v3: REV-S1-008-01 E4c, stage inset** | §1.2 (E4c + chamfer lines), §1.1 (stage-inset) |

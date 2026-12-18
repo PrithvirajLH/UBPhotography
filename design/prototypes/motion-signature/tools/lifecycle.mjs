@@ -58,5 +58,19 @@ for (const r of ['three', 'raw']) {
   console.log(`context loss ${r} (no restore): 0.5 s T${mid.tier}/${mid.path}; 3.5 s T${end.tier}, cap ${end.cap}, canvases ${end.canvases}`);
   await ctx.close();
 }
+// C (v2, budgets.md 3.1): retained decoded images stay <= 2 during a real-clock navigation run (Next x4, Prev x3, Full frame,
+// Next x2), sampled after every settled step, at T1, T2 (raw), T3 and T4. Real clock: ?clock=manual decodes every frame up front.
+out.retained = [];
+for (const q of ['tier=1&renderer=raw', 'tier=2&renderer=raw', 'tier=3', 'tier=4']) {
+  const ctx = await browser.newContext(MOBILE); const page = await ctx.newPage();
+  await open(page, q); await sleep(400);
+  const samples = []; const take = async (label) => samples.push({ label, ...(await page.evaluate(() => { const r = __ubPerf.info().retained; return { count: r.count, decodedMB: +(r.decodedBytes / 1e6).toFixed(2), keys: r.keys.join(' ') }; })) });
+  await take('load');
+  for (const k of ['next', 'next', 'next', 'next', 'prev', 'prev', 'prev', 'full', 'next', 'next']) { await page.evaluate((k) => __ubPerf.input(k), k); await sleep(1100); await take(k); }
+  const max = Math.max(...samples.map((x) => x.count));
+  out.retained.push({ query: q, maxRetained: max, maxDecodedMB: Math.max(...samples.map((x) => x.decodedMB)), samples, pass: max <= 2 });
+  console.log(`retained ${q}: max ${max} (${samples.map((x) => x.count).join(' ')}), max decoded ${Math.max(...samples.map((x) => x.decodedMB))} MB`);
+  await ctx.close();
+}
 await browser.close();
-save('lifecycle.json', { measuredAt: new Date().toISOString(), label: 'desktop emulation (Chromium 1.66 build, real GPU via ANGLE D3D11)', ...out });
+save('lifecycle.json', { measuredAt: new Date().toISOString(), label: 'desktop emulation (Chromium 1.66.0 build 1259, real GPU via ANGLE D3D11)', ...out });

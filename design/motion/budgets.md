@@ -1,6 +1,11 @@
-# S1-005 — Motion budgets per tier (numeric)
+# S1-005 / S2-018 — Motion budgets per tier (numeric)
 
-- **Version:** motion-spec-v2 · **Owner:** motion-designer · **Date:** 2026-12-18 · v2 deltas: the canvas box equals the stage (no E1 margin; DEF-S1-005-07); the erf shadow profile raises the T2 ShadowLight allocation from 32 to ≤ 40 ALU (a self-set allocation with no MOTION ceiling; T1 is unchanged at ≤ 48); latency ≤ 253 ms; sliding-window limiter. All memory, JS and transfer numbers are unchanged.
+- **Version:** **motion-spec-v3** · **Owner:** motion-designer · **Date:** 2026-12-18 · **v3 deltas (S2-018):** (1) new §3.1,
+  the retained decoded-image bound (prototype delta 10): **≤ 2 retained decoded images**, counted inside the ADR-0017 part A
+  all-inclusive texture-memory and JS-heap rows, which do not change; (2) §3's desktop column is re-derived for the v3 stage
+  (891 × 606 at 1440 × 900, signature-spec §1.1): 17.3 MB, and the 20.0 MB cap-bound figure still holds as the desktop worst
+  case (1920 × 1080); (3) the raw WebGL2 path is primary (ADR-0017 amendment 1 E1) and its gate is ≤ 40 KB gzip (E2), noted
+  in §2. **No number in §1 changes; nothing is loosened.** · v2 deltas: the canvas box equals the stage (no E1 margin; DEF-S1-005-07); the erf shadow profile raises the T2 ShadowLight allocation from 32 to ≤ 40 ALU (a self-set allocation with no MOTION ceiling; T1 is unchanged at ≤ 48); latency ≤ 253 ms; sliding-window limiter. All memory, JS and transfer numbers are unchanged.
 - **Ceilings:** MOTION-STANDARDS §3 and ADR-0014. Nothing here raises a ceiling; every Easel allocation is at or below
   it. Loosening any number needs a user decision recorded as an ADR (QUALITY preamble).
 - **Status of the numbers:**
@@ -53,14 +58,18 @@
 | Total at T3 | 6 (≤ 8 allocation, ≤ 30 ceiling ✓) | 6 | |
 | Total at T4 | **0** | 0 | |
 
+**v3 note (ADR-0017 amendment 1 E1/E2):** the raw WebGL2 path is the production path, gated at **≤ 40 KB gzip** for the
+built Tier 1/2 chunk (prototype: 11.0 KB, README §3.9). The three.js column applies only under the E4 fallback, with the
+212 KB gate.
+
 **Re-open trigger (ADR-0005, PD-003):** if S2-009 measures more than 212 KB, the builder and motion-designer reduce scope
 in this order: (1) drop three.js for the raw path (subject to ADR-0017); (2) drop the rim and grain code from the chunk.
 The budget is never raised.
 
 ## 3. Memory derivation (the strict reading counts every byte the motion layer causes)
-| Item | T1 mobile (390 × 482, DPR 2) | T1 desktop (stage 1200 × 800; the canvas box equals the stage) | T2 mobile (DPR 1.5) | T3 (DPR 2.75 / 3) |
+| Item | T1 mobile (390 × 482, DPR 2) | T1 desktop (v3 worst case: stage 1101 × 746 at 1920 × 1080; the canvas box equals the stage) | T2 mobile (DPR 1.5) | T3 (DPR 2.75 / 3) |
 |---|---|---|---|---|
-| Drawing buffer | 780 × 964 = 0.75 Mpx → **6.0 MB** | 1200 × 800 CSS at DPR 2 = 3.84 Mpx, over the cap, so scaled to 2.5 Mpx → **20.0 MB** | 585 × 723 = 0.42 Mpx → **3.4 MB** | — |
+| Drawing buffer | 780 × 964 = 0.75 Mpx → **6.0 MB** | 1101 × 746 CSS at DPR 2 = 3.29 Mpx, over the cap, so scaled to 2.5 Mpx → **20.0 MB**. At 1440 × 900 (891 × 606) it is 1782 × 1212 = 2.16 Mpx, under the cap, → 17.3 MB, and T1 renders 1:1 on a DPR 2 screen. (v2 derived this from a 1200 × 800 stage that the v2 formula never produced.) | 585 × 723 = 0.42 Mpx → **3.4 MB** | — |
 | Geometry, uniforms, programs | < 0.05 MB | < 0.05 MB | < 0.05 MB | — |
 | Textures | 0 (0.35 MB only if a 256² grain is adopted) | 0 (0.35) | 0 | 0 |
 | T3 compositor layers (bodies, edge strips, falloff; layout area × DPR² × 4 B; tile rounding excluded) | — | — | — | 50,112 CSS px² → **1.5 / 1.8 MB** |
@@ -68,6 +77,41 @@ The budget is never raised.
 | Prefetched next bitmap (motion-caused, because T4 does not prefetch) | 7.0 MB (2:3, 1080 w) | 22.1 MB (2:3, 1920 w) | 7.0 MB | 7.0 MB |
 | Current photo bitmap (present at T4 too) | 7.0 MB | 22.1 MB | 7.0 MB | 7.0 MB |
 | **All-inclusive** | **20.4 MB ≤ 128 ✓** | **64.6 MB ≤ 128 ✓** | **17.4 MB ≤ 64 ✓** | **15.5 / 15.8 MB ≤ 16 ✓** |
+
+### 3.1 Retained decoded images (v3; prototype delta 10)
+**Why images are retained at all.** A swap must never paint a blank or half-decoded frame. The prototype found that a
+decoded `Image` object that nothing references can lose its decoded bitmap before the swap that needs it: a Tier 4 swap
+back to a previously shown print painted one blank frame. The controller therefore keeps a reference to each decoded
+`Image` until it is shown or replaced.
+
+**Bound (binding for S2-009 / S2-012):** at most **2** decoded images are retained by the motion layer at any time, at every
+tier: the **shown** print and **one** other, which is either the n + 1 prefetch in the direction of travel or the pending
+target of a request. Least recently used first out; the shown print and a pending target are never evicted. A target that
+was evicted is decoded again behind the closed blades (signature-spec §4.3) or, at Tier 4, before its instant swap. Tier 4
+never prefetches, so it retains the shown print and at most a pending target. `tools/lifecycle.mjs` reports the retained
+count after a real-clock navigation run (README §3.7). (The prototype's deterministic test clock, `?clock=manual`, decodes
+every frame up front so that timed captures never wait on real decoding; that test hook is not a visitor path and is
+excluded from the bound.)
+
+| Estimate (4 B/px decoded; MB = 10⁶ B) | 390 × 844, DPR 2.75 | 1440 × 900, DPR 2 |
+|---|---|---|
+| Rendition the browser picks for the photo window | 366 CSS px → 1,007 device px → **1080 w** | 855 CSS px → 1,710 device px → **1920 w** |
+| One decoded image, the default frame | 4:5, 1080 × 1350 → **5.8 MB** | 3:2, 1920 × 1280 → **9.8 MB** |
+| One decoded image, the §3 worst case | 2:3, 1080 × 1620 → **7.0 MB** | 2:3, 1920 × 2880 → **22.1 MB** |
+| **2 retained, default frames** | **11.7 MB** | **19.7 MB** |
+| **2 retained, worst case** | **14.0 MB** | **44.2 MB** |
+| JS heap held for them (2 `HTMLImageElement` wrappers and a 2-entry map) | < 4 KB | < 4 KB |
+
+**Fit against ADR-0017 part A (no row changes):**
+- **Texture memory, all-inclusive** = motion-caused subtotal + "current and next decoded photo". The 2 retained images
+  *are* those two bitmaps (the shown print is the current photo; the prefetch or pending target is the next), so the
+  rows already contain them: T1 mobile 6.4 + 7.0 + 7.0 = **20.4 MB**; T1 desktop 20.4 + 22.1 + 22.1 = **64.6 MB**; T2
+  3.4 + 7.0 + 7.0 = **17.4 MB**; T3 1.8 + 7.0 + 7.0 = **15.8 MB**, all equal to the bound rows and under the 128 / 64 / 16 MB
+  ceilings. A third retained image would add 7.0 MB on mobile (T3 22.8 MB > 16 MB ceiling), which is why the bound is 2.
+- **JS heap held by motion:** < 4 KB of wrappers against T1/T2 ≤ 5 MB, T3 ≤ 1 MB, T4 ≤ 0.2 MB. Decoded pixels live in the
+  browser's image memory, not in the JS heap, and are counted in the texture rows above.
+- **Tier 4:** no motion texture row applies ("—"). The shown print is the page's own photo, and a pending target is a
+  photo the visitor asked for; both are present at Tier 4 without any motion. The ≤ 4 KB of wrappers fit the 0.2 MB heap row.
 
 - **Driver overhead:** with 2× overhead on the drawing buffer, T1 desktop is 84.6 MB and T2 is 20.8 MB, both still under
   their ceilings.

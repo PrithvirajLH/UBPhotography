@@ -6,9 +6,9 @@
 import { launch, open, save, csv, MOBILE, throttle, summary } from './lib.mjs';
 
 const browser = await launch(); const rows = []; const sum = {};
-for (const [tier, r] of [[1, 'three'], [2, 'three'], [2, 'raw'], [3, 'three']]) {
+for (const [tier, r] of [[1, 'raw'], [2, 'raw'], [2, 'three'], [3, 'raw']]) {
   const ctx = await browser.newContext(MOBILE); const page = await ctx.newPage();
-  await open(page, `tier=${tier}&renderer=${r}&trace=1`); await throttle(page, 4);
+  await open(page, `tier=${tier}&renderer=${r}&trace=1&wrap=1`); await throttle(page, 4); // wrap=1: test-only (random Prev/Next must not stall at the rail ends)
   await page.evaluate(() => __ubPerf.reset());
   await page.evaluate(() => new Promise((resolve) => {
     let seed = 20261218; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);

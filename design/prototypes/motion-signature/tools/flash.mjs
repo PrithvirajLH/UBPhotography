@@ -17,6 +17,9 @@
 //     inside (t - 1000, t]. Non-normative upper bound: it ignores concurrency, so a narrow shadow band sweeping across a
 //     field adds up as if it were area (spec 6.3 rules moving bands, 13.7 % of a field, not a flash).
 // Also logs, from the machine trace, every aperture decrease after the slot opens (P-slot requires zero).
+// Binding reading (spec 8.3 v3 = ADR-0017 amendment 1 part G): method A per field position, at most one transition per
+// position per frame pair, a flash = two opposing transitions over time; pass = A <= 2 in every 1000 ms window. The literal
+// count (concurrent opposite changes paired) and method C are reported alongside; literal > 3 would be a defect.
 // Usage: node tools/flash.mjs [--quick] [--vp 390|1440] [--tier N] [--workers 4]
 import { launch, open, save, csv, decodePNG, relL } from './lib.mjs';
 
@@ -152,7 +155,7 @@ async function runOne(browser, vpKey, tier, pat) {
   const vp = VPS[vpKey];
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: !!vp.mobile, hasTouch: !!vp.mobile });
   const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page);
-  await open(page, `tier=${tier}&clock=manual&renderer=three`);
+  await open(page, `tier=${tier}&clock=manual&renderer=raw&wrap=1`); // v2: raw WebGL2 is the primary path (ADR-0017 am. 1 E); wrap=1 is the test-only flag so P-burst keeps cycling past print 7
   await page.evaluate(() => { __ubPerf.clock.step(16.667); window.__t0 = __ubPerf.clock.now(); __ubPerf.reset(); });
   const pw = Math.round(vp.w * vp.scale), ph = Math.round(vp.h * vp.scale);
   const an = new Analyzer(pw, ph, 1 / vp.scale, vp.w);
@@ -185,7 +188,8 @@ async function runOne(browser, vpKey, tier, pat) {
   return {
     viewport: vpKey, tier, pattern: pat.name, frames: steps + 1, flashesC: an.worstC.k, flashesC_at: an.worstC.t, flashesB_upperBound: an.worstB.k, flashesB_at: an.worstB.t, flashesA: A.worstFlashesPerWindow, flashesA_at: A.worstFlashesAt, flashesA_detail: A.worstDetail, flashesA_literal: A.literalConcurrentPairs, viewportWidePairs_v1: A.viewportWideSignPairs_v1, transitionsA: A.worstTransitionsPerWindow,
     startsPerWindow: winMax(S), modelTransitionsPerWindow: winMax([...S, ...U].sort((a, b) => a - b)), t4SwapsPerWindow: winMax(swaps), cycles: S.length, apertureDecreases: decreases,
-    pass: A.worstFlashesPerWindow <= 2 && an.worstC.k <= 2 && decreases === 0, wcagLimit3: A.worstFlashesPerWindow <= 3 && an.worstC.k <= 3
+    pass: A.worstFlashesPerWindow <= 2 && A.literalConcurrentPairs <= 3 && an.worstC.k <= 2 && decreases === 0, // ADR-0017 am. 1 part G: method A <= 2 binds; literal > 3 is a defect; C corroborates
+    wcagLimit3: A.worstFlashesPerWindow <= 3 && an.worstC.k <= 3
   };
 }
 

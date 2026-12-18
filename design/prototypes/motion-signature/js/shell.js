@@ -1,11 +1,15 @@
-// shell.js - the Easel controller for every tier (S1-006 prototype).
+// shell.js - the Easel controller for every tier (S1-006 prototype; motion-proto-v2 for S2-018).
 // Tier 4 needs only this file + core.js (instant swaps). Tier 3 lazily imports t3.js; Tier 1/2 lazily imports t12-<renderer>.js.
 // URL (every state is reproducible; PD-005):
 //   ?tier=1|2|3|4 (alias ?motion=)  force a tier (QA override)       ?reduced=1  reduced motion -> Tier 4
-//   ?renderer=three|raw             Tier 1/2 renderer (default three) ?clock=manual  deterministic clock (__ubPerf.clock.step)
+//   ?renderer=raw|three             Tier 1/2 renderer (v2: default raw, the primary path per ADR-0017 am.1 E; three = E4 alternate) ?clock=manual  deterministic clock (__ubPerf.clock.step)
 //   ?freeze=<ms>[&dir=next|prev|full]  with clock=manual: tap once, stop the clock <ms> after the tap (for CLI screenshots)
 //   ?frame=<1..7>  start print        ?full=0|1  start in whole-frame mode       ?calib=1  add the falloff calibration print
 //   ?adapt=1  runtime downgrade even when the tier is forced            ?resetcap=1  clear the session cap
+//   ?layout=inset  stage-inset variant (below 600: W = viewport - 40; spec 1.1 v3)
+//   ?wrap=1  TEST-ONLY: the rail wraps around at the ends. Used by the flash, frames and latency tools so that long tap
+//            bursts keep producing cycles. Never a production behaviour: by default the rail stops at the ends
+//            (easel-rail.md @3a2b7a7 section 3; DEF-S1-006-03).
 import * as C from './core.js';
 
 const q = new URLSearchParams(location.search);
@@ -71,16 +75,25 @@ try { new PerformanceObserver((l) => { for (const e of l.getEntries()) perf.long
 
 /* ------------------------------------------------------------------ geometry */
 let g = null, latest = null, shown = null;
+const layoutName = q.get('layout') === 'inset' ? 'inset' : 'full';
+const WRAP = q.get('wrap') === '1'; // test-only (see header)
 function measureSvh() { const p = document.createElement('div'); p.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden'; document.body.appendChild(p); const h = p.getBoundingClientRect().height; p.remove(); return h || innerHeight; }
 function computeGeometry() {
   const banner = $('.ph-banner')?.getBoundingClientRect().height ?? 0;
   const vw = document.documentElement.clientWidth || innerWidth;
-  return { ...C.stageGeometry(vw, measureSvh(), { banner: Math.round(banner) }), vw };
+  return { ...C.stageGeometry(vw, measureSvh(), { banner: Math.round(banner), layout: layoutName }), vw };
 }
 const winFor = (tg) => C.photoWindow(g, aspectFor(tg));
 function applyStageVars() {
   for (const el of [stage, $('#figure')]) { el.style.setProperty('--W', `${g.W}px`); }
   stage.style.setProperty('--H', `${g.H}px`);
+  // rail and wall label: below 600 they keep the 20 px page margin (PC-4/PC-5), so stage-inset's rail content spans exactly
+  // the stage (280 at 320); from 600 they align to the stage edges (easel-rail.md section 2)
+  const fig = $('#figure'), inset = g.layout === 'inset';
+  fig.style.setProperty('--railW', `${g.vw < 600 ? (inset ? g.W + 40 : g.W) : g.W}px`);
+  fig.style.setProperty('--railPad', g.vw < 600 ? '20px' : '0px');
+  $('.hero').style.setProperty('--gapTop', `${g.gapTop}px`);
+  html.dataset.layout = g.layout;
 }
 function applyRestLook(tg) {
   const look = C.restLook(g, winFor(tg));
@@ -88,14 +101,35 @@ function applyRestLook(tg) {
   return look;
 }
 
-/* ------------------------------------------------------------------ decode (spec 4.3) */
+/* ------------------------------------------------------------------ decode (spec 4.3; retained-image bound budgets.md 3.1 v3) */
+// Decoded Image elements are kept referenced: an unreferenced decoded Image can be evicted, and a later swap would paint a
+// blank frame (prototype delta 10). v3 bounds the set: at most TOK.retainedMax (2) records, the shown print plus one
+// prefetched or pending target; least recently used first out, never the shown or the pending target.
+// Exception (test hook only): with ?clock=manual every frame is decoded up front and kept, so deterministic runs never wait
+// on real-time decoding; that mode is not a visitor path and is excluded from the bound (README section 3.12).
 const decoded = new Map();
+function trimDecoded() {
+  if (manual) return;
+  const keep = new Set([shown && keyOf(shown), latest && keyOf(latest), M?.cyc && keyOf(M.cyc.target), M?.pending && keyOf(M.pending)].filter(Boolean));
+  for (const k of [...decoded.keys()]) { if (decoded.size <= C.TOK.retainedMax) break; if (!keep.has(k)) decoded.delete(k); }
+}
 function ensureDecoded(tg) {
-  const k = keyOf(tg); if (decoded.has(k)) return decoded.get(k).p;
+  const k = keyOf(tg); if (decoded.has(k)) { const r = decoded.get(k); decoded.delete(k); decoded.set(k, r); return r.p; } // LRU touch
   const im = new Image(); im.decoding = 'async'; im.sizes = `${winFor(tg).w}px`; im.srcset = srcsetFor(tg); im.src = srcFor(tg);
-  const rec = { ok: false, failed: false, p: null, im }; // keep the element: an unreferenced decoded Image can be evicted, and a later swap would paint a blank frame
+  const rec = { ok: false, failed: false, p: null, im };
   rec.p = im.decode().then(() => { rec.ok = true; }, () => { rec.failed = true; });
-  decoded.set(k, rec); return rec.p;
+  decoded.set(k, rec); trimDecoded(); return rec.p;
+}
+function retainedInfo() {
+  let bytes = 0; for (const r of decoded.values()) if (r.ok) bytes += r.im.naturalWidth * r.im.naturalHeight * 4;
+  return { count: decoded.size, decodedBytes: bytes, keys: [...decoded.keys()] };
+}
+let travel = 1; // direction of travel for the n + 1 prefetch (spec 4.3)
+function prefetchNext() {
+  if (tier === 4 || !shown) return; // Tier 4 never prefetches (budgets.md 5)
+  const i = shown.i + travel; const j = WRAP ? (i + N) % N : i;
+  if (j < 0 || j >= N) return;
+  ensureDecoded({ i: j, full: shown.full });
 }
 const isDecoded = (tg) => { const r = decoded.get(keyOf(tg)); return !!r && (r.ok || r.failed); };
 
@@ -117,14 +151,21 @@ function setCaption(tg) {
   label.append(no, cap, cr);
 }
 function announce(tg) { live.textContent = `Print ${tg.i + 1} of ${N}: ${FRAMES[tg.i].alt}`; }
-function ack(tg) { count.textContent = `${tg.i + 1} of ${N}`; btnFull.setAttribute('aria-pressed', String(!!tg.full)); }
+function ack(tg) { count.textContent = `${tg.i + 1} of ${N}`; btnFull.setAttribute('aria-pressed', String(!!tg.full)); updateEnds(tg); }
+/** Rail ends (DEF-S1-006-03; easel-rail.md @3a2b7a7 section 3): Prev on print 1 and Next on print m are aria-disabled, stay
+ *  focusable and do nothing. Based on the acknowledged target, so "n of m" and the disabled state always agree. */
+function updateEnds(tg) {
+  const atStart = !WRAP && tg.i === 0, atEnd = !WRAP && tg.i === N - 1;
+  if (atStart) btnPrev.setAttribute('aria-disabled', 'true'); else btnPrev.removeAttribute('aria-disabled');
+  if (atEnd) btnNext.setAttribute('aria-disabled', 'true'); else btnNext.removeAttribute('aria-disabled');
+}
 
 /* ------------------------------------------------------------------ tier selection */
 const forced = +(q.get('tier') || q.get('motion') || 0) || null;
 const reducedMQ = matchMedia('(prefers-reduced-motion: reduce)');
 const isReduced = () => q.get('reduced') === '1' || reducedMQ.matches || (() => { try { return localStorage.getItem('ub.motion') === 'reduce'; } catch { return false; } })();
 let tier = 4, reasons = ['Stage A provisional T4'], r12 = null, t3 = null, t3Mod = null, r12Mod = null;
-const rendererName = q.get('renderer') === 'raw' ? 'raw' : 'three';
+const rendererName = q.get('renderer') === 'three' ? 'three' : 'raw';
 let sessionCap = null; try { sessionCap = sessionStorage.getItem('ub.motion.cap'); } catch { /* blocked */ }
 
 function signals(probe) {
@@ -183,7 +224,7 @@ function handback() {
   stage.classList.remove('drawing', 't3-on');
   if (drawing === 't3') t3.end();
   drawing = null;
-  setCaption(shown); label.classList.remove('out'); announce(shown);
+  setCaption(shown); label.classList.remove('out'); announce(shown); prefetchNext(); trimDecoded();
   lastCycleStats = C.summarise(perf.frames.filter((f) => f.cycle === cycleId).map((f) => f.dt));
   updateHud(); log('handback', { i: shown.i });
   if (capTo4AtRest) { capTo4AtRest = false; goTier4('context loss (cap 4)'); return; }
@@ -242,16 +283,22 @@ function t4Request(tg) {
     t4Timer = null; const t = clock.now();
     if (!C.t4Allowed(t, t4Last)) { t4Timer = clock.after(C.t4Next(t, t4Last) - t, go); return; }
     const target = latest; if (shown && keyOf(target) === keyOf(shown)) { announce(shown); return; }
-    const doSwap = () => { t4Last = clock.now(); applyFrame(target); setCaption(target); announce(target); log('t4swap', { i: target.i }); };
+    const doSwap = () => { t4Last = clock.now(); applyFrame(target); setCaption(target); announce(target); log('t4swap', { i: target.i }); trimDecoded(); };
     if (isDecoded(target)) doSwap();
     else ensureDecoded(target).then(() => { if (keyOf(latest) === keyOf(target)) doSwap(); else go(); });
   };
   go();
 }
-const step = (d) => request({ i: (latest.i + d + N) % N, full: latest.full }, d > 0 ? 'next' : 'prev');
+function step(d) {
+  const i = latest.i + d;
+  if (!WRAP && (i < 0 || i >= N)) { log('end-noop', { d }); return false; } // at an end: nothing happens (no cycle, no flash)
+  travel = d > 0 ? 1 : -1;
+  request({ i: (i + N) % N, full: latest.full }, d > 0 ? 'next' : 'prev');
+  return true;
+}
 const toggleFull = () => request({ i: latest.i, full: !latest.full }, 'full');
 
-function pressFeedback(b) { if (manual) return; b.classList.add('pressed'); setTimeout(() => b.classList.remove('pressed'), 120); }
+function pressFeedback(b) { if (manual || b.getAttribute('aria-disabled') === 'true') return; b.classList.add('pressed'); setTimeout(() => b.classList.remove('pressed'), 120); }
 btnNext.addEventListener('click', () => { pressFeedback(btnNext); step(1); });
 btnPrev.addEventListener('click', () => { pressFeedback(btnPrev); step(-1); });
 btnFull.addEventListener('click', toggleFull);
@@ -367,7 +414,7 @@ function buildPanel() {
   const ft = forced ?? null;
   mk('#tier-links', [['auto', { tier: null, motion: null }, !ft, 'Tier: automatic'], ...[1, 2, 3, 4].map((n) => [`${n}`, { tier: n, motion: null }, ft === n, `Tier ${n}`])]);
   mk('#reduced-links', [['off', { reduced: null }, q.get('reduced') !== '1', 'Reduced motion off'], ['on', { reduced: 1 }, q.get('reduced') === '1', 'Reduced motion on']]);
-  mk('#renderer-links', [['three.js', { renderer: null }, rendererName === 'three'], ['raw WebGL2', { renderer: 'raw' }, rendererName === 'raw']]);
+  mk('#renderer-links', [['raw WebGL2', { renderer: null }, rendererName === 'raw'], ['three.js', { renderer: 'three' }, rendererName === 'three']]);
   $('#url').textContent = location.search || '(no query: automatic tier)';
 }
 function updateHud() {
@@ -399,7 +446,7 @@ window.__ubPerf = {
     if (kind === 'next') btnNext.click(); else if (kind === 'prev') btnPrev.click(); else if (kind === 'full') btnFull.click();
     else if (kind === 'keyNext' || kind === 'keyPrev') { const b = kind === 'keyNext' ? btnNext : btnPrev; b.dispatchEvent(new KeyboardEvent('keydown', { key: kind === 'keyNext' ? 'ArrowRight' : 'ArrowLeft', repeat: !!opts.repeat, bubbles: true, cancelable: true })); }
   },
-  info() { return { tier, r12: r12 ? r12.info() : null, canvases: stage.querySelectorAll('canvas').length, drawing, ctxLost, lossCount, cap: (() => { try { return sessionStorage.getItem('ub.motion.cap'); } catch { return null; } })(), initMs: r12?.initMs ?? null, t3BuildMs: t3?.lastBuildMs() ?? null }; },
+  info() { return { retained: retainedInfo(), wrap: WRAP, layout: g?.layout, tier, r12: r12 ? r12.info() : null, canvases: stage.querySelectorAll('canvas').length, drawing, ctxLost, lossCount, cap: (() => { try { return sessionStorage.getItem('ub.motion.cap'); } catch { return null; } })(), initMs: r12?.initMs ?? null, t3BuildMs: t3?.lastBuildMs() ?? null }; },
   loseContext() { r12?.loseContext(); }, restoreContext() { r12?.restoreContext(); },
   /** 50 mount/unmount cycles (C-0005-3 pre-signal): returns info after each mount and after each dispose, plus WeakRefs for a GC check */
   async mountCycles(n = 50) {
@@ -449,7 +496,7 @@ async function boot() {
 
   if (manual) { // deterministic runs: decode everything up front so swaps never wait on the network
     await Promise.all(FRAMES.flatMap((_, i) => [ensureDecoded({ i, full: false }), ensureDecoded({ i, full: true })]));
-  } else { ensureDecoded({ i: (startI + 1) % N, full: startFull }); ensureDecoded({ i: (startI + N - 1) % N, full: startFull }); }
+  } else if (tier <= 3) { prefetchNext(); } // n + 1 in the default direction of travel; Tier 4 never prefetches
 
   if (tier <= 3) {
     await loadT3(); M = makeMachine(tier);

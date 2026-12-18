@@ -12,13 +12,19 @@ import { join } from 'node:path';
 import { launch, open, save, csv, decodePNG, lab, dE00, relL, quantile, ROOT } from './lib.mjs';
 
 const CASES = [];
-for (const r of ['three', 'raw']) for (const tier of [1, 2]) {
+const ONLY_R = process.argv.includes('--renderer') ? process.argv[process.argv.indexOf('--renderer') + 1] : null;
+for (const r of ['raw', 'three']) for (const tier of [1, 2]) {
+  if (ONLY_R && r !== ONLY_R) continue;
   CASES.push({ vp: [390, 844], dpr: 2.75, full: 0, tier, r }, { vp: [390, 844], dpr: 2.75, full: 1, tier, r }, { vp: [1440, 900], dpr: 2, full: 1, tier, r });
 }
+// --extra1920: a diagnostic beyond the six spec cases, at 1920 x 1080 @2, where the v3 stage (1056 x 716 with the demo banner)
+// is 3.0 Mpx at DPR 2, so the T1 2.5 Mpx cap binds again and the buffer is resampled (written to parity-1920.csv only).
+const EXTRA = process.argv.includes('--extra1920');
+if (EXTRA) { CASES.length = 0; for (const tier of [1, 2]) CASES.push({ vp: [1920, 1080], dpr: 2, full: 1, tier, r: 'raw' }); }
 const KEEP = process.argv.includes('--keep'); // write the four PNGs of the first case to screenshots/ for review
 
 function compare(A, B, dpr, edges, withChamfer) {
-  const dEs = []; const near = (v, e) => Math.abs(v - e) <= 1;
+  const dEs = [], over2 = []; const near = (v, e) => Math.abs(v - e) <= 1;
   const rowsX = [edges.T, edges.B], colsX = [edges.L, edges.R];
   const rowsC = [edges.T - 1.5, edges.B + 1.5], colsC = [edges.L - 1.5, edges.R + 1.5];
   for (let y = 0; y < A.h; y++) {
@@ -31,11 +37,13 @@ function compare(A, B, dpr, edges, withChamfer) {
       if (colsX.some((e) => near(cx, e)) || (withChamfer && colsC.some((e) => near(cx, e)))) continue;
       const o = (y * A.w + x) * 4; const a = A.data, b = B.data;
       if (a[o] === b[o] && a[o + 1] === b[o + 1] && a[o + 2] === b[o + 2]) { dEs.push(0); continue; }
-      dEs.push(dE00(lab(a[o], a[o + 1], a[o + 2]), lab(b[o], b[o + 1], b[o + 2])));
+      const de = dE00(lab(a[o], a[o + 1], a[o + 2]), lab(b[o], b[o + 1], b[o + 2]));
+      dEs.push(de);
+      if (de > 2) over2.push({ x: +cx.toFixed(2), y: +cy.toFixed(2), de: +de.toFixed(2), a: [a[o], a[o + 1], a[o + 2]], b: [b[o], b[o + 1], b[o + 2]] });
     }
   }
   const s = Float64Array.from(dEs).sort();
-  return { n: s.length, p99: quantile(s, 0.99), max: s[s.length - 1], mean: s.reduce((p, c) => p + c, 0) / s.length, over1: s.filter((v) => v > 1).length / s.length };
+  return { n: s.length, p99: quantile(s, 0.99), max: s[s.length - 1], mean: s.reduce((p, c) => p + c, 0) / s.length, over1: s.filter((v) => v > 1).length / s.length, over2 };
 }
 function edgeShift(A, B, dpr, edges) {
   // per edge, 12 scanlines across the edge; best shift of B against A in [-1.5, 1.5] CSS px (0.05 steps) by least squares
@@ -81,6 +89,10 @@ for (const c of CASES) {
   const name = `${c.vp[0]} ${c.full ? 'whole' : '4:5'} T${c.tier} ${c.r}`;
   const p0e = compare(A, B, c.dpr, e0, false), p0c = compare(A, B, c.dpr, e0, true);
   const p1e = compare(Cc, D, c.dpr, e1, false), p1c = compare(Cc, D, c.dpr, e1, true);
+  if (process.argv.includes('--diag')) {
+    const sum = (r) => { const m = new Map(); for (const p of r.over2) { const k = `y${Math.round(p.y)}`; m.set(k, (m.get(k) || 0) + 1); } return { n: r.over2.length, edges: e0, sample: r.over2.slice(0, 6), byRow: [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8) }; };
+    console.log('DIAG', `${c.vp[0]} ${c.full} T${c.tier}`, 'P0', JSON.stringify(sum(p0e)), '\nP1', JSON.stringify(sum(p1e)));
+  }
   const s0 = edgeShift(A, B, c.dpr, e0), s1 = edgeShift(Cc, D, c.dpr, e1);
   const ok = (r) => r.p99 <= 1 && r.max <= 2; const okS = (s) => Object.values(s).every((v) => v <= 0.5);
   rows.push([name, drawing0 && drawing1 && !drawing2 ? 'ok' : 'STATE?', p0e.p99, p0e.max, p0c.p99, p0c.max, JSON.stringify(s0).replace(/,/g, ' '), p1e.p99, p1e.max, p1c.p99, p1c.max, JSON.stringify(s1).replace(/,/g, ' '),
@@ -90,5 +102,5 @@ for (const c of CASES) {
   await ctx.close();
 }
 await browser.close();
-save('parity.csv', csv([['case', 'handoff_state', 'P0_edge_p99', 'P0_edge_max', 'P0_chamfer_p99', 'P0_chamfer_max', 'P0_edge_shift_css', 'P1_edge_p99', 'P1_edge_max', 'P1_chamfer_p99', 'P1_chamfer_max', 'P1_edge_shift_css', 'result'], ...rows]));
+if (!process.argv.includes('--diag')) save(EXTRA ? 'parity-1920.csv' : 'parity.csv', csv([['case', 'handoff_state', 'P0_edge_p99', 'P0_edge_max', 'P0_chamfer_p99', 'P0_chamfer_max', 'P0_edge_shift_css', 'P1_edge_p99', 'P1_edge_max', 'P1_chamfer_p99', 'P1_chamfer_max', 'P1_edge_shift_css', 'result'], ...rows]));
 void writeFileSync; void join; void ROOT;

@@ -1616,9 +1616,9 @@
       "accessibility": "Base layout with lang, skip link and landmarks; axe 0 serious/critical on the placeholder page.",
       "performance": "Placeholder page ships 0 KB client JS; build output compressible.",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "76cfaf6",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1641,7 +1641,9 @@
         "docs/technical/env-vars.md",
         "config/eslint/",
         "scripts/prebuild.mjs",
-        "tests/integration/ (S2-001 smoke only; tests/integration/security/ belongs to S2-008)"
+        "tests/integration/ (S2-001 smoke only; tests/integration/security/ belongs to S2-008)",
+        "cloudflare.config.ts",
+        ".gitignore"
       ],
       "traceability": [
         "C-0002-1",

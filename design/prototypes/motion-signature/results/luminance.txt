@@ -17,3 +17,17 @@ E1 profile (d px | alpha | vs mat | vs bare wall); spec 1.2: 1.75 1.75 1.75 1.69
 
 field at 390: 129.9 x 97.5 = 12663 px2, 25% = 3166 (expect 12,663 / 3,166)
 slot 47 x 97.5 in one field = 36.2 % (expect 36.2 %); moving bands 13.7 % (expect 13.7 %)
+
+E-table (REV-S1-007-01): black composited in ENCODED sRGB, out = dst x (1 - alpha), contrast by WCAG against the mat #FBF9F4
+E3 hairline alpha 0.10: over the wall #F2EEE6 -> #DAD6CF, 1.375:1 against the mat (spec figure) | over the mat itself -> #E2E0DC, 1.253:1 | linear-light compositing would give 1.215 vs mat
+E2 contact line alpha 0.14: over the wall #F2EEE6 -> #D0CDC6, 1.512:1 against the mat (spec figure) | over the mat itself -> #D8D6D2, 1.379:1 | linear-light compositing would give 1.267 vs mat
+  v2 figures: E3 1.34 (matches alpha 0.09 over the wall: 1.344), E2 1.46 (does not reproduce)
+
+Delta 2: overlap of the top and left blade shadows, aS = 1 - (1 - a0 occT)(1 - a0 occL), a0 = 0.20
+  maximum (both occ -> 1): 0.3600; worst linear factor at V = 1: 0.3672, dL 0.633 (v2 formula max 0.20: dL 0.396)
+  390x844: band extents at mid-travel top 11.5 px x left 5.1 px -> corner <= 59 px2; area where the overlap adds > 0.01 alpha: 40 px2; 10-degree field 129.9 x 97.5 = 12663 px2, 25 % = 3166; corner = 0.47 % of a field; field-mean dL if the whole corner went from 0 to 0.36 on white: 0.0029 (< 0.10)
+  1440x900: band extents at mid-travel top 18.4 px x left 11.0 px -> corner <= 202 px2; area where the overlap adds > 0.01 alpha: 131 px2; 10-degree field 479.5 x 360.0 = 172631 px2, 25 % = 43158; corner = 0.12 % of a field; field-mean dL if the whole corner went from 0 to 0.36 on white: 0.0007 (< 0.10)
+
+Static rest values published in spec v3 (E1 desktop, E4c, chamfer lines as black alpha = 1 - factor)
+  390x844: stage 390 x 482, u 4.00, photo 366 x 458 at (12, 12); E1 o_x 3.68 o_y 4.55 sigma 1.07; E4 top o 3.20 s 2.15, left o 1.30 s 1.07; E4c o 1.59 s 1.07 (strip 5 px); chamfer alpha T 0.0497 -> 0.0561, L 0.0458 -> 0.0553, B 0.0018 -> 0.0120, R 0.0031 -> 0.0189
+  1440x900: stage 891 x 606, u 8.00, photo 855 x 570 at (18, 18); E1 o_x 8.41 o_y 5.72 sigma 2.14; E4 top o 4.06 s 4.31, left o 2.92 s 2.14; E4c o 2.02 s 2.14 (strip 8 px); chamfer alpha T 0.0413 -> 0.0514, L 0.0470 -> 0.0519, B 0.0042 -> 0.0203, R 0.0011 -> 0.0083

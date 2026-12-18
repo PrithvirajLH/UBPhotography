@@ -43,7 +43,7 @@ export function frameUniforms(g, tier, state, seed) {
     uStage: [g.W, g.H], uEdges: [e.T, e.B, e.L, e.R], uH: [h.u, h.l], uLamp: [L.x, L.y, L.z, L.R],
     uShadowA: TOK.alphaShadow, uSigmaRatio: TOK.sigmaRatio, uSeed: seed % 997,
     uFalloffA: TOK.falloffMax * (state.falloff ?? 0),
-    uMat: TOK.mat.map((v) => v / 255), uGradA: TOK.gradMax, uChamfer: TOK.chamfer,
+    uMat: TOK.mat.map((v) => v / 255), uGradA: TOK.gradMax, uChamfer: TOK.chamfer, uChamferRamp: TOK.chamferRamp,
     uRim: tier === 1 ? (state.rim ?? 0) : 0, uGrain: tier === 1 ? (state.rim ?? 0) : 0
   };
 }
