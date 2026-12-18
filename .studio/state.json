@@ -3,9 +3,7 @@
   "project": "UB Photography",
   "phase": "sprint_active",
   "current_sprint": "S1",
-  "active_tasks": [
-    "S1-010"
-  ],
+  "active_tasks": [],
   "blocked_tasks": [],
   "gate_attempts": {
     "S0-004": {
@@ -106,7 +104,7 @@
       ]
     }
   },
-  "last_checkpoint": "8d3469a",
+  "last_checkpoint": "f8adbcf",
   "release_status": "not_ready",
   "environment": {
     "claude_code_version": "2.1.346",
@@ -122,7 +120,6 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "S1-010 S1 integration (orchestrator): design handoff index + sprint demo + checkpoint",
     "Then S1 retrospective (planner) and close S1; S2 activation (planner sprint plan)",
     "S2-018 (motion spec v3 + prototype fixes) and S2-019 (design patch) are ready; schedule within S2",
     "Apply planner-proposed edits: S0-content-model §3.4 catalogue_no, §4.3 overlay removal, §14.7 (planner); S1-plan line 81 pin (planner); S0-adr-concurrence C-0005-1/3 note (builder, with S2-009)",
@@ -147,5 +144,5 @@
     "2026-12-18: S1-008 designer working PNGs (~90 MB) git-ignored; measure.json committed.",
     "2026-12-18: reviewer reported npx playwright@1.66 now resolves to 1.66.1 (browser not installed); pin playwright@1.66.0 in briefs; no browser download without user consent."
   ],
-  "updated_at": "2026-12-18T06:28:28.615Z"
+  "updated_at": "2026-12-18T06:32:19.378Z"
 }

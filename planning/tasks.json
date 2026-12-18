@@ -1514,9 +1514,30 @@
       "accessibility": "Demo includes the keyboard path to Contact in the prototype.",
       "performance": "Demo shows measured prototype numbers labelled emulation.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "f8adbcf",
+      "evidence": {
+        "artifacts": [
+          "design/HANDOFF-S1.md",
+          "evidence/demo/S1-010/demo-log.txt",
+          "evidence/demo/S1-010/demo-script.mjs",
+          "evidence/demo/S1-010"
+        ],
+        "commits": [
+          "f8adbcf"
+        ],
+        "reviews": [],
+        "tests": [
+          "validate-gates --task S1-001..S1-009: PASS each (2026-12-18)",
+          "Demo script executed headless (Playwright Chromium) 2026-12-18; output evidence/demo/S1-010/demo-log.txt",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 every S1 design/motion task APPROVED at current artifact_version, validate-gates per task": "PASS - S1-001..S1-009 validate-gates PASS; reviews REV-S1-002-01, -003-03, -005-02, -006-01, -007-01, -008-01",
+          "AC2 HANDOFF-S1 lists tokens, spec, tiers, budgets, variants, home/shell specs, prototypes with versions + review ids": "PASS - design/HANDOFF-S1.md §1",
+          "AC3 demo script steps 1-5 executed and recorded": "PASS - evidence/demo/S1-010/demo-log.txt; HANDOFF-S1.md §4"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
