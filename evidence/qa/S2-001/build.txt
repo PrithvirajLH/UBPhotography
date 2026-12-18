@@ -1,0 +1,34 @@
+
+> ub-photography@0.0.0 prebuild
+> node scripts/prebuild.mjs
+
+SKIPPED tokens (S2-003 not landed)
+SKIPPED media:seed (S2-006 not landed)
+SKIPPED headers (S2-008 not landed)
+
+> ub-photography@0.0.0 build
+> astro build
+
+[2m13:09:30[22m [34m[@astrojs/cloudflare][39m Enabling image processing with Cloudflare Images for production with the "IMAGES" Images binding.
+[2m13:09:30[22m [34m[@astrojs/cloudflare][39m Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+[2m13:09:30[22m [34m[types][39m Generated [2m81ms[22m
+[2m13:09:30[22m [34m[build][39m output: [34m"static"[39m
+[2m13:09:30[22m [34m[build][39m mode: [34m"static"[39m
+[2m13:09:30[22m [34m[build][39m directory: [34mC:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\dist\[39m
+[2m13:09:30[22m [34m[build][39m adapter: [32m@astrojs/cloudflare[39m
+[2m13:09:30[22m [34m[build][39m Collecting build info...
+[2m13:09:30[22m [34m[build][39m [32m✓ Completed in 125ms.[39m
+[2m13:09:30[22m [34m[build][39m Building static entrypoints...
+[2m13:09:31[22m [34m[vite][39m [32m✓ built in 140ms[39m
+[2m13:09:31[22m [34m[vite][39m [32m✓ built in 10ms[39m
+[2m13:09:31[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[2m13:09:31[22m   [34m├─[39m [2m/index.html[22m [2m(+18ms)[22m 
+[2m13:09:31[22m [32m✓ Completed in 573ms.
+[39m
+[2m13:09:31[22m [34m[build][39m [32m✓ Completed in 863ms.[39m
+[2m13:09:31[22m [34m[@astrojs/cloudflare][39m Injected immutable Cache-Control for /_astro/* into _headers.
+[2m13:09:31[22m [34m[build][39m 1 page(s) built in [1m991ms[22m
+[2m13:09:31[22m [34m[build][39m [1mComplete![22m
+exit 0

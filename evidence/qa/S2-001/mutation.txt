@@ -1,0 +1,26 @@
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\src\pages\bad1.ts
+  1:1  error  '../studio/App' import is restricted from being used by a pattern. ADR-0012: public pages and sections must not import src/studio  no-restricted-imports
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\src\pages\bad2.ts
+  1:1  error  '../motion/App' import is restricted from being used by a pattern. ADR-0012: import src/motion only through the lazy loader  no-restricted-imports
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\src\scripts-client\bad3.ts
+  1:1  error  'zod' import is restricted from being used. ADR-0012: client scripts must not import zod at runtime  no-restricted-imports
+
+✖ 3 problems (3 errors, 0 warnings)
+
+MUTATION lint exit 1
+       |                       ^
+     16|   });
+     17| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  13:35:30
+   Duration  302ms (transform 48%, setup 24%, import 16%, tests 8%, worker 4%)
+
+MUTATION layout exit 0

@@ -1,0 +1,9 @@
+{"message":"Enabling image processing with Cloudflare Images for production with the \"IMAGES\" Images binding.","label":"@astrojs/cloudflare","level":"info"}
+{"message":"Enabling sessions with Cloudflare KV with the \"SESSION\" KV binding.","label":"@astrojs/cloudflare","level":"info"}
+{"message":"\n astro  v15.0.0 ready in 238 ms\n\n┃ Local    http://localhost:4398/\n","label":"@astrojs/cloudflare","level":"info"}
+✨ Parsed 1 valid header rule.
+GET / 200 OK (29ms)
+HEAD / 200 OK (27ms)
+HEAD /nope 404 Not Found (4ms)
+The Workers runtime crashed unexpectedly and is being restarted (crash #1). Any additional runtime output above may indicate the cause.
+✨ Parsed 1 valid header rule.

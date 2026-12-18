@@ -1,0 +1,272 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-001-01",
+  "type": "qa_report",
+  "task_id": "S2-001",
+  "artifact_version": "76cfaf6",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-18T08:06:52.498Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300 (clean git worktree of 76cfaf6)",
+    "node": "26.15.0 (npm 11.21.3)",
+    "browsers": [
+      "chromium-1259",
+      "firefox-1586",
+      "webkit-2405",
+      "pixel-7 emulation (chromium)"
+    ],
+    "viewports": [
+      "Playwright defaults only: Desktop Chrome/Firefox/Safari, Pixel 7"
+    ],
+    "network": "unthrottled; public registry used only for npm ci",
+    "cpu_throttle": "none",
+    "physical_devices": []
+  },
+  "summary": {
+    "total": 18,
+    "passed": 17,
+    "failed": 1,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "C-0002-1 - npm ci, npm run build, npm test exit 0 on Node 26.15.0",
+      "criterion": "C-0002-1",
+      "expected": "npm ci, npm run build, npm test exit 0 on Node 26.15.0",
+      "actual": "ci exit 0 (no ERESOLVE/legacy-peer); build exit 0 (1 page, output .cloudflare/output/v1); test exit 0 (5 files, 15 tests)",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/npm-ci.txt",
+        "evidence/qa/S2-001/build.txt",
+        "evidence/qa/S2-001/test.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "C-0002-3 / C-0011-1 - No ERESOLVE, no --legacy-peer-deps; oxc-transform-react absent or in range; lint exit 0 over .astro/.ts/.tsx",
+      "criterion": "C-0002-3 / C-0011-1",
+      "expected": "No ERESOLVE, no --legacy-peer-deps; oxc-transform-react absent or in range; lint exit 0 over .astro/.ts/.tsx",
+      "actual": "grep ERESOLVE|legacy-peer in npm ci output = 0 matches; npm ls oxc-transform-react = (empty); npm run lint exit 0; astro check 0 errors/0 warnings/0 hints",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/npm-ci.txt",
+        "evidence/qa/S2-001/lint.txt",
+        "evidence/qa/S2-001/check.txt"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "C-0002-2 part 1 - Node pins satisfy >=22.23.4; Cloudflare default Node recorded with URL and date",
+      "criterion": "C-0002-2 part 1",
+      "expected": "Node pins satisfy >=22.23.4; Cloudflare default Node recorded with URL and date",
+      "actual": "`.node-version` 26.15.0, engines.node >=22.23.4; dev-workflow.md records 24.22.1 with URL and access date 2026-12-18. The Cloudflare page itself was not re-fetched by QA (network limited to npm ci), so the quoted value is the builder's, unverified",
+      "status": "pass",
+      "evidence": [
+        "dev-workflow.md read"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "C-0002-4 - licences.md lists direct deps and named transitives (kysely, GSAP); check script fails on unlisted licence",
+      "criterion": "C-0002-4",
+      "expected": "licences.md lists direct deps and named transitives (kysely, GSAP); check script fails on unlisted licence",
+      "actual": "licences.md lists kysely MIT and gsap exception. Probe of check-licences.mjs on synthetic trees: GPL-3.0, AGPL-3.0-only, UNKNOWN, missing, LGPL-2.1, UNLICENSED, SSPL, CC-BY-NC, 'MIT AND GPL-3.0' all exit 1; MIT, BlueOak-1.0.0, CC0-1.0, 0BSD, '(MIT OR GPL-3.0)' exit 0; real tree 635 packages exit 0. Minor doc drift DEF-S2-001-01",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/licence-probe.txt",
+        "evidence/qa/S2-001/licences.txt"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Input E / S0-008(b) - QA devDeps exact-pinned; npx playwright --version = 1.66.0; browsers chromium-1259/firefox-1586/webkit-2405 used; no global install",
+      "criterion": "Input E / S0-008(b)",
+      "expected": "QA devDeps exact-pinned; npx playwright --version = 1.66.0; browsers chromium-1259/firefox-1586/webkit-2405 used; no global install",
+      "actual": "npm ls shows @playwright/test 1.66.0, @axe-core/playwright 4.14.1, axe-core 4.14.1, lighthouse 13.8.0, @lhci/cli 0.17.0; package.json has no ^ or ~; npx playwright --version = 'Version 1.66.0'; ms-playwright dir holds chromium-1259, firefox-1586, webkit-2405 and all 4 projects ran with no download; %APPDATA%\\npm does not exist (npm ls -g errors ENOENT), so no global packages",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/npm-ls.txt",
+        "evidence/qa/S2-001/playwright.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "C-0003-6 - `.env.example` names only, build/runtime groups; env-vars.md mirrors",
+      "criterion": "C-0003-6",
+      "expected": "`.env.example` names only, build/runtime groups; env-vars.md mirrors",
+      "actual": "Values empty or commented; groups 'build' and 'runtime' present; env-vars.md mirrors names",
+      "status": "pass",
+      "evidence": [
+        ".env.example read"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "C-0013-1 - astro dev, astro build and preview serve placeholder, exit 0, no Docker",
+      "criterion": "C-0013-1",
+      "expected": "astro dev, astro build and preview serve placeholder, exit 0, no Docker",
+      "actual": "dev: GET / 200 1800 B (ready in 32 s, first start); preview (astro preview on workerd, port 4398): GET / 200 1550 B, /nope 404; build exit 0. No account or login prompt. Deviation (a) observed: wrangler.jsonc absent, cloudflare.config.ts used, preview is `astro preview` not wrangler",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/dev.txt",
+        "evidence/qa/S2-001/preview.txt",
+        "evidence/qa/S2-001/index.html",
+        "evidence/qa/S2-001/build.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "C-0011-4 / ADR-0012 - Vitest via getViteConfig; no test under src/pages and a test asserts it",
+      "criterion": "C-0011-4 / ADR-0012",
+      "expected": "Vitest via getViteConfig; no test under src/pages and a test asserts it",
+      "actual": "vitest passes 15; src/pages contains only index.astro; mutation: adding src/pages/x.test.ts makes layout.test.ts fail (1 failed)",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/test.txt",
+        "evidence/qa/S2-001/mutation.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "ADR-0012 boundaries - Fixture importing src/studio or src/motion from public page, or zod from client script, fails lint",
+      "criterion": "ADR-0012 boundaries",
+      "expected": "Fixture importing src/studio or src/motion from public page, or zod from client script, fails lint",
+      "actual": "Independent mutation via eslint CLI: src/pages/bad1.ts (studio), bad2.ts (motion), src/scripts-client/bad3.ts (zod) -> 3 no-restricted-imports errors, exit 1. Builder's boundaries.test.ts also passes",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/mutation.txt"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "C-0013-2 - Offline convention documented; sample external-service test passes with network disabled",
+      "criterion": "C-0013-2",
+      "expected": "Offline convention documented; sample external-service test passes with network disabled",
+      "actual": "offline.test.ts passes (fake turnstile; real fetch rejects with 'Network disabled'); tests/unit/fakes/README.md exists; setup.ts stubs fetch to throw. Note: this proves fetch is stubbed, not an OS-level network cut",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/test.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Placeholder page a11y/JS - Meaningful HTML without JS, lang=en, skip link, landmarks, axe 0 serious/critical, 0 KB initial JS",
+      "criterion": "Placeholder page a11y/JS",
+      "expected": "Meaningful HTML without JS, lang=en, skip link, landmarks, axe 0 serious/critical, 0 KB initial JS",
+      "actual": "Raw HTML inspected: lang=en, skip link, header/nav/main/footer, h1, 0 <script> tags, 0 JS files in output; smoke 8/8 pass (chromium, firefox, webkit, mobile-chromium; JS-disabled context + axe). Gzipped HTML 699 B. Only axe via smoke test, no further manual a11y audit",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/playwright.txt",
+        "evidence/qa/S2-001/index.html"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "G-11 secrets - No secrets in git; .env.example names only",
+      "criterion": "G-11 secrets",
+      "expected": "No secrets in git; .env.example names only",
+      "actual": "git grep for AKIA/sk_/ghp_/xox/PEM/JWT/quoted secret assignments over tracked files (excl. lockfile, design, evidence) = no matches (exit 1); only .env.example tracked among env/key files",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/secrets-scan.txt"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "G-11 npm audit - High/critical fixed or listed",
+      "criterion": "G-11 npm audit",
+      "expected": "High/critical fixed or listed",
+      "actual": "npm audit: 5 moderate (css-what -> css-select -> svgo -> astro -> @astrojs/cloudflare), 0 high, 0 critical. Fix is a breaking downgrade to astro 5.15.9; not applied. Recorded, not a defect at this severity",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/audit.txt"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "PD-009 - Stub fragments, S2 scripts, prebuild order and SKIPPED lines, exact-pinned S2 deps",
+      "criterion": "PD-009",
+      "expected": "Stub fragments, S2 scripts, prebuild order and SKIPPED lines, exact-pinned S2 deps",
+      "actual": "eslint.config.mjs composes only 4 fragments; tokens.mjs and security.mjs export []; 4 scripts declared plus prebuild; build prints SKIPPED tokens (S2-003), media:seed (S2-006), headers (S2-008) in order; mutation adding build-tokens.mjs prints RUN tokens then SKIPPED the rest; zod 4.6.7, sharp 0.35.6, exifr 7.1.3 listed in licences.md; npm ls --depth=0 captured",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/build.txt",
+        "evidence/qa/S2-001/npm-ls.txt"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Telemetry off - dev-workflow.md states env var names; network only for npm ci",
+      "criterion": "Telemetry off",
+      "expected": "dev-workflow.md states env var names; network only for npm ci",
+      "actual": "dev-workflow.md lists ASTRO_TELEMETRY_DISABLED, CF_SEND_TELEMETRY, WRANGLER_SEND_METRICS, DO_NOT_TRACK. QA ran with them set. Handoff package list: builder-owned, not independently checked beyond npm ci success",
+      "status": "pass",
+      "evidence": [
+        "dev-workflow.md read"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "title": "Deviation (b) - Allowlist extension keeps rejecting GPL/AGPL/unknown",
+      "criterion": "Deviation (b)",
+      "expected": "Allowlist extension keeps rejecting GPL/AGPL/unknown",
+      "actual": "See TC-04 probe: all rejected",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001/licence-probe.txt"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "title": "Deviation (c) - Report what built worker configures",
+      "criterion": "Deviation (c)",
+      "expected": "Report what built worker configures",
+      "actual": "worker.config.json (default worker) env: SESSION kv, IMAGES images, ASSETS assets; prerender worker: SESSION kv, IMAGES images. astro.config.mjs does not set session:false. Adapter source (dist/index.js l.83) enables KV sessions only when session !== false, so session:false would remove it (not executed by QA). Contradicts ADR-0003 'sessions off'; see DEF-S2-001-02",
+      "status": "fail",
+      "evidence": [
+        "evidence/qa/S2-001/build.txt"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "title": "Artifact integrity - Scaffold unchanged since 76cfaf6",
+      "criterion": "Artifact integrity",
+      "expected": "Scaffold unchanged since 76cfaf6",
+      "actual": "git diff --stat 76cfaf6..HEAD over package.json, lockfile, src, tests, config, scripts, cloudflare.config.ts, astro.config.mjs, eslint/playwright config and docs/technical = empty",
+      "status": "pass",
+      "evidence": []
+    }
+  ],
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null,
+    "note": "Lighthouse and FPS not in S2-001 required tests; INP not measurable in lab"
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-001-01",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "licences.md package count and allowlist sentence out of date",
+      "repro": "Read docs/technical/licences.md lines 3-5: says 636 packages; `npm run licences` on the 76cfaf6 tree prints 635 packages scanned. The allowlist sentence omits BlueOak-1.0.0, CC0-1.0, 0BSD (explained only further down).",
+      "expected": "Counts and allowlist match the checker",
+      "actual": "636 vs 635; allowlist sentence stale",
+      "status": "open"
+    },
+    {
+      "id": "DEF-S2-001-02",
+      "severity": "medium",
+      "responsible_agent": "fullstack-builder",
+      "title": "Built worker declares SESSION KV and IMAGES bindings; ADR-0003 says sessions off",
+      "repro": "npm ci; npm run build; read .cloudflare/output/v1/workers/default/worker.config.json -> env has SESSION {type:kv}, IMAGES {type:images}. Build log: 'Enabling sessions with Cloudflare KV with the \"SESSION\" KV binding.' astro.config.mjs has no `session: false`.",
+      "expected": "No session KV binding unless an ADR approves it (or the planner rules the binding acceptable)",
+      "actual": "SESSION and IMAGES bindings configured by adapter defaults. A deploy would need a KV namespace the project has not provisioned. Not a blocker for S2 local work; planner to rule (set session:false and imageService, or amend ADR-0003)",
+      "status": "open, planner decision"
+    }
+  ],
+  "verdict": "FAIL",
+  "report": "evidence/qa/QA-S2-001-01.md"
+}
