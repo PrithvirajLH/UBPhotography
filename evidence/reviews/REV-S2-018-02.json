@@ -1,0 +1,99 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S2-018-02",
+  "type": "creative_review",
+  "task_id": "S2-018",
+  "artifact": "design/motion/{signature-spec,tiers,motion-tokens,budgets}.md (motion-spec-v4) and design/prototypes/motion-signature/ (motion-proto-v3), served by the prototype's serve.mjs from a clean `git archive a6ae2b2` copy at http://127.0.0.1:4183/",
+  "artifact_version": "a6ae2b2",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-18T13:59:48Z",
+  "evidence_inspected": [
+    "`git diff --quiet a6ae2b2 -- design/motion/signature-spec.md design/motion/tiers.md design/motion/motion-tokens.md design/motion/budgets.md design/prototypes/motion-signature/` clean at start and end. Every run served a `git archive a6ae2b2` copy and wrote only to it (my server on 4183, started and stopped by me)",
+    "Spec v4: the §0.0 v3→v4 change table (15 rows) read against `git diff 0c3584f a6ae2b2`. Read: §1.2, §3.1, §5.2, §5.4, §6.2-§6.4, §7.2, §8.2, §8.3; tiers.md §2.0, §4, §6, §7.1 (L7, L8); motion-tokens.md v4 header, §3, §7 and the tokens.json block; budgets.md v4 note, §1 and §2",
+    "One Tier 4 rule in every place: spec §5.2, tiers.md §4 'Cycle' and 'Flash limiter', §6 and L7/L8, motion-tokens §3 `t4.swap.minSpacingMs` = 334 with the tokens.json block, core.js TOK.t4Spacing 334 / t4Allowed / t4Next, and shell.js t4Frame. The swap is applied inside the frame callback with t4Last = frame timestamp, and the spacing is re-checked after decode",
+    "Nothing looser: the T1-T3 limiter tokens, the parity mask code (tools/parity.mjs unchanged since 0c3584f), the caps, budgets §1 ceilings and the §8.3 part G reading are unchanged; the only token value change is 250 → 334 (tighter)",
+    "node --test tests/: 27/27, including flashcount (literal 4 with the fixed counter and 3 with v1 on 0/250/500/750; literal 3 and A 1 under the v4 rule), L7 and the v4 T4 simulation at 16.7-350 ms request intervals (attempt2/repro/unit-tests.txt)",
+    "The designer's flash suite re-run by me: 196/196 PASS (attempt2/repro/flash-run.txt, flash-summary-rev.csv). Worst at 390 and 1440: T1-T3 standard A 2, literal 2, C 2; T1-T3 P-alt250/267 × 7 prints A 0, literal 0, C 0 (1 cycle start per window); T4 standard and P-alt A 1, literal 3, C 1, 3 swaps per window; aperture decreases 0",
+    "My own independent corrected counter (my REV-S2-018-01 variant of the 0c3584f tool, which recounts when an event turns mixed; attempt2/repro/flash-rev-mine.mjs) run against the a6ae2b2 prototype: P-alt250/267 from all 7 prints at every tier at 390 and 1440 (112 runs) and the standard T4 patterns (6 runs). All pass; worst T4 A 1, literal 3, C 1, 3 swaps per window; T1-T3 A 0 (flash-mine-alt.txt, flash-mine-std-t4.txt)",
+    "tools/t4latency.mjs re-run (real clock, 390 @2.75, CPU 4x, desktop emulation): ack max 16.2 ms; isolated cold swap max 30.8 ms including decode; isolated warm max 16.2 ms; burst-100 deferred max 297.7 ms; alt-250 max 217.3 ms; alt-267 max 263.5 ms; min spacing 349.9 ms; ≤ 3 swaps per 1000 ms; latest wins; counter matches (t4latency-run.txt, t4latency-rev.json)",
+    "Geometry 24/24 and rail ends PASS for T2, T3 and T4, with wrap=1 test-only (geometry-run.txt). Parity 12/12 PASS with the spec mask: P0/P1 p99 ≤ 0.533, max ΔE00 1.675, edge shift ≤ 0.25 (parity.csv). tier4 --reps 3: control clean, routing unchanged, no whole-photo outlier (tier4-run.txt)",
+    "Reviewer captures (evidence/screenshots/S2-018/attempt2/, reviewer-capture-2.mjs, capture-log-2.json): easel-rest-t{1,2,3,4}-1440, easel-zoom2x-topleft-t1-1440, easel-rest-t4-390, easel-inset-t4-320 (banner reads '(S2-018)'; no horizontal scroll). Tier 4 burst (Next every 100 ms × 10, deterministic clock, 50 ms steps): sheet-t4-burst-390.png and sheet-t4-burst-1440.png; swaps at 0/350/700/1050 ms, ≤ 3 per half-open 1000 ms, final print = latest request, superseded targets 2-3 and 5-7 never shown",
+    "Text checks: E4c 2 × 12 × 5 px / 2 × 60 px² (§1.2, §6.2, §6.3); §3.1 10 triangles with the Δ3 note; §7.2 Δ4 layering and no T3 E4c in motion; budgets 11.9 KB; §6.4 1920 case (n = 6 gives k ≈ 1.714 and 1887 × 1279 = 2.41 Mpx, recomputed); §8.2 '96 × 44, first in the viewer's top toolbar'; motion-tokens §7 DA-2 and DA-4 wording; tiers.md §2.0 data-tier row compared character by character with portfolio.md §0.2 at 67ddcb4 (two context words differ, same meaning); `grep 'programmatic changes only' design/motion/` gives only the v4 change-table row and portfolio.md l.918",
+    "check-tokens: exit 1 only on the expected 'design/motion/ differs from bff462f' (S2-020, PD-012). Contrast: 238 pairs, 215 with a requirement, 0 failures",
+    "Context read: planning/tasks.json S2-018 ACs 1-25, defects DEF-S2-018-01..07 and DEF-S1-006-04; DECISIONS ADR-0017 PN-2 and PD-016; REV-S2-018-01",
+    "Not performed: a screen reader spot check; any physical device; the bundle re-measurement; frames and latency for T1-T3 (their code paths are unchanged in v3 of the prototype)"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "excluded_categories_reason": "client_conversion and admin_usability do not apply to a motion specification and prototype (QUALITY-STANDARDS §1 applicability table, motion prototype row).",
+  "scores": {
+    "original_art_direction": {
+      "score": 19,
+      "max": 20,
+      "notes": "Unchanged composition, re-captured at a6ae2b2: the evenly matted 1440 print, 24 px under the header; the E4c corner paired with the chamfer line; no banding. Deduction (-1): the UI lane's desktop rows still disagree until S2-020 lands (DEF-S2-018-04, scheduled, open)."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "The photograph is untouched at every tier. Under the tightened Tier 4 rule a burst never shows a superseded print, and the final print is always the latest request (burst sheets). Deduction (-1): the intermittent T1 whole-photo resampling stays carried to S2-012 (DEF-S2-018-07); not seen in my 3 reps."
+    },
+    "mobile_ux": {
+      "score": 19,
+      "max": 20,
+      "notes": "Ack ≤ 16.2 ms at Tier 4, so the counter and rail ends respond at once even when the swap is deferred, by at most about 350 ms. Rail ends and inset re-verified. Deduction (-1): on-device feel unproven (labelled); tap-handler maxima carried (DEF-S2-018-02)."
+    },
+    "motion_craftsmanship": {
+      "score": 14,
+      "max": 15,
+      "notes": "Parity 12/12 with the unchanged mask. The T4 rule is one rule, written identically in four documents and implemented in the frame callback with a correct deferral and latest-wins path, unit-tested at several request rates. The counter is extracted and unit-tested. Deduction (-1): the 1920 T1 edge residual (0.55 px) remains; the method is now specified, and the pass is gated in S2-012 (DEF-S2-018-06)."
+    },
+    "accessibility": {
+      "score": 9,
+      "max": 10,
+      "notes": "The reduced-motion tier is now within the spec's own cap: ≤ 3 swaps per window; A 1, literal 3, C 1 in every T4 run with both the designer's fixed counter and my independent one. §8.3 pass rule tightened to A ≤ 2, literal ≤ 3, C ≤ 2. Reduced motion routing unchanged. Deduction (-1): no screen reader spot check, and in a fast Tier 4 burst the polite region announces each displayed print (4 in a 10-tap burst; ruling Q2), which S2-012 must check with a screen reader."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 94.1,
+  "verdict": "APPROVED",
+  "verdict_reason": "94.1 (80/85) ≥ 90, and no critical or high defect is open: DEF-S2-018-03 is verified. Open items are DEF-S2-018-04 (medium, scheduled in S2-020) and lows carried to S2-012. The approval binds to a6ae2b2 only.",
+  "acceptance_criteria_check": [
+    {"ac": "1-14", "item": "attempt-1 criteria", "status": "met", "evidence": "AC1-4 and AC6-14 as in REV-S2-018-01 (code paths unchanged except the T4 swap path; geometry, parity, rail ends and tier4 re-run here). AC5 is now met through AC15-17. AC13 is met by this review"},
+    {"ac": 15, "item": "counter: T4 swap is a concurrent opposite change; 0/250/500/750 → literal 4; deferred under the new rule", "status": "met", "evidence": "tools/flashcount.mjs; tests/flashcount.test.mjs 4/4; tests/core.test.mjs v4 T4 simulation"},
+    {"ac": 16, "item": "one identical T4 rule in spec §5.2, tiers.md §4/L7, motion-tokens §3, core.js; marked a tightening; token change listed", "status": "met", "evidence": "334 ms between swap-applying frame timestamps, ≤ 3 per half-open 1000 ms, in all four documents and core.js; change table row 1 'tighter', PN-2; motion-tokens v4 header lists 250 → 334 for S2-020"},
+    {"ac": 17, "item": "full suite plus P-alt250/267 × 7 prints at 390 and 1440, every tier: A ≤ 2, literal ≤ 3, C ≤ 2; README corrected", "status": "met", "evidence": "my run 196/196; my independent counter 118/118; README §3.3 table consistent (my 1440 T4 P-burst literal 3 against README 2: capture variance, both ≤ 3)"},
+    {"ac": 18, "item": "T4 ack ≤ 100 ms; isolated swap ≤ 250 ms + decode; deferral latest-wins stated and measured", "status": "met", "evidence": "t4latency re-run: ack ≤ 16.2 ms, isolated ≤ 30.8 ms incl. decode, deferred ≤ 297.7 ms, latest wins; burst sheets"},
+    {"ac": 19, "item": "DEF-S2-018-05 figures; Δ3/Δ4 written", "status": "met", "evidence": "§1.2, §6.2, §6.3 E4c 5 px; §3.1 10 triangles; §7.2 layering and no T3 E4c; budgets 11.9 KB; banner '(S2-018)'"},
+    {"ac": 20, "item": "DEF-S2-018-06 spec part: §6.4 1920 case, alignment method, cap unchanged, residual reported", "status": "met", "evidence": "§6.4 item 2 (n/(n+1) buffer scale, edge snap, alternative scissor method; 2.5 Mpx kept; 0.55 px reported; pass gated in S2-012)"},
+    {"ac": 21, "item": "DA-1 §8.2", "status": "met", "evidence": "'96 × 44, first in the viewer's top toolbar (viewer.md §1)'"},
+    {"ac": 22, "item": "DA-2 motion-tokens §7", "status": "met", "evidence": "accepted logical position announced ≤ 100 ms even if pixels are deferred; intermediate pixels and superseded requests never announced"},
+    {"ac": 23, "item": "DA-4: no 'programmatic changes only' in design/motion/", "status": "met in substance", "evidence": "All normative text replaced (motion-tokens §3 and §7). Remaining hits: the v4 change table (a quote of the old text) and portfolio.md l.918 (the S2-015 DA hand-over table quoting the text to replace; that file is S2-015's, approved at 67ddcb4, outside S2-018). Ruling Q1"},
+    {"ac": 24, "item": "DA-5 + DEF-S2-015-09 tier read contract in tiers.md §2", "status": "met", "evidence": "tiers.md §2.0 matches portfolio.md §0.2 at 67ddcb4 (two context words adjusted); the Easel-page host via the shared motion-lite / one selectTier inside 0.8 + 1 KB = 1.8 KB"},
+    {"ac": 25, "item": "change table maps DEF-03/05/06 and DA-1/2/4/5; geometry, parity, rail ends repeated", "status": "met", "evidence": "§0.0 rows 1-15; geometry 24/24, parity 12/12, rail ends PASS at a6ae2b2"}
+  ],
+  "defect_status": [
+    {"id": "DEF-S2-018-01", "status": "open", "note": "Low, carried to S2-012 (PD-016); not re-tested here."},
+    {"id": "DEF-S2-018-02", "status": "open", "note": "Low, carried to S2-012 (PD-016); not re-tested here."},
+    {"id": "DEF-S2-018-03", "status": "verified", "note": "Counter fixed and unit-tested; one 334 ms frame-timestamp rule in spec, tiers, tokens and code; 196/196 plus 118/118 with my independent counter; T4 ≤ 3 swaps per window, literal ≤ 3; latency re-checked."},
+    {"id": "DEF-S2-018-04", "status": "open", "note": "Medium, scheduled in S2-020 (signature.experience v4 alignment); not part of this artifact."},
+    {"id": "DEF-S2-018-05", "status": "verified", "note": "Every stale figure corrected; Δ3/Δ4/Δ5 written."},
+    {"id": "DEF-S2-018-06", "status": "open", "note": "Spec part done and verified (AC20). The ≤ 0.5 px pass at 1920 is gated on the built scene in S2-012 (PD-016)."},
+    {"id": "DEF-S2-018-07", "status": "open", "note": "Low, carried to S2-012; not reproduced in my 3 reps here."},
+    {"id": "DEF-S1-006-04", "status": "verified", "note": "§8.3 binding reading written; the re-run now reports the literal count correctly (fixed counter, independently confirmed)."}
+  ],
+  "rulings": {
+    "Q1_portfolio_l918_AC23": "Not a defect. portfolio.md l.918 is S2-015's DA hand-over table, which quotes the text to be replaced ('Replace \"programmatic changes only\" …'). It is not normative, and the file is approved at 67ddcb4 and outside S2-018's paths. AC23 is met in substance. At its next revision S2-015 may mark DA-1/2/4/5 'applied in motion-spec-v4 (a6ae2b2)'; no action is needed for this gate.",
+    "Q2_easel_T4_announce_timing": "Keep the Easel announcing the displayed print at the swap, not at acceptance. The Easel's live text is the photo's alt text, so it should describe what is on the stage. That matches T1-T3, which announce at the settled print, and §8.4 / tiers.md §6 'reports the settled frame'. The deferral is ≤ 334 ms + 1 frame (+ decode), and the acknowledgement (counter, rail ends, pressed state) is already ≤ 100 ms. DA-2's acceptance-time rule is viewer-specific: viewer pixels can be deferred much longer (VL window, decode). Observation: in a 10-tap burst at Tier 4 the polite region updates 4 times (prints 2, 5, 2, 4), each a displayed print and never a superseded one. Acceptable for a polite region at an unlikely input rate. S2-012 must spot-check with a screen reader that a burst ends on the final print without a backlog. No defect.",
+    "Q3_T1_T3_alternation_A0": "Accepted as measured. In all 84 T1-T3 P-alt runs (designer's tool) and all 84 in my variant, there is 1 cycle start and 1 model transition per window. Requests arrive less than 333 ms apart during covering, so the approved retarget plus burst hold (§5.1) keeps the blades closed until 333 ms after the last request. Nothing uncovers, so no field reaches a flash. This is the v2 behaviour, not a new claim.",
+    "change_table_v3_to_v4": "Nothing looser. Rows 1 and 3 are tightenings (T4 250 → 334 ms on frame timestamps; the §8.3 pass now requires literal ≤ 3 and C ≤ 2). Row 2 keeps the isolated-request latency bound. Rows 5-15 are text and figure corrections, a larger DA-1 target, broader DA-4 coverage, and the read contract. The only token value change is t4.swap.minSpacingMs, listed for S2-020.",
+    "observations_no_defect": "(a) tiers.md §2.0 says 'word for word' but adjusts two context phrases ('nothing in this file' becomes 'nothing outside the Easel'; 'tiers.md §3' becomes '§3'); same meaning. (b) My run of the designer's suite gives 1440 T4 P-burst literal 3 against README 2: capture variance, both within ≤ 3. (c) tokens.json still publishes 250 until S2-020 republishes 334 (expected, PD-012)."
+  },
+  "defects": [],
+  "re_review_requirements": "None for this gate. The approval binds to a6ae2b2; any change to signature-spec.md, tiers.md, motion-tokens.md, budgets.md or the prototype needs a new review. Carried items: DEF-S2-018-04 in S2-020 (creative re-review of signature.experience with 1440 captures and the rendered `sizes`); DEF-S2-018-01/02/06/07 in S2-012 (1920 T1 ≤ 0.5 px on the built scene, T1-vs-T4 photo identity over ≥ 12 loads, latency and tap-handler maxima); S2-012 also adds a screen reader spot check of a Tier 4 burst (ruling Q2). S2-020 republishes t4.swap.minSpacingMs = 334 and moves the check-tokens baseline to a6ae2b2.",
+  "report": "evidence/reviews/REV-S2-018-02.md"
+}

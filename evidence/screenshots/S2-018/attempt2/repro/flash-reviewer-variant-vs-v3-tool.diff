@@ -1,0 +1,45 @@
+23,25c23
+< // v3 (S2-018 attempt 2): the counter lives in tools/flashcount.mjs (unit-tested; DEF-S2-018-03 recount fix); P-alt250/267
+< // from each of the 7 starting prints at every tier; pass also requires <= 3 Tier 4 swaps in any 1000 ms window (PN-2).
+< // Usage: node tools/flash.mjs [--quick] [--vp 390|1440] [--tier N] [--workers 4] [--only <pattern prefix>]
+---
+> // Usage: node tools/flash.mjs [--quick] [--vp 390|1440] [--tier N] [--workers 4]
+27d24
+< import { addEvent, countEvents } from './flashcount.mjs';
+32d28
+< const ONLY = arg('--only', null); // e.g. --only P-alt (pattern-name prefix)
+36a33
+>   if (process.env.T4ALT) { for (let f = 0; f < 7; f++) for (const I of [250, 267]) P.push({ name: `P-alt${I}-f${f}`, frame: f, dur: 3000, taps: Array.from({ length: Math.floor(3000 / I) }, (_, i) => ({ t: i * I, kind: i % 2 ? 'prev' : 'next' })) }); return P; }
+45,47d41
+<   // v3 (DEF-S2-018-03, AC17): Prev/Next alternations every 250 ms and 267 ms from each of the 7 starting prints (3 s each)
+<   for (const I of [250, 267]) for (let f = 0; f < 7; f++) P.push({ name: `P-alt${I}-f${f}`, frame: f, dur: 3000, taps: Array.from({ length: Math.floor(3000 / I) }, (_, i) => ({ t: i * I, kind: i % 2 ? 'prev' : 'next' })) });
+<   if (ONLY) return P.filter((p) => p.name.startsWith(ONLY));
+116c110
+<       const a = this.aEv[p];
+---
+>       const a = this.aEv[p]; const prev = a[a.length - 1];
+118,121c112,120
+<       // either sign ('mixed', 2) for method A and a pair for the literal count (part G rule 2). v2 (DEF-S2-018-03): the
+<       // list is recounted whenever it changes, including when an event turns mixed (v1 skipped that recount).
+<       if (!addEvent(a, t, sign)) continue;
+<       const { pairs, lit } = countEvents(a);
+---
+>       // either sign ('mixed', 2), not a pair; the literal count (lit) pairs them and is reported alongside.
+>       if (prev && prev.t === t) { if (prev.sign !== sign) { prev.sign = 2; prev.lit = true; const lr = []; for (const e of a) for (const sg of e.lit ? [1, -1] : [e.sign]) if (!lr.length || lr[lr.length - 1] !== sg) lr.push(sg); let l2 = 0, la = 0; for (const sg of lr) { if (la && sg === -la) { l2++; la = 0; } else la = sg; } if (l2 > (this.worstAlit ?? 0)) this.worstAlit = l2; } continue; }
+>       a.push({ t, sign }); while (a.length && a[0].t <= t - 1000 + 1e-6) a.shift();
+>       // a run of same-sign events is ONE transition still in progress (a sweep crossing the 25 % threshold on consecutive
+>       // frames), so runs collapse before pairing
+>       const runs = []; for (const e of a) if (!runs.length || e.sign === 2 || runs[runs.length - 1] !== e.sign) runs.push(e.sign);
+>       let pairs = 0, last = 0; for (const sg of runs) { if (last && (sg === 2 || last === 2 || sg === -last)) { pairs++; last = 0; } else last = sg; }
+>       const lruns = []; for (const e of a) for (const sg of e.lit ? [1, -1] : [e.sign]) if (!lruns.length || lruns[lruns.length - 1] !== sg) lruns.push(sg);
+>       let lit = 0; last = 0; for (const sg of lruns) { if (last && sg === -last) { lit++; last = 0; } else last = sg; }
+192,193c191,192
+<     startsPerWindow: winMax(S), modelTransitionsPerWindow: winMax([...S, ...U].sort((a, b) => a - b)), t4SwapsPerWindow: winMax(swaps), t4MinSpacingMs: swaps.length > 1 ? +Math.min(...swaps.slice(1).map((t, i) => t - swaps[i])).toFixed(1) : '', t4Swaps: swaps.length, cycles: S.length, apertureDecreases: decreases,
+<     pass: A.worstFlashesPerWindow <= 2 && A.literalConcurrentPairs <= 3 && an.worstC.k <= 2 && decreases === 0 && winMax(swaps) <= 3, // ADR-0017 am. 1 part G: method A <= 2 binds; literal > 3 is a defect; C corroborates
+---
+>     startsPerWindow: winMax(S), modelTransitionsPerWindow: winMax([...S, ...U].sort((a, b) => a - b)), t4SwapsPerWindow: winMax(swaps), cycles: S.length, apertureDecreases: decreases,
+>     pass: A.worstFlashesPerWindow <= 2 && A.literalConcurrentPairs <= 3 && an.worstC.k <= 2 && decreases === 0, // ADR-0017 am. 1 part G: method A <= 2 binds; literal > 3 is a defect; C corroborates
+213c212
+< save(QUICK ? 'flash-quick.csv' : ONLY ? `flash-${ONLY}.csv` : 'flash-summary.csv', csv([head, ...results.map((r) => head.map((h) => r[h] ?? ''))]));
+---
+> save(QUICK ? 'flash-quick.csv' : (process.env.T4ALT ? 'flash-mine-alt.csv' : 'flash-mine-std.csv'), csv([head, ...results.map((r) => head.map((h) => r[h] ?? ''))]));

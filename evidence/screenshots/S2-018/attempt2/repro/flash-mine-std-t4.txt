@@ -1,0 +1,9 @@
+390 T4 P-alt6         frames 331 | flashes A 1 (literal 2) C 1 (B upper bound 1) (A transitions/window 4) | starts/window 0 model transitions/window 0 swaps/window 2 | aperture decreases 0 | PASS  (39 s)
+1440 T4 P-burst        frames 331 | flashes A 1 (literal 3) C 1 (B upper bound 1) (A transitions/window 6) | starts/window 0 model transitions/window 0 swaps/window 3 | aperture decreases 0 | PASS  (39 s)
+390 T4 P-hold         frames 331 | flashes A 0 (literal 0) C 0 (B upper bound 0) (A transitions/window 0) | starts/window 0 model transitions/window 0 swaps/window 1 | aperture decreases 0 | PASS  (39 s)
+390 T4 P-burst        frames 331 | flashes A 1 (literal 3) C 1 (B upper bound 1) (A transitions/window 6) | starts/window 0 model transitions/window 0 swaps/window 3 | aperture decreases 0 | PASS  (39 s)
+1440 T4 P-hold         frames 331 | flashes A 0 (literal 0) C 0 (B upper bound 0) (A transitions/window 0) | starts/window 0 model transitions/window 0 swaps/window 1 | aperture decreases 0 | PASS  (71 s)
+1440 T4 P-alt6         frames 331 | flashes A 1 (literal 1) C 1 (B upper bound 1) (A transitions/window 2) | starts/window 0 model transitions/window 0 swaps/window 2 | aperture decreases 0 | PASS  (71 s)
+
+6/6 pass; worst flashes A 1, C 1, B upper bound 1; aperture decreases 0
+EXIT 0

@@ -1,0 +1,12 @@
+390 4:5 T1 raw | P0 edge p99 0.50 max 0.91 | +chamfer p99 0.26 max 0.91 | shift {"T":0,"B":0,"L":0,"R":0} || P1 edge p99 0.50 max 1.11 | +chamfer p99 0.36 max 1.11 | shift {"T":0,"B":0,"L":0,"R":0} | PASS
+390 whole T1 raw | P0 edge p99 0.53 max 1.27 | +chamfer p99 0.53 max 1.27 | shift {"T":0.15,"B":0.05,"L":0,"R":0} || P1 edge p99 0.53 max 1.27 | +chamfer p99 0.53 max 1.27 | shift {"T":0.15,"B":0,"L":0,"R":0} | PASS
+1440 whole T1 raw | P0 edge p99 0.49 max 0.91 | +chamfer p99 0.39 max 0.91 | shift {"T":0,"B":0,"L":0,"R":0} || P1 edge p99 0.50 max 1.58 | +chamfer p99 0.50 max 1.58 | shift {"T":0,"B":0,"L":0,"R":0} | PASS
+390 4:5 T2 raw | P0 edge p99 0.50 max 1.28 | +chamfer p99 0.42 max 1.28 | shift {"T":0,"B":0,"L":0,"R":0} || P1 edge p99 0.50 max 1.31 | +chamfer p99 0.49 max 1.31 | shift {"T":0,"B":0,"L":0,"R":0} | PASS
+390 whole T2 raw | P0 edge p99 0.53 max 1.27 | +chamfer p99 0.53 max 1.27 | shift {"T":0.25,"B":0.1,"L":0,"R":0} || P1 edge p99 0.53 max 1.56 | +chamfer p99 0.53 max 1.56 | shift {"T":0.2,"B":0.1,"L":0,"R":0} | PASS
+1440 whole T2 raw | P0 edge p99 0.50 max 1.03 | +chamfer p99 0.48 max 1.03 | shift {"T":0.05,"B":0.05,"L":0,"R":0.05} || P1 edge p99 0.50 max 1.28 | +chamfer p99 0.50 max 1.20 | shift {"T":0,"B":0.05,"L":0.1,"R":0} | PASS
+390 4:5 T1 three | P0 edge p99 0.50 max 1.68 | +chamfer p99 0.45 max 1.68 | shift {"T":0,"B":0,"L":0,"R":0} || P1 edge p99 0.50 max 1.31 | +chamfer p99 0.49 max 1.31 | shift {"T":0,"B":0,"L":0,"R":0} | PASS
+390 whole T1 three | P0 edge p99 0.53 max 1.27 | +chamfer p99 0.53 max 1.27 | shift {"T":0.15,"B":0.05,"L":0,"R":0} || P1 edge p99 0.53 max 1.27 | +chamfer p99 0.53 max 1.27 | shift {"T":0.15,"B":0,"L":0,"R":0} | PASS
+1440 whole T1 three | P0 edge p99 0.49 max 0.91 | +chamfer p99 0.39 max 0.91 | shift {"T":0,"B":0,"L":0,"R":0} || P1 edge p99 0.50 max 1.58 | +chamfer p99 0.50 max 1.58 | shift {"T":0,"B":0,"L":0,"R":0} | PASS
+390 4:5 T2 three | P0 edge p99 0.49 max 1.28 | +chamfer p99 0.24 max 1.28 | shift {"T":0,"B":0,"L":0,"R":0} || P1 edge p99 0.50 max 1.28 | +chamfer p99 0.34 max 1.28 | shift {"T":0,"B":0,"L":0,"R":0} | PASS
+390 whole T2 three | P0 edge p99 0.53 max 1.27 | +chamfer p99 0.53 max 1.27 | shift {"T":0.25,"B":0.1,"L":0,"R":0} || P1 edge p99 0.53 max 1.27 | +chamfer p99 0.53 max 1.27 | shift {"T":0.2,"B":0.1,"L":0,"R":0} | PASS
+1440 whole T2 three | P0 edge p99 0.50 max 1.03 | +chamfer p99 0.48 max 1.03 | shift {"T":0.05,"B":0.05,"L":0,"R":0.05} || P1 edge p99 0.50 max 1.58 | +chamfer p99 0.50 max 1.58 | shift {"T":0,"B":0.05,"L":0.1,"R":0} | PASS

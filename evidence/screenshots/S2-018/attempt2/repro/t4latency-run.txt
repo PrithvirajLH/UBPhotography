@@ -1,0 +1,6 @@
+isolated-cold  requests 6 swaps 6 deferrals 0 | ack median 13.8 max 16.1 ms | swap latency median 23.8 max 30.8 ms | min spacing 1483.2 ms | max swaps/1000 ms 1 | latest wins true | counter ok true
+isolated-warm  requests 12 swaps 12 deferrals 0 | ack median 14.5 max 16.2 ms | swap latency median 14.4 max 16.2 ms | min spacing 1499.9 ms | max swaps/1000 ms 1 | latest wins true | counter ok true
+burst-100      requests 30 swaps 10 deferrals 9 | ack median 13.8 max 15.7 ms | swap latency median 59.2 max 297.7 ms | min spacing 349.9 ms | max swaps/1000 ms 3 | latest wins true | counter ok true
+alt-250        requests 12 swaps 8 deferrals 7 | ack median 14.4 max 16.0 ms | swap latency median 113.2 max 217.3 ms | min spacing 349.9 ms | max swaps/1000 ms 3 | latest wins true | counter ok true
+alt-267        requests 12 swaps 8 deferrals 8 | ack median 13.8 max 16.0 ms | swap latency median 131.2 max 263.5 ms | min spacing 349.9 ms | max swaps/1000 ms 3 | latest wins true | counter ok true
+{"ackLe100":true,"isolatedWarmSwapLe250":true,"isolatedColdSwapLe250PlusDecode":true,"spacingGe334":true,"le3PerWindow":true,"latestWins":true,"counterMatches":true}

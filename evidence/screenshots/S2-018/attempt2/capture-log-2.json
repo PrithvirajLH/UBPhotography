@@ -1,0 +1,371 @@
+{
+ "base": "http://127.0.0.1:4183/",
+ "rest": [
+  {
+   "name": "rest-t1-1440",
+   "q": "tier=1",
+   "stage": {
+    "x": 297,
+    "y": 126,
+    "width": 846,
+    "height": 576
+   },
+   "banner": "PLACEHOLDER Easel prototype (S2-018)",
+   "scrollW": 1440
+  },
+  {
+   "name": "rest-t2-1440",
+   "q": "tier=2",
+   "stage": {
+    "x": 297,
+    "y": 126,
+    "width": 846,
+    "height": 576
+   },
+   "banner": "PLACEHOLDER Easel prototype (S2-018)",
+   "scrollW": 1440
+  },
+  {
+   "name": "rest-t3-1440",
+   "q": "tier=3",
+   "stage": {
+    "x": 297,
+    "y": 126,
+    "width": 846,
+    "height": 576
+   },
+   "banner": "PLACEHOLDER Easel prototype (S2-018)",
+   "scrollW": 1440
+  },
+  {
+   "name": "rest-t4-1440",
+   "q": "tier=4",
+   "stage": {
+    "x": 297,
+    "y": 126,
+    "width": 846,
+    "height": 576
+   },
+   "banner": "PLACEHOLDER Easel prototype (S2-018)",
+   "scrollW": 1440
+  },
+  {
+   "name": "rest-t4-390",
+   "q": "tier=4",
+   "stage": {
+    "x": 0,
+    "y": 104,
+    "width": 390,
+    "height": 482
+   },
+   "banner": "PLACEHOLDER Easel prototype (S2-018)",
+   "scrollW": 390
+  },
+  {
+   "name": "inset-t4-320",
+   "q": "tier=4&layout=inset",
+   "stage": {
+    "x": 20,
+    "y": 122,
+    "width": 280,
+    "height": 321
+   },
+   "banner": "PLACEHOLDER Easel prototype (S2-018)",
+   "scrollW": 320
+  }
+ ],
+ "bursts": [
+  {
+   "vp": "390",
+   "taps": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "swaps": [
+    0,
+    350,
+    700,
+    1050
+   ],
+   "spacing": [
+    350,
+    350,
+    350
+   ],
+   "maxSwapsPerHalfOpen1000": 3,
+   "shownEnd": 3,
+   "latestEnd": 3,
+   "latestWins": true,
+   "counters": [
+    "0:2 of 7",
+    "50:2 of 7",
+    "100:3 of 7",
+    "150:3 of 7",
+    "200:4 of 7",
+    "250:4 of 7",
+    "300:5 of 7",
+    "350:5 of 7",
+    "400:6 of 7",
+    "450:6 of 7",
+    "500:7 of 7",
+    "550:7 of 7",
+    "600:1 of 7",
+    "650:1 of 7",
+    "700:2 of 7",
+    "750:2 of 7",
+    "800:3 of 7",
+    "850:3 of 7",
+    "900:4 of 7",
+    "950:4 of 7",
+    "1000:4 of 7",
+    "1050:4 of 7",
+    "1100:4 of 7",
+    "1150:4 of 7",
+    "1200:4 of 7",
+    "1250:4 of 7",
+    "1300:4 of 7"
+   ],
+   "events": [
+    {
+     "type": "request",
+     "t": 0,
+     "i": 1
+    },
+    {
+     "type": "t4swap",
+     "t": 0,
+     "i": 1
+    },
+    {
+     "type": "request",
+     "t": 100,
+     "i": 2
+    },
+    {
+     "type": "t4defer",
+     "t": 100,
+     "i": 2
+    },
+    {
+     "type": "request",
+     "t": 200,
+     "i": 3
+    },
+    {
+     "type": "request",
+     "t": 300,
+     "i": 4
+    },
+    {
+     "type": "t4swap",
+     "t": 350,
+     "i": 4
+    },
+    {
+     "type": "request",
+     "t": 400,
+     "i": 5
+    },
+    {
+     "type": "t4defer",
+     "t": 400,
+     "i": 5
+    },
+    {
+     "type": "request",
+     "t": 500,
+     "i": 6
+    },
+    {
+     "type": "request",
+     "t": 600,
+     "i": 0
+    },
+    {
+     "type": "request",
+     "t": 700,
+     "i": 1
+    },
+    {
+     "type": "t4swap",
+     "t": 700,
+     "i": 1
+    },
+    {
+     "type": "request",
+     "t": 800,
+     "i": 2
+    },
+    {
+     "type": "t4defer",
+     "t": 800,
+     "i": 2
+    },
+    {
+     "type": "request",
+     "t": 900,
+     "i": 3
+    },
+    {
+     "type": "t4swap",
+     "t": 1050,
+     "i": 3
+    }
+   ]
+  },
+  {
+   "vp": "1440",
+   "taps": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "swaps": [
+    0,
+    350,
+    700,
+    1050
+   ],
+   "spacing": [
+    350,
+    350,
+    350
+   ],
+   "maxSwapsPerHalfOpen1000": 3,
+   "shownEnd": 3,
+   "latestEnd": 3,
+   "latestWins": true,
+   "counters": [
+    "0:2 of 7",
+    "50:2 of 7",
+    "100:3 of 7",
+    "150:3 of 7",
+    "200:4 of 7",
+    "250:4 of 7",
+    "300:5 of 7",
+    "350:5 of 7",
+    "400:6 of 7",
+    "450:6 of 7",
+    "500:7 of 7",
+    "550:7 of 7",
+    "600:1 of 7",
+    "650:1 of 7",
+    "700:2 of 7",
+    "750:2 of 7",
+    "800:3 of 7",
+    "850:3 of 7",
+    "900:4 of 7",
+    "950:4 of 7",
+    "1000:4 of 7",
+    "1050:4 of 7",
+    "1100:4 of 7",
+    "1150:4 of 7",
+    "1200:4 of 7",
+    "1250:4 of 7",
+    "1300:4 of 7"
+   ],
+   "events": [
+    {
+     "type": "request",
+     "t": 0,
+     "i": 1
+    },
+    {
+     "type": "t4swap",
+     "t": 0,
+     "i": 1
+    },
+    {
+     "type": "request",
+     "t": 100,
+     "i": 2
+    },
+    {
+     "type": "t4defer",
+     "t": 100,
+     "i": 2
+    },
+    {
+     "type": "request",
+     "t": 200,
+     "i": 3
+    },
+    {
+     "type": "request",
+     "t": 300,
+     "i": 4
+    },
+    {
+     "type": "t4swap",
+     "t": 350,
+     "i": 4
+    },
+    {
+     "type": "request",
+     "t": 400,
+     "i": 5
+    },
+    {
+     "type": "t4defer",
+     "t": 400,
+     "i": 5
+    },
+    {
+     "type": "request",
+     "t": 500,
+     "i": 6
+    },
+    {
+     "type": "request",
+     "t": 600,
+     "i": 0
+    },
+    {
+     "type": "request",
+     "t": 700,
+     "i": 1
+    },
+    {
+     "type": "t4swap",
+     "t": 700,
+     "i": 1
+    },
+    {
+     "type": "request",
+     "t": 800,
+     "i": 2
+    },
+    {
+     "type": "t4defer",
+     "t": 800,
+     "i": 2
+    },
+    {
+     "type": "request",
+     "t": 900,
+     "i": 3
+    },
+    {
+     "type": "t4swap",
+     "t": 1050,
+     "i": 3
+    }
+   ]
+  }
+ ]
+}
