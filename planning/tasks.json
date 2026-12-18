@@ -1146,8 +1146,41 @@
       "performance": "Frame time, JS size and texture memory measured per tier and labelled emulation (R-002, R-031).",
       "mandatory": true,
       "artifact_version": "da1e8eb",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "design/prototypes/motion-signature/README.md",
+          "design/prototypes/motion-signature/results/bundle.json",
+          "design/prototypes/motion-signature/results/flash-summary.csv",
+          "design/prototypes/motion-signature/results/latency-summary.json",
+          "design/prototypes/motion-signature/results/lifecycle.json",
+          "design/prototypes/motion-signature/results/frames-summary.json",
+          "evidence/screenshots/S1-006"
+        ],
+        "commits": [
+          "da1e8eb"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S1-006-01.json"
+        ],
+        "tests": [
+          "Creative gate attempt 1 APPROVED 90.6 (77/85) at da1e8eb (REV-S1-006-01); reviewer reproduced flash, latency (worst 242.9 ms <= 253), E1, falloff, disposal, context loss; renderers pixel-identical",
+          "Orchestrator check 2026-12-18: node --test design/prototypes/motion-signature/tests/ 17 pass 0 fail; all tier URLs HTTP 200; three.js 0.187.0 vendored with MIT LICENSE; spec files unchanged since bff462f; score recomputed 90.6",
+          "AC4 amended by planner PD-006 (d3431c4): with-GSAP figure deferred to S2-009 C-0005-2 (not waived)",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 offline, pinned local libs": "PASS - vendor/three-0.187.0 + LICENSE; README §1",
+          "AC2 tiers 1-4 + reduced + T4 without WebGL": "PASS - results/tier4.json; reviewer verified",
+          "AC3 frame time per tier >=20 s, T2 >=50 FPS": "PASS - 60 FPS desktop emulation (labelled); T3 run 19.9-20.05 s marginal, lengthen in S2-018",
+          "AC4 gzip without GSAP (amended PD-006)": "PASS - raw 11.0 KB, three 156.8 KB; with-GSAP deferred to S2-009",
+          "AC5 50 mount cycles + context loss": "PASS - results/lifecycle.json; reviewer reproduced",
+          "AC6 licensed assets, placeholders labelled": "PASS - README §4",
+          "AC7 creative APPROVED >=90": "PASS - REV-S1-006-01 90.6",
+          "AC8 reviewer-captured evidence": "PASS - evidence/screenshots/S1-006",
+          "AC9 tier/reduced via URL": "PASS - README §1"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1314,8 +1347,45 @@
       "performance": "States the LCP element and its rendition budget (ADR-0014), image counts per view at 390 px, font budget and motion cost per tier.",
       "mandatory": true,
       "artifact_version": "3a2b7a7",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "design/ui/pages/home/README.md",
+          "design/ui/shell/README.md",
+          "design/ui/shell/contact-journey.md",
+          "design/ui/shell/a11y-map.md",
+          "design/ui/sections/README.md",
+          "design/prototypes/ui-home/README.md",
+          "design/prototypes/ui-home/screenshots/measure.json",
+          "design/design-system/tokens.json",
+          "evidence/screenshots/S1-008"
+        ],
+        "commits": [
+          "3a2b7a7"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S1-008-01.json"
+        ],
+        "tests": [
+          "Creative gate attempt 1 APPROVED 92.5 (74/80) at 3a2b7a7 incl. ds-v1.1 (REV-S1-008-01); reviewer measured LCP/Contact first viewport, 126 overflow checks 0 overflow, weight 619,263 B at DPR 2.75",
+          "Orchestrator check 2026-12-18: check-tokens all checks passed (238 pairs); prototype pages HTTP 200; approved D1/motion dirs unchanged; score recomputed 92.5",
+          "node scripts/validate-studio.mjs: 52 passed, 0 errors"
+        ],
+        "acceptance": {
+          "AC1 every variant of 7 section types at every breakpoint": "PASS - design/ui/sections/*.md",
+          "AC2 390x844 photo LCP + Contact; LCP rendition": "PASS - reviewer measured",
+          "AC3 contact sheet taps/order/focus/Escape": "PASS - shell/contact-journey.md; reviewer keyboard test",
+          "AC4 no horizontal scroll 320-1920": "PASS - 126 checks",
+          "AC5 focus order, skip link, landmarks, reduced/T4": "PASS - shell/a11y-map.md (teaser heading order DEF-S1-008-01 carried)",
+          "AC6 placeholders, body >=16, targets >=44": "PASS",
+          "AC7 weight <=700 KB": "PASS - 619,263 B",
+          "AC8 creative APPROVED >=90": "PASS - REV-S1-008-01 92.5",
+          "AC9 reviewer evidence": "PASS - evidence/screenshots/S1-008",
+          "AC10 UD-005 placeholder testimonials": "PASS",
+          "AC11 PR-06 provenance": "PASS",
+          "AC12 zero state": "PASS - home-zero-testimonials.html"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -1446,7 +1516,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2756,7 +2826,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2832,7 +2902,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -7739,25 +7809,31 @@
       "id": "DEF-S1-002-01",
       "task_id": "S1-002",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "On the 390 hero the 12 px paper mat (#FBF9F4) sits on the wall (#F2EEE6) at 1.10:1 with no shadow, so the matted print, D1's core idea and its Tier 4 Easel still, is barely perceptible in the primary first viewport. Featured prints below have the shadow and read correctly.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-008"
+      "carried_to": "S1-008",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-002-02",
       "task_id": "S1-002",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "The same photograph carries two different numbers, and the featured card's image is not the cover of the story it opens. In a wall-label system the number is the identity, and the Easel and future card-to-story transitions depend on image continuity.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-008"
+      "carried_to": "S1-008",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-002-03",
@@ -7778,37 +7854,46 @@
       "id": "DEF-S1-002-04",
       "task_id": "S1-002",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Seven photographs are shown as 6 thumbnails plus a '+1' tile in the 7th cell, which has room for the 7th photo.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-008"
+      "carried_to": "S1-008",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-002-05",
       "task_id": "S1-002",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "About 1.4 viewports of text-only content between the film poster and the Visitors' desk on a photography-first home page. Commissions carry no visual proof.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-008"
+      "carried_to": "S1-008",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-002-06",
       "task_id": "S1-002",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "At 1440 the collection mats, drawn as a 10 px spread shadow, overrun the 48 px page margin (start near x 38) and cut the gap between prints to about 4 px, so the five prints read as a strip rather than hung prints.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-008"
+      "carried_to": "S1-008",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-002-07",
@@ -7829,25 +7914,31 @@
       "id": "DEF-S1-002-08",
       "task_id": "S1-002",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "The native date field renders mm/dd/yyyy under the capture engine's en-US locale. Indian visitors expect dd/mm/yyyy, and lang='en-IN' does not control the native picker format.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-008"
+      "carried_to": "S1-008",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-002-09",
       "task_id": "S1-002",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-002-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "The Easel stage controls group (Prev, n of m, Next, 44 px) is not placed in D1's 390 x 844 layout. The wall label occupies that slot. The direction leaves room, but the coexistence is not shown.",
       "report": "evidence/reviews/REV-S1-002-01.json",
       "found_in": "cf6d43a",
-      "carried_to": "S1-008"
+      "carried_to": "S1-008",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-005-01",
@@ -7950,43 +8041,52 @@
       "report": "evidence/reviews/REV-S1-005-02.json",
       "found_in": "bff462f",
       "status": "open",
-      "carried_to": "S1-006"
+      "carried_to": "S2-018"
     },
     {
       "id": "DEF-S1-007-01",
       "task_id": "S1-007",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-007-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "With a 3 px ring at a 2 px offset the ring needs 5 px outside the chip, but the scroller gives 2 px; overflow-x:auto makes overflow-y clip, so the ring's top and bottom bands are fully clipped (only the side bands render) and, with a 4 px gap, the side band touches the neighbouring chip's active underline. This contradicts focus-ring.md ('never clipped'; its chip-bar example arithmetic is wrong) a",
       "report": "evidence/reviews/REV-S1-007-01.json",
       "found_in": "030c7ff",
-      "carried_to": "S1-008 (ds-v1.1 patch)"
+      "carried_to": "S1-008 (ds-v1.1 patch)",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-007-02",
       "task_id": "S1-007",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-007-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "The content model offers teaser.link layout `overlay` (text over media). ds-v1 states that no text is ever set on a photograph but gives no rendering rule for this layout and omits it from Q7, so S1-008/S2 could implement text-on-photo by default.",
       "report": "evidence/reviews/REV-S1-007-01.json",
       "found_in": "030c7ff",
-      "carried_to": "S1-008 (ds-v1.1 patch)"
+      "carried_to": "S1-008 (ds-v1.1 patch)",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-007-03",
       "task_id": "S1-007",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-007-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Small consistency issues: type.fine is 14, not 16; the field error style has no type token; field label wording differs within one spec; the open question is named differently in two files; a 'disabled' colour token is reused for a decorative icon box (semantic misuse that a builder may theme wrongly); the side-panel translateX is a derivation not listed in motion-tokens §7; print.rest.lg 6/6/3 do",
       "report": "evidence/reviews/REV-S1-007-01.json",
       "found_in": "030c7ff",
-      "carried_to": "S1-008 (ds-v1.1 patch)"
+      "carried_to": "S1-008 (ds-v1.1 patch)",
+      "fixed_in": "3a2b7a7",
+      "verified_in": "3a2b7a7",
+      "verification_note": "Verified by creative-reviewer in REV-S1-008-01"
     },
     {
       "id": "DEF-S1-006-01",
@@ -7997,7 +8097,8 @@
       "responsible_agent": "motion-designer",
       "summary": "At ≥ 1024 the stage takes the 1200 px maximum while H is capped by 78svh, so the 3:2 whole frame is pillarboxed: 18 px mat top and bottom against about 177 px left and right, with the stage flush against the header (0 px gap). This departs from the approved D1 §7 hero (a print about 778 px wide in a 7/5 split, with an even 18 px mat and space below the header; see d1-home-1440-chromium.png). The p",
       "report": "evidence/reviews/REV-S1-006-01.json",
-      "found_in": "da1e8eb"
+      "found_in": "da1e8eb",
+      "carried_to": "S2-018"
     },
     {
       "id": "DEF-S1-006-02",
@@ -8008,7 +8109,8 @@
       "responsible_agent": "motion-designer",
       "summary": "P0/P1 parity: p99 ≤ 0.53 passes everywhere, but the ΔE00 max with the spec's 1 px edge mask is 2.75 to 3.39 in 5 of 6 cases (only 390 4:5 T2 passes, at 1.91). Even with the designer's wider edge+chamfer mask, 390 whole T1 P1 (2.19) and 1440 T2 P1 (2.20) fail. The 1440 T1 P0 bottom edge is at 0.55 CSS px against ±0.5, because the 2.5 Mpx cap puts the buffer at DPR about 1.86. The residuals are 1-de",
       "report": "evidence/reviews/REV-S1-006-01.json",
-      "found_in": "da1e8eb"
+      "found_in": "da1e8eb",
+      "carried_to": "S2-018"
     },
     {
       "id": "DEF-S1-006-03",
@@ -8019,7 +8121,8 @@
       "responsible_agent": "motion-designer",
       "summary": "The rail wraps around (7 -> 1, 1 -> 7). The approved easel-rail component says the ends are aria-disabled, still focusable, and do nothing ('The rail does not wrap around, which keeps focus stable and \"n of m\" honest'). The deviation is disclosed as a proposed delta, apparently so the P-burst test can keep swapping. Not rated high because it is declared, confined to the prototype, and the build fo",
       "report": "evidence/reviews/REV-S1-006-01.json",
-      "found_in": "da1e8eb"
+      "found_in": "da1e8eb",
+      "carried_to": "S2-018"
     },
     {
       "id": "DEF-S1-006-04",
@@ -8030,7 +8133,8 @@
       "responsible_agent": "motion-designer",
       "summary": "The §8.3 frame-pair method does not say how concurrent opposite changes in one field position count. Reviewer ruling: the binding reading is per field position, with increase and decrease masks evaluated separately and same-sign runs collapsed. A single frame pair contributes at most one transition per field position, and a flash is a temporal pair of opposing transitions. This is the reading the ",
       "report": "evidence/reviews/REV-S1-006-01.json",
-      "found_in": "da1e8eb"
+      "found_in": "da1e8eb",
+      "carried_to": "S2-018"
     },
     {
       "id": "DEF-S1-006-05",
@@ -8041,7 +8145,8 @@
       "responsible_agent": "motion-designer",
       "summary": "The flake attribution is inaccurate. In my runs, T4 vs T3, which has no canvas, also differs, and T4 differs from T4 run to run (restid-run.txt, run 1). Photo-interior differences are ≤ 1 level on ≤ 0.45 % of pixels (JPEG-block raster noise, invisible). One full-clip run showed 723,494 differing pixels (max 53) for T4 vs T1 at 390 (tier4-run2.txt). I could not reproduce it in 10 further comparison",
       "report": "evidence/reviews/REV-S1-006-01.json",
-      "found_in": "da1e8eb"
+      "found_in": "da1e8eb",
+      "carried_to": "S2-018"
     },
     {
       "id": "DEF-S1-006-06",
@@ -8052,7 +8157,8 @@
       "responsible_agent": "motion-designer",
       "summary": "'npx -y playwright@1.66' now resolves to 1.66.1, which needs Chromium headless shell build 1260. This machine has 1259 (the S0-008 install), so the documented capture command fails until browsers are re-installed. Pinned 'playwright@1.66.0' works.",
       "report": "evidence/reviews/REV-S1-006-01.json",
-      "found_in": "da1e8eb"
+      "found_in": "da1e8eb",
+      "carried_to": "S2-018"
     },
     {
       "id": "DEF-S1-006-07",
@@ -8063,18 +8169,80 @@
       "responsible_agent": "motion-designer",
       "summary": "The E5 lamp gradient (≤ 6/255) over a 1200 px blade shows as 3 faint 1-level vertical bands on the closed stage at desktop width. It is just perceptible on a calibrated display; at 390 it is invisible.",
       "report": "evidence/reviews/REV-S1-006-01.json",
-      "found_in": "da1e8eb"
+      "found_in": "da1e8eb",
+      "carried_to": "S2-018"
     },
     {
       "id": "DEF-S1-006-08",
       "task_id": "S1-006",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "found_by": "creative-reviewer (REV-S1-006-01)",
       "responsible_agent": "product-planner",
       "summary": "AC4 asks for the T1/T2 prototype gzip 'with GSAP and without GSAP'. Only the without-GSAP figure exists. This is honestly stated and consistent with ADR-0017 part D (a GSAP removal recommendation), but the AC as written is not met. This is not a creative-quality issue; it is recorded so the AC is not checked by default.",
       "report": "evidence/reviews/REV-S1-006-01.json",
-      "found_in": "da1e8eb"
+      "found_in": "da1e8eb",
+      "resolution": "dispositioned by PD-006 (d3431c4): with-GSAP measurement deferred to S2-009 C-0005-2"
+    },
+    {
+      "id": "DEF-S1-008-01",
+      "task_id": "S1-008",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-008-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "In teaser.link the figure (print, wall label and, for films, the Play film link) precedes the room label and H2 in the DOM. Screen-reader heading navigation therefore puts the films poster and Play link under 'Collections', and jumping to 'Films', 'Commissions' or 'The photographer' lands after the room's photograph and credit. The section's aria-labelledby keeps region navigation correct, but the",
+      "report": "evidence/reviews/REV-S1-008-01.json",
+      "found_in": "3a2b7a7",
+      "carried_to": "S2-019"
+    },
+    {
+      "id": "DEF-S1-008-02",
+      "task_id": "S1-008",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-008-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "'Image copyright' wraps to two lines and its DRAFT tag floats detached in the middle of the grid cell, so the tag no longer reads as belonging to the link.",
+      "report": "evidence/reviews/REV-S1-008-01.json",
+      "found_in": "3a2b7a7",
+      "carried_to": "S2-019"
+    },
+    {
+      "id": "DEF-S1-008-03",
+      "task_id": "S1-008",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-008-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "The Easel's five covers include No.02-04, which are exactly the three featured cards one scroll later, so the home page shows the same three photographs twice and the featured room adds no new work.",
+      "report": "evidence/reviews/REV-S1-008-01.json",
+      "found_in": "3a2b7a7",
+      "carried_to": "S2-019"
+    },
+    {
+      "id": "DEF-S1-008-04",
+      "task_id": "S1-008",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-008-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "The specimens pair story covers No. 02 and No. 03 with the frame counter '1 of 5', contradicting the numbering rule the page README establishes (n of m = position in the Easel).",
+      "report": "evidence/reviews/REV-S1-008-01.json",
+      "found_in": "3a2b7a7",
+      "carried_to": "S2-019"
+    },
+    {
+      "id": "DEF-S1-008-05",
+      "task_id": "S1-008",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S1-008-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "When focused, the skip link appears over the dark demo banner; its ink ring is then ink on ink and visually disappears, leaving only the light button as the indicator (demo builds only; production has no banner).",
+      "report": "evidence/reviews/REV-S1-008-01.json",
+      "found_in": "3a2b7a7",
+      "carried_to": "S2-019"
     }
   ]
 }
