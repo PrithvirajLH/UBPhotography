@@ -2933,9 +2933,9 @@
       "mandatory": true,
       "artifact_version": "0c3584f",
       "evidence": {},
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
-      "attempt_count": 0,
+      "attempt_count": 1,
       "owned_paths": [
         "design/motion/signature-spec.md",
         "design/motion/budgets.md",
@@ -8257,8 +8257,11 @@
       "summary": "A cubic Hermite from (p0, v0) to (1, 0) over D is monotone only if D·v0 ≤ 3(1 − p0). ease.blade.open (0.16, 0.84, 0.28, 1.00) starts with slope 5.25. For the lower pair (328 ms open), a tap at the start of the open gives m0 = 220 × 5.25 / 328 ≈ 3.52 × (1 − p0) > 3 × (1 − p0). The completion therefore overshoots by about 0.9 % of the remaining travel (about 1.4 px at 390) and comes back: the apertu",
       "report": "evidence/reviews/REV-S1-005-02.json",
       "found_in": "bff462f",
-      "status": "open",
-      "carried_to": "S2-018"
+      "status": "verified",
+      "carried_to": "S2-018",
+      "fixed_in": "0c3584f",
+      "verified_in": "0c3584f",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-01"
     },
     {
       "id": "DEF-S1-007-01",
@@ -8309,37 +8312,46 @@
       "id": "DEF-S1-006-01",
       "task_id": "S1-006",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-006-01)",
       "responsible_agent": "motion-designer",
       "summary": "At ≥ 1024 the stage takes the 1200 px maximum while H is capped by 78svh, so the 3:2 whole frame is pillarboxed: 18 px mat top and bottom against about 177 px left and right, with the stage flush against the header (0 px gap). This departs from the approved D1 §7 hero (a print about 778 px wide in a 7/5 split, with an even 18 px mat and space below the header; see d1-home-1440-chromium.png). The p",
       "report": "evidence/reviews/REV-S1-006-01.json",
       "found_in": "da1e8eb",
-      "carried_to": "S2-018"
+      "carried_to": "S2-018",
+      "fixed_in": "0c3584f",
+      "verified_in": "0c3584f",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-01"
     },
     {
       "id": "DEF-S1-006-02",
       "task_id": "S1-006",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-006-01)",
       "responsible_agent": "motion-designer",
       "summary": "P0/P1 parity: p99 ≤ 0.53 passes everywhere, but the ΔE00 max with the spec's 1 px edge mask is 2.75 to 3.39 in 5 of 6 cases (only 390 4:5 T2 passes, at 1.91). Even with the designer's wider edge+chamfer mask, 390 whole T1 P1 (2.19) and 1440 T2 P1 (2.20) fail. The 1440 T1 P0 bottom edge is at 0.55 CSS px against ±0.5, because the 2.5 Mpx cap puts the buffer at DPR about 1.86. The residuals are 1-de",
       "report": "evidence/reviews/REV-S1-006-01.json",
       "found_in": "da1e8eb",
-      "carried_to": "S2-018"
+      "carried_to": "S2-018",
+      "fixed_in": "0c3584f",
+      "verified_in": "0c3584f",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-01"
     },
     {
       "id": "DEF-S1-006-03",
       "task_id": "S1-006",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-006-01)",
       "responsible_agent": "motion-designer",
       "summary": "The rail wraps around (7 -> 1, 1 -> 7). The approved easel-rail component says the ends are aria-disabled, still focusable, and do nothing ('The rail does not wrap around, which keeps focus stable and \"n of m\" honest'). The deviation is disclosed as a proposed delta, apparently so the P-burst test can keep swapping. Not rated high because it is declared, confined to the prototype, and the build fo",
       "report": "evidence/reviews/REV-S1-006-01.json",
       "found_in": "da1e8eb",
-      "carried_to": "S2-018"
+      "carried_to": "S2-018",
+      "fixed_in": "0c3584f",
+      "verified_in": "0c3584f",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-01"
     },
     {
       "id": "DEF-S1-006-04",
@@ -8357,37 +8369,46 @@
       "id": "DEF-S1-006-05",
       "task_id": "S1-006",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-006-01)",
       "responsible_agent": "motion-designer",
       "summary": "The flake attribution is inaccurate. In my runs, T4 vs T3, which has no canvas, also differs, and T4 differs from T4 run to run (restid-run.txt, run 1). Photo-interior differences are ≤ 1 level on ≤ 0.45 % of pixels (JPEG-block raster noise, invisible). One full-clip run showed 723,494 differing pixels (max 53) for T4 vs T1 at 390 (tier4-run2.txt). I could not reproduce it in 10 further comparison",
       "report": "evidence/reviews/REV-S1-006-01.json",
       "found_in": "da1e8eb",
-      "carried_to": "S2-018"
+      "carried_to": "S2-018",
+      "fixed_in": "0c3584f",
+      "verified_in": "0c3584f",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-01"
     },
     {
       "id": "DEF-S1-006-06",
       "task_id": "S1-006",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-006-01)",
       "responsible_agent": "motion-designer",
       "summary": "'npx -y playwright@1.66' now resolves to 1.66.1, which needs Chromium headless shell build 1260. This machine has 1259 (the S0-008 install), so the documented capture command fails until browsers are re-installed. Pinned 'playwright@1.66.0' works.",
       "report": "evidence/reviews/REV-S1-006-01.json",
       "found_in": "da1e8eb",
-      "carried_to": "S2-018"
+      "carried_to": "S2-018",
+      "fixed_in": "0c3584f",
+      "verified_in": "0c3584f",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-01"
     },
     {
       "id": "DEF-S1-006-07",
       "task_id": "S1-006",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-006-01)",
       "responsible_agent": "motion-designer",
       "summary": "The E5 lamp gradient (≤ 6/255) over a 1200 px blade shows as 3 faint 1-level vertical bands on the closed stage at desktop width. It is just perceptible on a calibrated display; at 390 it is invisible.",
       "report": "evidence/reviews/REV-S1-006-01.json",
       "found_in": "da1e8eb",
-      "carried_to": "S2-018"
+      "carried_to": "S2-018",
+      "fixed_in": "0c3584f",
+      "verified_in": "0c3584f",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-01"
     },
     {
       "id": "DEF-S1-006-08",
@@ -8583,7 +8604,7 @@
       "severity": "medium",
       "status": "open",
       "found_by": "creative-reviewer (REV-S2-015-01)",
-      "responsible_agent": "motion-designer + product-planner",
+      "responsible_agent": "motion-designer",
       "summary": "Viewer memory guard checks only transient layer vs T3 16 MB; ADR-0017 part A all-inclusive reading adds current+next decoded photos (~21.7-25.9 MB at 390). Show both readings, propose one, planner dated note before S3-011.",
       "report": "evidence/reviews/REV-S2-015-01.json",
       "found_in": "e208943"
@@ -8620,6 +8641,62 @@
       "summary": "R1 flash argument covers 390 only; >=1024 aggregate case not argued; F6 near-neutral YouTube swap unlabelled assumption.",
       "report": "evidence/reviews/REV-S2-015-01.json",
       "found_in": "e208943"
+    },
+    {
+      "id": "DEF-S2-018-03",
+      "task_id": "S2-018",
+      "severity": "high",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-018-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Tier 4 spacing >=250 ms allows 4 swaps per 1000 ms window; mixed swaps give literal flash count 4 (> 3, part G rule 6) with designer P-burst/P-alt6 at 390/1440; flash.mjs perPos() undercounts mixed swaps (reported 3). Fix counter + unit case; tighten T4 to <=3 swaps/window (>=334 ms or sliding window); restate §5.2; re-run full suite + 250/267 ms alternations.",
+      "report": "evidence/reviews/REV-S2-018-01.json",
+      "found_in": "0c3584f"
+    },
+    {
+      "id": "DEF-S2-018-04",
+      "task_id": "S2-018",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-018-01)",
+      "responsible_agent": "product-planner",
+      "summary": "design/ui/sections/signature.experience.md §2/§3 (S1-008) contradicts spec v3: desktop stage 1200x596 vs 891x606, sizes min(1164px,100vw-132px) vs photo-window 855px at 1440, E4c without chamfer pairing. Schedule UI patch before S2-011/S2-012.",
+      "report": "evidence/reviews/REV-S2-018-01.json",
+      "found_in": "0c3584f"
+    },
+    {
+      "id": "DEF-S2-018-05",
+      "task_id": "S2-018",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-018-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "Stale figures: E4c strip 4 vs 5 px (§1.2/§6.2/§6.3), ~40 vs 10 triangles (§3.1), budgets 11.0 vs 11.9 KB, prototype banner (S1-006); write deltas 3/4 into §3.1/§7.2.",
+      "report": "evidence/reviews/REV-S2-018-01.json",
+      "found_in": "0c3584f"
+    },
+    {
+      "id": "DEF-S2-018-06",
+      "task_id": "S2-018",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-018-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "1920x1080 @2: 2.5 Mpx cap binds, T1 P0 edge shift 0.55 px > 0.5. Keep cap; align buffer to device pixels or matching handoff DPR; add 1920 case to §6.4.",
+      "report": "evidence/reviews/REV-S2-018-01.json",
+      "found_in": "0c3584f"
+    },
+    {
+      "id": "DEF-S2-018-07",
+      "task_id": "S2-018",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-018-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Intermittent T1 whole-photo resampling difference at rest (not reproduced in 5 reps). S2-012: T1 vs T4 same photo <=1 level over >=12 loads incl. device.",
+      "report": "evidence/reviews/REV-S2-018-01.json",
+      "found_in": "0c3584f",
+      "carried_to": "S2-012"
     }
   ]
 }
