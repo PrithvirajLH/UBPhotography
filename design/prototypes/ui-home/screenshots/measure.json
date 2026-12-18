@@ -1,0 +1,1351 @@
+{
+ "base": "http://127.0.0.1:4175/",
+ "when": "2026-12-17T20:04:00.749Z",
+ "overflow": [
+  {
+   "page": "index.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 360,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 414,
+   "scrollWidth": 414,
+   "clientWidth": 414,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 1920,
+   "scrollWidth": 1920,
+   "clientWidth": 1920,
+   "overflow": false
+  }
+ ],
+ "firstView": {
+  "390x844": {
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 51,
+    "bottom": 51
+   },
+   "header": {
+    "x": 0,
+    "y": 51,
+    "w": 390,
+    "h": 56,
+    "bottom": 107
+   },
+   "contact": {
+    "x": 213,
+    "y": 57,
+    "w": 117,
+    "h": 44,
+    "bottom": 101
+   },
+   "stage": {
+    "x": 0,
+    "y": 107,
+    "w": 390,
+    "h": 482,
+    "bottom": 589
+   },
+   "photo": {
+    "x": 12,
+    "y": 119,
+    "w": 366,
+    "h": 458,
+    "bottom": 577
+   },
+   "rail": {
+    "x": 20,
+    "y": 601,
+    "w": 350,
+    "h": 44,
+    "bottom": 645
+   },
+   "label": {
+    "x": 0,
+    "y": 645,
+    "w": 390,
+    "h": 212,
+    "bottom": 856
+   },
+   "h1": {
+    "x": 20,
+    "y": 884,
+    "w": 350,
+    "h": 90,
+    "bottom": 974
+   },
+   "vh": 844
+  },
+  "375x667": {
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 51,
+    "bottom": 51
+   },
+   "header": {
+    "x": 0,
+    "y": 51,
+    "w": 375,
+    "h": 56,
+    "bottom": 107
+   },
+   "contact": {
+    "x": 198,
+    "y": 57,
+    "w": 117,
+    "h": 44,
+    "bottom": 101
+   },
+   "stage": {
+    "x": 0,
+    "y": 107,
+    "w": 375,
+    "h": 413,
+    "bottom": 520
+   },
+   "photo": {
+    "x": 32,
+    "y": 119,
+    "w": 311,
+    "h": 389,
+    "bottom": 508
+   },
+   "rail": {
+    "x": 20,
+    "y": 532,
+    "w": 335,
+    "h": 44,
+    "bottom": 576
+   },
+   "label": {
+    "x": 0,
+    "y": 576,
+    "w": 375,
+    "h": 212,
+    "bottom": 788
+   },
+   "h1": {
+    "x": 20,
+    "y": 816,
+    "w": 335,
+    "h": 90,
+    "bottom": 906
+   },
+   "vh": 667
+  },
+  "320x568": {
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 51,
+    "bottom": 51
+   },
+   "header": {
+    "x": 0,
+    "y": 51,
+    "w": 320,
+    "h": 56,
+    "bottom": 107
+   },
+   "contact": {
+    "x": 178,
+    "y": 57,
+    "w": 89,
+    "h": 44,
+    "bottom": 101
+   },
+   "stage": {
+    "x": 0,
+    "y": 107,
+    "w": 320,
+    "h": 336,
+    "bottom": 443
+   },
+   "photo": {
+    "x": 35,
+    "y": 119,
+    "w": 250,
+    "h": 312,
+    "bottom": 431
+   },
+   "rail": {
+    "x": 20,
+    "y": 455,
+    "w": 280,
+    "h": 44,
+    "bottom": 499
+   },
+   "label": {
+    "x": 0,
+    "y": 499,
+    "w": 320,
+    "h": 212,
+    "bottom": 711
+   },
+   "h1": {
+    "x": 20,
+    "y": 739,
+    "w": 280,
+    "h": 135,
+    "bottom": 873
+   },
+   "vh": 568
+  },
+  "1440x900": {
+   "banner": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 34,
+    "bottom": 34
+   },
+   "header": {
+    "x": 0,
+    "y": 34,
+    "w": 1440,
+    "h": 72,
+    "bottom": 106
+   },
+   "contact": {
+    "x": 1275,
+    "y": 47,
+    "w": 117,
+    "h": 44,
+    "bottom": 91
+   },
+   "stage": {
+    "x": 120,
+    "y": 138,
+    "w": 1200,
+    "h": 596,
+    "bottom": 734
+   },
+   "photo": {
+    "x": 300,
+    "y": 156,
+    "w": 840,
+    "h": 560,
+    "bottom": 716
+   },
+   "rail": {
+    "x": 120,
+    "y": 746,
+    "w": 1200,
+    "h": 44,
+    "bottom": 790
+   },
+   "label": {
+    "x": 120,
+    "y": 790,
+    "w": 400,
+    "h": 226,
+    "bottom": 1016
+   },
+   "h1": {
+    "x": 528,
+    "y": 1040,
+    "w": 792,
+    "h": 165,
+    "bottom": 1204
+   },
+   "vh": 900
+  }
+ },
+ "type": {
+  "index.html": {
+   "sizesPx": {
+    "14": 43,
+    "16": 14,
+    "17": 7,
+    "18": 1,
+    "22": 9,
+    "24": 8,
+    "28": 1
+   },
+   "minReadingParagraphPx": 17
+  },
+  "s-testimonials.html": {
+   "sizesPx": {
+    "14": 25,
+    "16": 2,
+    "17": 5,
+    "24": 10
+   },
+   "minReadingParagraphPx": 17
+  },
+  "s-contact-cta.html": {
+   "sizesPx": {
+    "14": 18,
+    "16": 1,
+    "17": 4,
+    "22": 13
+   },
+   "minReadingParagraphPx": 17
+  },
+  "inquiry-form.html": {
+   "sizesPx": {
+    "14": 8,
+    "16": 7,
+    "17": 5
+   },
+   "minReadingParagraphPx": 14
+  }
+ },
+ "targets": {
+  "index.html": {
+   "under24": [],
+   "primaryMinSide": 44,
+   "primaryCount": 25
+  },
+  "s-testimonials.html": {
+   "under24": [],
+   "primaryMinSide": 44,
+   "primaryCount": 6
+  },
+  "s-contact-cta.html": {
+   "under24": [],
+   "primaryMinSide": 44,
+   "primaryCount": 18
+  },
+  "inquiry-form.html": {
+   "under24": [
+    {
+     "name": "Read the privacy notice",
+     "w": 181,
+     "h": 20
+    }
+   ],
+   "primaryMinSide": 44,
+   "primaryCount": 5
+  }
+ },
+ "weight": {
+  "index.html@dpr1": {
+   "totalBytes": 355063,
+   "byType": {
+    "document": 36465,
+    "stylesheet": 53434,
+    "script": 18791,
+    "font": 73252,
+    "image": 173121
+   },
+   "images": [
+    [
+     "assets/img/wedding-hands-held-ceremony-4x5-480.jpg",
+     28195
+    ],
+    [
+     "assets/img/event-prayer-candles-4x5-480.jpg",
+     28635
+    ],
+    [
+     "assets/img/landscape-gurudongmar-lake-peaks-4x5-480.jpg",
+     28120
+    ],
+    [
+     "assets/img/architecture-jal-mahal-jaipur-4x5-480.jpg",
+     29477
+    ],
+    [
+     "assets/img/wedding-bridal-bouquet-roses-4x5-320.jpg",
+     14485
+    ],
+    [
+     "assets/img/event-sparkler-sparks-dark-4x5-320.jpg",
+     14697
+    ],
+    [
+     "assets/img/landscape-tea-hill-munnar-4x5-320.jpg",
+     14371
+    ],
+    [
+     "assets/img/architecture-brick-arcade-dehradun-4x5-320.jpg",
+     15141
+    ]
+   ],
+   "imageCount": 8
+  },
+  "home-zero-testimonials.html@dpr1": {
+   "totalBytes": 353516,
+   "byType": {
+    "document": 34918,
+    "stylesheet": 53434,
+    "script": 18791,
+    "font": 73252,
+    "image": 173121
+   },
+   "images": [
+    [
+     "assets/img/wedding-hands-held-ceremony-4x5-480.jpg",
+     28195
+    ],
+    [
+     "assets/img/architecture-jal-mahal-jaipur-4x5-480.jpg",
+     29477
+    ],
+    [
+     "assets/img/landscape-gurudongmar-lake-peaks-4x5-480.jpg",
+     28120
+    ],
+    [
+     "assets/img/event-prayer-candles-4x5-480.jpg",
+     28635
+    ],
+    [
+     "assets/img/wedding-bridal-bouquet-roses-4x5-320.jpg",
+     14485
+    ],
+    [
+     "assets/img/event-sparkler-sparks-dark-4x5-320.jpg",
+     14697
+    ],
+    [
+     "assets/img/landscape-tea-hill-munnar-4x5-320.jpg",
+     14371
+    ],
+    [
+     "assets/img/architecture-brick-arcade-dehradun-4x5-320.jpg",
+     15141
+    ]
+   ],
+   "imageCount": 8
+  },
+  "index.html@dpr2.75": {
+   "totalBytes": 619263,
+   "byType": {
+    "document": 36465,
+    "stylesheet": 53434,
+    "script": 18791,
+    "font": 73252,
+    "image": 437321
+   },
+   "images": [
+    [
+     "assets/img/wedding-hands-held-ceremony-4x5-828.jpg",
+     96228
+    ],
+    [
+     "assets/img/event-prayer-candles-4x5-828.jpg",
+     96185
+    ],
+    [
+     "assets/img/architecture-jal-mahal-jaipur-4x5-828.jpg",
+     92677
+    ],
+    [
+     "assets/img/landscape-gurudongmar-lake-peaks-4x5-828.jpg",
+     93537
+    ],
+    [
+     "assets/img/wedding-bridal-bouquet-roses-4x5-320.jpg",
+     14485
+    ],
+    [
+     "assets/img/event-sparkler-sparks-dark-4x5-320.jpg",
+     14697
+    ],
+    [
+     "assets/img/landscape-tea-hill-munnar-4x5-320.jpg",
+     14371
+    ],
+    [
+     "assets/img/architecture-brick-arcade-dehradun-4x5-320.jpg",
+     15141
+    ]
+   ],
+   "imageCount": 8
+  },
+  "home-zero-testimonials.html@dpr2.75": {
+   "totalBytes": 617716,
+   "byType": {
+    "document": 34918,
+    "stylesheet": 53434,
+    "script": 18791,
+    "font": 73252,
+    "image": 437321
+   },
+   "images": [
+    [
+     "assets/img/wedding-hands-held-ceremony-4x5-828.jpg",
+     96228
+    ],
+    [
+     "assets/img/event-prayer-candles-4x5-828.jpg",
+     96185
+    ],
+    [
+     "assets/img/architecture-jal-mahal-jaipur-4x5-828.jpg",
+     92677
+    ],
+    [
+     "assets/img/landscape-gurudongmar-lake-peaks-4x5-828.jpg",
+     93537
+    ],
+    [
+     "assets/img/wedding-bridal-bouquet-roses-4x5-320.jpg",
+     14485
+    ],
+    [
+     "assets/img/event-sparkler-sparks-dark-4x5-320.jpg",
+     14697
+    ],
+    [
+     "assets/img/landscape-tea-hill-munnar-4x5-320.jpg",
+     14371
+    ],
+    [
+     "assets/img/architecture-brick-arcade-dehradun-4x5-320.jpg",
+     15141
+    ]
+   ],
+   "imageCount": 8
+  }
+ },
+ "lcp": {
+  "index.html@dpr1": {
+   "tag": "IMG",
+   "cls": "easel-img",
+   "url": "wedding-hands-held-ceremony-4x5-480.jpg",
+   "size": 167628,
+   "startTime": 64
+  },
+  "home-zero-testimonials.html@dpr1": {
+   "tag": "IMG",
+   "cls": "easel-img",
+   "url": "wedding-hands-held-ceremony-4x5-480.jpg",
+   "size": 167628,
+   "startTime": 64
+  },
+  "index.html@dpr2.75": {
+   "tag": "IMG",
+   "cls": "easel-img",
+   "url": "wedding-hands-held-ceremony-4x5-828.jpg",
+   "size": 167628,
+   "startTime": 88
+  },
+  "home-zero-testimonials.html@dpr2.75": {
+   "tag": "IMG",
+   "cls": "easel-img",
+   "url": "wedding-hands-held-ceremony-4x5-828.jpg",
+   "size": 167628,
+   "startTime": 68
+  }
+ },
+ "sheet": {
+  "tabOrderFromTop": [
+   "Skip to content",
+   "UB Photography (placeholder wordmark), home",
+   "Contact",
+   "Menu",
+   "Full frame",
+   "Previous print",
+   "Next print",
+   "View the story",
+   "See the work"
+  ],
+  "afterOpen": {
+   "open": true,
+   "focused": "Close",
+   "expanded": "true",
+   "rows": [
+    "WhatsApp",
+    "Call",
+    "Send an inquiry",
+    "Email"
+   ]
+  },
+  "tabInside": [
+   "WhatsApp",
+   "Call",
+   "Send an inquiry",
+   "Email",
+   "WhatsApp"
+  ],
+  "afterEscape": {
+   "open": false,
+   "focusedIsContact": true,
+   "expanded": "false"
+  },
+  "rowsAfterOneTap": [
+   {
+    "name": "WhatsApp",
+    "top": 393,
+    "bottom": 482,
+    "h": 89,
+    "inViewport": true
+   },
+   {
+    "name": "Call",
+    "top": 490,
+    "bottom": 579,
+    "h": 89,
+    "inViewport": true
+   },
+   {
+    "name": "Send an inquiry",
+    "top": 587,
+    "bottom": 655,
+    "h": 69,
+    "inViewport": true
+   },
+   {
+    "name": "Email",
+    "top": 663,
+    "bottom": 752,
+    "h": 89,
+    "inViewport": true
+   }
+  ]
+ },
+ "menu": {
+  "open": true,
+  "focused": "Close menu",
+  "focusReturnedToMenuButton": true
+ }
+}

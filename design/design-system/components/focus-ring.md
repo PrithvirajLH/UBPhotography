@@ -1,6 +1,7 @@
 # Focus ring
 
-- **ds-v1** · Used by every focusable element. **One ring for the whole site**, so a keyboard user learns one cue.
+- **ds-v1.1** · Used by every focusable element. **One ring for the whole site**, so a keyboard user learns one cue.
+- **ds-v1.1 delta (DEF-S1-007-01):** the §4 chip-bar example was arithmetically wrong (2 px padding cannot hold a ring that reaches 5 px out). The chip bar now gives 5 px of block padding and 8 px gaps, and §4 and §6 state the rule exactly. There is still no inset-ring exception anywhere.
 
 ## 1. Anatomy
 `outline: var(--border-focus-width) solid var(--focus); outline-offset: var(--border-focus-offset); border-radius: var(--radius-focus)`. That is a 3 px solid ring, a 2 px gap that shows the surface colour, and 2 px corners.
@@ -27,8 +28,11 @@
 
 ## 4. Rules
 - **Never removed** (`outline: none` is banned unless an equivalent replaces it) and **never animated** (motion-tokens §7).
-- **Never clipped.** Containers that hold focusable children avoid `overflow: hidden`, or give 5 px of padding (3 + 2) so the ring is not cut. Examples are the chip bar's scroller, the rail and plate grids. The chip bar gives its scroller `padding-block: 2px` plus the 2 px offset, inside its 48 px height (`chapter-bar.md`).
-- **Not obscured (SC 2.4.11).** `scroll-padding-top` (72 / 88) and the chapter `scroll-margin-top` (120 / 136) keep focused elements below the sticky header and bar.
+- **Never clipped.** The ring reaches **5 px** outside the element (3 px ring + 2 px offset). Any container that clips (`overflow: hidden`, or `overflow-x: auto`, which also clips the block axis) must leave at least 5 px of its own padding around each focusable child, on every clipped side.
+  - **Chip bar (worked example, ds-v1.1):** the scroller has `padding-block: 5px` around 44 px chips, so the bar is 5 + 44 + 5 = **54 px**; the inline ends have 20 px padding; chips are **8 px** apart, so a ring (5 px) ends 3 px before the next chip. Nothing is cut and no ring touches a neighbour (`chapter-bar.md` §1; capture `design/prototypes/ui-home/screenshots/ui-home-chipbar-focus-390-chromium.png`).
+  - **Carousels** (featured.work, testimonials): the scroller has `padding-block: 8px` and 20 px inline padding, for the same reason.
+  - Rails and plate grids do not clip, so they need no padding beyond their 8 px gaps.
+- **Not obscured (SC 2.4.11).** `scroll-padding-top` (72 / 88) and the chapter `scroll-margin-top` (**126 / 142** since ds-v1.1) keep focused elements below the sticky header and bar.
 - **Photos:** a focused gallery tile or card shows the ring outside the tile, on the surface, never over the photograph.
 - **Windows High Contrast / forced colours:** an outline is used rather than a box-shadow, so the ring survives `forced-colors: active` and takes the `Highlight` system colour.
 
@@ -39,7 +43,7 @@
 - **Content limits:** n/a.
 
 ## 6. 390 and up
-Identical at every width. The 2 px offset needs 5 px of free space around controls, which the 8 px minimum gap between targets provides.
+Identical at every width. The ring needs 5 px of free space around a control (3 px ring + 2 px offset). The 8 px minimum gap between targets provides it, with 3 px to spare before the neighbour, and clipping containers add the 5 px padding described in §4.
 
 ## 6a. Motion and Tier 4
 The ring is never animated, and it is identical at every tier, under reduced motion and at Tier 4.

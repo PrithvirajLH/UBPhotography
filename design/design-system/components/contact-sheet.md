@@ -1,6 +1,6 @@
 # Contact sheet (WhatsApp, Call, Form, Email)
 
-- **ds-v1** · Shell. It opens from the header Contact button and from every in-page contact action (`CTA.action` = `whatsapp` / `call` / `email` / `inquiry` opens the sheet or goes straight to the channel, per S1-008).
+- **ds-v1.1** (delta, DEF-S1-007-03: the ≥ 768 right panel uses only approved motion, an opacity fade ≤ 150 ms, instead of an unlisted translateX; the icon boxes are tokenised) · Shell. It opens from the header Contact button and from every in-page contact action (`CTA.action` = `whatsapp` / `call` / `email` / `inquiry` opens the sheet or goes straight to the channel, per S1-008).
 - **Source decisions:** UD-002 D2 (pattern A, ≤ 2 taps) and D3 (order **WhatsApp, Call, Form, Email**); `site_settings.channel_order` (default D3).
 - **Resolves DEF-S1-002-03:** the title and channel names are set in the display serif. **Resolves DEF-S1-002-07** for its night-band twin (`cta-band.md`).
 - **Fixed surface:** `component.sheet.bg` (paper `#FBF9F4`).
@@ -27,7 +27,7 @@
 └─────────────────────────────────────────────┘
 ```
 - **Row anatomy:** a grid of `44px 1fr auto`, gap 12, padding 10 / 12.
-  - A 44 × 44 icon box: `color.paper` on standard rows, `rgba(255,255,255,.16)` on the primary row; 22 px line glyph.
+  - A 44 × 44 icon box: `component.row.iconBg` (paper) on standard rows, `component.row.iconBg.primary` (white 16 %) on the primary row; 22 px line glyph (16.34:1 and 5.44:1).
   - A name and detail stack.
   - A 20 px chevron, `aria-hidden`.
 - **Icons** are simple line glyphs drawn for UB. **No WhatsApp logo artwork** is used (trademark; REV-S1-002-01 §4).
@@ -103,7 +103,7 @@ Detail lines may wrap to 2 lines. Rows grow; they never truncate.
 - **T1–T3:** the sheet enters with a 240 ms translateY from 100 % to 0 (`motion["ease.sheet.in"]`) and leaves in 200 ms (`ease.sheet.out`). The scrim fades over 200 ms.
 - **Interruption:** a close during the entrance reverses the same animation (motion-tokens §4).
 - **Reduced motion / T4:** opacity ≤ 150 ms, or none (`motion["sheet.reduced"]`).
-- The ≥ 768 panel uses the same timing on translateX.
+- **The ≥ 768 right panel uses an opacity fade ≤ 150 ms** (`motion["sheet.reduced"]`, already approved in motion-tokens §7), and none under reduced motion or at T4 (ds-v1.1, DEF-S1-007-03). A 240 ms translateX slide would be a new motion derivation not listed in motion-tokens §7, so it is not used; it is recorded as a proposal for the motion-designer to accept or reject in a later motion-spec version.
 
 ## 11. Tokens used
-`component.sheet.bg`, `component.sheet.row`, `type.sheet.title`, `type.channel.name`, `type.fine`, `accent.*.light.*`, `color.ink`, `color.ink.muted`, `color.hover.tint`, `color.scrim`, `color.placeholder.light`, `size.channel.row`, `size.icon.m`, `layout.sheet.*`, `motion["dur.sheet"]`, `motion["ease.sheet.in"]`, `motion["ease.sheet.out"]`, `motion["sheet.translate"]`, `motion["sheet.reduced"]`, focus ring.
+`component.sheet.bg`, `component.sheet.row`, `component.row.iconBg`, `component.row.iconBg.primary`, `type.sheet.title`, `type.channel.name`, `type.fine`, `accent.*.light.*`, `color.ink`, `color.ink.muted`, `color.hover.tint`, `color.scrim`, `color.placeholder.light`, `size.channel.row`, `size.icon.m`, `layout.sheet.*`, `motion["dur.sheet"]`, `motion["ease.sheet.in"]`, `motion["ease.sheet.out"]`, `motion["sheet.translate"]`, `motion["sheet.reduced"]`, focus ring.

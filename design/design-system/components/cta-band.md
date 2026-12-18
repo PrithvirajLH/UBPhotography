@@ -1,6 +1,6 @@
 # CTA band ("Visitors' desk")
 
-- **ds-v1** · Renders `contact.cta` (all page kinds except Contact) and the channel list of `contact.channels` (Contact page and 404). This is D1's night band. Its default theme is `surface.ink`, the ADR-0016 borrowing reviewed here as specified.
+- **ds-v1.1** (delta, DEF-S1-007-03: the icon box on ink uses `component.row.iconBg.ink` instead of reusing a disabled token) · Renders `contact.cta` (all page kinds except Contact) and the channel list of `contact.channels` (Contact page and 404). This is D1's night band. Its default theme is `surface.ink`, the ADR-0016 borrowing reviewed here as specified.
 - **Resolves DEF-S1-002-07:** both night-band pairs are raised to ≥ 3:1.
 
 ## 1. Anatomy (390, `surface.ink`)
@@ -19,7 +19,7 @@
 │ (polite note)                                │
 └─────────────────────────────────────────────┘
 ```
-- **Row anatomy:** the same as the contact-sheet rows (`contact-sheet.md` §1): ≥ 64 tall, 44 px icon box (`color.disabled.fill.ink` `#2E2B25` on ink), Serif 22 name, Sans 14 detail, chevron.
+- **Row anatomy:** the same as the contact-sheet rows (`contact-sheet.md` §1): ≥ 64 tall, 44 px icon box (`component.row.iconBg.ink` → `color.ink.raised` `#2E2B25` on ink, decorative; glyph 12.19:1; primary row `component.row.iconBg.primary`), Serif 22 name, Sans 14 detail, chevron.
 
 ## 2. Variants
 | Variant | Section field | Change |
@@ -73,4 +73,4 @@ Rows are ≥ 64 px tall and full width (390), with 8 px gaps.
 Section motion `none` or `reveal.fade` (`variants.md` §3). Nothing else moves.
 
 ## 10. Tokens used
-`palette.*.surface.ink.*`, `accent.*.ink.*`, `color.line.ink`, `color.hover.tint.ink`, `color.disabled.fill.ink`, `type.label`, `type.display.l`, `type.body`, `type.channel.name`, `type.fine`, `size.channel.row`, `space.10`, focus ring.
+`palette.*.surface.ink.*`, `accent.*.ink.*`, `color.line.ink`, `color.hover.tint.ink`, `component.row.iconBg.ink`, `component.row.iconBg.primary`, `type.label`, `type.display.l`, `type.body`, `type.channel.name`, `type.fine`, `size.channel.row`, `space.10`, focus ring.

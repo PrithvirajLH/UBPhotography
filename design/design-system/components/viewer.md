@@ -1,6 +1,6 @@
 # Viewer controls and slideshow Play/Pause (UD-004 F4)
 
-- **ds-v1** · The full-screen photo viewer opened from `gallery-tile.md`. Controller: S3-011. Slideshow: S3-016. Motion: motion-tokens §4–§5, §7 at `bff462f`.
+- **ds-v1.1** (delta, DEF-S1-007-03: "Q-V1" renamed Q6, and §5 now states the decision plainly: a manual step stops the slideshow) · The full-screen photo viewer opened from `gallery-tile.md`. Controller: S3-011. Slideshow: S3-016. Motion: motion-tokens §4–§5, §7 at `bff462f`.
 - **Fixed surface:** `component.viewer.*` (ink). Photos are viewed on near-black with **no overlays on the photograph**. Every control sits in the chrome above and below the image.
 
 ## 1. Anatomy (390 × 844)
@@ -63,7 +63,7 @@
 | Enter / Space | Activate the focused button (Play ↔ Pause toggles in place; focus stays) |
 | Escape | **Closes the viewer and stops the slideshow.** Focus returns to the originating gallery tile (S3-011 rule) |
 - **On open:** focus goes to **Close**. Nothing plays.
-- **Manual step while playing:** see open question Q-V1. This spec follows the approved motion spec (motion-tokens §4: "A manual step `finish()`es the running fade, then applies the manual target and **stops the slideshow**"). S3-016's AC instead says the arrows "restart the interval". The two upstream documents disagree, and this needs a decision before S3-016.
+- **Manual step while playing: a manual step stops the slideshow.** Prev, Next, an arrow key or a swipe while the slideshow plays `finish()`es the running fade, shows the requested photograph, and **stops the slideshow**: Pause becomes "Play slideshow" and the status reads "Slideshow paused". The interval is not restarted. This is the approved motion spec (motion-tokens §4 at `bff462f`), and it is the design decision for open question **Q6** (`../tokens.md` §17, ds-v1.1; endorsed in REV-S1-007-01 §5). It is more predictable and friendlier to SC 2.2.2. The S3-016 AC wording "restart the interval" is to be amended by the planner to match.
 
 ## 6. Touch
 - Tap the buttons. **Horizontal swipe** on the photo moves to prev/next, using the Easel gesture thresholds (`motion["gesture.*"]`: start > 20 px from the edges, commit at |dx| ≥ 32 with |dx| ≥ 1.5 |dy| within 500 ms).

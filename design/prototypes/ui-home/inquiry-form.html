@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-IN" class="no-js" data-motion="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Inquiry form fragment (date field, DEF-S1-002-08) · PLACEHOLDER · UB Photography (S1-008 prototype)</title>
+<script>/* Stage A bootstrap stand-in (tiers.md §2.1): JS flag and reduced-motion before first paint */
+(function(d){var h=d.documentElement,q=location.search;h.className='js';
+try{if(q.indexOf('motion=reduce')>-1||localStorage.getItem('ub.motion')==='reduce'||matchMedia('(prefers-reduced-motion: reduce)').matches)h.setAttribute('data-motion','reduce')}catch(e){}})(document);</script>
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>.no-js .rail,.js .allprints{display:none}</style>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo-banner" data-banner><b>PLACEHOLDER</b> · Demo site · brand facts and demo photographs are not UB Photography’s</p>
+<header class="site-header" data-surface="wall">
+  <a class="wordmark" href="index.html" aria-label="UB Photography (placeholder wordmark), home"><span class="wm-ub">UB</span><span class="wm-rule" aria-hidden="true"></span><span class="wm-sub">Photography</span></a>
+  <nav class="nav-main" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#films">Films</a><a href="index.html#services">Services</a><a href="index.html#about">About</a></nav>
+  <a class="btn-primary btn-contact" href="#contact" data-open-sheet aria-haspopup="dialog" aria-controls="contact-sheet" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5l1.3-3.6A7.9 7.9 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></svg><span>Contact</span></a>
+  <button class="btn-icon btn-menu" type="button" data-open-menu aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span class="vh">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h17M3.5 16h17"/></svg></button>
+</header>
+<main id="main" tabindex="-1">
+<section id="inquiry" class="inquiry" data-surface="wall" aria-labelledby="inq-h" tabindex="-1">
+  <header class="sec-head"><p class="room t-label">Fragment · DEF-S1-002-08</p><h1 class="t-l" id="inq-h">Send an inquiry</h1><p class="intro">Tell us a little about your plans. Every field except your name, a way to reach you and the message is optional. <span class="ph">Placeholder intro</span></p></header>
+  <div class="form-wrap">
+  <div class="err-summary" id="err-summary" tabindex="-1" role="alert" hidden></div>
+  <form id="inquiry-form" novalidate>
+    <div class="field"><label for="f-name">Your name</label><p class="err" id="f-name-err" hidden></p><input id="f-name" name="name" autocomplete="name" maxlength="100" aria-required="true" aria-describedby="f-name-err"></div>
+    <div class="field"><label for="f-phone">Phone</label><p class="hint" id="f-phone-hint">Indian mobile, 10 digits. Add the country code if you are outside India.</p><p class="err" id="f-phone-err" hidden></p><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="f-phone-hint f-phone-err"></div>
+    <label class="check"><input type="checkbox" name="phone_is_whatsapp"><span>Contact me on WhatsApp at this number</span></label>
+    <div class="field"><label for="f-email">Email</label><p class="err" id="f-email-err" hidden></p><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="f-email-err"></div>
+    <div class="field"><label for="f-service">What is it for? <span class="opt">(optional)</span></label><select id="f-service" name="service"><option value="">Choose one</option><option>Weddings and ceremonies</option><option>Events and celebrations</option><option>Places, spaces and products</option><option>Something else</option></select></div>
+    <div class="field"><label for="f-date">Event date <span class="opt">(optional)</span></label><p class="hint" id="f-date-hint">Day / month / year, for example 25/03/2027</p><p class="err" id="f-date-err" hidden></p><input id="f-date" name="event_date" type="text" inputmode="numeric" autocomplete="off" maxlength="10" aria-describedby="f-date-hint f-date-err"><input type="hidden" name="event_date_iso" id="f-date-iso"></div>
+    <div class="field"><label for="f-city">City <span class="opt">(optional)</span></label><input id="f-city" name="city" autocomplete="address-level2" maxlength="80"></div>
+    <div class="field"><label for="f-msg">Message</label><p class="hint" id="f-msg-hint">Tell us about the day, the place and what you would like.</p><p class="err" id="f-msg-err" hidden></p><textarea id="f-msg" name="message" maxlength="2000" aria-required="true" aria-describedby="f-msg-hint f-msg-err"></textarea></div>
+    <label class="check"><input type="checkbox" name="consent" id="f-consent" aria-required="true"><span>I agree that the business <span class="ph">PLACEHOLDER</span> may use these details to reply to me. <a href="#main">Read the privacy notice</a> <span class="ph">Draft</span></span></label>
+    <p class="err" id="f-consent-err" hidden></p>
+    <p class="demo-note"><span class="ph">PLACEHOLDER</span> The form is not connected yet; this prototype sends nothing. In the demo build the button below is replaced by: “The form is not connected yet. Please use WhatsApp or call.”</p>
+    <button class="btn-primary btn-submit" type="submit">Send inquiry</button>
+  </form>
+  <div class="success" id="form-success" tabindex="-1" role="status" hidden><h2 class="t-m">Thank you</h2><p>PLACEHOLDER success message, written by the owner. This prototype sends nothing.</p></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer" data-surface="wall">
+  <div class="foot-inner">
+    <div>
+      <a class="wordmark" href="index.html" aria-label="UB Photography (placeholder wordmark), home"><span class="wm-ub">UB</span><span class="wm-rule" aria-hidden="true"></span><span class="wm-sub">Photography</span></a>
+      <p class="foot-fine">Typographic wordmark <span class="ph">PLACEHOLDER</span> until the owner supplies a logo. Photography and films · serving city and region <span class="ph">PLACEHOLDER</span></p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer"><ul role="list"><li><a href="index.html#work">Work</a></li><li><a href="index.html#films">Films</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#about">About</a></li><li><a href="#contact" data-open-sheet aria-haspopup="dialog" aria-controls="contact-sheet" aria-expanded="false">Contact</a></li><li><a href="#main">Privacy <span class="ph">Draft</span></a></li><li><a href="#main">Image copyright <span class="ph">Draft</span></a></li></ul></nav>
+    <div>
+      <p class="foot-contact"><span>WhatsApp, Call and Email: +91 XXXXX XXXXX · owner email <span class="ph">PLACEHOLDER</span></span></p>
+      <p class="foot-fine">Instagram · YouTube <span class="ph">Placeholder handles</span></p>
+      <div class="foot-group"><button class="mswitch" type="button" role="switch" aria-checked="false" data-motion-switch aria-describedby="fms-hint"><span class="lbl">Reduce motion</span><span class="track" aria-hidden="true"><span class="thumbk"></span></span><span class="state" aria-hidden="true">Off</span></button><p class="mswitch-hint" id="fms-hint">Turns off moving effects on this site.</p></div>
+    </div>
+    <div class="foot-wide">
+      <p class="foot-fine">Demo photographs: CC0 1.0 via Wikimedia Commons (originally Unsplash); photographers are credited on each image. They are not UB Photography’s work <span class="ph">PLACEHOLDER</span>.</p>
+      <p class="foot-fine">© 2026 copyright holder <span class="ph">PLACEHOLDER</span></p>
+    </div>
+  </div>
+</footer>
+<dialog class="sheet" id="contact-sheet" aria-labelledby="sheet-title" data-surface="paper">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head"><h2 id="sheet-title">Start a conversation</h2><button class="btn-icon" type="button" data-close><span class="vh">Close</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
+  <ul class="channels" role="list"><li><a class="channel is-primary" href="#contact" data-ph-channel="WhatsApp"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5l1.3-3.6A7.9 7.9 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></svg></span><span><span class="cname">WhatsApp</span><span class="cdet">Usually the quickest reply · +91 XXXXX XXXXX <span class="ph">PLACEHOLDER</span></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a class="channel" href="#contact" data-ph-channel="Call"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span><span><span class="cname">Call</span><span class="cdet">+91 XXXXX XXXXX · call hours <span class="ph">PLACEHOLDER</span></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a class="channel" href="inquiry-form.html#inquiry" data-inquiry><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><span class="cname">Send an inquiry</span><span class="cdet">A short form, about a minute</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a class="channel" href="#contact" data-ph-channel="Email"><span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/><path d="M4 6.5l8 6 8-6"/></svg></span><span><span class="cname">Email</span><span class="cdet">owner email address <span class="ph">PLACEHOLDER</span></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li></ul>
+  <p class="note" role="status" aria-live="polite" data-note></p>
+  <p class="foot">Serving city and region <span class="ph">PLACEHOLDER</span> · typical reply time <span class="ph">PLACEHOLDER</span></p>
+</dialog>
+<dialog class="menu" id="site-menu" aria-label="Menu" data-surface="paper">
+  <div class="menu-head"><span class="wordmark" aria-hidden="true"><span class="wm-ub">UB</span><span class="wm-rule" aria-hidden="true"></span><span class="wm-sub">Photography</span></span><button class="btn-icon" type="button" data-close><span class="vh">Close menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
+  <nav aria-label="Menu"><ul role="list"><li><a href="index.html#work" data-close-nav>Work</a></li><li><a href="index.html#films" data-close-nav>Films</a></li><li><a href="index.html#services" data-close-nav>Services</a></li><li><a href="index.html#about" data-close-nav>About</a></li><li><a href="#contact" data-close-nav data-open-sheet>Contact</a></li></ul></nav>
+  <p class="menu-chan"><a class="btn-line" href="#contact" data-ph-channel="WhatsApp">WhatsApp</a><a class="btn-line" href="#contact" data-ph-channel="Call">Call</a><a class="btn-line" href="#contact" data-ph-channel="Email">Email</a></p>
+  <p class="note" role="status" aria-live="polite" data-note></p>
+  <p class="menu-social">Instagram · YouTube <span class="ph">Placeholder handles</span></p>
+  <button class="mswitch" type="button" role="switch" aria-checked="false" data-motion-switch aria-describedby="mms-hint"><span class="lbl">Reduce motion</span><span class="track" aria-hidden="true"><span class="thumbk"></span></span><span class="state" aria-hidden="true">Off</span></button><p class="mswitch-hint" id="mms-hint">Turns off moving effects on this site.</p>
+</dialog>
+<script src="js/site.js" defer></script>
+</body>
+</html>

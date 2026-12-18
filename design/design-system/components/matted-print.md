@@ -1,6 +1,6 @@
 # Matted print, picture/figure and wall label
 
-- **ds-v1** · The unit of the whole site (D1 §1). Used by:
+- **ds-v1.1** (delta: teaser.link `overlay` rendering rule, DEF-S1-007-02) · The unit of the whole site (D1 §1). Used by:
   - `hero.cinematic`;
   - `signature.experience`: its rest composition, which is the Tier 4 Easel still, with the rail in `easel-rail.md`;
   - `featured.work` (through `project-card.md`);
@@ -23,7 +23,7 @@
   </figcaption>
 </figure>
 ```
-- **The wall label is always below the print** (or beside it at ≥ 1024). It is **never overlaid** on the photograph. `caption_display: overlay` renders as `below` in D1. The S1-008 registry note records this.
+- **The wall label is always below the print** (or beside it at ≥ 1024). It is **never overlaid** on the photograph. `caption_display: overlay` renders as `below` in D1, and **`teaser.link` layout `overlay` renders as `media-left`** (ds-v1.1, DEF-S1-007-02). The S1-008 registry note (`design/ui/sections/README.md` §3) records both.
 - **"No."** is the story number. "n of m" is the frame number, shown only in the Easel rail or the viewer (PC-7, DEF-S1-002-02).
 
 ## 2. Variants

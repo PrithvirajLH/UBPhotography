@@ -155,6 +155,11 @@ add(g, 'Skip link focus ring (ink) on wall', 'color.ink', 'color.wall', 'focus')
 add(g, 'Demo PLACEHOLDER banner text', 'component.banner.text', 'component.banner.bg', 'text');
 add(g, 'Film Play pill label (paper) on ink pill', 'color.paper', 'color.ink', 'text');
 add(g, 'Film Play pill (ink) vs poster: pill is opaque; boundary vs wall-side mat', 'color.ink', 'color.paper', 'ui');
+g = 'Channel-row icon boxes (ds-v1.1, DEF-S1-007-03)';
+add(g, 'Icon glyph (ink) in its paper box, sheet and light bands', 'color.ink', 'component.row.iconBg', 'ui');
+add(g, 'Icon glyph (night text) in its raised-ink box, contact band on ink', 'color.night.text', 'component.row.iconBg.ink', 'ui');
+add(g, 'Raised-ink icon box vs surface.ink (decorative; the row text identifies the channel)', 'component.row.iconBg.ink', 'color.ink', 'decorative');
+for (const ac of accents) add(g, `[${ac}] Icon glyph (white) in the primary-row box (white 16 % over the light fill)`, 'color.white', over(parseColor(val('component.row.iconBg.primary')), C(`accent.${ac}.light.fill`)), 'ui');
 g = 'Matted print edges (graphic, from signature-spec §1.2; not SC 1.4.11 components)';
 const E1a = val('motion.easel.alpha.shadow');
 add(g, 'Mat vs wall, no shadow (DEF-S1-002-01 baseline)', 'color.paper', 'color.wall', 'decorative');

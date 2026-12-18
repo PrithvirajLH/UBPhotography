@@ -43,3 +43,5 @@ planning/.tmp/
 
 # Designer full-page working captures (large; regenerable via README capture command; not review evidence)
 design/prototypes/*/screenshots/*-full-*.png
+# S1-008 designer working captures (~90 MB; regenerable via design/prototypes/ui-home/tools/capture; not review evidence)
+design/prototypes/ui-home/screenshots/*.png

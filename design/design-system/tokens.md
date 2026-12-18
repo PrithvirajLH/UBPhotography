@@ -1,18 +1,18 @@
-# UB Photography design tokens (ds-v1)
+# UB Photography design tokens (ds-v1.1)
 
-- **Task:** S1-007 · **Label:** `ds-v1` · **Owner:** ui-ux-designer · **Date:** 2026-12-18 · **Status:** ready for creative review (gate attempt 1 of 4). This document is not an approval.
+- **Task:** S1-007 (ds-v1, APPROVED 93.8 at `030c7ff`, REV-S1-007-01) · **Patch:** S1-008 · **Label:** `ds-v1.1` · **Owner:** ui-ux-designer · **Date:** 2026-12-18 · **Status:** ds-v1.1 ready for creative re-review together with S1-008. This document is not an approval. **Section 18 lists every ds-v1.1 change** (DEF-S1-007-01, -02, -03 and the Q6 design decision).
 - **Single source of truth:** `design/design-system/tokens.json`. The builder converts it to `tokens.css` in S2-003. This file explains every token. Section 13 lists them all, and section 12 holds the full contrast table. Both are generated from tokens.json and checked by the validator.
 - **Direction:** D1 "Salon" (ADR-0016; owner preference UD-003). Working names and values come from `design/ui/directions/D1/README.md` §2–§4 at `cf6d43a`. Section 14 lists every change from those working names.
 - **Motion:** the `motion` group is copied verbatim from `design/motion/motion-tokens.md` **motion-spec-v2 at commit `bff462f`**. The Easel rest-edge values come from `signature-spec.md` §1.2 and the hero print shadow name from `variants.md` §2 at the same commit (section 11).
 - **Validate:** `node design/design-system/tools/check-tokens.mjs`. It needs Node ≥ 20 and Git, and exits 1 on any failure. `--write` regenerates the two generated blocks, and `--md` prints the contrast table.
-  Last run: 353 tokens, every reference resolves, 45 motion rows verbatim, 9 breakpoints, 2 families, 73,252 B fonts, one 21,032 B preload, 2 palettes, **233 contrast pairs and 0 failures**.
+  Last run (ds-v1.1): 360 tokens, every reference resolves, 45 motion rows verbatim, 9 breakpoints, 2 families, 73,252 B fonts, one 21,032 B preload, 2 palettes, **238 contrast pairs and 0 failures**.
 - **Placeholders:** no brand fact is defined here. The wordmark tokens style a typographic PLACEHOLDER (brand facts B1/B2), and every placeholder renders with the PLACEHOLDER label component (`components/placeholder-label.md`).
 
 ## Contents
 1. How the builder consumes tokens · 2. Colour · 3. Theme binding (RN-07) · 4. Typography and fonts · 5. Space, grid and breakpoints ·
 6. Sizes and targets · 7. Borders, radius and the focus ring · 8. Elevation and the matted print · 9. Image composition ·
 10. Z-index and layers · 11. Motion · 12. Contrast table (generated) · 13. Token inventory (generated) · 14. Changes from the D1 working names ·
-15. Carried defects · 16. Self-check against the acceptance criteria (not approval) · 17. Open questions
+15. Carried defects · 16. Self-check against the acceptance criteria (not approval) · 17. Open questions · 18. ds-v1.1 change log
 
 ---
 
@@ -179,7 +179,7 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
 - **Easel stage width W** (signature-spec §1.1): the viewport below 600, the viewport − 80 for 600–1023, and min(1200, track) from 1024 (`layout.stage.maxW`).
 - **Sticky offsets:**
   - `scroll-padding-top` is 72 / 88 (header + 16).
-  - Chapter headings use `scroll-margin-top` 120 / 136 (header + chip bar 48 + 16), so focused content is never hidden under the header or the bar (SC 2.4.11).
+  - Chapter headings use `scroll-margin-top` **126 / 142** (header + chip bar **54** + 16; ds-v1.1, was 120 / 136), so focused content is never hidden under the header or the bar (SC 2.4.11).
 
 ### 5.3 Breakpoints (`breakpoint.*`)
 | Token | px | Kind | Behaviour |
@@ -208,9 +208,9 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
   | Menu rows | 56 |
   | Room-list rows | 96 |
   | Rail controls | 44 (Full frame 104 wide; counter ≥ 64) |
-  | Chips | 44 high inside a 48 bar |
+  | Chips | 44 high inside a **54** bar (5 px block padding keeps the focus ring whole; ds-v1.1), **8** px apart |
   | Viewer toolbar | 56; Prev/Next 56 × 56 |
-- **Spacing between adjacent targets is ≥ 8 px** (rail PC-4, chips, channel rows), so no adjacent pair needs the 24 px spacing exception.
+- **Spacing between adjacent targets is ≥ 8 px** (rail PC-4, chips via `size.chip.gap` 8 since ds-v1.1, channel rows), so no adjacent pair needs the 24 px spacing exception. A 3 px ring at a 2 px offset reaches 5 px outside its target, so an 8 px gap leaves 3 px between a ring and the neighbouring target.
 
 ## 7. Borders, radius and the focus ring
 - **Borders (`border.*`):**
@@ -254,10 +254,17 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
 | Token | Value | Use |
 |---|---|---|
 | `elevation.print.rest` | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,.20)` | Featured and story prints, project cards, film poster, below 1024 and for any print ≤ 600 px wide |
-| `elevation.print.rest.lg` | same hairlines + `6px 6px 3px 0 rgba(0,0,0,.20)` | Prints wider than 600 px at ≥ 1024 |
+| `elevation.print.rest.lg` | same hairlines + `6px 6px 3px 0 rgba(0,0,0,.20)` | Prints wider than 600 px at ≥ 1024. Derivation: see the note under this table (ds-v1.1, DEF-S1-007-03) |
 | `elevation.print.hero` | same as `print.rest` | **`hero.cinematic` print shadow** (`variants.md` §2). It is a separate token because `entrance.hang` may fade it 0 → 1 over 480 ms. The fade is opacity only, on a `::after` layer that carries the shadow. E1 is a different element and is never animated |
 | `elevation.print.hero.lg` | same hairlines + `11.3px 7.5px 4.2px 0 rgba(0,0,0,.20)` | Hero ≥ 1024 (3:2 whole frame) |
 | `elevation.none` | `none` | Sheet, menu, chips, buttons, tiles |
+
+- **How the print shadows follow the one lamp (ds-v1.1, DEF-S1-007-03).** A print is treated as its own small stage under the Easel lamp (signature-spec §3.3). The lamp sits at (−0.5 W, −0.5 H) from the print's top-left corner at height z_L = 160u, the print stands h_e = 1u off the wall, and u = clamp(W / 97.5, 4, 8).
+  - Offset o = D·h_e / (z_L − h_e), where D is the lamp's distance to the casting edge: 1.5 H for the bottom edge and 1.5 W for the right edge. So **o_y = H / 106** and **o_x = W / 106**.
+  - Blur = 2σ = 2 × 0.266 × R_L·h_e / (z_L − h_e) = **0.535u**.
+  - `print.rest` is the 390 stage (W 390, H 482, u 4): o_x 3.68, o_y 4.55, blur 2.14, so `3.7px 4.6px 2.1px`, the same numbers as E1. It is one constant for every print up to 600 px wide. A 350 px inset print would compute 3.3 / 4.1 / 2.1; the 0.4 px difference is invisible, and one constant keeps every print on the site consistent.
+  - `print.rest.lg` is a representative 636 × 636 px print: o_x = o_y = 636 / 106 = **6.0**, u = 6.5, blur 3.5, **rounded down to 3** so the edge stays crisp. One constant for prints 600–900 px wide.
+  - `print.hero.lg` is the Easel `e1.lgReference` (W 1200, H 800, u 8): 11.3 / 7.5 / 4.2.
 
 ### 8.4 Mat constraints (signature-spec §1.2 (a)–(d), kept)
 - (a) **The mat is one flat colour (`color.paper`) plus E5.** No texture, grain, gradient or border is ever added at rest. Theme grain never reaches it.
@@ -284,7 +291,8 @@ Geometry is unchanged: 390 × 482 stage, 12 px mat, 366 × 458 photo (signature-
   - film posters 16:9.
 - **Focal point and crops:** each crop comes from `media_asset.focal_point` and `crops[breakpoint]` (content-model §2.12), applied with `aspect-ratio` plus `object-position: <x*100>% <y*100>%`. There is no extra encode (C-0008-6). `MediaRef.crop_override` wins per use.
 - **Art direction per breakpoint** uses `<picture>` with `media="(min-width: 1024px)"` sources only when the aspect changes (hero 4:5 → 3:2). Otherwise one `srcset` and `sizes`.
-- **Captions:** the wall label (`components/matted-print.md`) always sits below or beside the print and is never overlaid on the photo. The content model allows `caption_display: overlay`, but the D1 renderer draws it as `below`. S1-008 records that rule.
+- **Captions:** the wall label (`components/matted-print.md`) always sits below or beside the print and is never overlaid on the photo. The content model allows `caption_display: overlay`, but the D1 renderer draws it as `below`. S1-008 records that rule (`design/ui/sections/README.md` §3).
+- **`teaser.link` layout `overlay` (ds-v1.1, DEF-S1-007-02).** The content model offers `overlay` (text over media, §4.3 #14). D1 never sets text on a photograph, so **`overlay` renders exactly as `media-left`**: the matted print on the left (on top below 768) and the heading, body and link on the wall beside it (below it, below 768). The rule is in `design/ui/sections/teaser.link.md` §3. **Registry recommendation (S2):** remove `overlay` from the `teaser.link` layout enum and upcast any stored `overlay` to `media-left` (added to Q7). Until S2 decides, this renderer fallback guarantees that no text ever reaches a photograph.
 - **Loading:**
   - Every `<img>` has explicit `width` and `height`, sits on its `dominant_color` until decoded (fallback `color.img.wait`), and never flashes white.
   - The LQIP is used only where the Easel or viewer spec calls for it.
@@ -327,7 +335,7 @@ Geometry is unchanged: 390 × 482 stage, 12 px mat, 366 × 458 photo (signature-
 
 ## 12. Contrast table (generated; WCAG 2.2 AA)
 <!-- BEGIN:contrast -->
-Generated by `node design/design-system/tools/check-tokens.mjs --write` from tokens.json (WCAG 2.2 relative luminance; alpha composited in encoded sRGB). **233 pairs, 0 failures.** "text" needs 4.5:1 (all text is treated as small text, so large display text is checked at the stricter 4.5:1), "ui" and "focus" need 3:1, "decorative" has no requirement and is listed for completeness.
+Generated by `node design/design-system/tools/check-tokens.mjs --write` from tokens.json (WCAG 2.2 relative luminance; alpha composited in encoded sRGB). **238 pairs, 0 failures.** "text" needs 4.5:1 (all text is treated as small text, so large display text is checked at the stricter 4.5:1), "ui" and "focus" need 3:1, "decorative" has no requirement and is listed for completeness.
 
 #### salon / surface.wall
 
@@ -605,6 +613,16 @@ Generated by `node design/design-system/tools/check-tokens.mjs --write` from tok
 | Film Play pill label (paper) on ink pill | `#FBF9F4` (color.paper) | `#1D1B17` (color.ink) | 16.34:1 | 4.5:1 (text) | pass |
 | Film Play pill (ink) vs poster: pill is opaque; boundary vs wall-side mat | `#1D1B17` (color.ink) | `#FBF9F4` (color.paper) | 16.34:1 | 3:1 (ui) | pass |
 
+#### Channel-row icon boxes (ds-v1.1, DEF-S1-007-03)
+
+| Use | Foreground | Background | Ratio | Needs | Result |
+|---|---|---|---|---|---|
+| Icon glyph (ink) in its paper box, sheet and light bands | `#1D1B17` (color.ink) | `#FBF9F4` (component.row.iconBg) | 16.34:1 | 3:1 (ui) | pass |
+| Icon glyph (night text) in its raised-ink box, contact band on ink | `#F2EEE6` (color.night.text) | `#2E2B25` (component.row.iconBg.ink) | 12.19:1 | 3:1 (ui) | pass |
+| Raised-ink icon box vs surface.ink (decorative; the row text identifies the channel) | `#2E2B25` (component.row.iconBg.ink) | `#1D1B17` (color.ink) | 1.22:1 | — | listed (decorative) |
+| [sindoor] Icon glyph (white) in the primary-row box (white 16 % over the light fill) | `#FFFFFF` (color.white) | `#B2473F` (composite) | 5.44:1 | 3:1 (ui) | pass |
+| [neel] Icon glyph (white) in the primary-row box (white 16 % over the light fill) | `#FFFFFF` (color.white) | `#4F5EA1` (composite) | 6.10:1 | 3:1 (ui) | pass |
+
 #### Matted print edges (graphic, from signature-spec §1.2; not SC 1.4.11 components)
 
 | Use | Foreground | Background | Ratio | Needs | Result |
@@ -620,7 +638,7 @@ Generated by `node design/design-system/tools/check-tokens.mjs --write` from tok
 
 ## 13. Token inventory (generated)
 <!-- BEGIN:inventory -->
-Generated from tokens.json (353 tokens). Every token path is listed with its type, value and purpose. Long values are truncated here; tokens.json is authoritative.
+Generated from tokens.json (360 tokens). Every token path is listed with its type, value and purpose. Long values are truncated here; tokens.json is authoritative.
 
 #### color
 
@@ -634,6 +652,7 @@ Generated from tokens.json (353 tokens). Every token path is listed with its typ
 | `color.white` | color | `#FFFFFF` | Input fill and text on accent fills. |
 | `color.ink` | color | `#1D1B17` | Ink. Text and focus ring on light surfaces; surface.ink background; viewer background. |
 | `color.ink.muted` | color | `#57514A` | Secondary text on light surfaces: labels, meta, credits, hints. |
+| `color.ink.raised` | color | `#2E2B25` | Raised ink tone for decorative boxes on surface.ink (channel icon boxes). Same value as disabled.fill.ink but a separate meaning (ds-v1.1, DEF-S1-007-03). |
 | `color.night.text` | color | `#F2EEE6` | Text and focus ring on surface.ink (same value as color.wall). |
 | `color.night.muted` | color | `#B8B0A2` | Secondary text on surface.ink. |
 | `color.rule` | color | `#D6CFC0` | Decorative hairline on wall and paper. Never the only boundary of a control. |
@@ -778,6 +797,9 @@ Generated from tokens.json (353 tokens). Every token path is listed with its typ
 | `component.banner.text` | color | `{color.night.text}` | PLACEHOLDER demo banner text. |
 | `component.skip.bg` | color | `{color.ink}` | Skip link background. |
 | `component.skip.text` | color | `{color.wall}` | Skip link text. |
+| `component.row.iconBg` | color | `{color.paper}` | Channel-row icon box on light surfaces and the sheet (decorative; the row text identifies the channel). ds-v1.1. |
+| `component.row.iconBg.primary` | color | `rgba(255,255,255,0.16)` | Icon box on the primary (accent-filled) channel row (decorative). ds-v1.1. |
+| `component.row.iconBg.ink` | color | `{color.ink.raised}` | Icon box on channel rows on surface.ink: the contact band (decorative). Replaces the reuse of color.disabled.fill.ink (ds-v1.1, DEF-S1-007-03). |
 
 #### font
 
@@ -814,6 +836,7 @@ Generated from tokens.json (353 tokens). Every token path is listed with its typ
 | `type.ui` | typography | `{"fontFamily":"{font.family.text}","fontSize":"16px","lineHeight":1.25,"fontWeight":600}` | Buttons, nav links, field labels. |
 | `type.input` | typography | `{"fontFamily":"{font.family.text}","fontSize":"17px","lineHeight":1.4,"fontWeight":400}` | Input text (>= 16 px prevents iOS zoom on focus). |
 | `type.label` | typography | `{"fontFamily":"{font.family.text}","fontSize":"14px","lineHeight":1.4,"fontWeight":600,…` | Wall label "No.", kicker, room number (room uses 0.16em), facts dt. |
+| `type.error` | typography | `{"fontFamily":"{font.family.text}","fontSize":"16px","lineHeight":1.35,"fontWeight":600}` | Form field error message, after a "!" glyph, in --error (ds-v1.1, DEF-S1-007-03; replaces the untokenised 600 15). |
 | `type.fine` | typography | `{"fontFamily":"{font.family.text}","fontSize":"14px","lineHeight":1.45,"fontWeight":400}` | Credits, hints, notes, channel detail line. Smallest reading size. |
 | `type.chip` | typography | `{"fontFamily":"{font.family.text}","fontSize":"15px","lineHeight":1.2,"fontWeight":600}` | Chapter chip label; labels wider than size.chip.maxWidth wrap to 2 lines at 14 px / 1.2. |
 | `type.tag` | typography | `{"fontFamily":"{font.family.text}","fontSize":"12px","lineHeight":1,"fontWeight":700,"l…` | PLACEHOLDER tag. Uppercase bold; the only text below 14 px. |
@@ -857,11 +880,12 @@ Generated from tokens.json (353 tokens). Every token path is listed with its typ
 | `layout.section.gap.lg` | dimension | `{space.11}` | Vertical gap between sections >= 1024 (96 px). |
 | `layout.header.height.base` | dimension | `56px` | Header height below 1024. |
 | `layout.header.height.lg` | dimension | `72px` | Header height >= 1024. |
-| `layout.chapterBar.height` | dimension | `48px` | Chapter chip bar height, reserved (CLS 0). |
+| `layout.chapterBar.height` | dimension | `54px` | Chapter chip bar height, reserved (CLS 0) = chip 44 + 2 x paddingBlock 5 (ds-v1.1, DEF-S1-007-01; was 48). |
+| `layout.chapterBar.paddingBlock` | dimension | `5px` | Block padding of the chip scroller = focus ring 3 + offset 2, so overflow-x:auto never clips the ring (ds-v1.1, DEF-S1-007-01). |
 | `layout.scrollPadding.base` | dimension | `72px` | html scroll-padding-top below 1024 = header 56 + 16. |
 | `layout.scrollPadding.lg` | dimension | `88px` | html scroll-padding-top >= 1024 = header 72 + 16. |
-| `layout.scrollPadding.chapters.base` | dimension | `120px` | scroll-margin-top of chapter headings below 1024 = 56 + 48 + 16 (SC 2.4.11). |
-| `layout.scrollPadding.chapters.lg` | dimension | `136px` | scroll-margin-top of chapter headings >= 1024 = 72 + 48 + 16. |
+| `layout.scrollPadding.chapters.base` | dimension | `126px` | scroll-margin-top of chapter headings below 1024 = header 56 + chip bar 54 + 16 (SC 2.4.11; ds-v1.1, was 120). |
+| `layout.scrollPadding.chapters.lg` | dimension | `142px` | scroll-margin-top of chapter headings >= 1024 = header 72 + chip bar 54 + 16 (ds-v1.1, was 136). |
 | `layout.sheet.maxHeight` | string | `min(92svh, 640px)` | Contact sheet max height below 768. |
 | `layout.sheet.width.md` | dimension | `420px` | Contact sheet as a right panel from 768. |
 
@@ -887,6 +911,7 @@ Generated from tokens.json (353 tokens). Every token path is listed with its typ
 | `size.rail.counter.minWidth` | dimension | `64px` | Counter "n of m" min width (PC-4). |
 | `size.chip.height` | dimension | `44px` | Chapter chip target height. |
 | `size.chip.maxWidth` | dimension | `240px` | Chapter chip max width; longer labels wrap to 2 lines. |
+| `size.chip.gap` | dimension | `8px` | Gap between chapter chips (ds-v1.1, DEF-S1-007-01; was 4). Meets the >= 8 px target-spacing rule; a focused chip ring (5 px outside) stays 3 px clear of the neighbour. |
 | `size.thumb.room` | string | `64px x 80px` | Room-list thumbnail (4:5). |
 | `size.thumb.next` | string | `96px x 120px` | Next-story thumbnail below 1024. |
 | `size.thumb.index` | string | `64px x 80px` | Index-row thumbnail (list layout). |
@@ -970,8 +995,8 @@ Generated from tokens.json (353 tokens). Every token path is listed with its typ
 | `elevation.easel.e4c` | string | `linear-gradient(to bottom, rgba(0,0,0,0.1988) -1.085px, rgba(0,0,0,0.1866) -0.015px, rg…` | E4c cross-shadow on the left and right blade tops at the two top corners (12 x 6 px strips under the top blade edge): 0.20*Phi((1.59 - d)/1.07). |
 | `elevation.easel.e5` | string | `linear-gradient(to bottom right, rgba(0,0,0,0), rgba(0,0,0,0.0235))` | E5 lamp gradient on the blade tops (the mat): darkening only, top-left to bottom-right, alpha 0 -> 6/255. Delta L <= 0.050 on #FBF9F4. Recompute if color.paper changes. |
 | `elevation.easel.chamfer` | string | `0.92 + 0.08 * N.L` | Chamfer lines (1.5 px at 390) as flat colours: encoded darkening factor of the mat bytes. Computed by the shared rest-edge function at runtime; no static default is published. |
-| `elevation.print.rest` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,…` | Matted print at rest below 1024 (featured and story prints, project cards, film poster): E3-style hairlines on the lamp-side top and left edges plus the E1 lamp shadow down-right. One lamp for the whole site. |
-| `elevation.print.rest.lg` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 6px 6px 3px 0 rgba(0,0,0,.20)` | Matted print at rest >= 1024 when the print is wider than 600 px (longer lamp throw). |
+| `elevation.print.rest` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,…` | Matted print at rest below 1024 (featured and story prints, project cards, film poster): E3-style hairlines on the lamp-side top and left edges plus the E1 lamp shadow down-right. One lamp for the whole site. Derivation: the Easel lamp model applied to the print as its own stage (signature-spec §3.3): lamp at (-0.5W, -0.5H), z 160u, h_e 1u, so o_x = 1.5W/159 = W/106, o_y = H/106, blur = 2 x 0.266 x (160u/159) = 0.535u. At the 390 stage (W 390, H 482, u 4) that is 3.7 / 4.6 / 2.1, used as one constant for every print up to 600 px wide. |
+| `elevation.print.rest.lg` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 6px 6px 3px 0 rgba(0,0,0,.20)` | Matted print at rest >= 1024 when the print is wider than 600 px (longer lamp throw). Derivation (ds-v1.1, DEF-S1-007-03): same formula as print.rest for a representative 636 x 636 px print: o_x = o_y = 636/106 = 6.0, u = clamp(636/97.5, 4, 8) = 6.5, blur = 0.535u = 3.5, rounded down to 3 so the edge stays crisp. One constant for prints 600-900 px wide; the hero (W up to 1200) uses print.hero.lg = the Easel lgReference. |
 | `elevation.print.hero` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,…` | hero.cinematic print shadow (variants.md §2), below 1024. Same lamp as E1 but a separate token: entrance.hang may fade it 0 -> 1 on a ::after layer (opacity only). Supplies the DEF-S1-002-01 values: the 390 hero mat reads by its E1 band (1.75:1) and the top hairline. |
 | `elevation.print.hero.lg` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 11.3px 7.5px 4.2px 0 rgba(0,0,0…` | hero.cinematic print shadow >= 1024. |
 | `elevation.none` | shadow | `none` | No elevation: sheet, menu, chips, buttons, tiles. Separation comes from scrims, tone and rules. |
@@ -1107,5 +1132,24 @@ Generated from tokens.json (353 tokens). Every token path is listed with its typ
 - **Q3 (builder, S2-003):** compute fallback-font metric overrides from the font files and record the values in a ds-v1.x patch (no visual change).
 - **Q4 (owner):** will names or places with diacritics (IAST) appear? If so, add a latin-ext face, measure it against the 80 KB route budget, and record the result.
 - **Q5 (motion-designer, S1-006):** if `easel.alpha.shadow` is tuned away from 0.20, the print elevations follow by CSS reference, but the static strings in `elevation.*` must be regenerated in the same version bump.
-- **Q6 (orchestrator → planner and motion-designer; must be settled before S3-016):** while the slideshow plays, motion-tokens §4 at `bff462f` says a manual step **stops** the slideshow, but the S3-016 AC says the arrow keys "restart the interval". `components/viewer.md` follows the approved motion spec until this is decided.
-- **Q7 (S1-008 / S2 registry):** D1 renders `caption_display: overlay` as `below`, because no text is ever set on a photograph, and it renders `hero.cinematic` `full-bleed` as a viewport-wide matted print. Should these values stay in the enums (rendered as described) or be removed in the S2 registry binding?
+- **Q6, decided on the design side (ds-v1.1; endorsed in REV-S1-007-01 §5):** **a manual step (Prev, Next, an arrow key or a swipe) stops the slideshow**, exactly as motion-tokens §4 at `bff462f` says. `components/viewer.md` §5 now states this plainly. The planner still has to amend the S3-016 AC ("restart the interval") to match. That is a planning change, not a design one.
+- **Q7 (S1-008 / S2 registry):** D1 renders `caption_display: overlay` as `below` and **`teaser.link` `overlay` as `media-left`** (ds-v1.1, DEF-S1-007-02), because no text is ever set on a photograph. It renders `hero.cinematic` `full-bleed` as a viewport-wide matted print. **S1-008 recommendation:** remove both `overlay` values from the S2 enums with upcasters (`overlay` → `below`; `overlay` → `media-left`), and keep `full-bleed`, which is a real, distinct composition at ≥ 768 (`design/ui/sections/hero.cinematic.md`). The S2 registry task decides.
+
+## 18. ds-v1.1 change log (S1-008 patch; re-review required)
+ds-v1 was approved at `030c7ff` (REV-S1-007-01, 93.8). ds-v1.1 changes only what the review asked for. No colour, type size, spacing step, elevation value or motion token changed, so every ds-v1 contrast figure stands.
+
+| # | Defect / item | Change | Files |
+|---|---|---|---|
+| 1 | **DEF-S1-007-01** (medium) chip-bar focus ring clipped; 4 px gap | **Option (a):** the scroller's `padding-block` is **5 px** (ring 3 + offset 2), so `overflow-x: auto` clips nothing. The chip stays 44, so the bar is **54** (`layout.chapterBar.height` 48 → 54; new `layout.chapterBar.paddingBlock` 5). The sticky bar now occupies y 56–110 at 390. Chapter `scroll-margin-top` 120 / 136 → **126 / 142** (`layout.scrollPadding.chapters.*`). Chip gap 4 → **8** (new `size.chip.gap`), which meets the ≥ 8 px rule with no exception; a focused chip's ring ends 3 px before the neighbouring chip. The 12-chapter worst case scrolls 12 × 240 + 11 × 8 = 2,968 px. The `focus-ring.md` §4 example arithmetic is corrected. Rendered proof: `design/prototypes/ui-home/chapter-bar.html`, capture `ui-home-chipbar-focus-390-chromium.png` | tokens.json; §5.2, §6 here; `components/chapter-bar.md` §1–§4, §6, §10; `components/focus-ring.md` §4, §6 |
+| 2 | **DEF-S1-007-02** (low) `teaser.link` `overlay` had no D1 rule | `overlay` renders as `media-left`; recommendation to remove it in S2 with an upcaster | §9, Q7 here; `components/matted-print.md` §1; `design/ui/sections/teaser.link.md` |
+| 3a | DEF-S1-007-03: "fine 16" | The section intro is `type.body` (17 / 1.55). `type.fine` is 14 and is not used for intros | `components/section-heading.md` §1 |
+| 3b | DEF-S1-007-03: untokenised field error | New **`type.error`** (Sans 600 16 / 1.35, after "!", in `--error`) replaces "600 15" | tokens.json; `components/form-field.md` §1, §3, §12 |
+| 3c | DEF-S1-007-03: "Name" vs "Your name" | The anatomy now uses **"Your name"**, as in the §2 field table | `components/form-field.md` §1 |
+| 3d | DEF-S1-007-03: "Q-V1" vs Q6 | Renamed **Q6**, and the decision is stated plainly (item 4) | `components/viewer.md` §5 |
+| 3e | DEF-S1-007-03: a disabled token used for a decorative icon box | New **`color.ink.raised`** `#2E2B25` and **`component.row.iconBg.ink`** for the contact band's icon boxes, plus `component.row.iconBg` (paper) and `component.row.iconBg.primary` (white 16 %), so every icon box is tokenised. Glyph contrast rows were added to the validator (12.19:1, 16.34:1, 5.44:1 and 6.10:1) | tokens.json; §12; `components/cta-band.md` §1, §10; `components/contact-sheet.md` §1, §11; `tools/check-tokens.mjs` |
+| 3f | DEF-S1-007-03: the ≥ 768 panel moved on `translateX`, which is not in motion-tokens §7 | The ≥ 768 right panel now uses **only approved motion**: an opacity fade ≤ 150 ms (`motion["sheet.reduced"]`), or none under reduced motion. The bottom sheet below 768 keeps the 240 ms translateY. A translateX slide is recorded as a proposal for the motion-designer, not used | `components/contact-sheet.md` §10 |
+| 3g | DEF-S1-007-03: `print.rest.lg` derivation not stated | Lamp-formula derivation for `print.rest`, `print.rest.lg` and `print.hero.lg` (§8.3 note and both `$description`s) | tokens.json; §8.3 |
+| 4 | **Q6** design decision | A manual step stops the slideshow (motion spec kept). The S3-016 AC amendment stays with the planner | `components/viewer.md` §5; Q6 here |
+| 5 | Same rule as DEF-S1-007-01, found while designing the S1-008 shell | The ≥ 1024 header nav gap was 4; it is now **8**, so nav targets meet the ≥ 8 px spacing rule and a focused nav link's ring never touches its neighbour | `components/header.md` §1, §4 |
+
+**Validator:** `node design/design-system/tools/check-tokens.mjs` passes after the patch: 360 tokens, all documented, 238 contrast pairs, 0 failures, motion verbatim at `bff462f`.

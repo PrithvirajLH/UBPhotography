@@ -1,6 +1,7 @@
-# Component specifications (ds-v1)
+# Component specifications (ds-v1.1)
 
-- **Task:** S1-007 · **Label:** `ds-v1` · Tokens: `../tokens.json` (documented in `../tokens.md`).
+- **Task:** S1-007 (ds-v1, approved at `030c7ff`) · **Patch:** S1-008 · **Label:** `ds-v1.1` · Tokens: `../tokens.json` (documented in `../tokens.md`; the change log is `../tokens.md` §18).
+- **ds-v1.1 changed specs:** `chapter-bar.md`, `focus-ring.md` (DEF-S1-007-01); `matted-print.md` (DEF-S1-007-02); `section-heading.md`, `form-field.md`, `viewer.md`, `cta-band.md`, `contact-sheet.md` (DEF-S1-007-03); `header.md` (desktop nav gap 8, same spacing rule). Each changed spec states its delta in its first line. Every other spec is unchanged from ds-v1.
 - **Order of design:** each spec is written for **390 px first**, then checked at 320–414, then enhanced for 768 and 1024 and up (UD-001). Desktop adds space and alternation; it never adds content or a feature that mobile lacks.
 - **Scope:** public-site components (S1-007 scope plus the brief's list). Page layouts are S1-008's, and admin components are S4-013's.
 - **Placeholders:** every brand fact (name, wordmark, phone, WhatsApp, email, region, hours, testimonials, credits) is a PLACEHOLDER rendered with `placeholder-label.md`. These specs define slots and limits. They never supply real values.

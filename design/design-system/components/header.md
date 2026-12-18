@@ -1,6 +1,6 @@
 # Header (wordmark, Contact button, Menu button, desktop nav)
 
-- **ds-v1** · Shell, on every public page (content-model §4.4; DR-7: Contact cannot be removed). Contact pattern A (UD-002 D2): one always-visible Contact button that opens the contact sheet, so any channel is ≤ 2 taps away (G-12).
+- **ds-v1.1** (delta, found while designing the S1-008 shell: the desktop nav gap is 8, not 4, to meet the ≥ 8 px target-spacing rule and keep focus rings clear of neighbours, the same rule as DEF-S1-007-01) · Shell, on every public page (content-model §4.4; DR-7: Contact cannot be removed). Contact pattern A (UD-002 D2): one always-visible Contact button that opens the contact sheet, so any channel is ≤ 2 taps away (G-12).
 - **Fixed surface:** always `surface.wall` of the active palette. It ignores section themes, so Contact looks the same everywhere.
 
 ## 1. Anatomy (390 × 56)
@@ -43,7 +43,7 @@
   - Contact and Menu sit flush right, with **Contact under the right thumb** but not in the corner, where the Menu button is.
 - **320–414:** the narrow variant applies below 360. From 360 to 414 the layout matches 390 (Contact x ≈ 254–346 at 390).
 - **768:** same as 390, with the extra width given to the wordmark side.
-- **1024+:** 72 px. Wordmark left; nav and Contact right (nav gap 4, nav-to-Contact 16).
+- **1024+:** 72 px. Wordmark left; nav and Contact right (nav gap **8**, ds-v1.1; nav-to-Contact 16). Nav links are 44 px tall with 8 px inline padding.
 - At 1920 the header content aligns to `layout.container.max` (1344) while the rule spans the full width.
 
 ## 5. Keyboard

@@ -1,14 +1,14 @@
 # Inquiry form fields and states
 
-- **ds-v1** · Renders `inquiry.form` (Contact page, pinned; content-model §4.3 #19) and its fields, which map to the private `inquiry` entity (§3.10). **Field labels, hints and errors are fixed UI copy owned by design** (§4.3 #19), and they are given here.
+- **ds-v1.1** (delta, DEF-S1-007-03: the error message uses the new `type.error` token, Sans 600 16 / 1.35, instead of an untokenised 600 15; the anatomy label reads "Your name", as in §2) · Renders `inquiry.form` (Contact page, pinned; content-model §4.3 #19) and its fields, which map to the private `inquiry` entity (§3.10). **Field labels, hints and errors are fixed UI copy owned by design** (§4.3 #19), and they are given here.
 - **Specifies the date field for DEF-S1-002-08:** dd/mm/yyyy for en-IN without depending on the native date picker. S1-008 renders it.
 - **Themes:** `surface.wall` (default) or `surface.ink`. Inputs are always `component.input.*` (white fill, ink text).
 
 ## 1. Field anatomy (390)
 ```
-Name                                    label: type.ui (Sans 600 16), --text; "(optional)" in type.fine --muted
+Your name                               label: type.ui (Sans 600 16), --text; "(optional)" in type.fine --muted
 Shown on our reply.                     hint (optional): type.fine 14, --muted
-! Enter your name.                      error (only when invalid): "!" + text, 600 15, --error
+! Enter your name.                      error (only when invalid): "!" + text, type.error (Sans 600 16/1.35), --error
 ┌──────────────────────────────────┐    input: 48 high, padding 12 14, type.input 17, white, 1.5 px --line border
 │                                  │    (2 px --error-border when invalid), radius 0, full width (350 at 390)
 └──────────────────────────────────┘
@@ -119,4 +119,4 @@ Shown on our reply.                     hint (optional): type.fine 14, --muted
 None. Errors and success move focus; nothing animates (motion-tokens §7).
 
 ## 12. Tokens used
-`component.input.*`, `type.ui`, `type.input`, `type.fine`, `--line`, `--text`, `--muted`, `--error`, `--error-border`, `color.error.*`, `color.disabled.*`, `size.input.height`, `size.textarea.minHeight`, `size.submit.height`, `border.control`, `border.error`, `space.5`, `accent.*` (submit), focus ring.
+`component.input.*`, `type.ui`, `type.input`, `type.fine`, `type.error` (ds-v1.1), `--line`, `--text`, `--muted`, `--error`, `--error-border`, `color.error.*`, `color.disabled.*`, `size.input.height`, `size.textarea.minHeight`, `size.submit.height`, `border.control`, `border.error`, `space.5`, `accent.*` (submit), focus ring.
