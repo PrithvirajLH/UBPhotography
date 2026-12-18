@@ -1,0 +1,738 @@
+# S2-015 — Portfolio motion specification (S3): reveals, viewer, slideshow, film facade, chapter jumps
+
+- **Version:** **portfolio-motion-v1** · **Owner:** motion-designer · **Date:** 2026-12-18 · **Task:** S2-015 (attempt 1)
+- **Written against:** `motion-tokens.md`, `variants.md`, `tiers.md` (motion-spec-v2, approved at `bff462f`, REV-S1-005-02);
+  `budgets.md` and `signature-spec.md` **v3 at `0c3584f`** (under review in S2-018; **cited, never edited** here); ds-v1.1
+  component specs `viewer.md`, `chapter-bar.md`, `gallery-tile.md`, `matted-print.md`, `button.md`, `project-card.md`;
+  published tokens `design/design-system/tokens.md` §13 "motion"; ADR-0009, ADR-0014, ADR-0016, **ADR-0017** (parts A, B,
+  F) and **Amendment 1 part G**; UD-004 (F1, F4); content model §4.3 and §13; PRODUCT-REQUIREMENTS P5–P7, P17, P20, P21.
+  All read 2026-12-18 at `0d62910`.
+- **Who builds from this:** S3-010 (section renderers and reveals), S3-011 (viewer), S3-012 (films), S3-015 (chapter bar),
+  S3-016 (slideshow). Every behaviour is given at **390 × 844 first**, then the changes at ≥ 768 and ≥ 1024.
+- **Engine:** CSS transitions, CSS scroll-driven animation and WAAPI only. **0 KB library JS.** No GSAP, no WebGL on any
+  S3 surface (the optional `signature.experience` on a project page follows `signature-spec.md` and is not re-specified).
+- **No new motion variant and no new motion token is introduced.** §12 lists the registry check and the doc-alignment
+  requests this spec raises.
+
+## How to read a transition card
+Every transition has an ID (R = reveal, V = viewer, S = slideshow, F = film, C = chapter bar, M = microinteraction,
+N = route) and a card with the same rows:
+
+| Row | Meaning |
+|---|---|
+| Trigger | The exact event that starts it |
+| Token / variant | Only names from `tokens.md` §13 "motion" / `variants.md` |
+| Duration, easing | Values taken from those tokens |
+| Properties | What animates. Compositor-only (`opacity`, `transform`/`translate`) unless stated |
+| 390 | Behaviour at 390 × 844 (designed first) |
+| ≥ 768 / ≥ 1024 | Only the differences |
+| Interruption | What happens if anything arrives mid-flight |
+| Reduced motion / T4 | The equivalent (opacity-only or none, R-030) |
+| Focus, announcement | When focus moves and when live regions are written, in ms from the trigger |
+| Flash | The statement under the ADR-0017 Amendment 1 part G reading (§0.5) |
+| Budget | JS, frames, memory, transfer impact (§10 has the totals) |
+
+---
+
+## 0. Ground rules for every S3 transition
+
+### 0.1 The token set (complete; nothing else is used)
+| Token (published name) | Value | Used by |
+|---|---|---|
+| `motion.ease.fade` | `cubic-bezier(0.25, 0.10, 0.25, 1.00)` | V1, V3, V4, R2, R3 (T3), N1 |
+| `motion.ease.rise` | `cubic-bezier(0.20, 0.70, 0.20, 1.00)` | R1 (T1/T2) |
+| `motion.ease.exposure` | `cubic-bezier(0.12, 0.60, 0.24, 1.00)` | R3 (T1/T2) |
+| `motion.ease.linear` | `linear` | R4 |
+| `motion.dur.ack` | 0 ms (next frame) | counters, `aria-current`, toggle names, chip underline |
+| `motion.dur.instant` | 80 ms | M1 press tone |
+| `motion.dur.quick.caption` | 150 ms | V4 LQIP → photo sharpen (its stated use: "LQIP → photo fade") |
+| `motion.dur.view` | 200 ms | N1 route cross-fade |
+| `motion.viewer.slide` | 200 ms | V3, V4, S2 |
+| `motion.viewer.open` | 240 ms | V1 |
+| `motion.dur.reveal` | 360 ms | R1, R2, R3 label |
+| `motion.dur.reveal.exposure` | 600 ms | R3 photo (T1/T2) |
+| `motion.variant.revealStagger.step` / `.rise` | 60 ms (T1/T2), 40 ms (T3) / 12 px | R1 |
+| `motion.stagger.reveal.max` | 6 (4 at T3, `variants.md` §2) | R1 |
+| `motion.variant.revealExposure.labelDelay` | 120 ms | R3 |
+| `motion.variant.driftDepth.range` | 8 px below 1024, 16 px from 1024 | R4 |
+| `motion.trigger.reveal.threshold` / `.rootMargin` | 0.2 / `0px 0px -8% 0px` | R1–R3 |
+| `motion.slideshow.interval` | **5 s** (this spec confirms it; §3.1) | S1 |
+| `motion.flash.window.maxStarts` / `.ms` | 2 / 1000 ms | the viewer limiter VL (§0.5) |
+| `motion.gesture.edge` / `.commit` / `.ratio` / `.time` / `.abort.dy` | 20 px / 32 px / 1.5 / 500 ms / 24 px | V6 swipe |
+
+Non-motion values this spec reads (UI tokens, never redefined here): `layout.scrollPadding.chapters.base` (126) / `.lg`
+(142), `layout.header.height.*`, `layout.chapterBar.height`, `component.viewer.bg` (ink). Behaviour constants that are
+not durations (for example "latest request wins") are rules, not tokens.
+
+### 0.2 Motion mode: resolved live, at the start of every transition
+```
+mode() = 'still' if html[data-motion="reduce"]                       // OS reduce, site switch, Save-Data (tiers.md §2.1 A1–A3)
+              or matchMedia('(prefers-reduced-motion: reduce)').matches
+              or html[data-motion] is absent (no JS ran)            // no JS = T4 by construction
+       = 't3'    if html[data-tier="3"]                              // set by tiers.md Stage B
+       = 'full'  otherwise
+```
+- `mode()` is read **when a transition starts**, never cached at page load, so a live OS change or the site switch takes
+  effect on the next transition, and §8.2 handles a change mid-flight.
+- **The viewer, slideshow, film facade and chapter bar** only distinguish `still` from animated. Their T1, T2 and T3
+  behaviour is identical (cheap compositor fades or native scrolling), so they never wait for Stage B. **Reveals** also
+  need `t3` versus `full`, and they arm only after Stage B (§1.1).
+- Under `still`, every transition in this file is an instant cut or does not exist, and no motion code is fetched beyond
+  what the feature itself needs to work (the viewer and chip bar are content access, not motion).
+
+### 0.3 "Never animate over the photograph being viewed": the operational definition
+A photograph (or film poster or playing film) is **being viewed** from the frame it is fully displayed until the visitor
+asks for something else (a step, Close, a scroll that moves it, a link). While it is being viewed:
+1. **No element is ever painted above its box.** Viewer controls, captions, counters and announcements live in the ink
+   chrome above and below the photo area (`viewer.md` §1). The film Play pill is the one approved overlay and only sits
+   on a poster that is *not yet playing* (`tokens.md` §2 rule; F1–F3).
+2. **No timed animation is applied to it.** Its `opacity` and `transform` do not change on any clock. The only changes
+   are (a) **direct manipulation** that follows the visitor's fingers or keys 1:1 (pinch, pan, zoom button, V5), with
+   no easing, fling or bounce, and (b) a change the visitor asked for (V3/V4, S2), which replaces it.
+3. **During a change, nothing is drawn over the incoming photograph except its own fade-in**, and the outgoing photograph
+   is only ever *under* the incoming layer (V3). There is no scrim, no wipe, no shared-element flight of a thumbnail
+   (`motion-tokens.md` §7: no FLIP over the photo), and no blur or `filter`.
+4. **Entry reveals (R1–R3) end before the photograph can be studied:** ≤ 600 ms per element from its own start, and
+   they never run on a photograph that was already on screen (§1.1 rule A3).
+
+### 0.4 Focus and announcement timing (applies to every card)
+- **Focus moves in the same task as the trigger** (the `click`/`keydown`/`pointerup` handler), before any animation
+  starts. No focus move ever waits for an animation, a `transitionend`, a `finish` promise, a decode or a `scrollend`.
+  Bound: **focus placement ≤ 100 ms after the trigger**, and in practice 0 ms plus the handler's own run time.
+- **Live regions are written in the same task as the logical state change**, which is when the request is *accepted*,
+  not when the pixels finish. The pixels may still be fading, waiting for decode, or waiting for the flash limiter;
+  the counter, `aria-current`, toggle names and the "n of m" region already say where the visitor is.
+  - This is how this spec reads `motion-tokens.md` §7 "Live-region announcements: settled states only" for the viewer:
+    the **logical position** is the settled state; a request superseded before it is accepted is never announced. The
+    reading is raised as a clarification for the next tokens version (§12, DA-2); it lowers nothing.
+  - Bound: **announcement text written ≤ 100 ms after the trigger.**
+- **Focus is never placed on an invisible element for longer than the transition that reveals it,** and a focus or
+  pointer event inside a not-yet-revealed element finishes its reveal at once (§1.4).
+
+### 0.5 Flash safety: the reading used, and the viewer limiter (VL)
+**Reading.** ADR-0017 Amendment 1 part G (`signature-spec.md` §8.3, method A): count per 10° field position
+(341·W/1024 × 256·W/1024; 129.9 × 97.5 CSS px at 390), increases and decreases as separate masks each ≥ 25 % of the field,
+one transition per field position per frame pair, a flash = two opposing transitions over time. **Pass: method A ≤ 2 in
+any 1000 ms window**; the literal count (concurrent opposite changes counted as a pair) and method C are reported, and
+**literal > 3 is a defect**. Analysis is made at a static scroll position: content moved by the visitor's own scrolling
+is the content itself, not a luminance change created by motion.
+
+**Per-pixel monotonicity (design rule for every S3 fade).** Each fade in this file interpolates every pixel once, from
+its old value to its new value, with no dip through another colour. So one fade is **at most one transition per field
+position** (part G rule 2 covers fields that brighten in one part and darken in another).
+
+**The viewer limiter VL** (normative for S3-011 and S3-016; it is the `tiers.md` §7.1 `allowStart(t, S)` /
+`nextAllowed(t, S)` pair, reused unchanged, fed with **completion** timestamps):
+- **Viewer events:** V1 open, V3/V4 change (each step, including the LQIP sharpen), S2 slideshow change, and V2 close.
+- **What is recorded:** one list S per viewer instance, `performance.now()` (wall clock, never paused), holding each
+  event's **completion time**: the frame its fade finishes (naturally or by `finish()`), or the frame of an instant cut or
+  close. Viewer fades never overlap: a new event first `finish()`es a running fade, which records that fade's completion
+  at that moment.
+- **Limited events** (V1, V3, V4, S2) may start at t only if `allowStart(t, S)`: fewer than `flash.window.maxStarts` =
+  **2** completions lie in **(t − 1000, t]** (`flash.window.ms`). Otherwise they wait until `nextAllowed(t, S)` =
+  max(t, S[n−2] + 1000).
+- **Why completions and not starts:** recording the later of the two moments can only make the window stricter (a
+  tightening of the token's "starts" wording, raised as DA-4). It is needed because a 200 or 240 ms fade that started just
+  before a window can still cross the luminance threshold inside it; with start times, a window could hold four
+  transitions.
+- **Close (V2) is never delayed** (Escape must always work at once) but it is recorded, so it counts against the next open.
+- **Latest request wins** while waiting. Only the newest target is rendered; superseded targets are dropped silently (their
+  counter and region text were already replaced, §0.4).
+- **Applies at every tier, including T4.** At T4 the changes are instant cuts, and the same window applies (it is stricter
+  than the Easel's 250 ms T4 spacing; see §13 Q4 for why).
+- **Bound (derivation).** Take any window W = (t − 1000, t] and the latest limited event L that starts inside W at s_L.
+  Every other event whose transition can fall in W completed after t − 1000 ≥ s_L − 1000, so `allowStart` at s_L admits
+  **at most one** such event before L. After L, a second limited event is refused until two completions (L's and any
+  close) have left the window, so at most **one close** follows L inside W. If no limited event starts inside W, W holds
+  at most the completion of one fade begun before W plus the one close that can follow it. Every viewer event is one
+  transition per field position (per-pixel monotone), so **W holds ≤ 3 transitions per field position**: **method A ≤ 1
+  flash** (≤ 2 even if every sliding pair is counted) and **literal ≤ 3**. QA confirms with the §9.2 patterns.
+- **Cost to the visitor.** At normal browsing rates (≤ 1 step every 500 ms) nothing ever waits. Flicking faster, the
+  counter and "n of m" keep up at once (§0.4) and the photograph follows at ≤ 2 changes per second. Re-opening the viewer
+  within a second of opening and closing it waits < 1000 ms (§2, V1).
+
+### 0.6 Interruption primitives (WAAPI and CSS)
+| Primitive | Meaning | Used by |
+|---|---|---|
+| `finish()` | Jump to the end state in the same frame | every viewer fade on interrupt; reduced-motion change mid-flight |
+| `commitStyles()` + `cancel()` | Freeze the current value as a static style and stop | R4 drift freeze when a film plays (F7) |
+| class add with `data-reveal-instant` | Set a reveal's end state with transitions suppressed for that frame | §1.4 finalisation |
+| `scrollIntoView` / `scrollTo` re-issue | A new native scroll replaces the running one | C1, C3 |
+| none needed | The browser skips a running view transition on a new navigation | N1 |
+No animation in this file is ever *reversed*, and none ever restarts from 0 on the same element.
+
+### 0.7 Property ownership on S3 surfaces (extends `motion-tokens.md` §4 rule 1)
+| Element / property | Sole owner | Notes |
+|---|---|---|
+| Reveal target `opacity`, `transform` (cards, tiles, section, print image, wall label) | Reveal controller (CSS transitions by class) | One variant per section, so drift never shares an element |
+| Print wrapper `translate` | `drift.depth` CSS view timeline | Handover to a static value by the film controller (F7) |
+| Viewer `<dialog>` `opacity` | Viewer controller (V1) | |
+| Viewer incoming slide layer `opacity` | Viewer controller (V3, V4) | The slideshow never animates; it calls the S3-011 controller API |
+| Viewer photo `transform` (zoom, pan) | Zoom handler, direct manipulation only (V5) | Never a timed animation |
+| Film poster facade presence | Film controller (F3, F6) | |
+| Chip `aria-current` and underline | Chip-bar script (C2) | Instant |
+| Chip scroller `scrollLeft` | Chip-bar script (C3) | Suspended while the visitor interacts with the bar |
+| Document scroll | The visitor and the browser | The chip bar issues one native `scrollIntoView` per activation (C1); nothing else scrolls the page |
+| Button and pill `background-color` | CSS transition (M1) | The only non-compositor property, approved in `motion-tokens.md` §7, on controls only, never on photos |
+
+---
+
+## 1. Section reveals on S3 pages (390 first)
+
+### 1.1 Arming (when hidden initial states may exist)
+| Rule | Specification |
+|---|---|
+| A1 Lazy controller | The reveal controller (IntersectionObserver class toggles, ≤ 0.6 KB gzip planning figure) is **not** on the initial route. It is imported in the `tiers.md` Stage B idle callback (after `load`, `requestIdleCallback` timeout 3000 ms) and never under `mode() = 'still'` |
+| A2 Gate | Hidden initial states are declared only under `html[data-reveal="armed"]` **and** `html[data-motion="auto"]` **and** `@media (prefers-reduced-motion: no-preference)`. Until the controller arms, every section is simply visible. This is stricter than `variants.md` §2 (which gates on `data-motion` only) and needs no change there |
+| A3 Arming step (one frame) | In one rAF: read `getBoundingClientRect()` of every reveal target; every target with `top < innerHeight` (in **or above** the viewport, including after a `#chapter-…` load scroll or a restored scroll position) gets its end-state class with `data-reveal-instant`; then set `data-reveal="armed"`; then observe only the remaining targets (threshold 0.2, rootMargin `0px 0px -8% 0px`, once, unobserve on fire) |
+| A4 No CLS | `opacity` and `transform` do not affect layout; arming never changes a box. CLS contribution 0 |
+| A5 T3 parameters | If `data-tier="3"` at arming, the controller sets `data-reveal-tier="3"`, and the CSS uses the T3 rows of `variants.md` §2 |
+| A6 Missing IO | No `IntersectionObserver`: the controller does not arm (variant behaves as `none`) |
+
+### 1.2 Which elements each S3 section reveals (registry: `variants.md` §3 / ADR-0017 part F)
+| Section type | Allowed | Reveal target at 390 | ≥ 768 / ≥ 1024 difference |
+|---|---|---|---|
+| `work.index` (grid, list) | `none`, `reveal.stagger` | Each project card (`project-card.md`); list rows | More cards per IO batch; the cap still applies |
+| `collection.projects` (grid, list, mosaic) | `none`, `reveal.stagger` | Each card | Mosaic: the large first card is item 0 |
+| `films.index` (grid, list, feature-first) | `none`, `reveal.stagger` | Each film card; feature-first: the feature card is item 0 | same |
+| `gallery.grid` (uniform, masonry, filmstrip, editorial) | `none`, `reveal.stagger` | Each tile `<li>` including the "+n" tile; the heading and hint are **not** animated | 4 / 7 / 6 columns per row; masonry 3–4 columns (§1.4 order) |
+| `text.block` | `none`, `reveal.fade` | The section's content wrapper | same |
+| `film.feature` | `none`, `reveal.fade` | The section's content wrapper (poster print, Play pill, title, synopsis) | same |
+| `project.credits` | `none`, `reveal.fade` | The section's content wrapper | same |
+| `story.media` (all 6 layouts) | `none`, `reveal.exposure`, `drift.depth` | Exposure: every `<picture>` in the section together, then the wall label. Drift: every print wrapper | Drift range 16 px from 1024 |
+| `project.next` (banner, card) | `none`, `reveal.exposure` | The cover photo, then its label | same |
+| Reused on the Work page: `featured.work`, `collections.strip` | per the registry (`featured.work`: `none`, `reveal.stagger`, `reveal.exposure`; `collections.strip`: `none`, `reveal.stagger`) | per their specs | **§12 CL-1:** their section specs list other names; the registry wins |
+| Chapter headings (UD-004 F1) | — | **Never animated.** The heading is a focus target (C1) and must be visible the moment focus lands | — |
+
+### 1.3 Reveal cards
+
+**R1 `reveal.stagger`** (cards and gallery tiles)
+| Row | Specification |
+|---|---|
+| Trigger | Target crosses the IO threshold (§1.1); items entering in the same IO callback form one sequence, ordered by DOM order |
+| Token / variant | `reveal.stagger`; `dur.reveal`; `variant.revealStagger.step`, `.rise`; `stagger.reveal.max` |
+| Duration, easing | T1/T2: each item 360 ms, `ease.rise`, delay = min(i, 5) × 60 ms. T3: opacity only, 360 ms, `ease.fade`, delay = min(i, 3) × 40 ms. Longest sequence: 300 + 360 = **660 ms** (T3: 120 + 360 = 480 ms) |
+| Properties | `opacity` 0 → 1; `transform: translateY(12px)` → `none` (T1/T2 only). On the `<li>`, never on the `<img>` inside |
+| 390 | Uniform 3-column grid: a row of 3 tiles (111 × 139) usually enters per batch, so a typical sequence is 3 items, 480 ms. Cards (350 wide) enter one per batch |
+| ≥ 768 / ≥ 1024 | Rows of 4 / 7 tiles: items 6+ in a batch join slot 5 (T3: items 4+ join slot 3) |
+| Interruption | Runs to the end once started; never reverses; leaving the viewport keeps the end state (`motion-tokens.md` §4) |
+| Reduced motion / T4 | Not armed: all items visible from first paint |
+| Focus, announcement | Tiles and cards are focusable while revealing; `focusin` or `pointerdown` on any item of a running or pending sequence finalises that whole sequence (§1.4 F1). No announcements |
+| Flash | Each item changes each pixel once, one way, never back. A 10° field at 390 overlaps ≥ 25 % with at most 4 tiles (a 2 × 2 corner of 111 × 139 tiles), so ≤ 4 transitions per field position per sequence: **method A ≤ 2**, and only if dark and bright tiles alternate on a mid-tone surface; literal ≤ 3 (analytic); QA pattern P-grid (§9.2) |
+| Budget | 0 JS per item (CSS); ≤ 6 promoted layers for ≤ 660 ms (tile 111 × 139 at DPR 2.75: 0.47 MB each, ≤ 2.8 MB); 0 frames at rest |
+
+**R2 `reveal.fade`** (`text.block`, `film.feature`, `project.credits`)
+| Row | Specification |
+|---|---|
+| Trigger | Section wrapper crosses the IO threshold |
+| Token / variant | `reveal.fade`; `dur.reveal`; `ease.fade` |
+| Duration, easing | 360 ms, `ease.fade`, no translate, all tiers T1–T3 |
+| Properties | `opacity` 0 → 1 on the content wrapper |
+| 390 | One wrapper per section. In `film.feature` the Play pill fades with its poster (it is part of the print); see focus rule |
+| ≥ 768 / ≥ 1024 | Same |
+| Interruption | Runs to the end; never reverses |
+| Reduced motion / T4 | Visible from first paint |
+| Focus, announcement | `focusin`/`pointerdown` inside finalises (§1.4 F1), so the Play pill is never operated while translucent for longer than one frame |
+| Flash | One monotone transition per field position, once per page view: method A 0, literal ≤ 1 |
+| Budget | 0 JS (CSS); one layer of the section box for 360 ms (a 390 × 600 wrapper at DPR 2.75: 7.1 MB, ≤ 16 MB ✓) |
+
+**R3 `reveal.exposure`** (`story.media`, `project.next`)
+| Row | Specification |
+|---|---|
+| Trigger | The section's first print crosses the IO threshold |
+| Token / variant | `reveal.exposure`; `dur.reveal.exposure`, `ease.exposure`, `variant.revealExposure.labelDelay`, `dur.reveal` |
+| Duration, easing | T1/T2: every `<picture>` of the section 0 → 1 over 600 ms (`ease.exposure`) **together** (pair and triptych expose as one print set, no stagger); the wall label 0 → 1 over 360 ms starting 120 ms later (ends at 480 ms). T3: pictures 360 ms `ease.fade`, label with them, no delay |
+| Properties | `opacity` on `<picture>` (the image box inside the mat) and on the wall label. **The mat, its elevation and E1 never animate** (`matted-print.md` §9) |
+| 390 | Inset 350-wide print: paper mat present from the start, photo builds on it. Film poster items: the target is the poster box **including the Play pill** (the pill is drawn on the print, so it builds with it; the pill's own opacity is never animated separately) |
+| ≥ 768 / ≥ 1024 | Offset layouts: the label beside the print follows the same 120 ms delay |
+| Interruption | Runs to the end; never reverses |
+| Reduced motion / T4 | Print, poster, pill and label visible from first paint |
+| Focus, announcement | `focusin`/`pointerdown` inside finalises (§1.4 F1). No announcements |
+| Flash | Each picture changes from paper (`#FBF9F4`, L ≈ 0.95) to the photo, once, monotone; label text is below the 25 % field area. Method A 0, literal ≤ 1 per field position |
+| Budget | 0 JS (CSS); layers = picture boxes for 600 ms (350 × 438 at DPR 2.75: 4.6 MB; triptych 3 × 109 × 136: 1.3 MB) |
+
+**R4 `drift.depth`** (`story.media` only; T1/T2)
+| Row | Specification |
+|---|---|
+| Trigger | Native scroll position, observed by `animation-timeline: view()` on each print wrapper. No JS scroll listener |
+| Token / variant | `drift.depth`; `variant.driftDepth.range`; `ease.linear` |
+| Duration, easing | Scroll-linked progress across the wrapper's view range, `linear` |
+| Properties | `translate` of the **whole print wrapper** (mat + photo), +8 px → −8 px at 390. Never the `<img>` inside the mat, so nothing is cropped |
+| 390 | All print wrappers in a pair/triptych drift with the same parameters (they move as one set) |
+| ≥ 768 / ≥ 1024 | ±16 px from 1024 |
+| Interruption | Follows scroll by definition; stops with scroll. **Freeze rule F7:** when a film in that print starts playing, its drift is frozen in place |
+| Reduced motion / T4 | Static. T3: static (`variants.md` §2). Unsupported `animation-timeline`: static |
+| Focus, announcement | None |
+| Flash | Moves with the visitor's own scroll; a 16 px shift is content motion, not a luminance event |
+| Budget | 0 JS; one layer per print while in view (350 × 462 at DPR 2.75: 4.9 MB); runs on the compositor |
+
+### 1.4 Reveal edge cases (normative)
+| ID | Case | Rule |
+|---|---|---|
+| F1 | Keyboard or touch reaches an unrevealed or revealing item | `focusin` or `pointerdown` on (or inside) a reveal target finalises its whole sequence with `data-reveal-instant` in the same task. Focus is never on a hidden element |
+| F2 | Chapter jump (C1) or any in-page anchor activation | Before the scroll starts, every unrevealed target whose top is above the destination heading's bottom + one viewport height is finalised instantly. The visitor lands on finished content, and nothing fades while it flies past |
+| F3 | Page loaded with `#chapter-…` or restored scroll (bfcache, reload) | Covered by A3: anything in or above the viewport at arming is final. bfcache restores the DOM with classes intact; nothing re-runs |
+| F4 | `gallery.grid` **filmstrip** (horizontal inner scroll) | The observed target is the strip, not each tile. On entry, the tiles intersecting the strip's clip box form the sequence; every other tile is finalised in the same frame, so horizontal scrolling never shows a fade |
+| F5 | **Masonry** (CSS columns) | DOM order inside one IO callback already reads left to right across a band, because a callback only contains items entering at the same scroll moment. No reordering |
+| F6 | "Load more" (`work.index`), "Show more photographs" (project gallery pagination at 60), category filter | Appended or filtered-in items render in their end state (no reveal). The visitor asked for them and focus moves to the first new item (UI rule). No FLIP or layout animation on filter |
+| F7 | Layout changes after arming (fonts, images, orientation) | IO handles them. A target that was in view when it changed is already final |
+| F8 | Reduced motion turns on after arming | All pending targets finalised in the same frame; the controller disconnects (§8.2) |
+
+---
+
+## 2. Viewer: open, close, change, zoom, swipe (390 first)
+
+### 2.1 Layer structure the motion needs (S3-011)
+```
+<dialog class="viewer">                   ink, full viewport; opened with showModal(); ::backdrop transparent
+  toolbar 0–56                            counter · Play/Pause · Zoom · Close        (chrome, never over the photo)
+  <div class="photo-area">                flexible box; overflow: hidden (static clip, never animated)
+    <div class="slide is-current">        position: absolute; inset: 0; background: component.viewer.bg (opaque ink)
+      <img> (object-fit: contain)  — or LQIP <img>, plate, film poster + pill, error text
+    </div>
+    <div class="slide is-incoming">       added only during a change; same box; OPAQUE ink background
+  </div>
+  caption · nav row 56                    (chrome)
+</dialog>
+```
+- **Why the incoming slide has an opaque ink background:** the composite is α·incoming + (1 − α)·outgoing at every pixel,
+  including letterbox areas where the two photographs have different aspect ratios. Every pixel therefore moves once,
+  monotonically, from its old to its new value. A symmetric cross-fade (both layers fading) would dip toward ink in the
+  middle and could create two opposing transitions per change; it is **not** allowed.
+- **Caption-height changes:** the photo area's height depends on the caption (`viewer.md` §4). At the start of a change,
+  the outgoing slide's current pixel box is frozen (`top/left/width/height` written once from its rect; a layout capture,
+  not an animation), then the new caption is applied, and the incoming slide fills the new photo area. The outgoing
+  photograph never rescales or jumps; the static `overflow: hidden` clips it to the area. §13 Q2 asks the UI lane whether
+  a fixed caption reservation is preferred.
+
+### 2.2 Viewer cards
+
+**V1 Open** (from a gallery tile, "+n" tile or video tile)
+| Row | Specification |
+|---|---|
+| Trigger | `click` on a tile `<button>` (pointer, touch or Enter/Space) |
+| Token | `viewer.open` 240 ms; `ease.fade` |
+| Duration, easing | 240 ms, `ease.fade`. Layer opacity at 50 ms = 0.31, at 100 ms = **0.71**, at 240 ms = 1 |
+| Properties | `opacity` 0 → 1 on the `<dialog>` element. Nothing translates or scales; **the thumbnail does not fly** |
+| 390 | In one task: `showModal()` (`autofocus` on Close), write the counter and slide region, start the WAAPI fade (VL records its completion at 240 ms, or at `finish()`). If the target photo is decoded (the tile's 640 w is not used; the 1080 w is pre-warmed from `pointerdown`), it is inside the fading layer. If not, the slide shows the LQIP (T1–T3) or `dominant_color` plate (T4), and V4's sharpen follows after the open fade ends |
+| ≥ 768 / ≥ 1024 | Same. Photo box larger (1920 w rendition); caption column at ≥ 1024 landscape |
+| Interruption | Close during the open fade: `finish()` the fade, then V2 in the same task. A step during the open fade: `finish()` the open fade first (the two fades never overlap), then V3. A second tile activation is impossible (background inert) |
+| Reduced motion / T4 | Instant: `showModal()` with no fade |
+| Focus, announcement | Focus on Close at **0 ms** (same task as `showModal()`). Slide region "Photograph n of m: <alt>" written in the same task (polite; the dialog's own name is announced first by screen readers). Status region untouched. **Nothing plays** |
+| VL | Limited event. Deferred only if two viewer events completed in the previous 1000 ms (an open and a close, or an open and a step, inside one second): the tile shows its pressed state and the open runs at `nextAllowed` (< 1000 ms), with focus placed then. At any slower rate the 0 ms focus rule holds |
+| Flash | One monotone transition (page → ink + photo) per field position. Counted in VL, so open/close toggling yields ≤ 3 transitions per window (§0.5): method A ≤ 1, literal ≤ 3 |
+| Budget | WAAPI fade ≈ 0.1 KB inside the lazy viewer chunk. One full-viewport layer for 240 ms: 390 × 844 at DPR 2.75 = **9.96 MB** (DPR 3: 11.85 MB), 1440 × 900 at DPR 2 = 20.7 MB, 1920 × 1080 at DPR 2 = 33.2 MB; checked against the tier ceiling by the guard in §2.4. Released at `finish` |
+
+**V2 Close**
+| Row | Specification |
+|---|---|
+| Trigger | Close button, Escape (also stops the slideshow, S3) |
+| Token | none: **instant at every tier** |
+| Properties | None animated. `dialog.close()` |
+| 390 | In one task: `finish()` any running fade, drop any VL-pending target, `dialog.close()`, focus the originating tile (S3-011 rule, even if the visitor stepped to another item), record the close in VL |
+| ≥ 768 / ≥ 1024 | Same |
+| Interruption | Always wins over everything; never deferred |
+| Reduced motion / T4 | Identical (instant) |
+| Focus, announcement | Focus on the originating tile at **0 ms**; the page has not scrolled beneath the modal, so the tile is in view; if a resize moved it, the native focus scroll is instant (no CSS smooth scrolling exists on the site, §5) |
+| Why no fade-out | Returning focus at once requires the modal to be gone; a fade-out of a top-layer `<dialog>` after `close()` needs `transition-behavior: allow-discrete` on `overlay`, which Gecko lacks, so behaviour would differ by engine. Exiting like stepping back from a print, at once, is also the calmer choice. An exit fade would need a new token (§12, not requested) |
+| Flash | One transition (ink → page). Recorded in VL |
+| Budget | 0 |
+
+**V3 Change, warm path** (target decoded; manual Prev/Next, arrow key, swipe; or slideshow advance S2)
+| Row | Specification |
+|---|---|
+| Trigger | Prev/Next `click`, ← / → (dialog-scoped, plain keys, `repeat` ignored), committed swipe (V6), or `controller.next()` from the slideshow |
+| Token | `viewer.slide` 200 ms; `ease.fade`; VL (`flash.window.*`) |
+| Duration, easing | 200 ms, `ease.fade`. Incoming opacity at 100 ms = **0.80** |
+| Properties | `opacity` 0 → 1 on the **incoming slide only** (opaque ink + photo). The outgoing slide is not animated; it is removed in the frame the fade finishes |
+| 390 | Request accepted (same task): counter "n of m" (`dur.ack`), slide region text, Prev/Next `aria-disabled` at the ends (no wrap-around). If VL allows: freeze outgoing box, apply caption, attach the incoming slide, start the fade (VL records its completion). If VL defers: nothing on screen moves until `nextAllowed`; the counter already shows the target; latest request wins |
+| ≥ 768 / ≥ 1024 | Same; Prev/Next sit at the photo's vertical centre outside the image box |
+| Interruption | A new step while fading: `finish()` the running fade (incoming becomes current), then a new V3 for the new target, subject to VL. Close: V2. Zoom during a fade: `finish()` first. Orientation change, `visibilitychange` (hidden) or a reduced-motion change: `finish()` |
+| Reduced motion / T4 | **Instant cut** at the same moment the fade would start: the incoming slide is attached at opacity 1 and the outgoing removed in the same frame. No pan, no zoom, no cross-fade. VL still applies |
+| Focus, announcement | Focus stays on the control the visitor used (Prev, Next or the photo region for arrows/swipe); it never moves on a change. Slide region written ≤ 100 ms after the trigger (same task), even when the pixels are deferred by VL. While the slideshow plays, that region is `aria-live="off"` (S) |
+| Flash | One monotone transition per field position per change (§2.1). With VL: **method A ≤ 1, literal ≤ 3** per 1000 ms (§0.5) |
+| Budget | ≈ 0.4 KB (fade, freeze, VL call) in the viewer chunk. Transient layer = photo area: 390 × ~690 at DPR 2.75 = **8.1 MB** for 200 ms (the 4:5 photo box itself 5.8 MB). Decoded images held by the viewer: ≤ 2 (the shown photo and one other: the n ± 1 prefetch in the direction of travel or the pending target), mirroring `budgets.md` §3.1; the outgoing bitmap is released when the fade ends |
+
+**V4 Change, cold path** (target not decoded yet)
+| Row | Specification |
+|---|---|
+| Trigger | As V3, when `img.decode()` for the target has not resolved |
+| Token | Step 1: `viewer.slide` 200 ms. Step 2: `dur.quick.caption` 150 ms ("LQIP → photo fade"). `ease.fade` both; VL |
+| Properties | Step 1: incoming slide = ink + **LQIP** of the target (≤ 300-byte data URI, `object-fit: contain`, no blur filter), `opacity` 0 → 1. Step 2 (when decoded): a second incoming slide = ink + photo, `opacity` 0 → 1 over the LQIP slide |
+| 390 | The counter and region update at once; the LQIP arrives in ≤ 200 ms, so the visitor always sees that the step happened. **No spinner.** Decode failure: step 2 shows "This photograph could not be loaded." with the alt text on ink (`viewer.md` error state), using the same 150 ms fade |
+| ≥ 768 / ≥ 1024 | Same (1920 w decodes take longer; the rule is unchanged) |
+| Interruption | A new step before step 2: step 2 is dropped for the abandoned target (its decode may finish in the background but is never shown); `finish()` step 1 if running; new request per V3/V4 |
+| Reduced motion / T4 | Step 1 is an instant cut to the target's **`dominant_color` plate** (`viewer.md` loading state), step 2 an instant cut to the photo |
+| Focus, announcement | As V3 (announced at acceptance, not at step 2) |
+| Flash | **Each step is a limited VL event.** The LQIP → photo step is close to luminance-neutral per field (the LQIP is the photo's low-pass), but it is counted anyway, so the VL bound of §0.5 holds without an exception |
+| Budget | As V3; LQIP bitmap is negligible (≤ 32 × 40 px) |
+
+**V5 Zoom and pan** (no timed animation, ever)
+| Row | Specification |
+|---|---|
+| Trigger | Zoom button, pinch, one-finger drag or arrow keys when zoomed; double-tap only if S3-011 builds it (`viewer.md` §6 says it is not required) |
+| Token | none |
+| Properties | `transform: translate() scale()` on the current photo, written per input event (pointer events coalesced to one write per frame) |
+| 390 | Zoom button: **instant** 1× ↔ 2× about the photo centre. Pinch: scale follows the fingers 1:1, hard-clamped to 1–3× (no rubber-band). Drag: 1:1, clamped to the image edges, **no fling momentum**. Arrow keys: instant pan step (step size is the UI spec's, S2-014) |
+| Interruption | Starting zoom `finish()`es a running slide fade and **pauses the slideshow** (S). Prev/Next while zoomed reset zoom instantly on the outgoing photo's replacement (the outgoing keeps its transform while it sits under the incoming layer) |
+| Reduced motion / T4 | Identical (it is direct manipulation, not motion) |
+| Focus, announcement | Zoom button name toggles "Zoom in" / "Zoom out" at `dur.ack`; focus stays on it |
+| Flash | Visitor-driven geometry, no luminance event created by motion |
+| Budget | ≈ 0.2 KB (S3-011 owns the handler); one photo layer while zoomed (5.8 MB at 390) |
+
+**V6 Swipe** (commit-based; the photo does not follow the finger)
+| Row | Specification |
+|---|---|
+| Trigger | Horizontal swipe on the photo area with the Easel thresholds: start > `gesture.edge` 20 px from both viewport edges; commit at \|dx\| ≥ `gesture.commit` 32 px with \|dx\| ≥ `gesture.ratio` 1.5 × \|dy\| within `gesture.time` 500 ms; abort if \|dy\| > `gesture.abort.dy` 24 px first |
+| Properties | **None before the commit.** On commit: a V3/V4 change. Not when zoomed (a drag pans) |
+| Why no drag-follow | Moving the photograph with the finger would apply a transform to the photograph being viewed and then animate it back or away. The commit model matches the Easel (`signature-spec.md` §2.2) and keeps one interaction language site-wide |
+| Reduced motion / T4 | Identical gesture; the change is an instant cut |
+| Focus, announcement | As V3 |
+| Budget | ≈ 0.3 KB recogniser, shared with the Easel's logic where both are on a page |
+
+**V7 Film item inside the viewer**
+- The slide shows the poster with the Play film pill (`viewer.md` film item). Arriving at it uses V3/V4 like a photo.
+- Play film follows F1–F5 inside the photo area. Stepping away from a playing film: `video.pause()` in the request task,
+  then V3 (the paused frame is the outgoing slide).
+- Reaching a film during a slideshow pauses the slideshow at settle (S, event E6).
+
+### 2.3 Viewer interruption matrix (rows: running state; columns: incoming event)
+| Running → / event ↓ | Idle | Open fade (V1) | Change fade (V3/V4) | VL wait (pending target) | Zoomed |
+|---|---|---|---|---|---|
+| **Step (user)** | V3/V4 | `finish()` V1, then V3/V4 | `finish()`, then new change (VL) | replace pending target | reset zoom via the change |
+| **Slideshow tick** | V3 | cannot occur (Play needs a press after open) | cannot occur (≥ 5 s apart) | cannot occur | cannot occur (zoom paused it) |
+| **Close / Escape** | V2 | `finish()`, V2 | `finish()`, V2 | drop pending, V2 | V2 |
+| **Zoom start** | V5 | `finish()` V1, V5 | `finish()`, V5 | pending target still applies when allowed, at zoom 1× | — |
+| **Tab hidden** | — | `finish()` | `finish()` | keep pending (wall clock continues) | — |
+| **Reduced motion → on** | — | `finish()` | `finish()` | pending target applies as an instant cut when allowed | — |
+| **Resize / orientation** | layout only | `finish()` | `finish()` | — | clamp pan |
+
+### 2.4 Desktop and the layer-memory guard (≥ 768 / ≥ 1024)
+- Motion is identical on desktop; only boxes are larger. Keyboard is primary there: ← / → step, Escape closes.
+- **Layer-memory guard (applies MOTION-STANDARDS §3 to these transitions; no new token).** Before V1 or V3/V4 starts,
+  estimate the transient layer as box CSS area × DPR² × 4 B (V1: the viewport; V3/V4: the photo area). If it exceeds the
+  tier's texture-memory ceiling (T1 128 MB, T2 64 MB, T3 **16 MB**; before Stage B completes, use 16 MB), that transition
+  runs as its T4 instant cut. Effect today: 390 phones (≤ 11.9 MB) always fade; a T3 or not-yet-classified desktop at
+  1440 × 900 DPR 2 (20.7 MB) opens instantly; T1/T2 desktops fade. This is flagged for review in §13 Q3.
+
+---
+
+## 3. Viewer slideshow (UD-004 F4, P21)
+
+### 3.1 Interval
+- **`motion.slideshow.interval` = 5000 ms**, fixed in code, not owner-editable (UD-004 planner default; content model §13).
+  It is inside the 4–8 s range, and it confirms the published token value, so **no token changes**.
+- **What the 5 s measures:** the **dwell of the fully shown photograph**, from the frame its change settles (fade
+  `finish`, or the instant cut) to the start of the next change. Start-to-start cadence is therefore 5200 ms at T1–T3 and
+  5000 ms at T4, plus any decode wait. Every photograph gets the same 5 s of study at full opacity.
+- **Why 5 s and not longer:** long enough to read a photograph and a short caption on a phone, short enough that a
+  60-photo story stays watchable (~5 minutes). The visitor can pause at any time, and every manual step stops the show.
+  A caption-length-dependent dwell was considered and rejected: it would make the rhythm unpredictable for a 2.2.2 control.
+
+### 3.2 States and events (S3-016 implements; uses only the S3-011 controller API)
+| State | Toggle (name / visible word) | Slide region `aria-live` | Timer |
+|---|---|---|---|
+| **stopped** (initial, after Pause, after a manual step, after end) | "Play slideshow" / Play ▶ | `polite` | none |
+| **playing / dwelling** | "Pause slideshow" / Pause ❚❚ | `off` | 5000 ms dwell running |
+| **playing / waiting for decode** | "Pause slideshow" / Pause ❚❚ | `off` | dwell done, waiting for n + 1 to decode; nothing moves, no spinner |
+
+| # | Event | Transition and effect (all in the event's own task unless stated) | Status region (polite) |
+|---|---|---|---|
+| E1 | **Play pressed** (stopped, not at last item) | Set slide region `off`, toggle → Pause (`dur.ack`), start the 5000 ms dwell **from the press** (the current photo is shown first for a full interval) | "Slideshow playing" |
+| E1b | **Play pressed at the last item** (`viewer.md` §3) | As E1, plus an immediate change to photograph 1 (V3/V4, limited by VL); the dwell starts when that change settles | "Slideshow playing" |
+| E2 | Dwell ends | If n + 1 is decoded: `controller.next()` → **S2**. Else enter waiting; advance the moment it decodes. Decode error: advance anyway to the error item (it shows the alt text) | — |
+| E3 | **Pause pressed** | Cancel the timer; `finish()` a running S2 fade (the visitor sees the incoming photo at rest at once); toggle → Play; slide region → `polite` (its text is already current; it is not re-written, so it is not re-announced) | "Slideshow paused" |
+| E4 | **Manual step** (Prev/Next, arrow, swipe) while playing | Stop exactly as E3 (finish, cancel, toggle, region `polite`), **then** the viewer runs the manual change (V3/V4, VL), whose region text is then announced politely. The interval is not restarted (`viewer.md` §5; `motion-tokens.md` §4) | "Slideshow paused" (written before the region text, same task) |
+| E5 | Zoom starts, or `visibilitychange` → hidden | Stop as E3. It **stays paused** when the tab returns; the visitor presses Play to resume | "Slideshow paused" |
+| E6 | The change lands on a **film item** | When the change settles: stop as E3; the film is never autoplayed | "Slideshow paused at a film" |
+| E7 | The change lands on the **last item** | When the change settles: stop; region → `polite` | "Slideshow ended" |
+| E8 | Escape / Close | V2; timer cancelled; no announcement (the dialog is gone; focus returns to the tile) | — |
+| E9 | Reduced motion turns on while playing | It keeps playing (it is visitor-started content, with a visible Pause); from the next change, slides cut instantly. A running fade is `finish()`ed | — |
+
+- **Detecting a manual step without editing `gallery-viewer.ts`:** the slideshow records the index it expects before it
+  calls `controller.next()`. Any `onChange` it did not expect is a manual step (E4).
+- **Decode readiness** (E2) needs a way to know that n + 1 is decoded; §13 Q1 asks whether the S3-011 controller exposes
+  it (it is not in the S3-011 member list).
+
+### 3.3 S2 Slideshow slide change (card)
+| Row | Specification |
+|---|---|
+| Trigger | E2 (dwell end + decoded) or E1b |
+| Token | `viewer.slide` 200 ms, `ease.fade`; `slideshow.interval` 5000 ms; VL |
+| Properties | Identical to V3: `opacity` 0 → 1 on the incoming slide only. **No pan, no zoom, no Ken Burns, no progress bar** (`signature-spec.md` §8.2: no animated progress bar) |
+| 390 timeline (T1–T3) | t = 0 Play pressed → status "Slideshow playing" written at 0 ms; 5000 dwell → t = 5000 change starts (counter at `dur.ack`, region text written but `off`) → 5200 settled → 10 200 next change … last item settles → "Slideshow ended" at that frame |
+| ≥ 768 / ≥ 1024 | Same |
+| Interruption | E3/E4/E5/E8/E9 above; a running fade is always `finish()`ed, never reversed |
+| Reduced motion / T4 | **Instant cut, no pan, zoom or cross-fade**; dwell 5000 ms; still starts only on Play |
+| Focus, announcement | Focus never moves (it stays on Pause, or wherever the visitor left it). Status announcements ≤ 100 ms after Play/Pause/step (same task). Per-slide announcements are off while playing (APG carousel), restored to polite on stop |
+| Flash | One monotone transition per ≥ 5000 ms: method A 0, literal ≤ 1 per window |
+| Budget | Slideshow code ≤ 3 KB gzip total in the lazy viewer chunk (S3-016 AC), of which motion logic ≈ 0.3 KB; it reuses V3's fade, so no extra layer. Prefetch of n + 1 only after n renders (S3-016 AC); the photo it fetches is then shown, so it is viewed content, not speculative motion transfer (ADR-0017 B) |
+
+---
+
+## 4. Film facade → player (P7, ADR-0009; `film.feature`, `story.media` film items, gallery video items)
+
+General rules: the poster is a normal `<img>` (it may be the LCP); the `<video>` gets its source only on tap; **no
+autoplay with sound, ever**; the film's own picture is owner content, not motion, and is outside the flash analysis
+(owner responsibility, QUALITY §4). Motion here is limited to the facade swap, which is instant.
+
+| ID | Moment | Trigger | Token | Properties / behaviour at 390 | Reduced motion / T4 | Focus, announcement | Flash | Budget |
+|---|---|---|---|---|---|---|---|---|
+| **F1** | Pill press | `pointerdown` / Enter / Space on the Play pill | `dur.instant` 80 ms | Pill background tone change only (`button.md` active). No scale, no ripple | Instant tone | Focus stays on the pill | Area far below 25 % of a field | CSS |
+| **F2** | Loading | `click` on the pill | `dur.ack` | Source attached; pill label → "Loading film" (text swap, next frame), `aria-disabled="true"`; the disc glyph is **static** (no spinner, no rotation). The poster stays fully visible and untouched | Identical | Focus stays on the pill (still in the DOM); its new name is read on the next focus/virtual-cursor pass; no live region (avoids chatter) | None | ≈ 0.1 KB |
+| **F3** | Poster → first frame | The first video frame is presentable: `requestVideoFrameCallback` first callback where supported, else `playing` | **none: instant** | In one frame: remove the poster facade and pill, reveal the `<video>` (already under the poster, `visibility` toggled), show our player controls (S3-012 chrome). **No poster fade**: a fade would sit over the first frames of the film (§0.3) | Identical | **Same task:** focus moves to the player's Pause control (the pill it was on no longer exists); its name "Pause film" is announced by the focus move | One transition at most (poster ≠ frame), one per visitor tap | ≈ 0.2 KB in `film-player.ts` |
+| **F4** | Pause, resume, ended, error | Player controls; `ended`; `error` | none | Instant state changes. `ended`: the last frame stays (no return-to-poster fade). Error: the poster stays with the S3-012 error text below it, never over it | Identical | Focus stays on the control used; error text in a polite region (S3-012) | None | 0 |
+| **F5** | Captions on/off; controls visibility | Captions toggle; any input | none | Cue display is native. **Our controls never auto-hide on a timer and never fade**; if S2-014 places any control over the picture, it is shown or hidden instantly on input only. Native fullscreen UI is browser-owned and not specified | Identical | Toggle `aria-pressed` at `dur.ack` | None | 0 |
+| **F6** | YouTube facade (beyond the Mux cap) | `click` on the pill over the YouTube thumbnail | **none: instant** | Insert the `youtube-nocookie.com` iframe **under** the thumbnail; on the iframe `load` event, remove the thumbnail and pill in one frame (YouTube's own first frame is the same thumbnail, so the swap is near-neutral). No third-party request before the tap | Identical | **Same frame as the swap:** `iframe.focus()` so keyboard control passes to the player; until then focus stays on the pill | ≤ 1 transition per tap | ≈ 0.1 KB |
+| **F7** | Interplay with reveals and drift | F2 starts | `commitStyles()` + `cancel()` | A pending R2/R3 reveal on that section is finalised; if the print has `drift.depth`, its scroll-driven animation is frozen at its current offset (no snap to 0) for the rest of the page view, so the playing film never moves against its label | n/a (no drift at T4) | — | None | ≈ 0.1 KB |
+
+- **Desktop (≥ 1024):** identical; hover adds the pill's hover tint only (`button.md`), never a change on the poster.
+- **Viewer film item:** F1–F6 inside the viewer photo area; stepping away pauses the video (V7).
+
+---
+
+## 5. Ceremony chapter bar (UD-004 F1, P20)
+
+Site-wide rule this relies on: **no CSS `scroll-behavior: smooth` anywhere** on the site, so `behavior: 'auto'` always
+means an instant jump, and native fragment links without JS are instant (JS off = Tier 4 by construction).
+
+**C1 Chip jump**
+| Row | Specification |
+|---|---|
+| Trigger | `click` on a chip `<a href="#chapter-<anchor>">` (tap, or Enter on the focused chip) |
+| Token | none (native scrolling, `motion-tokens.md` §7 row "Chapter chip jump") |
+| Behaviour, in one task | 1) `preventDefault()`; 2) finalise reveals per §1.4 F2; 3) `history.pushState(null, '', '#chapter-<anchor>')` (a Back entry, like the no-JS link); 4) mark that chip active (C2) and start suppression (C4); 5) `heading.focus({ preventScroll: true })`; 6) `heading.scrollIntoView({ block: 'start', behavior })` with `behavior = mode() === 'still' ? 'auto' : 'smooth'`. The heading's `scroll-margin-top` (126 / 142) puts it below the header and bar (WCAG 2.4.11) |
+| 390 | Header 56 + bar 54 + 16: the heading lands at y = 126. Native smooth-scroll duration and curve are the browser's, scaled to distance |
+| ≥ 1024 | Bar at y 72–126, heading lands at y = 142 |
+| Interruption | Any visitor scroll input (touch, wheel, keys, scrollbar) cancels a native smooth scroll: native behaviour, never fought. A second chip mid-scroll re-runs C1; the new `scrollIntoView` replaces the old one. Back/Forward: the browser restores the position instantly (no animation added on `popstate`) |
+| Reduced motion / T4 | **Instant jump** (`behavior: 'auto'`); the same focus move. `mode()` is read at click time, so a live OS change applies to the next jump; a change to reduce during a smooth jump re-issues the same `scrollIntoView` with `'auto'` (lands at once) |
+| Focus, announcement | Focus on the chapter heading at **0 ms** (before the scroll); the focus move announces it (no live region, `chapter-bar.md` §7). During a smooth scroll the focused heading is briefly off-screen; it is unobscured when the scroll ends |
+| Flash | Native scrolling of content by the visitor's request; no motion-created luminance event |
+| Budget | Part of the chip-bar script (≤ 2 KB gzip, initial route, S3-015 AC); motion logic ≈ 0.15 KB |
+
+**C2 Active-chip update**
+| Row | Specification |
+|---|---|
+| Trigger | IntersectionObserver on the ≤ 12 chapter headings with root = viewport and an **activation line** at y = `layout.scrollPadding.chapters.base` (126) below 1024 and `.lg` (142) from 1024: `rootMargin: -<y>px 0px -(innerHeight − y − 1)px 0px`, rebuilt on resize and at the 1024 breakpoint. In the callback, read the ≤ 12 heading rects (reads only) |
+| Rule | Active chapter = the chapter of the **last heading whose top ≤ the line**; none above the first chapter. End case: when the story body's end sentinel is in the viewport and the last chapter's heading is visible (it can never reach the line on a short final chapter), the last chapter is active |
+| Token | `dur.ack`: `aria-current="true"` and the 2 px underline move **instantly**. No sliding indicator (that would be a new animation; not requested) |
+| Reduced motion / T4 | Identical (instant). JS off: no active chip (`chapter-bar.md` no-JS variant) |
+| Focus, announcement | No focus change, no live region |
+| Flash | Underline area is far below 25 % of a field |
+| Budget | In the chip-bar script; ≤ 12 rect reads per IO callback (< 0.1 ms) |
+
+**C3 Active chip scrolled into view inside the bar (never the page)**
+| Row | Specification |
+|---|---|
+| Trigger | The active chip changes (C2) and it is not fully inside the scroller's padding box |
+| Rule | `scroller.scrollTo({ left, behavior })` on the inner `<ul>` only, with left = chip centre − scroller width / 2, clamped to [0, scrollWidth − clientWidth], so both neighbours peek (the overflow cue). **Never `scrollIntoView`** (it would scroll ancestors, including the page) and never `focus()` |
+| Behaviour | `behavior = mode() === 'still' ? 'auto' : 'smooth'` |
+| Suspension | No auto-scroll while (a) the visitor has an active pointer on the bar, or (b) focus is inside the bar (the focused chip must stay visible, SC 2.4.11; native focus scrolling handles it). It resumes on the next C2 change after both end |
+| 390 | The typical case: 6 chapters, chips 70–240 px wide, the bar scrolls |
+| ≥ 1024 | Usually the **fits** variant: chips never overflow, so C3 never runs |
+| Interruption | A newer C3 replaces a running smooth bar scroll; the visitor's own swipe on the bar cancels it (native) |
+| Proof the page does not move | `scrollTo` on an element with `overflow-x: auto` changes only that element's `scrollLeft`; QA asserts `window.scrollY` unchanged across a C3 (S3-015 AC) |
+| Budget | ≈ 0.1 KB |
+
+**C4 Suppression during a jump** (prevents the underline and the bar from flickering through every chapter the smooth
+scroll passes): after C1 marks its chip, C2 results are ignored until the first of (a) the target heading crosses the
+activation line, (b) visitor input (`pointerdown`, `wheel`, `keydown` other than the activating Enter, `touchstart`),
+(c) `scrollend` where supported (a one-shot completion event, not a per-frame scroll listener), (d) the end sentinel
+enters the viewport. Then C2 is recomputed once. No time-out constant is needed.
+
+**C5 Load with `#chapter-…`:** the browser's native fragment scroll is instant; no smooth scroll is ever started on load.
+Reveals in or above the viewport are final (§1.1 A3); C2 computes the active chip on its first IO callback; focus is not
+moved by script (the browser's fragment rules apply).
+
+---
+
+## 6. Route transitions on S3 pages
+
+**N1** (reference; approved in `motion-tokens.md` §5/§7 and built in the S2 shell): cross-document
+`@view-transition { navigation: auto; }` inside `@media (prefers-reduced-motion: no-preference)`, root cross-fade
+`dur.view` 200 ms `ease.fade`, header persistent (`view-transition-name: header`, not animated); skipped under
+`data-motion="reduce"` (site switch) via the `pageswap`/`pagereveal` events; the browser skips it on a new navigation.
+- Applies to Work → collection → project → next project, and to Films. **No shared-element morph** of a card cover into
+  the project hero: it would fly a photograph and needs a new variant (not requested, §12).
+- Flash: one monotone transition per navigation. Budget: 0 KB (CSS).
+
+## 7. Microinteractions on S3 components
+| ID | Element | T1–T3 | T4 / reduced motion |
+|---|---|---|---|
+| M1 | Buttons, Play pill, viewer controls, "Load more", "Show more photographs" | Background tone 80 ms (`dur.instant`); no scale or bounce | Instant |
+| M2 | Gallery tile hover / active outline (`gallery-tile.md`) | **Instant** (outline is paint; it is never transitioned) | Instant |
+| M3 | Project card hover (underline weight, title underline) | Instant | Instant |
+| M4 | Chip pressed / hover colour | Instant (within one frame, inside the 80 ms bound) | Instant |
+| M5 | Play/Pause toggle glyph and word | Swap at `dur.ack`; no morph between ▶ and ❚❚ | Same |
+| M6 | Prev/Next `aria-disabled` at the ends | Instant | Same |
+| M7 | Focus ring | Never animated | Never animated |
+
+---
+
+## 8. Reduced motion and Tier 4
+
+### 8.1 Equivalence matrix (R-030: every transition has an opacity-only or "none" equivalent)
+| ID | T1/T2 | T3 | T4 / reduced motion |
+|---|---|---|---|
+| R1 `reveal.stagger` | opacity + 12 px rise, 60 ms step, ≤ 6 | opacity only, 40 ms step, ≤ 4 | **none** (visible from first paint) |
+| R2 `reveal.fade` | opacity 360 ms | same | **none** |
+| R3 `reveal.exposure` | photo 600 ms, label +120 ms | photo + label 360 ms | **none** |
+| R4 `drift.depth` | ±8 / ±16 px scroll-linked | none | **none** |
+| V1 open | opacity 240 ms | same | **none** (instant) |
+| V2 close | instant | instant | instant |
+| V3 / S2 change | opacity 200 ms (incoming only) | same | **instant cut** |
+| V4 cold change | LQIP 200 ms + sharpen 150 ms | same | **instant cuts** via `dominant_color` plate |
+| V5 zoom / V6 swipe | direct manipulation | same | same (not motion) |
+| F1–F7 film | instant swaps; 80 ms press tone | same | instant |
+| C1 chip jump | native smooth scroll | native smooth scroll | **instant jump** |
+| C2 / C3 chips | instant / smooth bar scroll | same | instant / instant |
+| N1 route | 200 ms root cross-fade | same | **none** |
+| M1 press | 80 ms tone | same | instant |
+
+### 8.2 A live change to reduce mid-flight (OS setting, site switch, Save-Data)
+In the same frame: `finish()` every running viewer fade; finalise every pending reveal and disconnect the reveal
+controller; re-issue a running chip jump with `behavior: 'auto'`; a playing slideshow keeps playing with instant cuts
+(E9). Nothing reverses; no content is hidden at any point.
+
+### 8.3 Tier 4 is designed, not degraded
+The portfolio Tier 4 is the D1 exhibition at rest: every print hung, every label printed, every tile visible from first
+paint, a viewer that opens like a light switched on in a dark room and cuts between photographs with the same calm,
+chapters that jump at once to a heading that is ready. Because no reveal exists at T4, the page's T4 and T1 rest states
+are **pixel-identical** (QA can diff them per section at 390 and 1440).
+
+---
+
+## 9. Flash safety
+
+### 9.1 Per-transition statements (ADR-0017 Amendment 1 part G)
+| ID | Transitions per field position | Method A bound (≤ 2 required) | Literal (≤ 3 required) | Mechanism |
+|---|---|---|---|---|
+| R1 | ≤ 4 per sequence, one-way, once per page view | ≤ 2 (alternating dark/bright tiles only) | ≤ 3 (analytic) | Monotone fades, ≤ 4 tiles per 10° field at 390 |
+| R2, R3 | 1, once | 0 | ≤ 1 | Monotone, never reversed |
+| R4 | 0 (content moved by the visitor's scroll) | 0 | 0 | — |
+| V1 + V2 + V3 + V4 | ≤ 3 per 1000 ms with VL | ≤ 1 (≤ 2 counting every sliding pair) | ≤ 3 | Per-pixel monotone incoming layer (§2.1) + VL (§0.5) at every tier |
+| S2 | 1 per ≥ 5000 ms | 0 | ≤ 1 | Interval |
+| F3, F6 | ≤ 1 per visitor tap | 0 | ≤ 1 | Instant swap, user-initiated |
+| C1–C3, M1–M7 | 0 (native scroll; areas < 25 % of a field) | 0 | 0 | — |
+| N1 | 1 per navigation | 0 | ≤ 1 | Monotone root cross-fade |
+
+### 9.2 QA patterns for S3-011 / S3-016 / S3-010 (method A, literal and method C reported for each; 390 × 844 and 1440 × 900; T1, T3, T4)
+| Pattern | What | Pass |
+|---|---|---|
+| **P-flick** | Viewer: → at 6/s for 5 s, alternating a near-black and a near-white photograph (`?wrap=1`-style test gallery so every press can change) | method A ≤ 2, literal ≤ 3; the VL log shows ≤ 3 viewer events whose [start, completion] intersects any (t − 1000, t] |
+| **P-alt** | ← / → alternating at 334, 400 and 500 ms intervals | same |
+| **P-toggle** | Enter on a tile / Escape, alternating at 4/s for 5 s | same; opens deferred by VL are logged with their delay |
+| **P-cold** | P-flick under Slow 4G with an empty cache (LQIP + sharpen path) | same; zero blank frames (no frame shows the ink plate without LQIP at T1–T3) |
+| **P-show** | Slideshow over 20 items | ≤ 1 transition per 5 s; dwell between settle and next start = 5000 ± 1 frame (fake clock) |
+| **P-grid** | A 24-tile `gallery.grid` on `surface.ink` with alternating darkest/brightest tiles; scroll one row and stop; T1 and T3 | method A ≤ 2, literal ≤ 3 |
+
+---
+
+## 10. Budget impact (all figures are planning estimates, not measurements; S3 builds measure)
+
+### 10.1 JS (gzip)
+| Code | Where it ships | Motion part | Feature total (owner of the budget) |
+|---|---|---|---|
+| Reveal controller (arming, IO, finalise, T3 switch) | **Lazy**, Stage B idle import; never at T4 | ≤ 0.6 KB | — |
+| Viewer fades, VL (`allowStart` reused from `tiers.md` §7.1), freeze, guard | Lazy viewer chunk (S3-011) | ≤ 0.7 KB | S3-011's lazy chunk (outside the 60 KB) |
+| Slideshow | Lazy viewer chunk | ≈ 0.3 KB | ≤ 3 KB (S3-016 AC) |
+| Film facade swap, F7 freeze | `film-player.ts` (on tap) | ≈ 0.3 KB | S3-012 |
+| Chip jump, C2–C4 | Chip-bar script, **initial route** | ≈ 0.35 KB | ≤ 2 KB (S3-015 AC), counted in the 60 KB |
+| CSS for R1–R4, N1, M1 | Route CSS | ≈ 0.5 KB | inside 30 KB CSS |
+| **Initial-route JS added by motion on S3 routes** | head bootstrap (already counted, ≤ 0.8 KB) + 0 new | **0 KB new** | ADR-0017 part C ≤ 1.8 KB ✓ (the reveal controller is lazy precisely so a project page that also carries the Easel shell stays at 0.8 + 1.0 KB) |
+| Library JS | — | **0 KB** | ✓ (task performance line) |
+
+### 10.2 Frames, CPU, long tasks
+- Every animation in this file runs on the compositor (`opacity`, `transform`, `translate`, scroll-driven `translate`).
+  **0 rAF loops**, **0 frames at rest**, no JS per frame. Main-thread work per transition start ≤ 1 ms (WAAPI set-up,
+  class toggles), target ≤ 3 ms at 4× CPU. Motion code creates **0 long tasks > 50 ms** (target) and **0 > 200 ms** (hard,
+  ADR-0017 part A).
+- Frame-time budget: the MOTION §3 rows apply (T1/T2 ≤ 16.7 ms, T3 ≤ 20 ms); with compositor-only work the expected
+  main-thread contribution is ~0. Not measured here.
+
+### 10.3 Memory (estimates; decoded 4 B/px; MB = 10⁶ B)
+| Transient layer | 390 × 844, DPR 2.75 | 1440 × 900, DPR 2 | Duration | T1 128 / T2 64 / T3 16 MB |
+|---|---|---|---|---|
+| V1 open (viewport) | 9.96 MB (DPR 3: 11.85) | 20.7 MB | 240 ms | ✓ / ✓ / ✓ at 390; desktop T3 → guard (§2.4) |
+| V3/V4/S2 change (photo area ~390 × 690) | 8.1 MB | ~1000 × 720 → 11.5 MB | 200 (+150) ms | ✓ / ✓ / ✓ (desktop at DPR 2: ✓ under 16) |
+| R1 ≤ 6 tiles | ≤ 2.8 MB | ≤ 6 × (200 × 250) → 4.8 MB | ≤ 660 ms | ✓ |
+| R3 inset print picture | 4.6 MB | ~8 MB | 600 ms | ✓ |
+| R4 drift (per print in view) | 4.9 MB | ~9 MB | while in view | T1/T2 only ✓ |
+- **Fades never overlap inside the viewer** (V1 is `finish()`ed before a change), so the viewer's motion peak is one
+  layer, not two. Viewer decoded images: ≤ 2 retained (shown + one), 11.7 MB at 390 (4:5) / 14.0 MB worst (2:3); they are
+  content present at T4 too (S3-011, ADR-0014), reported alongside, not counted as motion-caused.
+- With the optional Easel on a project page: Easel drawing buffer (T1 mobile 6.0 MB, `budgets.md` §3) + V1 10 MB = 16 MB
+  ≤ 128 ✓; T2 3.4 + 10 ≤ 64 ✓; T3 Easel layers exist only during an Easel transition, which cannot run while the modal
+  viewer is open (inert background), so the T3 peak stays one viewer layer ≤ 11.85 MB ✓.
+
+### 10.4 Transfer
+- Motion fetches **0 bytes** of textures or images on S3 surfaces (ADR-0017 part B strict reading: 0 KB). The viewer's
+  n ± 1 prefetch and the slideshow's n + 1 fetch are content behaviour at every tier (S3-011/S3-016 ACs), governed by
+  ADR-0014's image rows. Films: 0 video bytes before a tap (F2; C-0009-4).
+
+---
+
+## 11. Test hooks for builders (what QA will assert)
+1. `getAnimations()` on the dialog and slides: only `opacity` keyframes; durations 240 / 200 / 150 ms; easing string
+   equals the `ease.fade` token; none under `prefers-reduced-motion: reduce` (Playwright `reducedMotion: 'reduce'`).
+2. Focus: `document.activeElement` is Close in the same task as the tile click (assert immediately after `click()` with
+   a fake clock frozen); the tile after Escape; the chapter heading after a chip click, before any timer advance.
+3. Region text: slide region text equals "Photograph n of m: <alt>" ≤ 100 ms after the step (fake clock), including
+   while VL defers the pixels; `aria-live` is `off` while playing, `polite` after E3–E7.
+4. VL: a step log (`__ubPerf.viewer.vl`, non-production) with timestamps; the L1–L7 cases of `tiers.md` §7.1 run against
+   the reused `allowStart`.
+5. Slideshow fake-clock cases: nothing changes for 15 s after open (S3-016); dwell = 5000 ms after settle; Pause stops
+   within the same task; a manual step stops it and does not restart the interval.
+6. Chip bar: `window.scrollY` unchanged by C3; smooth versus instant by computed `behavior` under both media settings;
+   no `scroll` event listener registered by motion code (listener audit).
+7. Reveals: no element in or above the viewport at arming ever has `opacity < 1`; no hidden state exists before
+   `data-reveal="armed"`; finalisation on `focusin`.
+8. Film: no `transition` or animation on the poster; focus lands on the player Pause control in the F3 frame.
+
+---
+
+## 12. Registry check, change requests and cross-lane findings
+
+### 12.1 Registry change requests: **none**
+Every section motion used here is in the ADR-0017 part F lists (`variants.md` §3). Every duration and easing is a
+published token (§0.1). Ideas considered and **not used** (each would need a registry or token change request first; none
+is requested now): a card-cover → hero shared-element morph; a sliding chip underline; drag-follow swipe; a viewer exit
+fade; a Ken Burns slideshow; a poster → film cross-fade.
+
+### 12.2 Doc-alignment requests (no behaviour change; for the owners of those files)
+| ID | File (owner) | Request |
+|---|---|---|
+| DA-1 | `signature-spec.md` §8.2 slideshow row (motion-designer; under review at `0c3584f`, not edited) | It places the Play/Pause toggle "44 × 44 … in the viewer's bottom bar". The approved UI spec (`viewer.md` §1) puts a **96 × 44** toggle in the **top toolbar**, first in Tab order. This spec follows `viewer.md`; align §8.2 in the next spec version |
+| DA-2 | `motion-tokens.md` §7 "Live-region announcements: settled states only" (motion-designer, next tokens version) | Add: "For the viewer, the settled state is the accepted logical position; it is announced ≤ 100 ms after the request even if pixels are deferred (S2-015 §0.4)" |
+| DA-3 | `viewer.md` §3 loading row (ui-ux-designer) | It says "then the 200 ms cross-fade" for LQIP → photo; the token for that step is `dur.quick.caption` 150 ms (`motion-tokens.md` §2). This spec uses 150 ms for the sharpen and 200 ms for the step to the LQIP |
+| DA-4 | `viewer.md` §9 / `motion-tokens.md` §3 (`flash.window.*` "starts") and §7 "programmatic changes only" | Clarify that, for the viewer, VL applies to every rendered slide change (manual and slideshow) and records open and close, at every tier, and that it records **completion** times, which is stricter than start times for fades (§0.5). Same token values; tighter use |
+
+### 12.3 Cross-lane finding (for the orchestrator; affects S3 because both sections appear on the Work page, N2)
+| ID | File | Finding |
+|---|---|---|
+| **CL-1** | `design/ui/sections/collections.strip.md` §3 and `featured.work.md` §3 (S2-019 lane, ui-home-v1.1) | They list motion `none`, `reveal.fade` (collections.strip) and `none`, **`reveal.rise`**, `reveal.fade` (featured.work). The ADR-0017 part F / `variants.md` §3 lists are `collections.strip`: `none`, `reveal.stagger`; `featured.work`: `none`, `reveal.stagger`, `reveal.exposure`. `reveal.rise` does not exist, and an unknown value fails the closed enum. This spec follows the registry. The fix belongs to the S2-019 owner (a spec wording change, not a registry change) |
+| CL-2 | `chapter-bar.md` ds-v1.1 (bar 54 px) vs S2-014 / S3-015 AC "height ≤ 48 px at 390" | Not a motion issue; noted because C2's activation line reads `layout.scrollPadding.chapters.*`, so motion follows whichever value is resolved |
+
+---
+
+## 13. Open questions
+| # | For | Question | Default if unanswered |
+|---|---|---|---|
+| Q1 | planner / S3-011 | The slideshow must advance only when n + 1 is decoded (S3-016 AC), but the S3-011 controller members (open, close, goTo, next, prev, current, total, onChange, onClose) expose no readiness signal. Add `whenReady(index): Promise<void>` (or equivalent) to the S3-011 controller AC? | Without it, S3-016 cannot meet "waits for decode" without duplicating rendition selection |
+| Q2 | ui-ux-designer (S2-014) | The photo area resizes with the caption height (`viewer.md` §4). Motion handles it (frozen outgoing box, §2.1), but a fixed caption reservation (for example 2 lines + "More") would keep the photo box stable between items. Preferred? | Motion works either way |
+| Q3 | creative-reviewer | The §2.4 layer-memory guard makes V1 instant on T3 / not-yet-classified desktops above 16 MB (1440 × 900 at DPR 2). Acceptable, or should the viewer fades be exempt from the T3 texture ceiling as content UI? | Guard on (it applies the existing ceiling, loosens nothing) |
+| Q4 | orchestrator → S2-018 review | Observation, not a finding on this task: the Easel's Tier 4 rule (swaps ≥ 250 ms apart, `signature-spec.md` §5.2) allows 4 swaps per 1000 ms; part G rule 2 names a T4 swap as a concurrent opposite change, which the **literal** count scores as a pair, so P-burst at T4 could reach literal 4 (> 3, a defect under part G rule 6). This spec avoids the case in the viewer by using the 2-per-window limiter at T4 too. Worth checking in REV-S2-018 | — |
+| Q5 | S3-011 builder | First open on a cold cache: the 0 ms focus rule assumes the lazy viewer chunk is loaded. Prefetch it when the first `gallery.grid` comes within one viewport, or on `pointerdown` intent at the latest; otherwise first-open focus waits on the network under Slow 4G | Prefetch on proximity (all tiers; the viewer is content access) |
+
+---
+
+## 14. Traceability: S2-015 acceptance criteria → sections
+| # | Acceptance criterion (planning/tasks.json, S2-015) | Where | Status |
+|---|---|---|---|
+| 1 | Uses only ADR-0017 motion variants and tokens; any new variant raised as a registry change, not used silently | §0.1 (complete token list), §1.2 (registry lists), §12.1 (none requested; rejected ideas listed), CL-1 | met |
+| 2 | Every transition is interruptible and has a reduced-motion equivalent (opacity or none) (R-030) | Interruption and RM rows of every card (§1.3, §2.2, §3.3, §4, §5); §0.6; §2.3 matrix; §8.1 matrix; §8.2 | met |
+| 3 | Viewer transitions never animate over the photograph being viewed and never delay focus placement by > 100 ms | §0.3 definition; §2.1 layer structure; V1–V7 (focus at 0 ms; V5 no timed animation; V6 no drag-follow); §0.4; §11 hooks 2–3; Q5 | met |
+| 4 | Mobile 390 px behaviour specified before desktop | "390" row precedes "≥ 768 / ≥ 1024" in every card; §1.2, §2.4, §5 C1–C3 | met |
+| 5 | Creative review APPROVED ≥ 90 (G-09) | — | not_met (pending review) |
+| 6 | F1: smooth scrolling only without prefers-reduced-motion, instant with it; active chip scrolled into view inside the bar without moving the page | §5 C1 (behaviour by `mode()` at click time; no CSS smooth scrolling), C2, C3 (`scrollTo` on the scroller only, never `scrollIntoView`; `scrollY` assertion), C4, C5; §8.1 | met |
+| 7 | F4: interval specified (default 5 s, within 4–8 s); slide change uses only ADR-0017 tokens; RM = instant cut, no pan/zoom/crossfade; no transition delays focus or the position announcement > 100 ms; (brief:) a manual step stops the slideshow | §3.1 (5000 ms dwell), §3.3 S2 (`viewer.slide`, `ease.fade`, VL only), §3.2 E1–E9 (E4: manual step stops), RM rows of S2/V3, §0.4, §11 hooks 3 and 5 | met |
