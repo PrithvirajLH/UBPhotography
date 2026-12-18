@@ -2227,7 +2227,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
