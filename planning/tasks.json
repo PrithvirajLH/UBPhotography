@@ -3403,7 +3403,8 @@
         "design/ui/sections/signature.experience.md",
         "design/ui/sections/hero.cinematic.md",
         "design/design-system/tokens.md (only motion tokens whose value S2-018 changed in motion-tokens.md §1-§3)",
-        "design/design-system/tokens.json (same restriction)"
+        "design/design-system/tokens.json (same restriction)",
+        "design/prototypes/ui-home/"
       ],
       "traceability": [
         "PD-012",
@@ -8919,25 +8920,31 @@
       "id": "DEF-S2-019-01",
       "task_id": "S2-019",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-019-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "section.teaser at >=768 has padding-bottom 0: film credit touches lower edge of ink band (#films 1440); pre-existing at 3a2b7a7. Add bottom block padding (>= space.6), record in teaser.link.md §2.",
       "report": "evidence/reviews/REV-S2-019-01.json",
       "found_in": "091ed4d",
-      "carried_to": "S2-020"
+      "carried_to": "S2-020",
+      "fixed_in": "09668b2",
+      "verified_in": "09668b2",
+      "verification_note": "Verified by creative-reviewer in REV-S2-020-01"
     },
     {
       "id": "DEF-S2-019-02",
       "task_id": "S2-019",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-019-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "featured.work.md l.46 (reveal.rise, reveal.fade), collections.strip.md l.20 (reveal.fade), teaser.link.md l.52 (reveal.rise) list motion values outside variants.md §3 / ADR-0017 F; pre-existing at 3a2b7a7. Copy §3 sets verbatim before S2-004/S2-009 bind the lists.",
       "report": "evidence/reviews/REV-S2-019-01.json",
       "found_in": "091ed4d",
-      "carried_to": "S2-020"
+      "carried_to": "S2-020",
+      "fixed_in": "09668b2",
+      "verified_in": "09668b2",
+      "verification_note": "Verified by creative-reviewer in REV-S2-020-01"
     },
     {
       "id": "DEF-S2-001-01",
@@ -9083,13 +9090,16 @@
       "id": "DEF-S2-018-04",
       "task_id": "S2-018",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-018-01)",
       "responsible_agent": "product-planner",
       "summary": "design/ui/sections/signature.experience.md §2/§3 (S1-008) contradicts spec v3: desktop stage 1200x596 vs 891x606, sizes min(1164px,100vw-132px) vs photo-window 855px at 1440, E4c without chamfer pairing. Schedule UI patch before S2-011/S2-012.",
       "report": "evidence/reviews/REV-S2-018-01.json",
       "found_in": "0c3584f",
-      "carried_to": "S2-020"
+      "carried_to": "S2-020",
+      "fixed_in": "09668b2",
+      "verified_in": "09668b2",
+      "verification_note": "Verified by creative-reviewer in REV-S2-020-01"
     },
     {
       "id": "DEF-S2-018-05",
@@ -9175,6 +9185,95 @@
       "summary": "R-061 threshold hit: tests/unit/s2-001/boundaries.test.ts and tests/unit/sanitise/lint.test.ts time out at 5000 ms (TestTimeoutError, no assertion failure) in consecutive full vitest runs on 3a5165f under parallel-agent load; isolated rerun 10/10 pass. Fix in S2-021 (explicit per-test timeout and/or shared ESLint instance; no assertion removed, no rule disabled); S2-021 owned_paths should include tests/unit/sanitise/lint.test.ts (timeout only).",
       "report": "evidence/tests/S2-008/orchestrator-integrated-vitest-3a5165f.txt",
       "found_in": "3a5165f"
+    },
+    {
+      "id": "DEF-S2-020-01",
+      "task_id": "S2-020",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-020-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "components/easel-rail.md:83 still says spaced >= 250 ms; restate v4 rule (334 ms between swap-applying frames) before S2-011/S2-012",
+      "report": "evidence/reviews/REV-S2-020-01.json",
+      "found_in": "09668b2"
+    },
+    {
+      "id": "DEF-S2-020-02",
+      "task_id": "S2-020",
+      "severity": "low",
+      "status": "fixed",
+      "found_by": "creative-reviewer (REV-S2-020-01)",
+      "responsible_agent": "orchestrator",
+      "summary": "design/prototypes/ui-home/ files changed outside S2-020 owned_paths; fixed by OD-003 (owned_paths amended to the brief as dispatched)",
+      "report": "evidence/reviews/REV-S2-020-01.json",
+      "found_in": "09668b2",
+      "fixed_in": "OD-003"
+    },
+    {
+      "id": "DEF-S2-020-03",
+      "task_id": "S2-020",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-020-01)",
+      "responsible_agent": "product-planner",
+      "summary": "AC2 grep wording: amend to wall prints only; next ds patch rewords tokens.md:68 to name the viewer facade",
+      "report": "evidence/reviews/REV-S2-020-01.json",
+      "found_in": "09668b2"
+    },
+    {
+      "id": "DEF-S2-020-04",
+      "task_id": "S2-020",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-020-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "flash.window.maxStarts description stale vs v4; republish in tokens.json and tokens.md §13",
+      "report": "evidence/reviews/REV-S2-020-01.json",
+      "found_in": "09668b2"
+    },
+    {
+      "id": "DEF-S2-020-05",
+      "task_id": "S2-020",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-020-01)",
+      "responsible_agent": "product-planner",
+      "summary": "schedule ds token patch for stale tokens.md §8.2 E1/E4c/chamfer values (decide print.hero.lg) before S2-011/S2-012",
+      "report": "evidence/reviews/REV-S2-020-01.json",
+      "found_in": "09668b2"
+    },
+    {
+      "id": "DEF-S2-020-06",
+      "task_id": "S2-020",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-020-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "viewer.md §4.1: 64x44 More does not fit caps (104.6>102, 88.3>66); specify placement or recompute caps; coordinate with S2-014",
+      "report": "evidence/reviews/REV-S2-020-01.json",
+      "found_in": "09668b2"
+    },
+    {
+      "id": "DEF-S2-020-07",
+      "task_id": "S2-020",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-020-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "ui-home prototype js/site.js:130 swaps at 250 ms, css/tokens.css:299 says 250ms, 390 E4c strip 6 px not 5",
+      "report": "evidence/reviews/REV-S2-020-01.json",
+      "found_in": "09668b2"
+    },
+    {
+      "id": "DEF-S2-020-08",
+      "task_id": "S2-020",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-020-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "smoke/ink teasers below 768 lack bottom padding (~12-20 px under CTA vs ~64 above print), inherited from v1.1",
+      "report": "evidence/reviews/REV-S2-020-01.json",
+      "found_in": "09668b2"
     }
   ]
 }
