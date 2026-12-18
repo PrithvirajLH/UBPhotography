@@ -68,10 +68,10 @@ Goal: Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, regis
 | S2-006 | Seed media pipeline (sharp) and <Picture> component; real-photo budget validation | implementation | fullstack-builder | qa | S2-001, S1-001 | backlog |
 | S2-007 | Static seed adapter -> LiveSnapshot and seed content with PLACEHOLDER labelling | implementation | fullstack-builder | qa | S2-004, S2-005, S2-006 | backlog |
 | S2-008 | Security baseline: response headers, hash-based CSP, framing rules, secrets guard | implementation | fullstack-builder | qa | S2-001 | backlog |
-| S2-009 | Motion runtime: TierController, GPU registry, lazy loader; motion chunk budget measured with and without GSAP | implementation | fullstack-builder | qa | S2-002, S1-006, S1-009, S2-018 | backlog |
+| S2-009 | Motion runtime: TierController, GPU registry, lazy loader; motion chunk budget measured with and without GSAP | implementation | fullstack-builder | qa | S2-002, S1-006, S1-009, S2-018, S2-020 | backlog |
 | S2-010 | Global shell: header, navigation, Contact button + sheet, footer, skip link, PLACEHOLDER label | implementation | fullstack-builder | qa, creative | S2-003, S2-007, S1-008, S2-019 | backlog |
-| S2-011 | Homepage sections and composition (Tier 4 path first): hero.cinematic, signature.experience still, featured.work, collections.strip, teaser.link, contact.cta | implementation | fullstack-builder | qa, creative | S2-010, S2-006, S2-004, S2-019 | backlog |
-| S2-012 | Signature experience Tiers 1-3 on the homepage (disposal, context loss, motion accessibility) | implementation | fullstack-builder | qa, creative | S2-009, S2-011, S2-018 | backlog |
+| S2-011 | Homepage sections and composition (Tier 4 path first): hero.cinematic, signature.experience still, featured.work, collections.strip, teaser.link, contact.cta | implementation | fullstack-builder | qa, creative | S2-010, S2-006, S2-004, S2-019, S2-020 | backlog |
+| S2-012 | Signature experience Tiers 1-3 on the homepage (disposal, context loss, motion accessibility) | implementation | fullstack-builder | qa, creative | S2-009, S2-011, S2-018, S2-020 | backlog |
 | S2-013 | Independent QA harness: Playwright projects, axe, Lighthouse on compressed responses | qa | qa-performance | — | S2-001, S0-008 | backlog |
 | S2-014 | S3 page designs (dual-track): work index, collection, project story, films, gallery viewer, film player states | design | ui-ux-designer | creative | S1-007, S1-008, S2-019 | backlog |
 | S2-015 | S3 motion specs: gallery reveals, viewer transitions, film facade transitions | motion | motion-designer | creative | S1-005, S1-006 | ready |
@@ -79,7 +79,7 @@ Goal: Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, regis
 | S2-017 | S2 integration: regression on the integrated commit and sprint demo (runnable homepage increment) | qa | qa-performance | qa | S2-002, S2-003, S2-005, S2-007, S2-008, S2-010, S2-011, S2-012, S2-013, S2-020 | backlog |
 | S2-018 | Motion spec v3 and Easel prototype v2: S1-006 review fixes before the motion build | motion | motion-designer | creative | S1-006, S1-008 | ready |
 | S2-019 | Homepage design patch (ui-home v1.1): S1-008 review fixes before the homepage build | design | ui-ux-designer | creative | S1-008 | ready |
-| S2-020 | Design-system patch: skip-link and matted-print wording aligned to ui-home v1.1; check-tokens motion baseline moved to the S2-018 approved version | design | ui-ux-designer | creative | S2-018, S2-019 | backlog |
+| S2-020 | Design-system and section-spec patch: skip-link/matted-print wording, section motion lists (DEF-S2-019-02), teaser padding (DEF-S2-019-01), viewer.md DA-3/4/6, signature.experience v4 alignment (DEF-S2-018-04), token republish and check-tokens baseline at the S2-018 approved version | design | ui-ux-designer | creative | S2-018, S2-019 | backlog |
 
 ## S3 — Portfolio, collections & cinematography (17 tasks, sprint planned)
 
@@ -97,7 +97,7 @@ Goal: Portfolio, collections, project stories, gallery viewer and films; platfor
 | S3-008 | User approval (R-029 consent): consent and licence confirmation for owner-supplied portfolio media and testimonials | ops | user | user | S1-001 | backlog |
 | S3-009 | Work index and collection pages: work.index, collection.projects, category filter (N2, N3) | implementation | fullstack-builder | qa, creative | S2-014, S2-015, S2-017, S3-008 | backlog |
 | S3-010 | Project story template: text.block, story.media, gallery.grid, project.credits, project.next (N4) | implementation | fullstack-builder | qa, creative | S2-014, S2-015, S2-017, S3-008 | backlog |
-| S3-011 | Accessible gallery viewer: swipe, keyboard, zoom, captions (P6, P17) | implementation | fullstack-builder | qa, creative | S3-010 | backlog |
+| S3-011 | Accessible gallery viewer: swipe, keyboard, zoom, captions (P6, P17) | implementation | fullstack-builder | qa, creative | S3-010, S2-020 | backlog |
 | S3-012 | Films: films.index, film.feature, poster-first native playback, YouTube facade, CSP hosts (N5, P7) | implementation | fullstack-builder | qa, creative | S3-007, S2-014, S2-015, S2-017, S3-008 | backlog |
 | S3-013 | S4 page designs (dual-track): about, services, contact + inquiry form states, testimonials, recognition, social, legal, 404 | design | ui-ux-designer | creative | S1-007, S1-008 | backlog |
 | S3-014 | S3 integration: regression on the integrated commit and sprint demo (runnable portfolio increment) | qa | qa-performance | qa | S3-009, S3-010, S3-011, S3-012, S3-005, S3-006, S3-007, S3-015, S3-016, S3-017 | backlog |
@@ -275,6 +275,15 @@ ids `C-A-<adr>-<n>`) to the acceptance criteria of 19 tasks. The full text of ea
   check-tokens baseline). PD-013: npm audit moderates accepted as R-057.
 - ACs refined: S2-001 (wording only), S2-002, S2-006, S2-007, S2-008, S2-010, S2-011, S2-013, S2-016, S2-017, S3-003,
   S3-005, S5-010, S5-011, S6-002. New risks R-056 … R-058.
+
+## S2 review routing (2026-12-18)
+- ADR-0017 **PN-1**: the gallery viewer layer-memory guard uses reading M (transient layer only; ceilings unchanged; sum rule,
+  ≤ 2 retained photos, S3-011 measures at 390 DPR 2.75 and 1440 DPR 2). **PN-2**: Tier 4 swaps tightened to ≤ 3 per 1000 ms
+  window (DEF-S2-018-03). PD-014: S2-020 grows (XS → S) with DEF-S2-019-01/02, viewer.md DA-3/4/6, DEF-S2-018-04 and token
+  republish; S2-009/S2-011/S2-012/S3-011 += S2-020; S2-004 gated by AC. PD-015: chapter bar AC 48 → 54 px (approved
+  ds-v1.1 focus-ring fix, compensating limits). PD-016: motion DA-1/2/4/5 and DEF-S2-015-09 folded into the S2-018 rework;
+  DEF-S2-018-06/07/01/02 carried to S2-012.
+- ACs refined: S2-004, S2-009, S2-011, S2-012, S2-014, S2-018, S2-020, S3-011, S3-015, S3-016. New risks R-059, R-060.
 
 ## Counts
 | Sprint | Tasks | of which user tasks |

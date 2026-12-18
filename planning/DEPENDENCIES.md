@@ -1,8 +1,9 @@
 # Dependencies & Critical Path
 
 Owner: product-planner. The graph the machine checks is `tasks.json` (`dependencies`); `validate-studio` rejects unknown
-ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S2-001 deviation
-decisions (2026-12-18; new S2-020, S2-017 += S2-020). Before: S2 plan (2026-12-18; S2-003 += S2-002, S2-010 += S2-019;
+ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S2 review routing
+(2026-12-18; S2-009/S2-011/S2-012/S3-011 += S2-020; S2-004 AC gate; PD-014). Before: S2-001 deviation
+decisions (2026-12-18; new S2-020, S2-017 += S2-020). Before that: S2 plan (2026-12-18; S2-003 += S2-002, S2-010 += S2-019;
 lanes in `sprints/S2-plan.md` §3). Earlier: S1-004
 (2026-12-17; UD-004 edges for S3-015..017 and S7-007). Previous: S0-007 (2026-12-12). Per-task file ownership is in each task's `owned_paths`.
 
@@ -66,6 +67,7 @@ S2-001 ─┬─► S2-002 ─► S2-009 ─┐
         └─► S2-013 (QA harness) ─────────────────────────────────► S2-017
 Design track (parallel): S2-018 (motion) ∥ S2-019 (ui) first, then S2-014 (ui, S3 pages, after S2-019), S2-015 (motion, S3 motion)
 S2-018 + S2-019 ─► S2-020 (ds wording + check-tokens baseline; ui-ux-designer) ─► S2-017
+S2-020 ─► S2-009, S2-011, S2-012 (PD-014, 2026-12-18); S2-020 ─► S3-011 (DA-6); S2-004 ⇢ S2-020 is an AC gate on QA entry only
 ```
 Parallel lanes once S2-001 is done — **superseded by `sprints/S2-plan.md` §3 (2026-12-18)**; kept for history:
 - L1 builder: S2-002 → S2-009 (`scripts/check-budgets.mjs`, `src/motion/` runtime)
@@ -169,3 +171,23 @@ deployment, optional for sprint closure).
 - Critical path recomputed from tasks.json: unchanged at 43 tasks. S2-020's chain to S2-017 (… S1-008 → S2-018 → S2-020 →
   S2-017) is shorter than the S1-010 → S2-003 → S2-010 → S2-011 → S2-012 → S2-017 chain. `validate-studio`: 106 tasks,
   dependencies valid, no cycles.
+
+## S2 review routing dependency changes (2026-12-18, PD-014 / PD-016)
+- **S2-009 += S2-020**: DEF-S2-019-02 must land before the motion lists are bound (REV-S2-019-01); S2-009 already waits on
+  S2-018, so the added wait is S2-020's own cycle.
+- **S2-011 += S2-020** and **S2-012 += S2-020**: DEF-S2-018-04 (`signature.experience.md` aligned to motion spec v4) must be
+  approved before the homepage still renderer and the Easel build (REV-S2-018-01).
+- **S3-011 += S2-020**: DA-6 (fixed caption reservation in `viewer.md` §4) is a hard prerequisite (DEF-S2-015-08). Already
+  transitive through S3-010 → S2-017 → S2-020; made explicit.
+- **S2-004: no edge, AC gate.** S2-004 binds motion lists from `variants.md` §3 / ADR-0017 F (exact-set tests); the
+  orchestrator moves it to `in_qa` only after S2-020 is done, and QA diffs the registry against the corrected section specs.
+  Reason: an edge would chain the registry core (S2-004 → S2-007 → S2-010 → S2-011) behind two design reviews for a fix
+  in documents S2-004 must not read.
+- **File ownership (disjoint):** S2-018 += `design/motion/tiers.md`, `design/motion/motion-tokens.md` (no other open task owns
+  them; S2-015 is done). S2-020 += `design/design-system/components/viewer.md`, `design/ui/sections/{signature.experience,
+  hero.cinematic}.md`, `tokens.md` / `tokens.json` (republished motion values only; S2-019 is done, so no overlap). S2-014
+  owns only the 9 S3 section specs, disjoint from S2-020's five home section specs.
+- **Critical path (count of tasks), recomputed from tasks.json:** unchanged at 43 (… S1-010 → S2-003 → S2-010 → S2-011 →
+  S2-012 → S2-017 → S3-004 …). **By elapsed time inside S2** the binding chain is now S2-018 (rework + creative attempt 2)
+  → S2-020 (design + creative review) → S2-011 → S2-012 → S2-017, because two serial creative reviews precede S2-011 (R-059).
+  `validate-studio`: 106 tasks, dependencies valid, no cycles.

@@ -38,12 +38,12 @@ onward), admin anything.
 | 2 | S2-003 | Token pipeline + hard-coded value lint + fonts | fullstack-builder | S2-001, S1-007, S1-010, **S2-002** | qa | backlog |
 | 2 | S2-005 | Sanitisation library | fullstack-builder | S2-001 | qa | backlog |
 | 2 | S2-007 | Static seed adapter → LiveSnapshot, PLACEHOLDER rules | fullstack-builder | S2-004, S2-005, S2-006 | qa | backlog |
-| 2 | S2-009 | Motion runtime, GPU registry, lazy loader; motion budget ± GSAP; Amendment 1 concurrence | fullstack-builder | S2-002, S1-006, S1-009, S2-018 | qa | backlog |
+| 2 | S2-009 | Motion runtime, GPU registry, lazy loader; motion budget ± GSAP; Amendment 1 concurrence | fullstack-builder | S2-002, S1-006, S1-009, S2-018, **S2-020** | qa | backlog |
 | 2 | S2-008 | Security headers, hash CSP, secrets guard | fullstack-builder | S2-001 | qa | backlog |
 | 3 | S2-010 | Global shell + Contact sheet | fullstack-builder | S2-003, S2-007, S1-008, **S2-019** | qa, creative | backlog |
-| 4 | S2-011 | Homepage sections (Tier 4 path first) | fullstack-builder | S2-010, S2-006, S2-004, S2-019 | qa, creative | backlog |
-| 5 | S2-012 | Signature Tiers 1–3 on the homepage | fullstack-builder | S2-009, S2-011, S2-018 | qa, creative | backlog |
-| 2 | S2-020 | Design-system wording patch + check-tokens baseline (PD-012) | ui-ux-designer | S2-018, S2-019 | creative | backlog |
+| 4 | S2-011 | Homepage sections (Tier 4 path first) | fullstack-builder | S2-010, S2-006, S2-004, S2-019, **S2-020** | qa, creative | backlog |
+| 5 | S2-012 | Signature Tiers 1–3 on the homepage | fullstack-builder | S2-009, S2-011, S2-018, **S2-020** | qa, creative | backlog |
+| 2 | S2-020 | Design-system + section-spec patch: ds wording, section motion lists, teaser padding, viewer.md DA-3/4/6, signature.experience v4, token republish, check-tokens baseline (PD-012, PD-014) | ui-ux-designer | S2-018, S2-019 | creative | backlog |
 | 6 | S2-017 | S2 integration: regression + demo | qa-performance | S2-002, 003, 005, 007, 008, 010, 011, 012, 013, **020** | qa | backlog |
 | 7 | S2-016 | **User task:** owner device check #1 | user | S2-017 | user | backlog |
 
@@ -223,3 +223,31 @@ Decisions in `planning/DECISIONS.md` (section "S2-001 deviations"): ADR-0018, AD
   + check-tokens exit 0.
 - **S2-001** (in review, QA attempt 1): AC 7 and AC 14 wording changed from wrangler to `astro preview` / `cf` (no measured
   standard changed); status, evidence and `artifact_version` untouched.
+
+## 13. Review routing decisions (2026-12-18; PN-1, PN-2, PD-014 … PD-016)
+Inputs: REV-S2-015-01 / -02 (S2-015 APPROVED 92.9 at `67ddcb4`, done), REV-S2-018-01 (S2-018 REJECTED 91.8 at `0c3584f`,
+high DEF-S2-018-03), REV-S2-019-01 (S2-019 APPROVED 96.3). Nothing here changes a status, evidence or attempt count.
+- **S2-018 rework (attempt 2 next; motion-designer).** Owned paths += `design/motion/tiers.md`, `design/motion/motion-tokens.md`.
+  One revision covers DEF-S2-018-03 (counter + Tier 4 ≤ 3 swaps per window, PN-2 tightening; full flash re-run plus 250/267 ms
+  alternations from all 7 prints at 390 and 1440: A ≤ 2, literal ≤ 3, C ≤ 2), T4 latency re-check, DEF-S2-018-05, the
+  DEF-S2-018-06 §6.4 1920 case (text only), and the doc alignment DA-1, DA-2, DA-4, DA-5 + DEF-S2-015-09 (PD-016). AC6 now cites
+  the §6.3/§8.3 WCAG threshold instead of the non-existent §1.5.
+- **S2-020 (ui-ux-designer, after S2-018 approval; S).** Adds DEF-S2-019-02 (verbatim `variants.md` §3 lists in featured.work,
+  collections.strip, teaser.link; hero.cinematic reconciled), DEF-S2-019-01 (teaser bottom padding ≥ 768), viewer.md DA-3 /
+  DA-4 / DA-6 (fixed caption reservation; consider a cap below ~140 px with More), DEF-S2-018-04 (signature.experience.md to
+  the v4 geometry, `sizes`, E4c) and republishing any motion token S2-018 changed. It now gates S2-009, S2-011, S2-012 and
+  S3-011. Its non-motion items may be drafted before S2-018 approval, but are reviewed at one artifact_version.
+- **S2-004** keeps its start; it binds motion lists from `variants.md` §3 only, and enters QA only after S2-020 is done
+  (PD-014 AC gate).
+- **S2-012** carries DEF-S2-018-06 (1920 parity ≤ 0.5 px on the built scene), DEF-S2-018-07 (T1 vs T4 photo identity, ≥ 12
+  loads + a device run) and DEF-S2-018-01/-02 (latency samples, decode outside the input handler).
+- **S2-014 / S3-015 (CL-2, PD-015):** the chapter bar AC is now 54 px (`layout.chapterBar.height`, the approved ds-v1.1
+  focus-ring fix) instead of ≤ 48 px, with header + bar ≤ 110 px at 390 and an unclipped focus ring. Recorded openly as a
+  relaxation of a planner-written figure; the owner may object.
+- **S3-011 / S3-016 (prepared now for S3):** PN-1 guard (reading M) and layer measurement at 390 DPR 2.75 and 1440 DPR 2;
+  controller `onBeforeChange` with `source`, synchronous `onChange`, `whenReady(index)`; viewer chunk prefetch within one
+  viewport; DEF-S2-015-08 (DA-6 as a hard prerequisite), DEF-S2-015-10 (P-grid case c).
+- **Order now:** S2-018 rework → REV-S2-018-02 → S2-020 → creative review → S2-011 (after S2-010) and S2-009 → S2-012 → S2-017.
+  Builder lanes not gated by design (S2-002, S2-003, S2-004, S2-005, S2-006, S2-007, S2-008, S2-010, S2-013) continue in
+  parallel after S2-001. Risk R-059 tracks the longer design chain.
+

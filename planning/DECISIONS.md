@@ -1423,6 +1423,78 @@ An objection backed by evidence re-opens the ADR.
   Understanding SC 2.2.2 "Pause, Stop, Hide", https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
   (accessed 2026-12-18).
 
+#### ADR-0017 planner notes (dated; S3-011 and S2-018 bind to them)
+
+**PN-1 (2026-12-18) — Part A texture memory for the gallery viewer's transitions: reading M (motion-caused, the strict
+reading) is the guard's reading; no ceiling changes.** Recorded by product-planner from DEF-S2-015-04 and the REV-S2-015-01
+Q3 ruling; the S2-015 spec (portfolio-motion-v2, `design/motion/portfolio.md` §2.5–§2.6 at `67ddcb4`, APPROVED 92.9 in
+REV-S2-015-02) presents both readings and proposes M.
+- **Question.** The viewer's cross-fades (V1 open, V3 change, S2 slide) create a transient compositor layer. Is that layer
+  alone checked against the MOTION §3 texture-memory ceiling (T1 128 / T2 64 / T3 16 MB; 16 MB before Stage B), reading
+  **M** (8.1–11.85 MB at 390 × 844), or the layer plus the current and next decoded photos, reading **I** (19.8–25.9 MB
+  at 390)? Under I every Tier 3 phone loses viewer fades; under M every 390 phone keeps them, and Tier 3 or
+  not-yet-classified desktops at 1440 × 900 DPR 2 (20.7 MB layer) still cut instantly.
+- **Does M loosen part A as written? No, for these reasons (recorded so the reading can be challenged):**
+  1. The binding number for every motion feature is the MOTION §3 / ADR-0014 ceiling. Part A option 1 says so explicitly:
+     "two levels of number (ceiling for every motion feature, allocation for the Easel)". The two texture-memory rows of
+     part A carry **Easel allocations** (6.4 / 3.4 / 1.8 MB motion-caused; 20.4 / 17.4 / 15.8 MB all-inclusive), each
+     derived from the Easel's drawing buffer and the Easel's two retained prints in `budgets.md` §3. The viewer has no
+     row of its own; only the ceiling binds it, and M keeps that ceiling unchanged at 128 / 64 / 16 MB.
+  2. Part A names the strict reading of texture memory "motion-caused (strict, `budgets.md` §3)", and `budgets.md` §3 is
+     titled "the strict reading counts every byte the motion layer causes". In the Easel's all-inclusive row, the next
+     print counts because the Easel prefetches it and Tier 4 does not. The viewer's current and n ± 1 photos are fetched,
+     decoded and retained **at every tier including Tier 4** (S3-011 AC "the next image is preloaded only after the
+     current one renders"); turning the motion off removes none of those bytes. They are content memory governed by the
+     ADR-0014 image rows and by the ≤ 2 retained-image bound, not bytes the motion causes.
+  3. Under I, the guard would switch fades off without lowering memory at all (the same photos stay decoded), so I would
+     not protect the budget it is meant to protect; it would only remove the designed T1–T3 behaviour.
+  4. The REV-S2-015-01 Q3 ruling (the guard stays ON; exempting viewer fades from the ceiling would be a loosening) is
+     respected: under M the viewer is still checked against the unchanged ceiling, and it cuts instantly where the layer
+     alone exceeds it.
+  **Residual ambiguity, stated openly:** the Easel's all-inclusive row also counts the *current* print, which is present
+  at Tier 4 too. A reader could take that as a precedent that "all-inclusive ≤ ceiling" binds every feature. Part A does
+  not say so (part B's "every motion feature, present and future" wording covers texture *transfer* only), so M does not
+  lower a written number. Choosing I later is a **tightening** that any ADR or the owner may make without a new
+  decision; it would switch the guard formula only (`portfolio.md` §2.6, "nothing else changes").
+- **Conditions bound with M (they make M no weaker than the Easel precedent where it matters):**
+  1. **Sum rule:** the guard's estimate adds every other motion-caused byte live on the same page at that moment (for
+     example an Easel's drawing buffer or T3 layers), so concurrent motion features never exceed one tier ceiling together.
+  2. **Retained-image bound:** the viewer retains at most 2 decoded photos at every tier (the shown photo and one other:
+     the n ± 1 prefetch or the pending target), and releases the outgoing bitmap when its fade ends (portfolio §2.2 V3).
+  3. **Measured, not assumed:** S3-011 measures real compositor-layer memory during V1 and V3 at 390 × 844 DPR 2.75 and at
+     1440 × 900 DPR 2 (Chromium layers tooling or `chrome://tracing` cc layers, labelled desktop emulation), reports it
+     against the estimates, and reports the all-inclusive figure alongside for information. If a measured motion-caused
+     figure exceeds the ceiling where the estimate passed, the **guard formula** is corrected and a defect is raised;
+     the ceiling is never raised.
+  4. The Easel keeps both part A rows exactly as bound (motion-caused and all-inclusive, T3 margin rule unchanged).
+- **Binding into tasks:** S3-011 ACs "PN-1 layer-memory guard", "PN-1 measurement" and "Retained decoded images"
+  (`planning/tasks.json`). Reversible: low cost (one formula branch). User decision: none required; recorded in the
+  planner handoff as an informational item so the owner can ask for reading I (a tightening) if preferred.
+- **Sources (read 2026-12-18):** `design/motion/portfolio.md` §2.2 V3, §2.5, §2.6, §3.3 at `67ddcb4`;
+  `design/motion/budgets.md` §3 and §3.1 (S2-018 working tree, figures unchanged from the S2-018 v3 text at `0c3584f`);
+  `evidence/reviews/REV-S2-015-01.md` (DEF-S2-015-04, ruling Q3); `evidence/reviews/REV-S2-015-02.md` (DEF-S2-015-04
+  verified as a flagged proposal; "Record PN-1 on ADR-0017 part A before S3-011"); `docs/MOTION-STANDARDS.md` §3;
+  ADR-0014; ADR-0017 parts A and B.
+
+**PN-2 (2026-12-18) — Part A "Luminance events" row, Tier 4 cell: tightened from "swaps ≥ 250 ms apart (≤ 2 flash
+pairs/s)" to "at most 3 swaps start in any half-open 1000 ms window after frame quantisation (spacing ≥ 334 ms, or an
+explicit ≤ 3-per-window rule)".** Recorded from DEF-S2-018-03 (high, REV-S2-018-01, REJECTED 91.8 at `0c3584f`).
+- **Why:** under Amendment 1 part G rule 2 a Tier 4 instant swap is a concurrent opposite change that the literal count
+  scores as a pair. With 250 ms spacing, swaps at 0 / 250 / 500 / 750 ms fit in one 1000 ms window, giving a literal count
+  of 4, above the part G rule 6 limit of ≤ 3 (WCAG 2.2 SC 2.3.1: no more than three flashes in any one-second period). The
+  part A cell's "≤ 2 flash pairs/s" claim was therefore wrong; the prototype's flash tool undercounted it.
+- **Nature:** a tightening (fewer swaps per second); no ceiling is loosened, so no user decision is needed (ADR-0014).
+  The T4 latency target for an isolated request (≤ 250 ms plus decode, `signature-spec.md` §5.3) is unaffected; rapid
+  repeated requests are deferred (latest wins).
+- **Binding into tasks:** S2-018 (spec, `tiers.md`, `motion-tokens.md` `t4.swap.minSpacingMs`, prototype, re-run at 390
+  and 1440 with A ≤ 2, literal ≤ 3, C ≤ 2), S2-020 (token republish in `tokens.md` / `tokens.json`), S2-009 (runtime unit
+  case). The exact value (334 ms or a window rule) is the motion-designer's, inside this bound.
+- **Sources (read 2026-12-18):** `evidence/reviews/REV-S2-018-01.md` (DEF-S2-018-03; re-review requirement 1);
+  `design/motion/signature-spec.md` §5.2 l.477, `design/motion/tiers.md` §3 rows "Cycle" / "Flash limiter" and test L7,
+  `design/motion/motion-tokens.md` §3 `t4.swap.minSpacingMs` = 250 ms; ADR-0017 Amendment 1 part G. External: WCAG 2.2
+  Understanding SC 2.3.1, https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html (accessed
+  2026-12-18).
+
 ### ADR-0017 Amendment 1 — Part E renderer (raw WebGL2), `mobileT2Route` default, and part G binding §8.3 flash reading
 - **Status:** accepted 2026-12-18 for parts E and G. Part E is subject to builder concurrence (pending, see below);
   reversible by the fallback rule in part E. Supersedes the "3D: raw Three.js" bullet of ADR-0005 (dated note there).
@@ -1867,3 +1939,92 @@ Nothing in this section changes S2-001's status, evidence or `artifact_version`.
 - **Sources:** https://github.com/advisories/GHSA-4x64-245j-54h4, https://github.com/advisories/GHSA-2xp8-p559-r942,
   https://github.com/advisories/GHSA-9j36-46c5-8qff (advisory URLs as returned by `npm audit --json`, run by the planner
   2026-12-18; affected range `>=2.0.0 <8.1.0` / `>=3.0.0 <8.1.0`); `npm ls css-what svgo` (2026-12-18).
+
+---
+
+# S2 review routing: planner decisions (2026-12-18, after REV-S2-015-01/-02, REV-S2-018-01, REV-S2-019-01)
+
+Recorded by product-planner from the orchestrator brief (items 1–11). Nothing here changes a task's status, evidence,
+`artifact_version`, attempt count or the `defects[]` list. ADR-0017 notes PN-1 and PN-2 are recorded under ADR-0017.
+
+### PD-014 — S2-020 carries the S2-019 section-spec defects, the viewer.md doc alignment and the signature.experience v4 alignment; S2-004 gated by AC, S2-009/S2-011/S2-012/S3-011 by dependency (accepted, reversible)
+- **Status:** accepted · **Date:** 2026-12-18
+- **Context:** REV-S2-019-01 (APPROVED 96.3) raised DEF-S2-019-02 (medium: three section specs list motion values outside
+  `variants.md` §3, "fix before S2-004/S2-009 bind these lists") and DEF-S2-019-01 (low: teaser bottom padding at ≥ 768).
+  REV-S2-015-01 ruled DA-3, DA-4 and DA-6 onto `viewer.md` (ui-ux-designer). REV-S2-018-01 assigned DEF-S2-018-04
+  (medium: `signature.experience.md` §2/§3 contradict motion spec v3) to the planner to schedule before S2-011/S2-012.
+  The orchestrator already carried both S2-019 defects to S2-020 and extended its `owned_paths`. S2-020 depends on S2-018
+  (rejected at `0c3584f`, rework in progress).
+- **Options for the S2-004 ordering:** (a) S2-004 depends on S2-020: literal, but chains the registry core behind the
+  S2-018 rework, a second creative review and S2-020's review, delaying S2-007 → S2-010 → S2-011 for a fix that touches
+  no source S2-004 should read; (b) **explicit AC gate (chosen)**: S2-004 binds the lists from `variants.md` §3 /
+  ADR-0017 part F (the authoritative source, unchanged since `bff462f`) with exact-set unit tests, never from
+  `design/ui/sections/*.md`, and the orchestrator does not move S2-004 to `in_qa` until S2-020 is done, when QA diffs
+  the registry against the corrected specs; (c) split the section-spec fixes into a new task without the S2-018
+  dependency: rejected because `defects[]` already routes them to S2-020 and the split adds a review cycle.
+- **Decision:**
+  1. S2-020 (complexity XS → S) adds DEF-S2-019-02 (verbatim lists, plus the `hero.cinematic.md` observation),
+     DEF-S2-019-01, viewer.md DA-3/DA-4/DA-6, DEF-S2-018-04 and the republishing of any motion token S2-018 changes
+     (expected `t4.swap.minSpacingMs`, PN-2). `owned_paths` += `design/design-system/components/viewer.md`,
+     `design/ui/sections/signature.experience.md`, `design/ui/sections/hero.cinematic.md`, and `tokens.md` /
+     `tokens.json` restricted to republished motion values.
+  2. S2-004: AC gate as option (b).
+  3. S2-009 += S2-020 (S2-009 already waits on S2-018, so the cost is S2-020's own cycle); S2-011 += S2-020 and
+     S2-012 += S2-020 (DEF-S2-018-04 before S2-011/S2-012); S3-011 += S2-020 (DA-6 is a hard prerequisite, DEF-S2-015-08).
+     Graph re-validated: acyclic.
+- **Consequences:** S2-011 now waits for S2-018 approval + S2-020; with S2-012 already behind S2-018, the critical path
+  becomes S2-018 (rework, re-review) → S2-020 (design, review) → S2-011 → S2-012 → S2-017 (see DEPENDENCIES.md). R-059
+  records the schedule risk. The S2-019 review's PD-012 precedence notes still apply to S2-010.
+- **Licence / cost:** none; $0. **Builder concurrence:** n/a.
+- **Sources (read 2026-12-18):** `evidence/reviews/REV-S2-019-01.md` §5–§7; `evidence/reviews/REV-S2-015-01.md` rulings
+  DA-3/DA-4 and DEF-S2-015-06; `evidence/reviews/REV-S2-015-02.md`; `evidence/reviews/REV-S2-018-01.md` DEF-S2-018-04 and
+  ruling Q6; `design/motion/variants.md` §3 (l.71–78, unchanged since `bff462f`); `design/motion/portfolio.md` §12.2.
+
+### PD-015 — CL-2: chapter bar height AC reconciled to the approved 54 px (`layout.chapterBar.height`), explicitly, with compensating limits (accepted; owner may object)
+- **Status:** accepted · **Date:** 2026-12-18
+- **Context:** S2-014 and S3-015 ACs say "height ≤ 48 px at 390". `design/design-system/components/chapter-bar.md`
+  (ds-v1.1) specifies 54 px: REV-S1-007-01 found (DEF-S1-007-01, medium) that a 48 px bar with 2 px block padding clips
+  the chip focus ring under `overflow-x: auto`; the fix raised the padding to 5 px (54 px bar, scroll-margin 126 / 142),
+  and REV-S1-008-01 verified it with a 390 focus capture. The 48 px figure was written by the planner when the UD-004 F1
+  ACs were drafted; it does not appear in `docs/QUALITY-STANDARDS.md`, `docs/ACCEPTANCE-CRITERIA.md`,
+  `docs/PRODUCT-REQUIREMENTS.md` P20 or UD-004 (grep, 2026-12-18).
+- **Options:** (a) keep ≤ 48 px and require an inset focus ring (DEF-S1-007-01 option b): reopens an approved design and
+  moves the ring inside 44 px chips; (b) **adopt 54 px as the AC, bound to the token, never more (chosen)**; (c) leave
+  the conflict: S2-014 or S3-015 would fail an AC that the approved design cannot meet.
+- **Decision:** (b). This **is** a 6 px relaxation of a planner-authored AC figure and is recorded as such (not silent).
+  It is not a change to any standard in `docs/`, and it is made to keep a WCAG focus-visibility fix, not to speed
+  delivery. Compensating limits added to both ACs: header plus bar ≤ 110 px of a 390 × 844 viewport; a keyboard-focused
+  chip shows a complete, unclipped ring (capture); scroll-margin-top 126 / 142 px so focused headings are not obscured
+  (WCAG 2.2 SC 2.4.11, already an S3-015 AC).
+- **Consequences:** S2-014 AC "UD-004 F1" and S3-015 AC "At 320 and 390 px …" amended. Portfolio motion C2 reads
+  `layout.scrollPadding.chapters.*`, so it follows automatically. If the owner prefers a 48 px bar, option (a) becomes a
+  ds patch with creative re-review before S3-015.
+- **Sources (read 2026-12-18):** `design/design-system/components/chapter-bar.md` l.4, l.17, l.42–51;
+  `evidence/reviews/REV-S1-007-01.md` DEF-S1-007-01 (l.85, l.91); `evidence/reviews/REV-S1-008-01.md` l.71;
+  `design/motion/portfolio.md` §12 CL-2. External: WCAG 2.2 Understanding SC 2.4.11 "Focus Not Obscured (Minimum)",
+  https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html (accessed 2026-12-18).
+
+### PD-016 — Motion doc-alignment items folded into the S2-018 rework; DEF-S2-018-06 split (spec in S2-018, built-scene pass in S2-012); DEF-S2-018-07 and -01/-02 to S2-012 (accepted, reversible)
+- **Status:** accepted · **Date:** 2026-12-18
+- **Context:** REV-S2-015-01/-02 routed DA-1 (`signature-spec.md` §8.2 Play/Pause 96 × 44, top toolbar), DA-2 and DA-4
+  (`motion-tokens.md` §7 wording), DA-5 (`tiers.md` §2 tier read contract) and DEF-S2-015-09 (shell-side motion-lite
+  import with one shared `selectTier`) to the motion-designer. REV-S2-018-01 (REJECTED 91.8, high DEF-S2-018-03) requires
+  edits to `tiers.md` and `motion-tokens.md`, which S2-018 did not own, plus DEF-S2-018-05; DEF-S2-018-06 and -07 "may be
+  carried to S2-012".
+- **Options:** (a) **fold DA-1/2/4/5 and DEF-S2-015-09 into the S2-018 rework (chosen)**: one revision of the four motion
+  files and one re-review (REV-S2-018-02); S2-018 owns all four files for the rework anyway; (b) a new motion task after
+  S2-018: a second revision and review of the same files, and S2-009 would bind the tier contract from a task that is
+  not yet approved; (c) defer to a motion v5 in S3: S2-009 implements the tier bootstrap in S2, so DA-5 must exist first.
+- **Decision:** (a). S2-018 `owned_paths` += `design/motion/tiers.md`, `design/motion/motion-tokens.md`; ACs added for
+  DEF-S2-018-03 (counter, rule, re-run), T4 latency re-check, DEF-S2-018-05, DA-1, DA-2, DA-4, DA-5 + DEF-S2-015-09; the
+  AC6 "§1.5" text corrected to the §6.3/§8.3 WCAG threshold (REV-S2-018-01 ruling Q1; no standard changed).
+  DEF-S2-018-06: S2-018 adds the 1920 case and method to §6.4 (spec text only, not a gate condition); S2-012 carries the
+  ≤ 0.5 CSS px pass on the built scene. DEF-S2-018-07 and DEF-S2-018-01/-02 become S2-012 ACs. Token values changed by
+  S2-018 are republished by S2-020 (PD-014).
+- **Consequences:** the S2-018 rework grows by text-only changes in two more files; the gate attempt count is unchanged
+  (attempt 2 of 4 next). Risk: a larger diff for the re-review (R-059). Motion spec gates S2-009 (tier contract) and
+  S2-012 bind to the approved v4.
+- **Licence / cost:** none; $0. **Builder concurrence:** n/a (spec routing).
+- **Sources (read 2026-12-18):** `evidence/reviews/REV-S2-018-01.md` (defects table, rulings Q1–Q6, re-review
+  requirements); `evidence/reviews/REV-S2-015-01.md` rulings DA-1–DA-4; `evidence/reviews/REV-S2-015-02.md` DEF-S2-015-08
+  to -10; `design/motion/portfolio.md` §12.2 (DA-1 … DA-6), §13 (Q1, Q5).

@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-18T07:39:16.155Z",
+  "updated_at": "2026-12-18T08:28:41.668Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -1843,7 +1843,8 @@
         "UD-004 F1: SectionDefinition has `chapterable: boolean`; exactly text.block, story.media, gallery.grid and film.feature are chapterable; a section with `chapter_id` in a non-project doc or on a non-chapterable type is rejected (unit tests); the project type has `chapters` (<= 12; label T1 1-40 characters; anchor Slug) and `chapter_nav` enum `auto`|`off` (default `auto`); chapter labels are free text, not an enum (test: a label outside the suggestion list parses)",
         "UD-004 F5: site_settings parses `watermark` = {enabled: boolean default false, position: enum bottom-right|bottom-left default bottom-right}; no other watermark parameter is owner-editable (strict-object test)",
         "Q7 (PD-008): the teaser.link `layout` enum is media-left | media-right | text-only and every `caption_display` enum (story.media, gallery.grid and any other type that declares it) is below | none; upcasters map teaser.link layout `overlay` -> `media-left` and caption_display `overlay` -> `below` on read; a fixture with `overlay` upcasts and validates, saving writes only final values, and a document that still holds `overlay` after the upcaster step fails validation; hero.cinematic keeps the `full-bleed` layout",
-        "catalogue_no (PD-007): the project document type carries `catalogue_no`, a positive integer that is system-assigned and read-only: it is absent from the owner-editable project schema (an editor payload containing it is rejected by the strict object), present in the published/live project type, and documented as assigned at first publish, never edited and never reused"
+        "catalogue_no (PD-007): the project document type carries `catalogue_no`, a positive integer that is system-assigned and read-only: it is absent from the owner-editable project schema (an editor payload containing it is rejected by the strict object), present in the published/live project type, and documented as assigned at first publish, never edited and never reused",
+        "DEF-S2-019-02 gate (PD-014): the motionVariants lists of featured.work (none, reveal.stagger, reveal.exposure), collections.strip (none, reveal.stagger), teaser.link (none, reveal.fade, reveal.exposure) and hero.cinematic (none, entrance.hang, reveal.exposure, drift.depth) are bound from design/motion/variants.md §3 at bff462f / ADR-0017 part F, never from design/ui/sections/*.md, with an exact-set unit test per type; the orchestrator does not move S2-004 to in_qa until S2-020 is done, and QA diffs the registry lists against the S2-020-revised section specs (0 differences)"
       ],
       "required_tests": [
         "Vitest registry invariants suite",
@@ -1875,7 +1876,9 @@
         "C-A-0010-4",
         "UD-004 (user scope additions, 2026-12-17)",
         "PD-008 (Q7 overlay removal, REV-S1-008-01)",
-        "PD-007 (catalogue_no, REV-S1-008-01)"
+        "PD-007 (catalogue_no, REV-S1-008-01)",
+        "DEF-S2-019-02 (REV-S2-019-01)",
+        "PD-014"
       ]
     },
     {
@@ -2186,7 +2189,8 @@
         "S2-002",
         "S1-006",
         "S1-009",
-        "S2-018"
+        "S2-018",
+        "S2-020"
       ],
       "scope": [
         "Pure TierController (signals -> tier; rolling frame time; hysteresis)",
@@ -2218,7 +2222,9 @@
         "mobileT2Route: a build-time constant in the TierController config, default unset (null), so mobile Tier 2 renders the canvas path (easel.lite); unit tests show mobile T2 signals -> Tier 2 with the flag unset and -> Tier 3 with the flag set to 't3'; the flag is not a CMS field, and __ubPerf.tier reasons name rule M2 when it applies",
         "GPU registry tracks every raw WebGL2 object the motion layer creates (programs, shaders, buffers, vertex arrays, textures, framebuffers, renderbuffers) and exposes live counts on __ubPerf in non-production builds; unit test: create then dispose returns every count to 0 (groundwork for C-0005-3 in S2-012)",
         "Retained decoded images are bounded as motion-spec v3 budgets.md states (S2-018, prototype delta 10), and their measured memory is reported in docs/technical/motion-budget.md against the ADR-0017 part A all-inclusive texture-memory and JS-heap rows",
-        "docs/technical/S0-adr-concurrence.md carries a dated (2026-12 or later) note under C-0005-1 and under C-0005-3 stating that ADR-0017 Amendment 1 part E restates them for the raw WebGL2 path (C-0005-1: <= 40 KB gzip build gate, 212 KB only under fallback E4; C-0005-3: GPU registry counts return to 0 plus a WeakRef check) and citing the builder verdict on part E; the original 2026-12-12 text is unchanged (git diff shows additions only)"
+        "docs/technical/S0-adr-concurrence.md carries a dated (2026-12 or later) note under C-0005-1 and under C-0005-3 stating that ADR-0017 Amendment 1 part E restates them for the raw WebGL2 path (C-0005-1: <= 40 KB gzip build gate, 212 KB only under fallback E4; C-0005-3: GPU registry counts return to 0 plus a WeakRef check) and citing the builder verdict on part E; the original 2026-12-12 text is unchanged (git diff shows additions only)",
+        "Tier read contract (tiers.md §2 at the S2-018 approved version; DA-5 + DEF-S2-015-09): the bootstrap writes `data-tier` ∈ {pending, 4, 3, 2, 1} and dispatches `ub:tier` exactly as specified; the A4 cap and A5 (no WAAPI) write 4; the Easel shell controller and the non-Easel Stage B hook import motion-lite through one shared selectTier module (unit test that both entry points resolve to the same module); bootstrap <= 0.8 KB and shell controller <= 1 KB gzip (budget script, ADR-0017 part C)",
+        "Tier 4 swap rule in the runtime equals the S2-018 approved `t4.swap.minSpacingMs` / <= 3-per-window rule (PN-2); unit case: requests at 0/250/500/750 ms yield at most 3 swaps in any half-open 1000 ms window"
       ],
       "required_tests": [
         "Vitest TierController suite",
@@ -2258,7 +2264,10 @@
         "ADR-0017 amendment 1 (part E renderer, M2 flag, builder concurrence)",
         "PD-006 (S1-006 AC4 with-GSAP figure)",
         "S2-018 (spec v3; REV-S1-006-01 'before S2-009' fixes)",
-        "S0-adr-concurrence C-0005-1/C-0005-3 note (state.next_actions; S2 plan §8)"
+        "S0-adr-concurrence C-0005-1/C-0005-3 note (state.next_actions; S2 plan §8)",
+        "PD-014 (S2-009 += S2-020)",
+        "DEF-S2-015-09",
+        "PN-2"
       ]
     },
     {
@@ -2356,7 +2365,8 @@
         "S2-010",
         "S2-006",
         "S2-004",
-        "S2-019"
+        "S2-019",
+        "S2-020"
       ],
       "scope": [
         "Renderers and every layout variant specified in S1-008 for the 6 home types",
@@ -2392,7 +2402,9 @@
         "teaser.link renders the room label and H2 before the print, wall label and Play link in DOM order while keeping the approved print-first visual order (S2-019 spec; DEF-S1-008-01); the e2e heading-order case files each room's media under its own H2",
         "Layouts match the S2-019 approved ui-home v1.1 specs where they supersede S1-008 (teaser.link, featured.work, signature specimen counters); the footer and skip-link parts of v1.1 are built and verified in S2-010, which owns src/components/shell/",
         "PD-011 / featured.work.md §1.2 (DEF-S1-008-03): at render time featured.work skips every project whose `cover` media item id is among the same page's signature.experience `source_media` or hero.cinematic `media` (compared by media id, so another crop of the same photograph also counts); the remaining projects keep the stored order and re-flow as the Partial state; if all are skipped the section is not rendered (no empty heading or landmark); stored `project_ids` are not modified; the rule never applies across pages. It is implemented once as a pure function in src/sections/rules/featured-no-repeat.ts returning the kept projects and the skipped project ids (the S6-002 Studio-hint input); unit tests cover none / some / all skipped, a different crop of the same media id, hero-only overlap and a page without signature.experience",
-        "PD-012 precedence: the film teaser's Play pill sits below the poster in the wall label, never over the photograph (teaser.link.md v1.1, D1); where design/design-system/components/matted-print.md (ds-v1, 'Play pill centred on the poster') differs, teaser.link.md v1.1 wins until S2-020 aligns the component spec; verified at 390 and 1440"
+        "PD-012 precedence: the film teaser's Play pill sits below the poster in the wall label, never over the photograph (teaser.link.md v1.1, D1); where design/design-system/components/matted-print.md (ds-v1, 'Play pill centred on the poster') differs, teaser.link.md v1.1 wins until S2-020 aligns the component spec; verified at 390 and 1440",
+        "DEF-S2-018-04: the signature.experience still renderer follows the S2-020-revised signature.experience.md: >= 1024 stage geometry per the approved motion spec §1.1 at 1440 x 900, img `sizes` equal to the photo-window width (not min(1164px, 100vw − 132px)), and E4c with the chamfer line (creative review captures at 1440; the rendered `sizes` attribute asserted in a test)",
+        "DEF-S2-019-01: section.teaser has a non-zero bottom block padding at 768, 1024 and 1440 as teaser.link.md §2 (S2-020) states (e2e geometry assertion: gap between the last content box and the section bottom > 0 px)"
       ],
       "required_tests": [
         "QA Playwright home suite",
@@ -2432,7 +2444,10 @@
         "S2-019 (DEF-S1-008-01..05 design patch)",
         "REV-S1-008-01 (featured card credit outside the link)",
         "PD-011 (featured.work no-repeat render rule)",
-        "PD-012 (teaser.link v1.1 over ds-v1 matted-print text)"
+        "PD-012 (teaser.link v1.1 over ds-v1 matted-print text)",
+        "DEF-S2-018-04",
+        "DEF-S2-019-01",
+        "PD-014"
       ]
     },
     {
@@ -2448,7 +2463,8 @@
       "dependencies": [
         "S2-009",
         "S2-011",
-        "S2-018"
+        "S2-018",
+        "S2-020"
       ],
       "scope": [
         "Implement the approved motion-spec v3 (S2-018 artifact_version for signature-spec and budgets; tiers, motion-tokens and variants at their approved versions) for Tiers 1-3 on the raw WebGL2 renderer (ADR-0017 amendment 1 part E), on top of the S2-011 Tier 4 still",
@@ -2489,7 +2505,10 @@
         "Desktop geometry per motion-spec v3 §1.1 at 1440 x 900: even mat (mat widths within 2 CSS px) and a gap below the header (DEF-S1-006-01 carried to the build)",
         "Rail ends at every tier, Tier 4 included: Prev at the first print and Next at the last are aria-disabled, stay focusable and do nothing; no wrap-around (easel-rail at the S1-008 approved version; DEF-S1-006-03)",
         "mobileT2Route stays unset in the shipped config, and the mobile Tier 2 emulation profile renders the canvas path (__ubPerf.tier reasons)",
-        "C-0005-4 on the wired home route: the built home HTML references the motion chunk only through the dynamic import() in the tier bootstrap, gated on tier + idle + near viewport; `npm run budgets` shows no motion or `three` module in the home initial graph and initial-route JS still <= 60 KB gzip"
+        "C-0005-4 on the wired home route: the built home HTML references the motion chunk only through the dynamic import() in the tier bootstrap, gated on tier + idle + near viewport; `npm run budgets` shows no motion or `three` module in the home initial graph and initial-route JS still <= 60 KB gzip",
+        "DEF-S2-018-06: P0/P1 parity at 1920 x 1080 DPR 2, T1, on the built scene: edge shift <= 0.5 CSS px (the prototype measured 0.55 px), achieved by a device-pixel-aligned buffer scale or a matched handoff DPR with the 2.5 Mpx canvas cap unchanged (approved motion spec §6.4 1920 case; results attached)",
+        "DEF-S2-018-07: T1 vs T4 photo identity over >= 12 page loads at 390 (desktop emulation, labelled) and at least one run on a physical phone (S2-016 or a recorded device run): the <img> raster at rest is pixel-identical between T1 and T4 captures outside the canvas region, or every difference is attributed; the img raster path does not depend on the canvas",
+        "DEF-S2-018-01/02: tap-to-first-frame <= 253 ms on every sample in 2 latency runs at T1-T3; image decode never runs inside the input handler (trace attached; handler maxima reported and each <= 50 ms at 4x CPU with acknowledgement <= 100 ms)"
       ],
       "required_tests": [
         "GPU registry cycle test",
@@ -2529,7 +2548,10 @@
         "R-031",
         "ADR-0017 amendment 1 (parts E, G)",
         "S2-018 (spec v3; DEF-S1-006-01/02/03 carried to the build)",
-        "C-0005-4 (re-check after wiring; S2 plan)"
+        "C-0005-4 (re-check after wiring; S2 plan)",
+        "REV-S2-018-01 DEF-S2-018-01, -02, -06, -07",
+        "PD-014",
+        "PD-016"
       ]
     },
     {
@@ -2632,9 +2654,10 @@
         "Each page shows the Contact path <= 2 taps at 390 px (G-12) and an inline contact CTA on project stories",
         "Page weight estimate per template <= 900 KB at load with image counts (ADR-0014), used for the C-0007-4 traffic ceiling",
         "Creative review APPROVED >= 90 (G-09)",
-        "UD-004 F1: the chip bar is specified at 320, 390, 768 and 1440 px with height <= 48 px at 390, chip targets >= 44 px tall, internal horizontal scroll only (no page horizontal scroll), active-chip state, behaviour with 2 and with 12 chapters and with 40-character labels, and a reserved height so it causes no layout shift",
+        "UD-004 F1: the chip bar is specified at 320, 390, 768 and 1440 px with height equal to `layout.chapterBar.height` = 54 px at 390 (5 px block padding + 44 px chip + 5 px; ds-v1.1 DEF-S1-007-01, approved REV-S1-007-01, verified REV-S1-008-01) and never more than 54 px, the sticky header plus bar covering <= 110 px of a 390 x 844 viewport, and a keyboard-focused chip showing a complete, unclipped focus ring (PD-015), chip targets >= 44 px tall, internal horizontal scroll only (no page horizontal scroll), active-chip state, behaviour with 2 and with 12 chapters and with 40-character labels, and a reserved height so it causes no layout shift",
         "UD-004 F4: the Play/Pause control is a single visible toggle whose accessible name changes between \"Play slideshow\" and \"Pause slideshow\", target >= 44 px, never hover-only, with playing, paused and ended states drawn",
-        "UD-004 F5: the watermark mark spec gives exact size (as % of rendition width), opacity, positions and margins; mock-ups at 1080 and 1920 w on 3 photos (light, dark and busy backgrounds) show the mark legible but not covering the subject; the spec lists the watermarked rendition widths (planner default: 1080, 1440, 1920 and OG; see UD-004)"
+        "UD-004 F5: the watermark mark spec gives exact size (as % of rendition width), opacity, positions and margins; mock-ups at 1080 and 1920 w on 3 photos (light, dark and busy backgrounds) show the mark legible but not covering the subject; the spec lists the watermarked rendition widths (planner default: 1080, 1440, 1920 and OG; see UD-004)",
+        "DA-6 coordination: the gallery viewer page spec states the same fixed caption reservation as viewer.md §4 (S2-020), with the chosen cap and the \"More\" behaviour at 390 and 1440. Consideration, not a requirement (REV-S2-015-02): a cap lower than the tallest caption (~140 px) keeps photographs larger at 390"
       ],
       "required_tests": [
         "Playwright screenshots of prototypes at all 9 viewports"
@@ -2663,7 +2686,9 @@
         "§11.3 S3 sections (design input)",
         "C-0007-4 input (images per page)",
         "UD-004 (user scope additions, 2026-12-17)",
-        "S2 plan §3 (ownership split with S2-019)"
+        "S2 plan §3 (ownership split with S2-019)",
+        "PD-015 (CL-2, chapter bar 54 px)",
+        "REV-S2-015-02 DA-6 observation"
       ]
     },
     {
@@ -2914,7 +2939,11 @@
         "REV-S1-007-01 figure corrections in the §1.2 rest-state edge table: E3 hairline 1.38:1 against the mat (not 1.34:1); E2 contact line 1.51:1 at α 0.14 (not 1.46:1)",
         "Prototype v2 (design/prototypes/motion-signature/): DEF-S1-006-01 1440 geometry; DEF-S1-006-02 P0/P1 parity (snap chamfer/edges to device pixels or use a matching handoff DPR, 2.5 Mpx cap unchanged); DEF-S1-006-03 rail ends per easel-rail (wrap only behind a test flag); DEF-S1-006-05 README §3.8 flake attribution and a T4-vs-T4 control; DEF-S1-006-06 pin playwright@1.66.0 in README §1 and tools/captures.mjs; DEF-S1-006-07 dither the E5 gradient",
         "REV-S1-008-01 observation: the E4c 18 px shadow stubs at the top corners at >= 1024 read as an overhang of the top shadow when the chamfer lines are omitted at rest; resolve in the spec and prototype",
-        "REV-S1-008-01 / S1-008 PC-5: confirm (or correct) the stage inset W = viewport − 2m below 600 px (280 px stage at 320) in §1.1"
+        "REV-S1-008-01 / S1-008 PC-5: confirm (or correct) the stage inset W = viewport − 2m below 600 px (280 px stage at 320) in §1.1",
+        "DEF-S2-018-03 (high): correct the flash counter (flash.mjs perPos()) and tighten the Tier 4 swap rule so that at most 3 swaps fit in any half-open 1000 ms window (spacing >= 334 ms after frame quantisation, or an explicit <= 3-per-window rule) in signature-spec §5.2, tiers.md, motion-tokens.md `t4.swap.minSpacingMs` and core.js `t4Spacing`; README §3.3 and results corrected (PN-2 on ADR-0017 part A, a tightening)",
+        "DEF-S2-018-05: stale figures (E4c area 4 vs 5 px in §1.2/§6.2/§6.3, §3.1 triangle count, budgets §2 11.0 vs 11.9 KB, banner \"(S1-006)\"); write prototype deltas 3 and 4 into §3.1 and §7.2",
+        "DEF-S2-018-06 (spec part only): add a 1920 x 1080 DPR 2 T1 case to §6.4 and state the device-pixel-aligned buffer scale (or matched handoff DPR) with the 2.5 Mpx cap unchanged; the pass/fail measurement is carried to S2-012 (PD-016)",
+        "Doc alignment from REV-S2-015-01/-02 (PD-016): DA-1 signature-spec §8.2 Play/Pause = 96 x 44, first in the viewer top toolbar (viewer.md §1); DA-2 and DA-4 motion-tokens.md §7 wording; DA-5 tiers.md §2 tier read contract, extended by DEF-S2-015-09 (Easel shell-side import of motion-lite with one shared selectTier inside the 1 KB shell budget)"
       ],
       "out_of_scope": [
         "Production motion runtime or scene code (S2-009 / S2-012)",
@@ -2925,7 +2954,8 @@
       "deliverables": [
         "design/motion/signature-spec.md and design/motion/budgets.md at motion-spec-v3, with a v2 -> v3 change table",
         "design/prototypes/motion-signature/ at motion-proto-v2 (README, results/*, re-run tools)",
-        "Designer working captures at 390 and 1440 in design/prototypes/motion-signature/screenshots/"
+        "Designer working captures at 390 and 1440 in design/prototypes/motion-signature/screenshots/",
+        "design/motion/tiers.md and design/motion/motion-tokens.md revised (T4 rule, §7 wording, tier read contract), each change in the change table"
       ],
       "acceptance_criteria": [
         "DEF-S1-005-08: signature-spec states the monotone completion rule (m0 = min(D·v0, 3(1 − p0)), normalised clamp [0, 3]); the prototype unit tests still reproduce the uncapped 1.537 px overshoot and show 0 aperture decreases with the clamp",
@@ -2933,7 +2963,7 @@
         "DEF-S1-006-02: results/parity.csv shows, for all 6 cases (390 4:5 T1/T2, 390 3:2 T1/T2, 1440 T1/T2), ΔE00 p99 <= 1, ΔE00 max <= 2 under the spec's edge mask (not a widened mask) and edge shift <= 0.5 CSS px, with the 2.5 Mpx canvas cap unchanged; any change to a criterion or mask is listed in the change table for creative re-review, and no criterion is loosened",
         "DEF-S1-006-03: by default the rail does not wrap: at print 1 Prev and at the last print Next are aria-disabled, stay focusable and do nothing (easel-rail.md at the S1-008 approved version); wrap-around exists only behind a documented test-only URL flag used by the flash P-burst tool",
         "DEF-S1-006-04: §8.3 states the binding reading (ADR-0017 amendment 1 part G); the flash tool re-run reports method A <= 2 in every 1000 ms window for every tier and pattern at 390 and 1440, with the literal and method C counts reported alongside",
-        "Delta 2: §6.2/§6.3 state the overlap formula aS = 1 − Π(1 − α0·occ_i), the 0.36 corner maximum and its area (12 x 12 CSS px), and show that the luminance change stays under the §1.5 event threshold; results/luminance.txt reproduces the figures",
+        "Delta 2: §6.2/§6.3 state the overlap formula aS = 1 − Π(1 − α0·occ_i), the 0.36 corner maximum and its area (12 x 12 CSS px), and show that the luminance change stays under the §6.3/§8.3 WCAG 2.2 flash threshold (relative-luminance change and area as stated there; REV-S2-018-01 ruling Q1 corrected the former \"§1.5\" reference, which does not exist; no standard changed); results/luminance.txt reproduces the figures",
         "Delta 10: budgets.md states the retained decoded-image bound (count, and estimated decoded MB at 390 DPR 2.75 and 1440 @2) and shows it fits the ADR-0017 part A all-inclusive texture-memory and JS-heap rows",
         "E-table: E3 reads 1.38:1 against the mat and E2 1.51:1 at α 0.14 (REV-S1-007-01), each with the compositing method stated (black composited in encoded sRGB)",
         "DEF-S1-006-05/06/07: README §3.8 attributes the rest-identity flake correctly, with a T4-vs-T4 control and diff maps for any run above 0.5 % differing pixels; README §1 and tools/captures.mjs use playwright@1.66.0; the reviewer's 1440 closed-stage capture shows no visible E5 banding",
@@ -2941,7 +2971,18 @@
         "Stage inset below 600 px: §1.1 states W = viewport − 2m (or its correction) for 320 <= viewport < 600 with worked values at 320 (280 px), 360 and 390, consistent with the S1-008 PC-5 layout; the prototype matches at 320 and 390",
         "Regression: every other S1-006 measurement (frame time per tier, tap-to-first-frame <= 253 ms, E1 profile, falloff, 50-cycle disposal and context loss, Tier 4 routing, bundle sizes per path) is re-run at the new artifact_version, labelled desktop emulation, and stays within its bound; any regression is recorded as a defect, not hidden",
         "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version and covering both spec v3 and prototype v2 (G-09)",
-        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/S2-018/ from the artifact_version under review (S0 retro P-04)"
+        "Review-evidence screenshots are captured by creative-reviewer into evidence/screenshots/S2-018/ from the artifact_version under review (S0 retro P-04)",
+        "DEF-S2-018-03 counter: the flash tool counts a Tier 4 swap as a concurrent opposite change per part G rule 2; a unit case of four T4 swaps at 0/250/500/750 ms (the old rule) reports literal 4, and under the new rule the 4th swap is deferred so the case cannot occur; unit test output attached",
+        "DEF-S2-018-03 rule: signature-spec §5.2, tiers.md (§3 table rows \"Cycle\" and \"Flash limiter\", the rule list and test L7) and motion-tokens.md §3 `t4.swap.minSpacingMs` state one identical Tier 4 rule under which at most 3 swaps start in any half-open 1000 ms window after frame quantisation (spacing >= 334 ms, or an explicit sliding-window <= 3 rule with its spacing stated); core.js implements it; the change table marks it a tightening (PN-2 on ADR-0017 part A) and lists every token value that changed so S2-020 can republish it",
+        "DEF-S2-018-03 re-run: at the new artifact_version the full flash suite plus 250 ms and 267 ms request alternations from each of the 7 starting prints are run at 390 x 844 and 1440 x 900 for every tier, and every window reports method A <= 2, literal <= 3 and method C <= 2 (results files and summary CSV attached; README §3.3 corrected)",
+        "Tier 4 latency and acknowledgement re-checked under the tightened spacing: input -> acknowledgement <= 100 ms and an isolated T4 swap <= 250 ms plus decode (signature-spec §5.3); behaviour of deferred requests (latest wins) stated and measured",
+        "DEF-S2-018-05: each stale figure listed in REV-S2-018-01 is corrected (E4c area, §3.1 triangle count, budgets §2 11.9 KB, banner text), and prototype deltas 3 and 4 are written into §3.1 and §7.2",
+        "DEF-S2-018-06 (spec part): §6.4 lists a 1920 x 1080 DPR 2 T1 case and states the device-pixel alignment method with the 2.5 Mpx cap unchanged; the prototype result is reported as a known residual; the <= 0.5 CSS px pass at 1920 is verified on the built scene in S2-012 and is not a condition of this gate",
+        "DA-1: signature-spec §8.2 reads \"96 x 44, first in the viewer's top toolbar (viewer.md §1)\" and no longer says 44 x 44 in a bottom bar",
+        "DA-2: motion-tokens.md §7 \"Live-region announcements\" adds that for the viewer the settled state is the accepted logical position, announced <= 100 ms after the request even if pixels are deferred (fade, decode or VL), and that intermediate pixels are never announced (S2-015 §0.4)",
+        "DA-4: no text in design/motion/ (motion-tokens.md §7 \"Viewer slide\" row, the §3 `flash.window.*` description) says \"programmatic changes only\"; it reads \"every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier (S2-015 §0.5)\" and notes that viewer entries are completion times; no token value changes except the DEF-S2-018-03 Tier 4 rule",
+        "DA-5 + DEF-S2-015-09: tiers.md §2 states the tier read contract exactly as portfolio.md §0.2 at 67ddcb4 — `data-tier` ∈ {pending, 4, 3, 2, 1} with its writers, the `ub:tier` event, Stage A writing 4 for the A4 cap and for A5 (no WAAPI), the Stage B host on pages without an Easel (<= 0.1 KB hook + lazy motion-lite) — and adds that on Easel pages the shell controller imports motion-lite through one shared selectTier, all inside the 0.8 KB bootstrap and 1 KB shell budgets (ADR-0017 part C, 1.8 KB total unchanged)",
+        "The change table maps DEF-S2-018-03/05/06 and DA-1/2/4/5 (+ DEF-S2-015-09) to sections; geometry, parity (the 6 approved cases) and rail-end runs are repeated at the new artifact_version (REV-S2-018-01 re-review requirement 3)"
       ],
       "required_tests": [
         "node --test design/prototypes/motion-signature/tests/ (unit tests, including the Hermite reproduction)",
@@ -2963,7 +3004,9 @@
       "owned_paths": [
         "design/motion/signature-spec.md",
         "design/motion/budgets.md",
-        "design/prototypes/motion-signature/"
+        "design/prototypes/motion-signature/",
+        "design/motion/tiers.md",
+        "design/motion/motion-tokens.md"
       ],
       "traceability": [
         "REV-S1-006-01 re-review requirements (DEF-S1-006-01..07)",
@@ -2972,7 +3015,11 @@
         "ADR-0017 amendment 1 (parts E, G)",
         "R-002",
         "R-030",
-        "REV-S1-008-01 (E4c corner stubs; stage inset below 600, PC-5)"
+        "REV-S1-008-01 (E4c corner stubs; stage inset below 600, PC-5)",
+        "REV-S2-018-01 (DEF-S2-018-03/05/06, ruling Q1)",
+        "REV-S2-015-01/-02 DA-1, DA-2, DA-4, DA-5, DEF-S2-015-09",
+        "PN-2 (ADR-0017 part A T4 luminance row, tightening)",
+        "PD-016"
       ]
     },
     {
@@ -3089,11 +3136,11 @@
       "id": "S2-020",
       "epic": "E01-CREATIVE",
       "sprint": "S2",
-      "title": "Design-system patch: skip-link and matted-print wording aligned to ui-home v1.1; check-tokens motion baseline moved to the S2-018 approved version",
+      "title": "Design-system and section-spec patch: skip-link/matted-print wording, section motion lists (DEF-S2-019-02), teaser padding (DEF-S2-019-01), viewer.md DA-3/4/6, signature.experience v4 alignment (DEF-S2-018-04), token republish and check-tokens baseline at the S2-018 approved version",
       "type": "design",
-      "business_objective": "Builders and reviewers read one consistent design system: the component specs no longer contradict the approved homepage specs, and the token check is green again, so later pages do not inherit a misplaced skip link or a Play button over a photograph.",
+      "business_objective": "Builders and reviewers read one consistent design system: component and section specs no longer contradict the approved homepage, viewer and motion specs, the registry motion lists cannot be bound from a wrong section spec, and the token check is green again.",
       "priority": "P1",
-      "complexity": "XS",
+      "complexity": "S",
       "recommended_agent": "ui-ux-designer",
       "dependencies": [
         "S2-018",
@@ -3103,23 +3150,40 @@
         "components/skip-link.md: placement text aligned to design/ui/shell/a11y-map.md §1 (ui-home v1.1): after the demo banner in DOM order, static position below it (`top: auto`, 6 px margin), top of page without a banner",
         "components/matted-print.md poster row: the Play pill sits below the poster in the wall label, never over the photograph (teaser.link.md v1.1, D1)",
         "tools/check-tokens.mjs: move the motion baseline (`MOTION_COMMIT`, currently bff462f) to the S2-018 approved artifact_version, keeping every other check unchanged",
-        "One change note per file (ds version line) naming PD-012 and the S2-019 source"
+        "One change note per file (ds version line) naming PD-012 and the S2-019 source",
+        "DEF-S2-019-02 (medium): motion lists in featured.work.md §3, collections.strip.md §3 and teaser.link.md §5 copied verbatim from design/motion/variants.md §3 (bff462f, ADR-0017 part F) with a citation; hero.cinematic.md §3 reconciled with its variants.md row (REV-S2-019-01 observation)",
+        "DEF-S2-019-01 (low): section.teaser bottom block padding at >= 768 recorded in teaser.link.md §2 (the build reads the spec)",
+        "viewer.md doc alignment (REV-S2-015-01 rulings): DA-3 §3 loading row; DA-4 §9 limiter wording; DA-6 §4 fixed caption reservation, coordinated with S2-014",
+        "DEF-S2-018-04 (medium): signature.experience.md §2/§3 adopt the S2-018 approved motion spec >= 1024 rows, `sizes` equal to the photo-window width, and E4c with the chamfer line",
+        "Republish in tokens.md/tokens.json each motion token whose value S2-018 changed (expected: `motion.t4.swap.minSpacingMs`, DEF-S2-018-03) so the check-tokens verbatim check passes against the new baseline"
       ],
       "out_of_scope": [
-        "Any token value, component behaviour or contrast pair change",
-        "design/ui/** (approved under S2-019) and design/motion/** (S2-018)",
-        "tokens.md and tokens.json (unless S2-018 changed design/motion/motion-tokens.md §1-§3, which its scope does not include; then stop and report to the orchestrator)"
+        "Any token value change other than republishing values that S2-018 changed in design/motion/motion-tokens.md §1-§3; any contrast pair change",
+        "design/motion/** (S2-018) and design/ui/** other than the five named section specs (featured.work, collections.strip, teaser.link, hero.cinematic, signature.experience)",
+        "Component behaviour changes in viewer.md beyond DA-3, DA-4 and DA-6",
+        "S3 section and page specs (S2-014)"
       ],
       "deliverables": [
         "Revised design/design-system/components/skip-link.md and matted-print.md",
-        "Revised design/design-system/tools/check-tokens.mjs (baseline only) and its run output"
+        "Revised design/design-system/tools/check-tokens.mjs (baseline only) and its run output",
+        "Revised design/ui/sections/{featured.work,collections.strip,teaser.link,hero.cinematic,signature.experience}.md",
+        "Revised design/design-system/components/viewer.md (DA-3, DA-4, DA-6)",
+        "tokens.md / tokens.json republished values (only if S2-018 changed any)",
+        "A 1440 capture of #films (DEF-S2-019-01) and a spec diff of the motion lists against variants.md §3 (DEF-S2-019-02)"
       ],
       "acceptance_criteria": [
         "skip-link.md states the v1.1 placement exactly as a11y-map.md §1 (DOM order banner -> skip link -> header; `top: auto` static position with 6 px margin under the banner; top of page without a banner) and no longer states 'top-left, 8 px from the edges' as the rule for pages with a banner",
         "matted-print.md's poster row states that the Play pill sits below the poster in the wall label and never over the photograph, citing teaser.link.md v1.1 and D1; no text in design/design-system/ still says the pill is centred on the poster (grep output attached)",
-        "check-tokens.mjs compares design/motion/ against the S2-018 approved artifact_version instead of bff462f; `node design/design-system/tools/check-tokens.mjs` exits 0 on this task's artifact_version (output attached); the motion verbatim check still reads design/motion/motion-tokens.md §1-§3 and matches the same number of motion tokens as at bff462f (51), or lists each difference",
-        "Diff limited to the three owned files; no token value or contrast pair changes (check-tokens pair count unchanged at 238, 0 failures)",
-        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09)"
+        "check-tokens.mjs compares design/motion/ against the S2-018 approved artifact_version instead of bff462f; `node design/design-system/tools/check-tokens.mjs` exits 0 on this task's artifact_version (output attached); the motion verbatim check still reads design/motion/motion-tokens.md §1-§3 and matches the same number of motion tokens as at bff462f (51) with the republished values, or lists each difference",
+        "Diff limited to this task's owned_paths; no contrast pair changes (check-tokens pair count unchanged at 238, 0 failures) and no token value changes except values republished from S2-018's approved motion-tokens.md (each listed in the change note)",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09)",
+        "DEF-S2-019-02: the motion-variant lists read exactly, featured.work: none, reveal.stagger, reveal.exposure; collections.strip: none, reveal.stagger; teaser.link: none, reveal.fade, reveal.exposure, copied verbatim from design/motion/variants.md §3 at bff462f with that citation; `reveal.rise` appears nowhere in design/ui/, and no section spec lists a value outside its variants.md §3 row (grep output and a spec diff against variants.md §3 attached)",
+        "hero.cinematic.md §3 lists its variants.md §3 row (none, entrance.hang, reveal.exposure, drift.depth) verbatim, or states explicitly that reveal.exposure is allowed by the registry but not used in the home composition (REV-S2-019-01 observation)",
+        "DEF-S2-019-01: teaser.link.md §2 states a bottom block padding for section.teaser at >= 768 px of at least the band's top inset (or space.6 on smoke/ink, as the spec chooses) for 768, 1024 and 1440, and a capture of #films at 1440 shows a gap > 0 px between the film credit and the ink band's lower edge",
+        "DA-3: viewer.md §3 loading row reads \"a 200 ms step to the LQIP (viewer.slide), then a 150 ms sharpen to the photo (dur.quick.caption) when decoded; instant cuts via dominant_color at T4\" and no longer says \"then the 200 ms cross-fade\"",
+        "DA-4: viewer.md §9 no longer says \"Programmatic slide changes\"; it reads \"every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier (S2-015 §0.5)\"",
+        "DA-6: viewer.md §4 states the fixed caption reservation of portfolio.md §2.1 at 67ddcb4 (one photo-area height per viewer instance, recomputed only on resize or orientation change) with the reservation cap and the \"More\" behaviour defined at 390 and 1440, and a coordination note naming S2-014's viewer page spec. Consideration, not a requirement (REV-S2-015-02): reserving the tallest caption (~140 px) shrinks every photograph at 390, so a lower cap with \"More\" may serve the photographs better; the designer records the chosen cap and why",
+        "DEF-S2-018-04: signature.experience.md §2/§3 match the S2-018 approved motion spec §1.1/§1.2 at >= 1024 (the stage geometry at 1440 x 900 as the spec states, not 1200 x 596), `sizes` equals the photo-window width (855px at 1440 per the spec) instead of min(1164px, 100vw − 132px), and E4c is stated with the chamfer line; a 1440 capture is attached for the reviewer"
       ],
       "required_tests": [
         "node design/design-system/tools/check-tokens.mjs (exit 0)",
@@ -3143,13 +3207,23 @@
         "design/design-system/tools/check-tokens.mjs",
         "design/ui/sections/featured.work.md",
         "design/ui/sections/collections.strip.md",
-        "design/ui/sections/teaser.link.md"
+        "design/ui/sections/teaser.link.md",
+        "design/design-system/components/viewer.md",
+        "design/ui/sections/signature.experience.md",
+        "design/ui/sections/hero.cinematic.md",
+        "design/design-system/tokens.md (only motion tokens whose value S2-018 changed in motion-tokens.md §1-§3)",
+        "design/design-system/tokens.json (same restriction)"
       ],
       "traceability": [
         "PD-012",
         "S2-019 open items (skip-link placement, matted-print Play pill)",
         "R-058 (check-tokens red on HEAD since 6b0726c)",
-        "S1-007 (ds-v1 owner)"
+        "S1-007 (ds-v1 owner)",
+        "REV-S2-019-01 DEF-S2-019-01/-02 and hero.cinematic observation",
+        "REV-S2-015-01 DA-3, DA-4, DA-6; REV-S2-015-02 DA-6 observation",
+        "REV-S2-018-01 DEF-S2-018-04",
+        "PD-014",
+        "PD-016"
       ]
     },
     {
@@ -3801,7 +3875,8 @@
       "complexity": "M",
       "recommended_agent": "fullstack-builder",
       "dependencies": [
-        "S3-010"
+        "S3-010",
+        "S2-020"
       ],
       "scope": [
         "<dialog>-based viewer, swipe, arrow keys, Escape, pinch/double-tap zoom, captions, mixed photo/video items"
@@ -3829,7 +3904,15 @@
         "Viewer opens from any gallery item, traps focus and returns it to the item on close; arrow keys and swipe navigate; Escape closes; position \"n of m\" announced",
         "Full-view image uses the 1080 w (mobile) / 1920 w (desktop) rendition within ADR-0014 (<= 180 KB / <= 400 KB); the next image is preloaded only after the current one renders",
         "Viewer JS is lazy-loaded on first open and counted outside the initial-route 60 KB (budget script)",
-        "UD-004 F4 hook: the viewer exposes a typed controller (open, close, goTo, next, prev, current, total, onChange, onClose) and a toolbar slot that S3-016 uses without editing gallery-viewer.ts (unit test of the controller)"
+        "UD-004 F4 hook: the viewer exposes a typed controller (open, close, goTo, next, prev, current, total, onBeforeChange, onChange, onClose, whenReady) and a toolbar slot that S3-016 uses without editing gallery-viewer.ts (unit test of the controller)",
+        "Controller pre-change hook (S2-015 Q1 / DEF-S2-015-01; portfolio.md §3.3): `onBeforeChange(detail: { from, to, source: 'user' | 'slideshow' })` is called synchronously in the request task before the counter and slide region are written, and next()/goTo() accept `{ source: 'slideshow' }` (default 'user'); `onChange` also fires synchronously in the acceptance task. Unit test: a listener that sets aria-live and replaces the region text inside onBeforeChange has its writes precede the controller's, in one task",
+        "Controller readiness (S2-015 Q1; portfolio.md §3.3): `whenReady(index): Promise<void>` resolves when the rendition the viewer will show for that index is decoded and rejects on decode error, using the viewer's own rendition selection (unit test with a stubbed decode)",
+        "Viewer chunk prefetch (S2-015 Q5): the lazy viewer chunk is prefetched when the first gallery.grid comes within one viewport height of the visible area, or on pointerdown/keydown intent on a gallery item at the latest, at every tier; e2e under Slow 4G on a cold cache: the network log shows the chunk fetched before activation and focus moves into the dialog within 100 ms of activation; the prefetch adds 0 bytes to the initial route (budget script)",
+        "PN-1 layer-memory guard (ADR-0017 part A note PN-1, reading M): the guard implements portfolio.md §2.6 at 67ddcb4 with estimate = max(layer(viewport), layer(photoArea)) plus any other motion-caused bytes live on the page, ceilings 128 / 64 / 16 MB for tiers 1 / 2 / 3 and 16 MB for pending, evaluated once at open and again only on resize or orientation change; unit cases: 390 x 844 DPR 2.75 at T3 -> animate; 1440 x 900 DPR 2 at T3 and at pending -> instant; 1440 x 900 DPR 2 at T2 -> animate",
+        "PN-1 measurement: real compositor layer memory during V1 (open) and V3 (change) is measured at 390 x 844 DPR 2.75 and at 1440 x 900 DPR 2 (layer count and sizes from Chromium layers tooling or chrome://tracing cc layers, labelled desktop emulation) and reported against the estimates (8.1-11.85 MB at 390; 20.7 MB at 1440), with the all-inclusive figure (layers + current and next decoded photo) reported alongside for information; if a measured motion-caused figure exceeds the tier ceiling where the estimate passed, the guard formula is corrected (never the ceiling) and a defect is raised",
+        "Retained decoded images: at most 2 per viewer instance at every tier (the shown photo and one other: the n ± 1 prefetch or the pending target), and the outgoing bitmap is released when its fade ends (unit test of the retain map; portfolio.md §2.2 V3; PN-1 condition)",
+        "DEF-S2-015-08: the fixed caption reservation of viewer.md §4 (DA-6, S2-020) is a hard prerequisite and is implemented: the photo area keeps one height per viewer instance and changes only on resize or orientation change; the portfolio.md §2.1 interim crop path is not implemented (e2e: photo-area box height constant across 5 steps through captions of different lengths at 390 and 1440)",
+        "DEF-S2-015-10: the flash QA patterns of portfolio.md §9.2 include P-grid case (c): one row of gallery tiles revealed, then a wait of about 400 ms (run 1) or about 700 ms (run 2), then another row, then stop, at 390 x 844 and 1440 x 900 for T1, T3 and T4; every window reports method A <= 2, literal <= 3 and method C <= 2 (results attached)"
       ],
       "required_tests": [
         "QA viewer suite (touch emulation + keyboard)"
@@ -3853,7 +3936,11 @@
       ],
       "traceability": [
         "§11.3 S3 gallery viewer",
-        "UD-004 (user scope additions, 2026-12-17)"
+        "UD-004 (user scope additions, 2026-12-17)",
+        "S2-015 portfolio.md at 67ddcb4 (REV-S2-015-02 APPROVED 92.9)",
+        "PN-1 (ADR-0017 part A note)",
+        "S2-015 Q1, Q5; DEF-S2-015-01, -08, -10",
+        "PD-016"
       ]
     },
     {
@@ -4138,7 +4225,7 @@
         "G-12: WhatsApp, Call, Form or Email reachable in <= 2 taps from the page at 390 px (QA tap-count case)",
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
         "The chip bar renders only when chapter_nav=auto and >= 2 chapters have a visible section; chips appear in chapter order and link to `#chapter-<anchor>`; with JavaScript disabled every chip is a working in-page link (Playwright, JS off)",
-        "At 320 and 390 px the bar scrolls horizontally inside itself only (document scrollWidth equals viewport width), height <= 48 px, chip targets >= 44 px tall; with 12 chapters and 40-character labels nothing is clipped or overlapping (screenshots)",
+        "At 320 and 390 px the bar scrolls horizontally inside itself only (document scrollWidth equals viewport width), height equal to `layout.chapterBar.height` (54 px, ds-v1.1) and never more than 54 px, header plus bar <= 110 px at 390, a keyboard-focused chip showing a complete unclipped focus ring (capture), scroll-margin-top 126 / 142 px (PD-015), chip targets >= 44 px tall; with 12 chapters and 40-character labels nothing is clipped or overlapping (screenshots)",
         "While the story body is in view the bar stays visible below the header; activating a chip moves focus to the chapter heading, and that heading and any focused element are not obscured by the header or bar (WCAG 2.4.11; scroll-margin-top test at 390 and 1440 px)",
         "The active chip has aria-current=\"true\" and is updated when its chapter crosses the activation line; it is scrolled into view inside the bar without moving the page; smooth scrolling only without prefers-reduced-motion (S2-015)",
         "The bar reserves its height so CLS stays <= 0.1 with and without JS; its client script is <= 2 KB gzip and counted in the initial-route 60 KB (budget script)",
@@ -4168,7 +4255,8 @@
       "traceability": [
         "UD-004 (user scope additions, 2026-12-17) feature 1",
         "content-model §3.4, §3.7, §5.4 PR-17 (UD-004 amendment)",
-        "R-047"
+        "R-047",
+        "PD-015 (CL-2)"
       ]
     },
     {
@@ -4231,7 +4319,9 @@
         "The slideshow pauses when the document is hidden (visibilitychange), when the user zooms an image, and on reaching a video item (video is never autoplayed)",
         "The next image is fetched only after the current one renders, and advance waits for decode, so no blank frame is shown under Slow 4G emulation (trace)",
         "Slideshow code ships inside the lazy viewer chunk, adds <= 3 KB gzip to it and nothing to the initial route (budget script)",
-        "gallery-viewer.ts is not modified; integration uses only the S3-011 controller API (diff check in QA)"
+        "gallery-viewer.ts is not modified; integration uses only the S3-011 controller API (diff check in QA)",
+        "Manual-step announcement (portfolio.md §3.2 E4; DEF-S2-015-01): a manual step while playing performs, in the step's own task and in this order, timer cancel -> status \"Slideshow paused\" -> toggle to Play -> slide region aria-live=polite -> the region's text node replaced with \"Photograph n of m: <alt>\" -> the change, using the S3-011 `onBeforeChange` hook and `source`; DOM assertion test that the text node was replaced after the aria-live change, in the same task",
+        "Advance waits for decode through the S3-011 `whenReady(index)` promise, with no duplicated rendition selection in viewer-slideshow.ts (unit test with a delayed decode)"
       ],
       "required_tests": [
         "QA viewer slideshow suite (touch emulation, keyboard, reduced motion, fake clock)",
@@ -4254,7 +4344,9 @@
         "UD-004 (user scope additions, 2026-12-17) feature 4",
         "WCAG 2.2.2",
         "R-048",
-        "S1-007 Q6 (manual step stops the slideshow): design side decided in evidence/reviews/REV-S1-007-01.md (designer-decision row Q6), keeping design/motion/motion-tokens.md §4 at bff462f; AC amended by S1-009 / ADR-0017 (2026-12-18)"
+        "S1-007 Q6 (manual step stops the slideshow): design side decided in evidence/reviews/REV-S1-007-01.md (designer-decision row Q6), keeping design/motion/motion-tokens.md §4 at bff462f; AC amended by S1-009 / ADR-0017 (2026-12-18)",
+        "portfolio.md §3.2-§3.3 at 67ddcb4",
+        "DEF-S2-015-01"
       ]
     },
     {
