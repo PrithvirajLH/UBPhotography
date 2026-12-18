@@ -238,7 +238,8 @@
     "2026-12-18: REV-S2-015-01 rulings: Q3 guard stays; DA-1 viewer.md wins (signature-spec §8.2 to align next version); DA-2 portfolio §0.4 wins (motion-tokens wording); DA-3 motion-tokens wins (viewer.md §3 loading row fix by ui-ux-designer); DA-4 portfolio wins (motion-tokens §7 + viewer.md §9 wording). Route to S2-020 / planner.",
     "2026-12-18: S2-001 rework at 7d57e13: orchestrator re-run build log 0 Enabling lines, default worker config ASSETS only, vitest 17/17.",
     "2026-12-18 INCIDENT (orchestrator): DEF-S2-015-04 recorded with invalid responsible_agent; validate-studio failed since 3ad11a4 but was hidden by tail -1. Fixed to motion-designer (planner input via PN-1). Rule: always check the validator summary line (passed/errors), never tail -1.",
-    "2026-12-18: S2-018 v4 open Qs for planner: portfolio.md l.918 quotes old limiter wording (AC23 partial, S2-015 done/approved file); Easel T4 announcement at acceptance vs swap (DA-2 viewer-only)."
+    "2026-12-18: S2-018 v4 open Qs for planner: portfolio.md l.918 quotes old limiter wording (AC23 partial, S2-015 done/approved file); Easel T4 announcement at acceptance vs swap (DA-2 viewer-only).",
+    "2026-12-18: S2-004 merged at 1b3dca6 (branch ef99b25); orchestrator re-run on main: build 0, vitest 490/490. Builder design choices to confirm in QA/planner: all definitions version 2 (v1->v2 vocabulary upcaster; seeds write v2); hero default layout framed per approved spec; publishRequired listed not enforced. docs/technical registry note not written (outside owned paths)."
   ],
-  "updated_at": "2026-12-18T13:18:32.557Z"
+  "updated_at": "2026-12-18T13:47:52.938Z"
 }

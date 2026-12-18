@@ -1898,10 +1898,12 @@
       "accessibility": "Alt text is a required field on publishable image slots (PR-01).",
       "performance": "Registry and Zod stay server/build-side; 0 KB added to public client JS.",
       "mandatory": true,
-      "artifact_version": null,
+      "artifact_version": "ef99b25",
       "evidence": {},
-      "status": "in_progress",
-      "blockers": [],
+      "status": "in_review",
+      "blockers": [
+        "PD-014 gate: QA may start only after S2-020 is done; QA then diffs registry motion lists against the revised section specs"
+      ],
       "attempt_count": 0,
       "owned_paths": [
         "src/sections/definitions/",
