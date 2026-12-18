@@ -1617,8 +1617,49 @@
       "performance": "Placeholder page ships 0 KB client JS; build output compressible.",
       "mandatory": true,
       "artifact_version": "7d57e13",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "package.json",
+          "astro.config.mjs",
+          "cloudflare.config.ts",
+          "docs/technical/dev-workflow.md",
+          "docs/technical/licences.md",
+          "docs/technical/env-vars.md",
+          "tests/integration/build-bindings.test.ts",
+          "evidence/qa/S2-001-02"
+        ],
+        "commits": [
+          "76cfaf6",
+          "7d57e13"
+        ],
+        "tests": [
+          "evidence/qa/QA-S2-001-01.json",
+          "evidence/qa/QA-S2-001-02.json"
+        ],
+        "acceptance": {
+          "AC1 C-0002-1: `npm install && npm run build && npm test` on Node 26.15.0 e": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC2 C-0002-3 / C-0011-1: `npm install` shows no ERESOLVE and does not use ": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC3 C-0002-2 (part 1): `.node-version` and engines.node pin a version sati": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC4 C-0002-4: docs/technical/licences.md lists every direct dependency and": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC5 Input E / S0-008(b): the user-approved QA devDependencies are installe": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC6 C-0003-6: .env.example lists variable names only, split into \"build\" a": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC7 C-0013-1 (command name per ADR-0018; no measured standard changed): `a": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC8 C-0011-4 / ADR-0012: Vitest runs Astro-aware modules through getViteCo": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC9 ADR-0012 import boundaries: a fixture importing src/studio or src/moti": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC10 C-0013-2: offline fake/skip convention documented; a sample external-s": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC11 Placeholder home page renders meaningful HTML with JavaScript disabled": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC12 G-11: no secrets in Git; `npm audit` high/critical findings recorded a": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC13 PD-009 extension points: (a) eslint.config.mjs only composes fragments": "PASS - evidence/qa/QA-S2-001-02.md (TC table)",
+          "AC14 Telemetry off for reproducible offline runs: docs/technical/dev-workfl": "PASS - evidence/qa/QA-S2-001-02.md (TC table)"
+        },
+        "notes": [
+          "QA attempt 2 PASS 18/18 at 7d57e13 (QA-S2-001-02): npm ci/lint/check/build/test (17/17)/licences exit 0; smoke 8/8 on 4 projects; binding test mutation-verified; npm audit 5 moderate 0 high/critical (R-057)",
+          "QA attempt 1 FAIL 17/18 at 76cfaf6 (TC-17 bindings) -> fixed",
+          "Orchestrator re-run 2026-12-18 at 7d57e13: build 0 Enabling lines, worker env ASSETS only, vitest 17/17",
+          "Disclosed: one Playwright teardown hang on first QA run (machine load), clean rerun"
+        ]
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
@@ -8663,23 +8704,29 @@
       "id": "DEF-S2-001-01",
       "task_id": "S2-001",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-001-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "docs/technical/licences.md lines 3-5 state 636 packages but npm run licences prints 635; allowlist sentence omits BlueOak-1.0.0, CC0-1.0, 0BSD (also retitle to accepted per ADR-0002 Amendment 1 with CC0-bundle and sharp build-time conditions).",
       "report": "evidence/qa/QA-S2-001-01.json",
-      "found_in": "76cfaf6"
+      "found_in": "76cfaf6",
+      "fixed_in": "7d57e13",
+      "verified_in": "7d57e13",
+      "verification_note": "Verified by qa-performance in QA-S2-001-02 (mutation-checked)"
     },
     {
       "id": "DEF-S2-001-02",
       "task_id": "S2-001",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-001-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "Built .cloudflare/output/v1/workers/default/worker.config.json declares SESSION (kv) and IMAGES bindings from adapter defaults; build logs Enabling sessions with Cloudflare KV; astro.config.mjs lacks session:false. Conflicts with ADR-0003 (sessions off) and ADR-0018/PD-010 (session:false, imageService passthrough).",
       "report": "evidence/qa/QA-S2-001-01.json",
-      "found_in": "76cfaf6"
+      "found_in": "76cfaf6",
+      "fixed_in": "7d57e13",
+      "verified_in": "7d57e13",
+      "verification_note": "Verified by qa-performance in QA-S2-001-02 (mutation-checked)"
     },
     {
       "id": "DEF-S2-015-01",

@@ -4,7 +4,6 @@
   "phase": "sprint_active",
   "current_sprint": "S2",
   "active_tasks": [
-    "S2-001",
     "S2-018"
   ],
   "blocked_tasks": [],
@@ -115,6 +114,12 @@
           "verdict": "FAIL",
           "record": "evidence/qa/QA-S2-001-01.json",
           "summary": "17/18 pass; TC-17 bindings"
+        },
+        {
+          "attempt": 2,
+          "artifact_version": "7d57e13",
+          "verdict": "PASS",
+          "record": "evidence/qa/QA-S2-001-02.json"
         }
       ]
     },
@@ -215,5 +220,5 @@
     "2026-12-18 INCIDENT (orchestrator): DEF-S2-015-04 recorded with invalid responsible_agent; validate-studio failed since 3ad11a4 but was hidden by tail -1. Fixed to motion-designer (planner input via PN-1). Rule: always check the validator summary line (passed/errors), never tail -1.",
     "2026-12-18: S2-018 v4 open Qs for planner: portfolio.md l.918 quotes old limiter wording (AC23 partial, S2-015 done/approved file); Easel T4 announcement at acceptance vs swap (DA-2 viewer-only)."
   ],
-  "updated_at": "2026-12-18T13:04:58.550Z"
+  "updated_at": "2026-12-18T13:17:39.062Z"
 }
