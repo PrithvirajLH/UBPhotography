@@ -3373,9 +3373,16 @@
       "accessibility": "Skip link stays the first Tab stop with a focus ring of at least 3:1 (WCAG 2.2 SC 2.4.1, 1.4.11), as approved in a11y-map v1.1; the Play control never covers photograph content (D1).",
       "performance": "n/a (no shipped asset change).",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "09668b2",
+      "evidence": {
+        "commits": [
+          "09668b2"
+        ],
+        "notes": [
+          "Designer handoff: check-tokens exit 0 (orchestrator re-run exit 0, all checks passed); creative review attempt 1 dispatched"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
