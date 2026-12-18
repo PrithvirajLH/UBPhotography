@@ -4,7 +4,12 @@
   "phase": "sprint_active",
   "current_sprint": "S2",
   "active_tasks": [
-    "S2-018"
+    "S2-018",
+    "S2-002",
+    "S2-004",
+    "S2-006",
+    "S2-013",
+    "S2-014"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
@@ -166,6 +171,21 @@
           "record": "evidence/reviews/REV-S2-015-02.json"
         }
       ]
+    },
+    "S2-002": {
+      "history": []
+    },
+    "S2-004": {
+      "history": []
+    },
+    "S2-006": {
+      "history": []
+    },
+    "S2-013": {
+      "history": []
+    },
+    "S2-014": {
+      "history": []
     }
   },
   "last_checkpoint": "76439cf",
@@ -184,7 +204,7 @@
     "user-specified stop condition"
   ],
   "next_actions": [
-    "S2 wave 1 running: S2-001 scaffold (fullstack-builder) -> QA; S2-018 motion spec v3 + prototype fixes (motion-designer) -> creative re-review; S2-019 homepage design patch (ui-ux-designer) -> creative re-review",
+    "S2 wave 2 running: B1 S2-004, B2 S2-002, B3 S2-006 (fullstack-builder worktrees), Q S2-013 (qa-performance), U S2-014 (ui-ux-designer); S2-018 creative re-review attempt 2 at a6ae2b2. Merge order per S2-plan §3; S2-004 may not enter QA until S2-020 done (PD-014).",
     "Planner PN-1: ADR-0017 part A memory reading for viewer transitions (proposal M, layer-only) before S3-011; plus route S2-015 DA-1..DA-6 doc-alignment requests",
     "Planner: add ACs to S2-020 for DEF-S2-019-01/02 (carried; owned_paths extended by orchestrator) and make S2-004/S2-009 depend on S2-020 (DEF-02 must land before motion lists are bound); also route S2-015 DA-1..4/Q1/Q2/Q5 and CL-2 after S2-015 review",
     "Relay in builder briefs: ADR-0018 decisions 2/4 concurrence + cloudflare.config.ts (S2-008); PD-011 no-repeat rule (S2-011); sharp build-time scan (S2-006); docs/technical/licences.md retitle to ADR-0002 Amendment 1 (S2-001 rework or next licences.md change); S0-adr-concurrence C-0013-1/C-0011-2 note (builder task); check ARCHITECTURE-PRINCIPLES for wrangler.jsonc",
@@ -220,5 +240,5 @@
     "2026-12-18 INCIDENT (orchestrator): DEF-S2-015-04 recorded with invalid responsible_agent; validate-studio failed since 3ad11a4 but was hidden by tail -1. Fixed to motion-designer (planner input via PN-1). Rule: always check the validator summary line (passed/errors), never tail -1.",
     "2026-12-18: S2-018 v4 open Qs for planner: portfolio.md l.918 quotes old limiter wording (AC23 partial, S2-015 done/approved file); Easel T4 announcement at acceptance vs swap (DA-2 viewer-only)."
   ],
-  "updated_at": "2026-12-18T13:17:39.062Z"
+  "updated_at": "2026-12-18T13:18:32.557Z"
 }
