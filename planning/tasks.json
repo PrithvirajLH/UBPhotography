@@ -2685,9 +2685,39 @@
       "accessibility": "axe-core with WCAG 2.2 AA tags configured.",
       "performance": "Lighthouse mobile preset (A19) as the gate profile.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "c32029e",
+      "evidence": {
+        "artifacts": [
+          "tests/qa/README.md",
+          "tests/qa/playwright.qa.config.ts",
+          "tests/qa/run-lighthouse.mjs",
+          "tests/qa/run-playwright.mjs",
+          "tests/qa/make-record.mjs",
+          "evidence/tests/QA-S2-013-01.json",
+          "evidence/performance/S2-013/clean-checkout/README.md"
+        ],
+        "commits": [
+          "5342a8d",
+          "c32029e",
+          "7505a8c"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-013-01.json"
+        ],
+        "notes": [
+          "QA self-test QA-S2-013-01 PASS 9/9 (qa-performance, main tree at cbb13a6, harness then uncommitted; identical content committed at 5342a8d)",
+          "c32029e: 3 lint fixes only (tests/qa); qa-performance re-ran chromium-390 3/3 and repo lint exit 0",
+          "Orchestrator clean-checkout run at 5342a8d: npm ci/build/probe/playwright 18/18/lighthouse (br) exit 0; MSYS_NO_PATHCONV needed in Git Bash (docs follow-up, low)"
+        ],
+        "acceptance": {
+          "AC1 clean checkout + documented commands": "PASS - evidence/performance/S2-013/clean-checkout/README.md",
+          "AC2 C-0011-2 compression asserted, preview finding": "PASS - evidence/performance/S2-013/preview-compression.json, negative-lighthouse-run.log",
+          "AC3 emulation labelled, TBT never INP": "PASS - QA-S2-013-01 environment.kind=emulation, field=null",
+          "AC4 valid ubstudio.qa/v1 accepted by validate-gates": "PASS - clean-checkout/ac4-gate-structural-check.log (evaluateGates in-memory with qa approval forced)",
+          "AC5 project-local pinned binaries, versions, Chromium path, localhost": "PASS - lighthouse-run.log, clean-checkout/lh2.log, negative-selftest.log"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
