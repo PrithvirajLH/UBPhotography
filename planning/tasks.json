@@ -3040,8 +3040,57 @@
       "performance": "No ADR-0017 part A number changes; all prototype measurements re-run and labelled desktop emulation (R-002).",
       "mandatory": true,
       "artifact_version": "a6ae2b2",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "artifacts": [
+          "design/motion/signature-spec.md",
+          "design/motion/tiers.md",
+          "design/motion/motion-tokens.md",
+          "design/motion/budgets.md",
+          "design/prototypes/motion-signature/README.md",
+          "design/prototypes/motion-signature/results/flash-summary.csv",
+          "evidence/screenshots/S2-018/attempt2"
+        ],
+        "commits": [
+          "a6ae2b2"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S2-018-02.json",
+          "evidence/reviews/REV-S2-018-01.json"
+        ],
+        "notes": [
+          "Creative attempt 2 APPROVED 94.1 (80/85) at a6ae2b2; reviewer ran designer flash suite 196/196 and own corrected counter 118/118; T4 <=3 swaps/window",
+          "Attempt 1 REJECTED 91.8 at 0c3584f (high DEF-S2-018-03)",
+          "Orchestrator: node --test 27/27 at a6ae2b2; diff clean; score recomputed 94.12; all measurements desktop emulation"
+        ],
+        "acceptance": {
+          "AC1 DEF-S1-005-08: signature-spec states the monotone completion": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC2 DEF-S1-006-01: at 1440 x 900 the stage shows the 3:2 print w": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC3 DEF-S1-006-02: results/parity.csv shows, for all 6 cases (39": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC4 DEF-S1-006-03: by default the rail does not wrap: at print 1": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC5 DEF-S1-006-04: §8.3 states the binding reading (ADR-0017 ame": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC6 Delta 2: §6.2/§6.3 state the overlap formula aS = 1 − Π(1 − ": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC7 Delta 10: budgets.md states the retained decoded-image bound": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC8 E-table: E3 reads 1.38:1 against the mat and E2 1.51:1 at α ": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC9 DEF-S1-006-05/06/07: README §3.8 attributes the rest-identit": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC10 E4c corner stubs (REV-S1-008-01): at 1440 x 900 rest, the to": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC11 Stage inset below 600 px: §1.1 states W = viewport − 2m (or ": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC12 Regression: every other S1-006 measurement (frame time per t": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC13 Creative review APPROVED >= 90 with no open critical/high de": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC14 Review-evidence screenshots are captured by creative-reviewe": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC15 DEF-S2-018-03 counter: the flash tool counts a Tier 4 swap a": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC16 DEF-S2-018-03 rule: signature-spec §5.2, tiers.md (§3 table ": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC17 DEF-S2-018-03 re-run: at the new artifact_version the full f": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC18 Tier 4 latency and acknowledgement re-checked under the tigh": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC19 DEF-S2-018-05: each stale figure listed in REV-S2-018-01 is ": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC20 DEF-S2-018-06 (spec part): §6.4 lists a 1920 x 1080 DPR 2 T1": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC21 DA-1: signature-spec §8.2 reads \"96 x 44, first in the viewe": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC22 DA-2: motion-tokens.md §7 \"Live-region announcements\" adds t": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC23 DA-4: no text in design/motion/ (motion-tokens.md §7 \"Viewer": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC24 DA-5 + DEF-S2-015-09: tiers.md §2 states the tier read contr": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table",
+          "AC25 The change table maps DEF-S2-018-03/05/06 and DA-1/2/4/5 (+ ": "PASS - evidence/reviews/REV-S2-018-02.md per-AC table"
+        }
+      },
+      "status": "done",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
@@ -3241,7 +3290,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -8516,13 +8565,16 @@
       "id": "DEF-S1-006-04",
       "task_id": "S1-006",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S1-006-01)",
       "responsible_agent": "motion-designer",
       "summary": "The §8.3 frame-pair method does not say how concurrent opposite changes in one field position count. Reviewer ruling: the binding reading is per field position, with increase and decrease masks evaluated separately and same-sign runs collapsed. A single frame pair contributes at most one transition per field position, and a flash is a temporal pair of opposing transitions. This is the reading the ",
       "report": "evidence/reviews/REV-S1-006-01.json",
       "found_in": "da1e8eb",
-      "carried_to": "S2-018"
+      "carried_to": "S2-018",
+      "fixed_in": "a6ae2b2",
+      "verified_in": "a6ae2b2",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-02"
     },
     {
       "id": "DEF-S1-006-05",
@@ -8665,7 +8717,8 @@
       "responsible_agent": "motion-designer",
       "summary": "One non-reproduced T2 three.js (alternate renderer) tap-to-first-frame sample at 332.3 ms (> 253 ms bound) in latency run 1 (close start 220 ms, then 112 ms stall); run 2 max 237.1 ms; raw renderer never showed it. Re-check at S2-009/S2-012; start decodes outside the input handler.",
       "report": "design/prototypes/motion-signature/screenshots/latency-run1.csv",
-      "found_in": "0c3584f"
+      "found_in": "0c3584f",
+      "carried_to": "S2-012"
     },
     {
       "id": "DEF-S2-018-02",
@@ -8676,7 +8729,8 @@
       "responsible_agent": "motion-designer",
       "summary": "Tap-handler maxima rose from <= 3.7 ms (v1) to 14.7 ms (T3) and 16.4 ms (T2 raw, 6x diagnostic), likely on-demand decode in request(); within <= 50 ms long-task and <= 100 ms acknowledgement budgets. S2-009 to move decode out of the handler.",
       "report": "design/prototypes/motion-signature/results/frames-summary.json",
-      "found_in": "0c3584f"
+      "found_in": "0c3584f",
+      "carried_to": "S2-012"
     },
     {
       "id": "DEF-S2-019-01",
@@ -8832,12 +8886,15 @@
       "id": "DEF-S2-018-03",
       "task_id": "S2-018",
       "severity": "high",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-018-01)",
       "responsible_agent": "motion-designer",
       "summary": "Tier 4 spacing >=250 ms allows 4 swaps per 1000 ms window; mixed swaps give literal flash count 4 (> 3, part G rule 6) with designer P-burst/P-alt6 at 390/1440; flash.mjs perPos() undercounts mixed swaps (reported 3). Fix counter + unit case; tighten T4 to <=3 swaps/window (>=334 ms or sliding window); restate §5.2; re-run full suite + 250/267 ms alternations.",
       "report": "evidence/reviews/REV-S2-018-01.json",
-      "found_in": "0c3584f"
+      "found_in": "0c3584f",
+      "fixed_in": "a6ae2b2",
+      "verified_in": "a6ae2b2",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-02"
     },
     {
       "id": "DEF-S2-018-04",
@@ -8848,18 +8905,22 @@
       "responsible_agent": "product-planner",
       "summary": "design/ui/sections/signature.experience.md §2/§3 (S1-008) contradicts spec v3: desktop stage 1200x596 vs 891x606, sizes min(1164px,100vw-132px) vs photo-window 855px at 1440, E4c without chamfer pairing. Schedule UI patch before S2-011/S2-012.",
       "report": "evidence/reviews/REV-S2-018-01.json",
-      "found_in": "0c3584f"
+      "found_in": "0c3584f",
+      "carried_to": "S2-020"
     },
     {
       "id": "DEF-S2-018-05",
       "task_id": "S2-018",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-018-01)",
       "responsible_agent": "motion-designer",
       "summary": "Stale figures: E4c strip 4 vs 5 px (§1.2/§6.2/§6.3), ~40 vs 10 triangles (§3.1), budgets 11.0 vs 11.9 KB, prototype banner (S1-006); write deltas 3/4 into §3.1/§7.2.",
       "report": "evidence/reviews/REV-S2-018-01.json",
-      "found_in": "0c3584f"
+      "found_in": "0c3584f",
+      "fixed_in": "a6ae2b2",
+      "verified_in": "a6ae2b2",
+      "verification_note": "Verified by creative-reviewer in REV-S2-018-02"
     },
     {
       "id": "DEF-S2-018-06",
@@ -8870,7 +8931,8 @@
       "responsible_agent": "motion-designer",
       "summary": "1920x1080 @2: 2.5 Mpx cap binds, T1 P0 edge shift 0.55 px > 0.5. Keep cap; align buffer to device pixels or matching handoff DPR; add 1920 case to §6.4.",
       "report": "evidence/reviews/REV-S2-018-01.json",
-      "found_in": "0c3584f"
+      "found_in": "0c3584f",
+      "carried_to": "S2-012"
     },
     {
       "id": "DEF-S2-018-07",

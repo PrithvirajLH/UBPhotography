@@ -4,7 +4,6 @@
   "phase": "sprint_active",
   "current_sprint": "S2",
   "active_tasks": [
-    "S2-018",
     "S2-002",
     "S2-004",
     "S2-006",
@@ -139,6 +138,13 @@
           "score": 91.8,
           "record": "evidence/reviews/REV-S2-018-01.json",
           "reason": "high DEF-S2-018-03"
+        },
+        {
+          "attempt": 2,
+          "artifact_version": "a6ae2b2",
+          "verdict": "APPROVED",
+          "score": 94.1,
+          "record": "evidence/reviews/REV-S2-018-02.json"
         }
       ]
     },
@@ -246,5 +252,5 @@
     "2026-12-18: S2-018 v4 open Qs for planner: portfolio.md l.918 quotes old limiter wording (AC23 partial, S2-015 done/approved file); Easel T4 announcement at acceptance vs swap (DA-2 viewer-only).",
     "2026-12-18: S2-004 merged at 1b3dca6 (branch ef99b25); orchestrator re-run on main: build 0, vitest 490/490. Builder design choices to confirm in QA/planner: all definitions version 2 (v1->v2 vocabulary upcaster; seeds write v2); hero default layout framed per approved spec; publishRequired listed not enforced. docs/technical registry note not written (outside owned paths)."
   ],
-  "updated_at": "2026-12-18T13:51:18.054Z"
+  "updated_at": "2026-12-18T14:02:22.296Z"
 }
