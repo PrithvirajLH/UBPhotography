@@ -1,0 +1,5 @@
+missing dir -> Build output directory missing: C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/missing. Run "npm run build" first.
+zero files -> Build output directory has zero files: C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/empty
+exit 3
+Refusing non-local target: https://example.com/
+exit 4

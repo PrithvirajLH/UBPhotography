@@ -1,0 +1,8 @@
+build output: 2 file(s) in .cloudflare/output/v1/workers/default/assets/
+CHROME_PATH (Playwright Chromium, no download): C:\Users\user\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe
+npx playwright --version: Version 1.66.0
+npx lighthouse --version: 13.8.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+server: preview; http://127.0.0.1:4396/ -> status 200, content-encoding: NONE, transferred 1550 bytes
+LIGHTHOUSE RUN FAILED: Refusing to run Lighthouse: response is not gzip/brotli compressed
+exit 1

@@ -1,0 +1,6 @@
+{"message":"\n astro  v15.0.0 ready in 307 ms\n\n┃ Local    http://127.0.0.1:4399/\n","label":"@astrojs/cloudflare","level":"info"}
+✨ Parsed 1 valid header rule.
+GET / 200 OK (7ms)
+GET / 200 OK (3ms)
+GET / 200 OK (2ms)
+GET / 200 OK (2ms)

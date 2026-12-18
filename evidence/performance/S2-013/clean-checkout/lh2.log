@@ -1,0 +1,9 @@
+build output: 2 file(s) in .cloudflare/output/v1/workers/default/assets/
+CHROME_PATH (Playwright Chromium, no download): C:\Users\user\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe
+npx playwright --version: Version 1.66.0
+npx lighthouse --version: 13.8.0
+(node:24620) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+server: static; http://127.0.0.1:4398/ -> status 200, content-encoding: br, transferred 465 bytes
+lighthouse run 1: exit 0
+{"run":1,"finalUrl":"http://127.0.0.1:4398/","lighthouse_version":"13.8.0","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36","formFactor":"mobile","throttlingMethod":"simulate","screenEmulation":{"mobile":true,"width":412,"height":823,"deviceScaleFactor":1.75,"disabled":false},"lighthouse_performance":100,"lighthouse_accessibility":100,"lcp_s":0.6029635,"cls":0,"tbt_ms":0,"report":"evidence/performance/S2-013-cleancheck/lh-mobile-1.report.json"}

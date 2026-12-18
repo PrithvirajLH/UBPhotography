@@ -1,0 +1,34 @@
+(node:36484) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{
+  "probed_at": "2026-12-18T14:09:00.623Z",
+  "preview_pid": 28448,
+  "rows": [
+    {
+      "url": "http://127.0.0.1:4399/",
+      "accept_encoding": "br, gzip",
+      "status": 200,
+      "content_encoding": null,
+      "content_type": "text/html; charset=utf-8",
+      "transferred_bytes": 1550
+    },
+    {
+      "url": "http://127.0.0.1:4399/",
+      "accept_encoding": "gzip",
+      "status": 200,
+      "content_encoding": null,
+      "content_type": "text/html; charset=utf-8",
+      "transferred_bytes": 1550
+    },
+    {
+      "url": "http://127.0.0.1:4399/",
+      "accept_encoding": "identity",
+      "status": 200,
+      "content_encoding": null,
+      "content_type": "text/html; charset=utf-8",
+      "transferred_bytes": 1550
+    }
+  ],
+  "astro_preview_compresses": false,
+  "decision": "astro preview does NOT compress: Lighthouse uses the local compressing static server"
+}

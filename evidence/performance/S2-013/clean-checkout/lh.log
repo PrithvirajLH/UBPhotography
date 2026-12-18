@@ -1,0 +1,7 @@
+build output: 2 file(s) in .cloudflare/output/v1/workers/default/assets/
+CHROME_PATH (Playwright Chromium, no download): C:\Users\user\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe
+npx playwright --version: Version 1.66.0
+npx lighthouse --version: 13.8.0
+(node:16848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+LIGHTHOUSE RUN FAILED: Invalid URL
