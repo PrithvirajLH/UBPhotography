@@ -1,0 +1,9 @@
+STEP1 ui-home 390x844: overflowX=false contact={"y":57,"h":44,"inView":true} firstViewPhotos=1 firstPhoto=wedding-hands-held-ceremony-4x5-480.jpg PLACEHOLDER tags=34
+STEP2 contact sheet open after 1 tap; focus on "Close"; channels (each = tap 2): WhatsAppUsually the quickest reply · +91 [89px] | Call+91 XXXXX XXXXX · call hours PLACEHO [89px] | Send an inquiryA short form, about a min [69px] | Emailowner email address PLACEHOLDER [89px]
+STEP2 Escape: sheet open=false; focus returned to "Contact"
+STEP1 ui-home 1440x900: overflowX=false contact={"y":47,"h":44,"inView":true} firstViewPhotos=1 firstPhoto=wedding-hands-held-ceremony-1280.jpg PLACEHOLDER tags=34
+STEP3 motion ?tier=1: data-tier=1 canvas=true HUD="median 16.7 ms (60 FPS) · p95 42.5 ms · 30 frames (first 2 excluded) · 0 frames at rest"
+STEP3 motion ?tier=2: data-tier=2 canvas=true HUD="median 16.7 ms (60 FPS) · p95 16.8 ms · 41 frames (first 2 excluded) · 0 frames at rest"
+STEP3 motion ?tier=3: data-tier=3 canvas=false HUD="median 16.7 ms (60 FPS) · p95 16.7 ms · 41 frames (first 2 excluded) · 0 frames at rest"
+STEP3 motion ?tier=4: data-tier=4 canvas=false HUD="no transition yet · 0 frames at rest"
+STEP3 motion ?reduced=1: data-tier=4 canvas=false HUD="no transition yet · 0 frames at rest"
