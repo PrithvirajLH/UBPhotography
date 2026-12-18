@@ -1,0 +1,610 @@
+{
+ "base": "http://127.0.0.1:4177/",
+ "when": "2026-12-18T07:57:11.311Z",
+ "playwright": "1.66.0",
+ "browser": "160.0.8195.19",
+ "dom@390": {
+  "hs": [
+   "H1 Photographs that keep the feeling of the day.",
+   "H2 On the wall",
+   "H3 Two rings, one morning",
+   "H3 Leather, worn in",
+   "H3 A stone hut above the ranges",
+   "H2 Collections",
+   "H2 Films",
+   "H2 Commissions",
+   "H2 The photographer",
+   "H2 From the visitors’ book",
+   "H2 Tell us about your day."
+  ],
+  "filing": [
+   "films IMG event-firework-burst-night-16x9-640.jpg -> H2 Films",
+   "films A Play film 3:20 Demo -> H2 Films",
+   "films A Watch the films -> H2 Films",
+   "services IMG wedding-mehndi-hands-ritual-plate-4x5-480.jpg -> H2 Commissions",
+   "services A See the services -> H2 Commissions",
+   "about IMG event-lamp-flame-dark-4x5-480.jpg -> H2 The photographer",
+   "about A Read more -> H2 The photographer"
+  ],
+  "vis": [
+   {
+    "id": "films",
+    "print": [
+     20,
+     4184,
+     350,
+     352
+    ],
+    "room": [
+     20,
+     4555,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     4581,
+     350,
+     40
+    ],
+    "body": [
+     0,
+     4631,
+     390,
+     161
+    ],
+    "domOrder": [
+     "P.room t-label",
+     "H2.t-l",
+     "FIGURE.print",
+     "DIV.t-body"
+    ]
+   },
+   {
+    "id": "services",
+    "print": [
+     20,
+     4856,
+     350,
+     484
+    ],
+    "room": [
+     20,
+     5360,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     5386,
+     350,
+     40
+    ],
+    "body": [
+     0,
+     5436,
+     390,
+     161
+    ],
+    "domOrder": [
+     "P.room t-label",
+     "H2.t-l",
+     "FIGURE.print",
+     "DIV.t-body"
+    ]
+   },
+   {
+    "id": "about",
+    "print": [
+     20,
+     5661,
+     350,
+     527
+    ],
+    "room": [
+     20,
+     6208,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     6233,
+     350,
+     40
+    ],
+    "body": [
+     0,
+     6283,
+     390,
+     188
+    ],
+    "domOrder": [
+     "P.room t-label",
+     "H2.t-l",
+     "FIGURE.print",
+     "DIV.t-body"
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "aria": "No. 06, Two rings, one morning",
+    "creditInLink": false,
+    "creditText": "Photo: Artsy Vibes · CC0 1.0 via Wikimedia Commons Demo image",
+    "creditBelowMat": true,
+    "creditX": [
+     20,
+     370
+    ],
+    "matX": [
+     20,
+     370
+    ],
+    "creditFont": "14px",
+    "creditColor": "rgb(87, 81, 74)",
+    "no": "No. 06"
+   },
+   {
+    "aria": "No. 07, Leather, worn in",
+    "creditInLink": false,
+    "creditText": "Photo: Harsh Jadav · CC0 1.0 via Wikimedia Commons Demo image",
+    "creditBelowMat": true,
+    "creditX": [
+     20,
+     370
+    ],
+    "matX": [
+     20,
+     370
+    ],
+    "creditFont": "14px",
+    "creditColor": "rgb(87, 81, 74)",
+    "no": "No. 07"
+   },
+   {
+    "aria": "No. 08, A stone hut above the ranges",
+    "creditInLink": false,
+    "creditText": "Photo: Aditya Siva · CC0 1.0 via Wikimedia Commons Demo image",
+    "creditBelowMat": true,
+    "creditX": [
+     20,
+     370
+    ],
+    "matX": [
+     20,
+     370
+    ],
+    "creditFont": "14px",
+    "creditColor": "rgb(87, 81, 74)",
+    "no": "No. 08"
+   }
+  ]
+ },
+ "aria@390": {
+  "work": "- region \"On the wall\":\n  - paragraph: Room I\n  - heading \"On the wall\" [level=2]\n  - paragraph: Selected stories, chosen by the owner in UB Studio. Placeholder selection\n  - list:\n    - listitem:\n      - link \"No. 06, Two rings, one morning\":\n        - /url: \"#story-06\"\n        - text: No. 06 · Weddings\n        - heading \"Two rings, one morning\" [level=3]\n        - text: Weddings · 2025 Placeholder project View the story\n      - paragraph: \"Photo: Artsy Vibes · CC0 1.0 via Wikimedia Commons Demo image\"\n    - listitem:\n      - link \"No. 07, Leather, worn in\":\n        - /url: \"#story-07\"\n        - text: No. 07 · Products and still life\n        - heading \"Leather, worn in\" [level=3]\n        - text: Products and still life · 2025 Placeholder project View the story\n      - paragraph: \"Photo: Harsh Jadav · CC0 1.0 via Wikimedia Commons Demo image\"\n    - listitem:\n      - link \"No. 08, A stone hut above the ranges\":\n        - /url: \"#story-08\"\n        - text: No. 08 · Landscapes and travel\n        - heading \"A stone hut above the ranges\" [level=3]\n        - text: Landscapes and travel · 2024 Placeholder project View the story\n      - paragraph: \"Photo: Aditya Siva · CC0 1.0 via Wikimedia Commons Demo image\"\n  - paragraph:\n    - link \"See all work\":\n      - /url: \"#work-index\"",
+  "footerNav": "- navigation \"Footer\":\n  - list:\n    - listitem:\n      - link \"Work\":\n        - /url: index.html#work\n    - listitem:\n      - link \"Films\":\n        - /url: index.html#films\n    - listitem:\n      - link \"Services\":\n        - /url: index.html#services\n    - listitem:\n      - link \"About\":\n        - /url: index.html#about\n    - listitem:\n      - link \"Contact\":\n        - /url: \"#contact\"\n    - listitem:\n      - link \"Privacy Draft\":\n        - /url: \"#main\"\n    - listitem:\n      - link \"Image copyright Draft\":\n        - /url: \"#main\""
+ },
+ "exact@390": {
+  "No. 06, Two rings, one morning": 1,
+  "No. 07, Leather, worn in": 1,
+  "No. 08, A stone hut above the ranges": 1,
+  "Privacy Draft": 1,
+  "Image copyright Draft": 1,
+  "PrivacyDraft": 0
+ },
+ "skip@390": {
+  "text": "Skip to content",
+  "firstInBody": "demo-banner",
+  "box": [
+   8,
+   57.09375,
+   146.21875,
+   44
+  ],
+  "ringY": [
+   52.09375,
+   106.09375
+  ],
+  "banner": [
+   0,
+   51.09375,
+   "rgb(29, 27, 23)"
+  ],
+  "header": [
+   51.09375,
+   107.09375,
+   "rgb(242, 238, 230)"
+  ],
+  "outline": "solid rgb(29, 27, 23) 3px off 2px",
+  "bg": "rgb(29, 27, 23)",
+  "color": "rgb(242, 238, 230)"
+ },
+ "tab@390": [
+  "A Skip to content",
+  "A UB Photography (placeholder wordmark), home",
+  "A Contact",
+  "BUTTON Menu",
+  "BUTTON Full frame",
+  "BUTTON Previous print",
+  "BUTTON Next print",
+  "A View the story",
+  "A See the work",
+  "A No. 06, Two rings, one morning",
+  "A No. 07, Leather, worn in",
+  "A No. 08, A stone hut above the ranges",
+  "A See all work",
+  "A iWeddings and ceremonies6 stories PLACEH",
+  "A iiEvents and festivals5 stories PLACEHOL",
+  "A iiiLandscapes and travel10 stories PLACE",
+  "A ivArchitecture and interiors4 stories PL",
+  "A vProducts and still life5 stories PLACEH",
+  "A Play film 3:20 Demo",
+  "A Watch the films",
+  "A See the services",
+  "A Read more",
+  "A WhatsAppUsually the quickest reply · +91",
+  "A Call+91 XXXXX XXXXX · call hours PLACEHO",
+  "A Send an inquiryA short form, about a min",
+  "A Emailowner email address PLACEHOLDER",
+  "A UB Photography (placeholder wordmark), home",
+  "A Work",
+  "A Films",
+  "A Services",
+  "A About",
+  "A Contact",
+  "A PrivacyDraft",
+  "A Image copyrightDraft",
+  "BUTTON Reduce motionOff"
+ ],
+ "dom@1440": {
+  "hs": [
+   "H1 Photographs that keep the feeling of the day.",
+   "H2 On the wall",
+   "H3 Two rings, one morning",
+   "H3 Leather, worn in",
+   "H3 A stone hut above the ranges",
+   "H2 Collections",
+   "H2 Films",
+   "H2 Commissions",
+   "H2 The photographer",
+   "H2 From the visitors’ book",
+   "H2 Tell us about your day."
+  ],
+  "filing": [
+   "films IMG event-firework-burst-night-16x9-640.jpg -> H2 Films",
+   "films A Play film 3:20 Demo -> H2 Films",
+   "films A Watch the films -> H2 Films",
+   "services IMG wedding-mehndi-hands-ritual-plate-4x5-480.jpg -> H2 Commissions",
+   "services A See the services -> H2 Commissions",
+   "about IMG event-lamp-flame-dark-4x5-480.jpg -> H2 The photographer",
+   "about A Read more -> H2 The photographer"
+  ],
+  "vis": [
+   {
+    "id": "films",
+    "print": [
+     48,
+     4743,
+     660,
+     511
+    ],
+    "room": [
+     846,
+     4997,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     5023,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     5090,
+     432,
+     164
+    ],
+    "domOrder": [
+     "P.room t-label",
+     "H2.t-l",
+     "FIGURE.print",
+     "DIV.t-body"
+    ]
+   },
+   {
+    "id": "services",
+    "print": [
+     732,
+     5349,
+     660,
+     848
+    ],
+    "room": [
+     162,
+     5941,
+     432,
+     20
+    ],
+    "h2": [
+     162,
+     5967,
+     432,
+     57
+    ],
+    "body": [
+     162,
+     6034,
+     432,
+     164
+    ],
+    "domOrder": [
+     "P.room t-label",
+     "H2.t-l",
+     "FIGURE.print",
+     "DIV.t-body"
+    ]
+   },
+   {
+    "id": "about",
+    "print": [
+     48,
+     6294,
+     660,
+     871
+    ],
+    "room": [
+     846,
+     6880,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     6906,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     6973,
+     432,
+     192
+    ],
+    "domOrder": [
+     "P.room t-label",
+     "H2.t-l",
+     "FIGURE.print",
+     "DIV.t-body"
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "aria": "No. 06, Two rings, one morning",
+    "creditInLink": false,
+    "creditText": "Photo: Artsy Vibes · CC0 1.0 via Wikimedia Commons Demo image",
+    "creditBelowMat": true,
+    "creditX": [
+     162,
+     708
+    ],
+    "matX": [
+     162,
+     708
+    ],
+    "creditFont": "14px",
+    "creditColor": "rgb(87, 81, 74)",
+    "no": "No. 06"
+   },
+   {
+    "aria": "No. 07, Leather, worn in",
+    "creditInLink": false,
+    "creditText": "Photo: Harsh Jadav · CC0 1.0 via Wikimedia Commons Demo image",
+    "creditBelowMat": true,
+    "creditX": [
+     732,
+     1278
+    ],
+    "matX": [
+     732,
+     1278
+    ],
+    "creditFont": "14px",
+    "creditColor": "rgb(87, 81, 74)",
+    "no": "No. 07"
+   },
+   {
+    "aria": "No. 08, A stone hut above the ranges",
+    "creditInLink": false,
+    "creditText": "Photo: Aditya Siva · CC0 1.0 via Wikimedia Commons Demo image",
+    "creditBelowMat": true,
+    "creditX": [
+     162,
+     708
+    ],
+    "matX": [
+     162,
+     708
+    ],
+    "creditFont": "14px",
+    "creditColor": "rgb(87, 81, 74)",
+    "no": "No. 08"
+   }
+  ]
+ },
+ "aria@1440": {
+  "work": "- region \"On the wall\":\n  - paragraph: Room I\n  - heading \"On the wall\" [level=2]\n  - paragraph: Selected stories, chosen by the owner in UB Studio. Placeholder selection\n  - list:\n    - listitem:\n      - link \"No. 06, Two rings, one morning\":\n        - /url: \"#story-06\"\n        - text: No. 06 · Weddings\n        - heading \"Two rings, one morning\" [level=3]\n        - text: Weddings · 2025 Placeholder project View the story\n      - paragraph: \"Photo: Artsy Vibes · CC0 1.0 via Wikimedia Commons Demo image\"\n    - listitem:\n      - link \"No. 07, Leather, worn in\":\n        - /url: \"#story-07\"\n        - text: No. 07 · Products and still life\n        - heading \"Leather, worn in\" [level=3]\n        - text: Products and still life · 2025 Placeholder project View the story\n      - paragraph: \"Photo: Harsh Jadav · CC0 1.0 via Wikimedia Commons Demo image\"\n    - listitem:\n      - link \"No. 08, A stone hut above the ranges\":\n        - /url: \"#story-08\"\n        - text: No. 08 · Landscapes and travel\n        - heading \"A stone hut above the ranges\" [level=3]\n        - text: Landscapes and travel · 2024 Placeholder project View the story\n      - paragraph: \"Photo: Aditya Siva · CC0 1.0 via Wikimedia Commons Demo image\"\n  - paragraph:\n    - link \"See all work\":\n      - /url: \"#work-index\"",
+  "footerNav": "- navigation \"Footer\":\n  - list:\n    - listitem:\n      - link \"Work\":\n        - /url: index.html#work\n    - listitem:\n      - link \"Films\":\n        - /url: index.html#films\n    - listitem:\n      - link \"Services\":\n        - /url: index.html#services\n    - listitem:\n      - link \"About\":\n        - /url: index.html#about\n    - listitem:\n      - link \"Contact\":\n        - /url: \"#contact\"\n    - listitem:\n      - link \"Privacy Draft\":\n        - /url: \"#main\"\n    - listitem:\n      - link \"Image copyright Draft\":\n        - /url: \"#main\""
+ },
+ "exact@1440": {
+  "No. 06, Two rings, one morning": 1,
+  "No. 07, Leather, worn in": 1,
+  "No. 08, A stone hut above the ranges": 1,
+  "Privacy Draft": 1,
+  "Image copyright Draft": 1,
+  "PrivacyDraft": 0
+ },
+ "skip@1440": {
+  "text": "Skip to content",
+  "firstInBody": "demo-banner",
+  "box": [
+   8,
+   39.546875,
+   146.21875,
+   44
+  ],
+  "ringY": [
+   34.546875,
+   88.546875
+  ],
+  "banner": [
+   0,
+   33.546875,
+   "rgb(29, 27, 23)"
+  ],
+  "header": [
+   33.546875,
+   105.546875,
+   "rgb(242, 238, 230)"
+  ],
+  "outline": "solid rgb(29, 27, 23) 3px off 2px",
+  "bg": "rgb(29, 27, 23)",
+  "color": "rgb(242, 238, 230)"
+ },
+ "tab@1440": [
+  "A Skip to content",
+  "A UB Photography (placeholder wordmark), home",
+  "A Work",
+  "A Films",
+  "A Services",
+  "A About",
+  "A Contact",
+  "BUTTON Full frame",
+  "BUTTON Previous print",
+  "BUTTON Next print",
+  "A View the story",
+  "A See the work",
+  "A No. 06, Two rings, one morning",
+  "A No. 07, Leather, worn in",
+  "A No. 08, A stone hut above the ranges",
+  "A See all work",
+  "A iWeddings and ceremonies6 stories PLACEH",
+  "A iiEvents and festivals5 stories PLACEHOL",
+  "A iiiLandscapes and travel10 stories PLACE",
+  "A ivArchitecture and interiors4 stories PL",
+  "A vProducts and still life5 stories PLACEH",
+  "A Play film 3:20 Demo",
+  "A Watch the films",
+  "A See the services",
+  "A Read more",
+  "A WhatsAppUsually the quickest reply · +91",
+  "A Call+91 XXXXX XXXXX · call hours PLACEHO",
+  "A Send an inquiryA short form, about a min",
+  "A Emailowner email address PLACEHOLDER",
+  "A UB Photography (placeholder wordmark), home",
+  "A Work",
+  "A Films",
+  "A Services",
+  "A About",
+  "A Contact",
+  "A PrivacyDraft",
+  "A Image copyrightDraft",
+  "BUTTON Reduce motionOff"
+ ],
+ "footer320": [
+  {
+   "t": "Work",
+   "h": 44,
+   "label": null
+  },
+  {
+   "t": "Films",
+   "h": 44,
+   "label": null
+  },
+  {
+   "t": "Services",
+   "h": 44,
+   "label": null
+  },
+  {
+   "t": "About",
+   "h": 44,
+   "label": null
+  },
+  {
+   "t": "Contact",
+   "h": 44,
+   "label": null
+  },
+  {
+   "t": "PrivacyDraft",
+   "h": 44,
+   "label": [
+    168,
+    59,
+    26
+   ],
+   "tag": [
+    231,
+    64
+   ]
+  },
+  {
+   "t": "Image copyrightDraft",
+   "h": 46,
+   "label": [
+    20,
+    95,
+    26
+   ],
+   "tag": [
+    20,
+    123
+   ]
+  }
+ ],
+ "weight@1": {
+  "total": 340893,
+  "count": 14,
+  "images": [
+   "wedding-hands-held-ceremony-4x5-480.jpg:28195",
+   "wedding-rings-succulent-4x5-480.jpg:25083",
+   "product-leather-duffel-bag-4x5-480.jpg:29317",
+   "landscape-chandrashila-stone-hut-4x5-480.jpg:29987",
+   "wedding-bridal-bouquet-roses-4x5-320.jpg:14485",
+   "event-sparkler-sparks-dark-4x5-320.jpg:14697",
+   "landscape-tea-hill-munnar-4x5-320.jpg:14371"
+  ]
+ },
+ "weight@2.75": {
+  "total": 569434,
+  "count": 14,
+  "images": [
+   "wedding-hands-held-ceremony-4x5-828.jpg:96228",
+   "product-leather-duffel-bag-4x5-828.jpg:93126",
+   "wedding-rings-succulent-4x5-828.jpg:58403",
+   "landscape-chandrashila-stone-hut-4x5-828.jpg:93366",
+   "wedding-bridal-bouquet-roses-4x5-320.jpg:14485",
+   "event-sparkler-sparks-dark-4x5-320.jpg:14697",
+   "landscape-tea-hill-munnar-4x5-320.jpg:14371"
+  ]
+ },
+ "counters": [
+  {
+   "no": "No. 01",
+   "rail": "Full frame Previous print 1 of 5 Next print"
+  },
+  {
+   "no": "No. 02",
+   "rail": "Full frame Previous print 2 of 5 Next print"
+  },
+  {
+   "no": "No. 03",
+   "rail": "Full frame Previous print 3 of 5 Next print"
+  }
+ ]
+}

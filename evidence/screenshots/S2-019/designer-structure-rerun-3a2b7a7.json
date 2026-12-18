@@ -1,0 +1,2169 @@
+{
+ "base": "http://127.0.0.1:4178/",
+ "prefix": "r1",
+ "when": "2026-12-18T07:50:23.616Z",
+ "headings": {
+  "index.html": [
+   "H1 Photographs that keep the feeling of the day.",
+   "H2 On the wall",
+   "H3 A night of small flames",
+   "H3 Stone, water, stillness",
+   "H3 Still water, high peaks",
+   "H2 Collections",
+   "H2 Films",
+   "H2 Commissions",
+   "H2 The photographer",
+   "H2 From the visitors’ book",
+   "H2 Tell us about your day."
+  ],
+  "home-zero-testimonials.html": [
+   "H1 Photographs that keep the feeling of the day.",
+   "H2 On the wall",
+   "H3 A night of small flames",
+   "H3 Stone, water, stillness",
+   "H3 Still water, high peaks",
+   "H2 Collections",
+   "H2 Films",
+   "H2 Commissions",
+   "H2 The photographer",
+   "H2 Tell us about your day."
+  ],
+  "home-hero-first.html": [
+   "H1 Photographs that keep the feeling of the day.",
+   "H2 On the wall",
+   "H3 A night of small flames",
+   "H3 Stone, water, stillness",
+   "H3 Still water, high peaks",
+   "H2 Collections",
+   "H2 Films",
+   "H2 Commissions",
+   "H2 The photographer",
+   "H2 From the visitors’ book",
+   "H2 Tell us about your day."
+  ],
+  "s-hero.html": [
+   "H1 hero.cinematic: every layout",
+   "H2 Photographs that keep the feeling of the day.",
+   "H2 Photographs that keep the feeling of the day.",
+   "H2 Photographs that keep the feeling of the day.",
+   "H2 Photographs that keep the feeling of the day."
+  ],
+  "s-signature.html": [
+   "H1 signature.experience: every layout",
+   "H2 Photographs that keep the feeling of the day.",
+   "H2 Photographs that keep the feeling of the day.",
+   "H2 Photographs that keep the feeling of the day."
+  ],
+  "s-featured.html": [
+   "H1 featured.work: every layout",
+   "H2 On the wall",
+   "H3 A night of small flames",
+   "H3 Stone, water, stillness",
+   "H3 Still water, high peaks",
+   "H2 On the wall",
+   "H3 Hands, henna and gold",
+   "H3 A night of small flames",
+   "H3 Stone, water, stillness",
+   "H2 On the wall",
+   "H3 Hands, henna and gold",
+   "H3 A night of small flames",
+   "H3 Stone, water, stillness",
+   "H3 Still water, high peaks",
+   "H3 Spice, wood and smoke"
+  ],
+  "s-collections.html": [
+   "H1 collections.strip: every layout",
+   "H2 Collections",
+   "H2 Collections",
+   "H2 Collections"
+  ],
+  "s-teaser.html": [
+   "H1 teaser.link: every layout",
+   "H2 Commissions",
+   "H2 The photographer",
+   "H2 Films",
+   "H2 The photographer"
+  ],
+  "s-contact-cta.html": [
+   "H1 contact.cta: every layout",
+   "H2 Tell us about your day.",
+   "H2 Planning something like this?",
+   "H2 Tell us about your day.",
+   "H2 Tell us about your day."
+  ],
+  "s-testimonials.html": [
+   "H1 testimonials: every layout (placeholder items, UD-005)",
+   "H2 From the visitors’ book",
+   "H2 From the visitors’ book",
+   "H2 From the visitors’ book",
+   "H2 From the visitors’ book"
+  ],
+  "chapter-bar.html": [
+   "H1 Chapter chip bar",
+   "H2 Haldi",
+   "H2 Mehendi",
+   "H2 Sangeet",
+   "H2 Baraat",
+   "H2 Pheras",
+   "H2 Reception"
+  ],
+  "inquiry-form.html": [
+   "H1 Send an inquiry",
+   "H2 Thank you"
+  ]
+ },
+ "filing": {
+  "index.html": [
+   "#films IMG event-firework-burst-night-16x9 -> under H2 Collections",
+   "#films A \"Play film 3:20 Demo\" -> under H2 Collections",
+   "#films A \"Watch the films\" -> under H2 Films",
+   "#services IMG wedding-mehndi-hands-ritual-plate-4x5 -> under H2 Films",
+   "#services A \"See the services\" -> under H2 Commissions",
+   "#about IMG event-lamp-flame-dark-4x5 -> under H2 Commissions",
+   "#about A \"Read more\" -> under H2 The photographer"
+  ],
+  "home-zero-testimonials.html": [
+   "#films IMG event-firework-burst-night-16x9 -> under H2 Collections",
+   "#films A \"Play film 3:20 Demo\" -> under H2 Collections",
+   "#films A \"Watch the films\" -> under H2 Films",
+   "#services IMG wedding-mehndi-hands-ritual-plate-4x5 -> under H2 Films",
+   "#services A \"See the services\" -> under H2 Commissions",
+   "#about IMG event-lamp-flame-dark-4x5 -> under H2 Commissions",
+   "#about A \"Read more\" -> under H2 The photographer"
+  ],
+  "home-hero-first.html": [
+   "#films IMG event-firework-burst-night-16x9 -> under H2 Collections",
+   "#films A \"Play film 3:20 Demo\" -> under H2 Collections",
+   "#films A \"Watch the films\" -> under H2 Films",
+   "#services IMG wedding-mehndi-hands-ritual-plate-4x5 -> under H2 Films",
+   "#services A \"See the services\" -> under H2 Commissions",
+   "#about IMG event-lamp-flame-dark-4x5 -> under H2 Commissions",
+   "#about A \"Read more\" -> under H2 The photographer"
+  ],
+  "s-hero.html": [],
+  "s-signature.html": [],
+  "s-featured.html": [],
+  "s-collections.html": [],
+  "s-teaser.html": [
+   "#t1 IMG wedding-mehndi-hands-ritual-plate-4x5 -> under H1 teaser.link: every layout",
+   "#t1 A \"See the services\" -> under H2 Commissions",
+   "#t2 IMG event-lamp-flame-dark-4x5 -> under H2 Commissions",
+   "#t2 A \"Read more\" -> under H2 The photographer",
+   "#t3 IMG event-firework-burst-night-16x9 -> under H2 The photographer",
+   "#t3 A \"Play film 3:20 Demo\" -> under H2 The photographer",
+   "#t3 A \"Watch the films\" -> under H2 Films",
+   "#t4 A \"Read more\" -> under H2 The photographer"
+  ],
+  "s-contact-cta.html": [],
+  "s-testimonials.html": [],
+  "chapter-bar.html": [],
+  "inquiry-form.html": []
+ },
+ "visual": {
+  "index.html@390": [
+   {
+    "id": "films",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     20,
+     4172,
+     350,
+     352
+    ],
+    "room": [
+     20,
+     4543,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     4569,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     4543,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     4736,
+     144,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "services",
+    "cls": "teaser teaser--media-right",
+    "print": [
+     20,
+     4844,
+     350,
+     484
+    ],
+    "room": [
+     20,
+     5348,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     5374,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     5348,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     5541,
+     148,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "about",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     20,
+     5649,
+     350,
+     527
+    ],
+    "room": [
+     20,
+     6196,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     6221,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     6196,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     6415,
+     107,
+     44
+    ],
+    "printFirstVisually": true
+   }
+  ],
+  "index.html@1440": [
+   {
+    "id": "films",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     48,
+     4652,
+     660,
+     511
+    ],
+    "room": [
+     846,
+     4906,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     4932,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     4906,
+     432,
+     20
+    ],
+    "cta": [
+     846,
+     5095,
+     144,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "services",
+    "cls": "teaser teaser--media-right",
+    "print": [
+     732,
+     5259,
+     660,
+     848
+    ],
+    "room": [
+     162,
+     5851,
+     432,
+     20
+    ],
+    "h2": [
+     162,
+     5876,
+     432,
+     57
+    ],
+    "body": [
+     162,
+     5851,
+     432,
+     20
+    ],
+    "cta": [
+     162,
+     6039,
+     148,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "about",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     48,
+     6203,
+     660,
+     871
+    ],
+    "room": [
+     846,
+     6789,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     6815,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     6789,
+     432,
+     20
+    ],
+    "cta": [
+     846,
+     7005,
+     107,
+     44
+    ],
+    "printFirstVisually": true
+   }
+  ],
+  "home-zero-testimonials.html@390": [
+   {
+    "id": "films",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     20,
+     4172,
+     350,
+     352
+    ],
+    "room": [
+     20,
+     4543,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     4569,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     4543,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     4736,
+     144,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "services",
+    "cls": "teaser teaser--media-right",
+    "print": [
+     20,
+     4844,
+     350,
+     484
+    ],
+    "room": [
+     20,
+     5348,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     5374,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     5348,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     5541,
+     148,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "about",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     20,
+     5649,
+     350,
+     527
+    ],
+    "room": [
+     20,
+     6196,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     6221,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     6196,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     6415,
+     107,
+     44
+    ],
+    "printFirstVisually": true
+   }
+  ],
+  "home-zero-testimonials.html@1440": [
+   {
+    "id": "films",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     48,
+     4652,
+     660,
+     511
+    ],
+    "room": [
+     846,
+     4906,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     4932,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     4906,
+     432,
+     20
+    ],
+    "cta": [
+     846,
+     5095,
+     144,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "services",
+    "cls": "teaser teaser--media-right",
+    "print": [
+     732,
+     5259,
+     660,
+     848
+    ],
+    "room": [
+     162,
+     5851,
+     432,
+     20
+    ],
+    "h2": [
+     162,
+     5876,
+     432,
+     57
+    ],
+    "body": [
+     162,
+     5851,
+     432,
+     20
+    ],
+    "cta": [
+     162,
+     6039,
+     148,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "about",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     48,
+     6203,
+     660,
+     871
+    ],
+    "room": [
+     846,
+     6789,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     6815,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     6789,
+     432,
+     20
+    ],
+    "cta": [
+     846,
+     7005,
+     107,
+     44
+    ],
+    "printFirstVisually": true
+   }
+  ],
+  "home-hero-first.html@390": [
+   {
+    "id": "films",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     20,
+     4047,
+     350,
+     352
+    ],
+    "room": [
+     20,
+     4419,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     4444,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     4419,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     4612,
+     144,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "services",
+    "cls": "teaser teaser--media-right",
+    "print": [
+     20,
+     4720,
+     350,
+     484
+    ],
+    "room": [
+     20,
+     5224,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     5249,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     5224,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     5416,
+     148,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "about",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     20,
+     5524,
+     350,
+     527
+    ],
+    "room": [
+     20,
+     6071,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     6097,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     6071,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     6290,
+     107,
+     44
+    ],
+    "printFirstVisually": true
+   }
+  ],
+  "home-hero-first.html@1440": [
+   {
+    "id": "films",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     48,
+     4431,
+     660,
+     511
+    ],
+    "room": [
+     846,
+     4686,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     4712,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     4686,
+     432,
+     20
+    ],
+    "cta": [
+     846,
+     4874,
+     144,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "services",
+    "cls": "teaser teaser--media-right",
+    "print": [
+     732,
+     5038,
+     660,
+     848
+    ],
+    "room": [
+     162,
+     5630,
+     432,
+     20
+    ],
+    "h2": [
+     162,
+     5656,
+     432,
+     57
+    ],
+    "body": [
+     162,
+     5630,
+     432,
+     20
+    ],
+    "cta": [
+     162,
+     5819,
+     148,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "about",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     48,
+     5983,
+     660,
+     871
+    ],
+    "room": [
+     846,
+     6569,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     6595,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     6569,
+     432,
+     20
+    ],
+    "cta": [
+     846,
+     6785,
+     107,
+     44
+    ],
+    "printFirstVisually": true
+   }
+  ],
+  "s-hero.html@390": [],
+  "s-hero.html@1440": [],
+  "s-signature.html@390": [],
+  "s-signature.html@1440": [],
+  "s-featured.html@390": [],
+  "s-featured.html@1440": [],
+  "s-collections.html@390": [],
+  "s-collections.html@1440": [],
+  "s-teaser.html@390": [
+   {
+    "id": "t1",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     20,
+     499,
+     350,
+     484
+    ],
+    "room": [
+     20,
+     1003,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     1028,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     1003,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     1196,
+     148,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "t2",
+    "cls": "teaser teaser--media-right",
+    "print": [
+     20,
+     1374,
+     350,
+     527
+    ],
+    "room": [
+     20,
+     1921,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     1946,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     1921,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     2140,
+     107,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "t3",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     20,
+     2336,
+     350,
+     352
+    ],
+    "room": [
+     20,
+     2708,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     2733,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     2708,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     2901,
+     144,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "t4",
+    "cls": "teaser teaser--text-only",
+    "print": null,
+    "room": [
+     20,
+     3100,
+     350,
+     20
+    ],
+    "h2": [
+     20,
+     3126,
+     350,
+     40
+    ],
+    "body": [
+     20,
+     3100,
+     350,
+     20
+    ],
+    "cta": [
+     20,
+     3320,
+     107,
+     44
+    ],
+    "printFirstVisually": null
+   }
+  ],
+  "s-teaser.html@1440": [
+   {
+    "id": "t1",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     48,
+     486,
+     660,
+     848
+    ],
+    "room": [
+     846,
+     1078,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     1104,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     1078,
+     432,
+     20
+    ],
+    "cta": [
+     846,
+     1266,
+     148,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "t2",
+    "cls": "teaser teaser--media-right",
+    "print": [
+     732,
+     1466,
+     660,
+     871
+    ],
+    "room": [
+     162,
+     2052,
+     432,
+     20
+    ],
+    "h2": [
+     162,
+     2078,
+     432,
+     57
+    ],
+    "body": [
+     162,
+     2052,
+     432,
+     20
+    ],
+    "cta": [
+     162,
+     2268,
+     107,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "t3",
+    "cls": "teaser teaser--media-left",
+    "print": [
+     48,
+     2468,
+     660,
+     511
+    ],
+    "room": [
+     846,
+     2722,
+     432,
+     20
+    ],
+    "h2": [
+     846,
+     2748,
+     432,
+     57
+    ],
+    "body": [
+     846,
+     2722,
+     432,
+     20
+    ],
+    "cta": [
+     846,
+     2911,
+     144,
+     44
+    ],
+    "printFirstVisually": true
+   },
+   {
+    "id": "t4",
+    "cls": "teaser teaser--text-only",
+    "print": null,
+    "room": [
+     390,
+     3135,
+     607,
+     20
+    ],
+    "h2": [
+     390,
+     3161,
+     660,
+     57
+    ],
+    "body": [
+     390,
+     3135,
+     607,
+     20
+    ],
+    "cta": [
+     390,
+     3324,
+     107,
+     44
+    ],
+    "printFirstVisually": null
+   }
+  ],
+  "s-contact-cta.html@390": [],
+  "s-contact-cta.html@1440": [],
+  "s-testimonials.html@390": [],
+  "s-testimonials.html@1440": [],
+  "chapter-bar.html@390": [],
+  "chapter-bar.html@1440": [],
+  "inquiry-form.html@390": [],
+  "inquiry-form.html@1440": []
+ },
+ "names": {
+  "index.html": [
+   "- link \"A night of small flames\":",
+   "- link \"Stone, water, stillness\":",
+   "- link \"Still water, high peaks\":"
+  ],
+  "home-hero-first.html": [
+   "- link \"A night of small flames\":",
+   "- link \"Stone, water, stillness\":",
+   "- link \"Still water, high peaks\":"
+  ],
+  "s-featured.html": [
+   "- link \"A night of small flames\":",
+   "- link \"Stone, water, stillness\":",
+   "- link \"Still water, high peaks\":",
+   "- link \"Hands, henna and gold\":",
+   "- link \"A night of small flames\":",
+   "- link \"Stone, water, stillness\":",
+   "- link \"Hands, henna and gold\":",
+   "- link \"A night of small flames\":",
+   "- link \"Stone, water, stillness\":",
+   "- link \"Still water, high peaks\":",
+   "- link \"Spice, wood and smoke\":"
+  ]
+ },
+ "credits": {
+  "index.html@390": [
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   }
+  ],
+  "index.html@1440": [
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   }
+  ],
+  "home-hero-first.html@390": [
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   }
+  ],
+  "home-hero-first.html@1440": [
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   }
+  ],
+  "s-featured.html@390": [
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   }
+  ],
+  "s-featured.html@1440": [
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": false,
+    "creditHorizontallyUnderPrint": false
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   },
+   {
+    "creditInsideLink": true,
+    "creditVisible": true,
+    "creditBelowPrint": true,
+    "creditHorizontallyUnderPrint": true
+   }
+  ]
+ },
+ "tab": {
+  "index@390": [
+   "a.skip \"Skip to content\"",
+   "a.wordmark \"UB Photography (placeholder wordmark), home\"",
+   "a.btn-primary \"Contact\"",
+   "button.btn-icon \"Menu\"",
+   "button.btn-line \"Full frame\"",
+   "button.btn-icon \"Previous print\"",
+   "button.btn-icon \"Next print\"",
+   "a.link-view \"View the story\"",
+   "a.btn-line \"See the work\"",
+   "a.card \"No. 02 · Events and festivalsA night of small flamesEvents a\"",
+   "a.card \"No. 03 · ArchitectureStone, water, stillnessArchitecture · 2\"",
+   "a.card \"No. 04 · Landscapes and travelStill water, high peaksLandsca\"",
+   "a.btn-line \"See all work\"",
+   "a \"iWeddings and ceremonies6 stories PLACEHOLDER\"",
+   "a \"iiEvents and festivals5 stories PLACEHOLDER\"",
+   "a \"iiiLandscapes and travel10 stories PLACEHOLDER\"",
+   "a \"ivArchitecture and interiors4 stories PLACEHOLDER\"",
+   "a \"vProducts and still life5 stories PLACEHOLDER\"",
+   "a.play-pill \"Play film 3:20 Demo\"",
+   "a.link-view \"Watch the films\"",
+   "a.link-view \"See the services\"",
+   "a.link-view \"Read more\"",
+   "a.channel \"WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHO\"",
+   "a.channel \"Call+91 XXXXX XXXXX · call hours PLACEHOLDER\"",
+   "a.channel \"Send an inquiryA short form, about a minute\"",
+   "a.channel \"Emailowner email address PLACEHOLDER\"",
+   "a.wordmark \"UB Photography (placeholder wordmark), home\"",
+   "a \"Work\"",
+   "a \"Films\"",
+   "a \"Services\"",
+   "a \"About\"",
+   "a \"Contact\"",
+   "a \"Privacy Draft\"",
+   "a \"Image copyright Draft\"",
+   "button.mswitch \"Reduce motionOff\""
+  ],
+  "skip@390": {
+   "focused": "Skip to content",
+   "box": [
+    8,
+    8,
+    153,
+    50
+   ],
+   "ringY": [
+    3,
+    63.34375
+   ],
+   "banner": [
+    0,
+    51.09375
+   ],
+   "header": [
+    51.09375,
+    107.09375
+   ],
+   "outline": "rgb(29, 27, 23) 3px offset 2px",
+   "headerBg": "rgb(242, 238, 230)",
+   "ringOnBanner": true,
+   "ringInsideHeader": false
+  },
+  "index@1440": [
+   "a.skip \"Skip to content\"",
+   "a.wordmark \"UB Photography (placeholder wordmark), home\"",
+   "a \"Work\"",
+   "a \"Films\"",
+   "a \"Services\"",
+   "a \"About\"",
+   "a.btn-primary \"Contact\"",
+   "button.btn-line \"Full frame\"",
+   "button.btn-icon \"Previous print\"",
+   "button.btn-icon \"Next print\"",
+   "a.link-view \"View the story\"",
+   "a.btn-line \"See the work\"",
+   "a.card \"No. 02 · Events and festivalsA night of small flamesEvents a\"",
+   "a.card \"No. 03 · ArchitectureStone, water, stillnessArchitecture · 2\"",
+   "a.card \"No. 04 · Landscapes and travelStill water, high peaksLandsca\"",
+   "a.btn-line \"See all work\"",
+   "a \"iWeddings and ceremonies6 stories PLACEHOLDER\"",
+   "a \"iiEvents and festivals5 stories PLACEHOLDER\"",
+   "a \"iiiLandscapes and travel10 stories PLACEHOLDER\"",
+   "a \"ivArchitecture and interiors4 stories PLACEHOLDER\"",
+   "a \"vProducts and still life5 stories PLACEHOLDER\"",
+   "a.play-pill \"Play film 3:20 Demo\"",
+   "a.link-view \"Watch the films\"",
+   "a.link-view \"See the services\"",
+   "a.link-view \"Read more\"",
+   "a.channel \"WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHO\"",
+   "a.channel \"Call+91 XXXXX XXXXX · call hours PLACEHOLDER\"",
+   "a.channel \"Send an inquiryA short form, about a minute\"",
+   "a.channel \"Emailowner email address PLACEHOLDER\"",
+   "a.wordmark \"UB Photography (placeholder wordmark), home\"",
+   "a \"Work\"",
+   "a \"Films\"",
+   "a \"Services\"",
+   "a \"About\"",
+   "a \"Contact\"",
+   "a \"Privacy Draft\"",
+   "a \"Image copyright Draft\"",
+   "button.mswitch \"Reduce motionOff\""
+  ],
+  "skip@1440": {
+   "focused": "Skip to content",
+   "box": [
+    8,
+    8,
+    160,
+    52
+   ],
+   "ringY": [
+    3,
+    64.890625
+   ],
+   "banner": [
+    0,
+    33.546875
+   ],
+   "header": [
+    33.546875,
+    105.546875
+   ],
+   "outline": "rgb(29, 27, 23) 3px offset 2px",
+   "headerBg": "rgb(242, 238, 230)",
+   "ringOnBanner": true,
+   "ringInsideHeader": false
+  }
+ },
+ "sheet": {
+  "390x844": {
+   "contact": [
+    213,
+    57,
+    117,
+    44
+   ],
+   "rowsAfterOneTap": [
+    {
+     "name": "WhatsApp",
+     "y": [
+      393,
+      482
+     ],
+     "inViewport": true
+    },
+    {
+     "name": "Call",
+     "y": [
+      490,
+      579
+     ],
+     "inViewport": true
+    },
+    {
+     "name": "Send an inquiry",
+     "y": [
+      587,
+      655
+     ],
+     "inViewport": true
+    },
+    {
+     "name": "Email",
+     "y": [
+      663,
+      752
+     ],
+     "inViewport": true
+    }
+   ]
+  },
+  "320x568": {
+   "contact": [
+    178,
+    57,
+    89,
+    44
+   ],
+   "rowsAfterOneTap": [
+    {
+     "name": "WhatsApp",
+     "y": [
+      121,
+      231
+     ],
+     "inViewport": true
+    },
+    {
+     "name": "Call",
+     "y": [
+      239,
+      328
+     ],
+     "inViewport": true
+    },
+    {
+     "name": "Send an inquiry",
+     "y": [
+      336,
+      425
+     ],
+     "inViewport": true
+    },
+    {
+     "name": "Email",
+     "y": [
+      433,
+      522
+     ],
+     "inViewport": true
+    }
+   ]
+  }
+ },
+ "footer": {
+  "320": [
+   {
+    "text": "Work",
+    "box": [
+     20,
+     366,
+     132,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Films",
+    "box": [
+     168,
+     366,
+     132,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Services",
+    "box": [
+     20,
+     410,
+     132,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "About",
+    "box": [
+     168,
+     410,
+     132,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Contact",
+    "box": [
+     20,
+     454,
+     132,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Privacy Draft",
+    "box": [
+     168,
+     454,
+     132,
+     44
+    ],
+    "labelLines": 1,
+    "tag": {
+     "x": 229,
+     "y": 467,
+     "sameLineAsLabelEnd": true,
+     "leftAlignedBelow": false
+    }
+   },
+   {
+    "text": "Image copyright Draft",
+    "box": [
+     20,
+     498,
+     132,
+     53
+    ],
+    "labelLines": 2,
+    "tag": {
+     "x": 99,
+     "y": 515,
+     "sameLineAsLabelEnd": false,
+     "leftAlignedBelow": false
+    }
+   }
+  ],
+  "390": [
+   {
+    "text": "Work",
+    "box": [
+     20,
+     365,
+     167,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Films",
+    "box": [
+     203,
+     365,
+     167,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Services",
+    "box": [
+     20,
+     409,
+     167,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "About",
+    "box": [
+     203,
+     409,
+     167,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Contact",
+    "box": [
+     20,
+     453,
+     167,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Privacy Draft",
+    "box": [
+     203,
+     453,
+     167,
+     44
+    ],
+    "labelLines": 1,
+    "tag": {
+     "x": 264,
+     "y": 466,
+     "sameLineAsLabelEnd": true,
+     "leftAlignedBelow": false
+    }
+   },
+   {
+    "text": "Image copyright Draft",
+    "box": [
+     20,
+     497,
+     167,
+     53
+    ],
+    "labelLines": 2,
+    "tag": {
+     "x": 126,
+     "y": 515,
+     "sameLineAsLabelEnd": false,
+     "leftAlignedBelow": false
+    }
+   }
+  ],
+  "1440": [
+   {
+    "text": "Work",
+    "box": [
+     404,
+     534,
+     165,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Films",
+    "box": [
+     585,
+     534,
+     165,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Services",
+    "box": [
+     766,
+     534,
+     165,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "About",
+    "box": [
+     404,
+     578,
+     165,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Contact",
+    "box": [
+     585,
+     578,
+     165,
+     44
+    ],
+    "labelLines": 1,
+    "tag": null
+   },
+   {
+    "text": "Privacy Draft",
+    "box": [
+     766,
+     578,
+     165,
+     44
+    ],
+    "labelLines": 1,
+    "tag": {
+     "x": 830,
+     "y": 591,
+     "sameLineAsLabelEnd": true,
+     "leftAlignedBelow": false
+    }
+   },
+   {
+    "text": "Image copyright Draft",
+    "box": [
+     404,
+     622,
+     165,
+     56
+    ],
+    "labelLines": 2,
+    "tag": {
+     "x": 508,
+     "y": 641,
+     "sameLineAsLabelEnd": false,
+     "leftAlignedBelow": false
+    }
+   }
+  ]
+ },
+ "images": {
+  "index.html": {
+   "photographs": 13,
+   "repeats": {
+    "event-prayer-candles": [
+     "work",
+     "easel-frame-02"
+    ],
+    "architecture-jal-mahal-jaipur": [
+     "work",
+     "easel-frame-03"
+    ],
+    "landscape-gurudongmar-lake-peaks": [
+     "work",
+     "easel-frame-04"
+    ]
+   },
+   "all": {
+    "wedding-hands-held-ceremony": [
+     "sig"
+    ],
+    "event-prayer-candles": [
+     "work",
+     "easel-frame-02"
+    ],
+    "architecture-jal-mahal-jaipur": [
+     "work",
+     "easel-frame-03"
+    ],
+    "landscape-gurudongmar-lake-peaks": [
+     "work",
+     "easel-frame-04"
+    ],
+    "wedding-bridal-bouquet-roses": [
+     "collections"
+    ],
+    "event-sparkler-sparks-dark": [
+     "collections"
+    ],
+    "landscape-tea-hill-munnar": [
+     "collections"
+    ],
+    "architecture-brick-arcade-dehradun": [
+     "collections"
+    ],
+    "product-wire-wrapped-pendant": [
+     "collections"
+    ],
+    "event-firework-burst-night": [
+     "films"
+    ],
+    "wedding-mehndi-hands-ritual-plate": [
+     "services"
+    ],
+    "event-lamp-flame-dark": [
+     "about"
+    ],
+    "product-spices-flatlay-dark": [
+     "easel-frame-05"
+    ]
+   }
+  },
+  "home-zero-testimonials.html": {
+   "photographs": 13,
+   "repeats": {
+    "event-prayer-candles": [
+     "work",
+     "easel-frame-02"
+    ],
+    "architecture-jal-mahal-jaipur": [
+     "work",
+     "easel-frame-03"
+    ],
+    "landscape-gurudongmar-lake-peaks": [
+     "work",
+     "easel-frame-04"
+    ]
+   },
+   "all": {
+    "wedding-hands-held-ceremony": [
+     "sig"
+    ],
+    "event-prayer-candles": [
+     "work",
+     "easel-frame-02"
+    ],
+    "architecture-jal-mahal-jaipur": [
+     "work",
+     "easel-frame-03"
+    ],
+    "landscape-gurudongmar-lake-peaks": [
+     "work",
+     "easel-frame-04"
+    ],
+    "wedding-bridal-bouquet-roses": [
+     "collections"
+    ],
+    "event-sparkler-sparks-dark": [
+     "collections"
+    ],
+    "landscape-tea-hill-munnar": [
+     "collections"
+    ],
+    "architecture-brick-arcade-dehradun": [
+     "collections"
+    ],
+    "product-wire-wrapped-pendant": [
+     "collections"
+    ],
+    "event-firework-burst-night": [
+     "films"
+    ],
+    "wedding-mehndi-hands-ritual-plate": [
+     "services"
+    ],
+    "event-lamp-flame-dark": [
+     "about"
+    ],
+    "product-spices-flatlay-dark": [
+     "easel-frame-05"
+    ]
+   }
+  },
+  "home-hero-first.html": {
+   "photographs": 12,
+   "repeats": {},
+   "all": {
+    "wedding-hands-held-ceremony": [
+     "hero"
+    ],
+    "event-prayer-candles": [
+     "work"
+    ],
+    "architecture-jal-mahal-jaipur": [
+     "work"
+    ],
+    "landscape-gurudongmar-lake-peaks": [
+     "work"
+    ],
+    "wedding-bridal-bouquet-roses": [
+     "collections"
+    ],
+    "event-sparkler-sparks-dark": [
+     "collections"
+    ],
+    "landscape-tea-hill-munnar": [
+     "collections"
+    ],
+    "architecture-brick-arcade-dehradun": [
+     "collections"
+    ],
+    "product-wire-wrapped-pendant": [
+     "collections"
+    ],
+    "event-firework-burst-night": [
+     "films"
+    ],
+    "wedding-mehndi-hands-ritual-plate": [
+     "services"
+    ],
+    "event-lamp-flame-dark": [
+     "about"
+    ]
+   }
+  }
+ },
+ "counters": {
+  "s-signature.html": [
+   {
+    "id": "g1-h",
+    "label": "No. 01",
+    "counter": "1 of 5",
+    "prevDisabled": "true",
+    "img": "wedding-hands-held-ceremony-4x5-480.jpg"
+   },
+   {
+    "id": "g2-h",
+    "label": "No. 02",
+    "counter": "1 of 5",
+    "prevDisabled": "true",
+    "img": "event-prayer-candles-4x5-480.jpg"
+   },
+   {
+    "id": "g3-h",
+    "label": "No. 03",
+    "counter": "1 of 5",
+    "prevDisabled": "true",
+    "img": "architecture-jal-mahal-jaipur-4x5-480.jpg"
+   }
+  ]
+ },
+ "overflow": [
+  {
+   "page": "index.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "index.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "home-zero-testimonials.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "home-hero-first.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-hero.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-signature.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-featured.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-collections.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-teaser.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-contact-cta.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "s-testimonials.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "chapter-bar.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 390,
+   "scrollWidth": 390,
+   "overflow": false
+  },
+  {
+   "page": "inquiry-form.html",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "overflow": false
+  }
+ ],
+ "footerNames": [
+  "- link \"Work\":",
+  "- link \"Films\":",
+  "- link \"Services\":",
+  "- link \"About\":",
+  "- link \"Contact\":",
+  "- link \"Privacy Draft\":",
+  "- link \"Image copyright Draft\":"
+ ]
+}

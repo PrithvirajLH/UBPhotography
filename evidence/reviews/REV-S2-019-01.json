@@ -1,0 +1,137 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S2-019-01",
+  "type": "creative_review",
+  "task_id": "S2-019",
+  "artifact": "design/prototypes/ui-home/ (ui-home-v1.1), design/ui/sections/{teaser.link.md, featured.work.md, README.md}, design/ui/shell/{a11y-map.md, README.md}, design/ui/pages/home/README.md, design/design-system/tokens.md (§9, §17 Q7)",
+  "artifact_version": "091ed4d",
+  "base_version": "3a2b7a7 (ui-home-v1, REV-S1-008-01 APPROVED 92.5)",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-18T14:05:00Z",
+  "evidence_inspected": [
+    "`git diff --quiet 091ed4d -- design/ui/ design/prototypes/ui-home/ design/design-system/tokens.md` clean before and after the review (working tree equals the reviewed commit; artifact not modified)",
+    "Both versions exported with `git archive` (091ed4d and 3a2b7a7, design/prototypes/ui-home only) to a scratch folder outside the repository and served by the reviewer: v1.1 on 127.0.0.1:4177 and v1 on 127.0.0.1:4178 (own serve.mjs instances, stopped after the review; port 4175 not used)",
+    "Tooling: Playwright library 1.66.0 (%LOCALAPPDATA%/npm-cache/_npx/ccf626deb4330fb0, version checked) with the installed Chromium build 1259, set through PW_MODULE so the designer tools could not pick another cached Playwright; no browsers installed",
+    "Reviewer's own Playwright checks (inline script, not the designer's tools) -> evidence/screenshots/S2-019/reviewer-measurements.json: DOM heading list and teaser filing at 390 and 1440; teaser DOM order and visual boxes; card aria-label, ariaSnapshot of #work and footer nav, exact-name role queries; credit inside/outside link, below mat, horizontal span; focused skip-link box, banner and header boxes, outline; full Tab sequence at 390 (35) and 1440 (38); footer label/tag boxes at 320; page weight at 390x844 DPR 1 and 2.75; s-signature counters",
+    "Designer tools re-run by the reviewer from the exported 091ed4d tree against both servers: tools/structure.mjs (v1.1 and v1) -> evidence/screenshots/S2-019/designer-structure-rerun-091ed4d.json, designer-structure-rerun-3a2b7a7.json; tools/geometry.mjs 3a2b7a7 vs 091ed4d (12 pages x 5 widths, 440 section comparisons) -> designer-geometry-rerun-3a2b7a7-vs-091ed4d.json; tools/pixdiff.mjs on the two structure.mjs capture sets (summarised in the report; raw PNGs left in the scratch folder)",
+    "evidence/screenshots/S2-019/v11-ui-home-390-firstview-chromium.png, v11-ui-home-1440-firstview-chromium.png (byte sizes equal to the S1-008 first-view captures of 3a2b7a7)",
+    "evidence/screenshots/S2-019/v11-ui-home-390-work-chromium.png, v11-ui-home-1440-work-chromium.png (new featured covers, card label, credit below the print)",
+    "evidence/screenshots/S2-019/v11-ui-home-{390,1440}-{films,services,about}-chromium.png (teaser visual order, print first), compared with evidence/screenshots/S1-008/ui-home-1440-sec-films-chromium.png",
+    "evidence/screenshots/S2-019/v11-ui-home-{320,390,1440}-footer-chromium.png (DEF-S1-008-02)",
+    "evidence/screenshots/S2-019/v11-ui-home-{390,1440}-skipfocus-chromium.png, v11-zoom-390-skipfocus-3x-chromium.png and v1-zoom-390-skipfocus-3x-chromium.png (DEF-S1-008-05, before/after)",
+    "Designer pixdiff section captures inspected visually (r1/r11 index-1440 contact, s-teaser-390 t2) to confirm that sub-pixel differences at 1440 are rasterisation offsets, not layout changes",
+    "node design/design-system/tools/check-tokens.mjs: contrast 238 pairs, 215 with a requirement, 0 failures; tokens.md contrast block up to date; 360 token paths documented. The single FAIL ('design/motion/ differs from bff462f') is caused by concurrent S2-018 edits outside this artifact and is excluded per the brief",
+    "Spec diffs read in full (git diff 3a2b7a7 091ed4d): tokens.md §9 and §17 Q7; pages/home/README.md; sections/README.md; sections/featured.work.md; sections/teaser.link.md; shell/README.md; shell/a11y-map.md; prototype README v1 -> v1.1 change table; tools/build-pages.mjs catNo() and STORIES; css/site.css .skip rules; s-teaser.html legacy-overlay specimen markup",
+    "design/prototypes/_shared/LICENCES.md rows for demo-wedding-rings-succulent.jpg (Artsy Vibes), demo-product-leather-duffel-bag.jpg (Harsh Jadav), demo-landscape-chandrashila-stone-hut.jpg (Aditya Siva): CC0 1.0, Commons and Unsplash sources, use constraints, retrieved 2026-12-17; credits on the cards match; assets/renditions.csv lists the 9 new renditions",
+    "planning/DECISIONS.md PD-007 and PD-008 headings; planning/tasks.json S2-019 ACs; evidence/reviews/REV-S1-008-01.md and .json (defect texts, designer decisions, re-review requirement)",
+    "Orchestrator add-on (S2-015 finding): git show 091ed4d and 3a2b7a7 of design/ui/sections/{featured.work,collections.strip,teaser.link,hero.cinematic,contact.cta,testimonials}.md motion lines; git show 091ed4d:design/motion/variants.md §1 and §3 (unchanged from bff462f: git diff --quiet bff462f 091ed4d -- design/motion/variants.md); planning/DECISIONS.md ADR-0017 part F enum table"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "accessibility",
+    "client_conversion"
+  ],
+  "excluded_categories_reason": "motion_craftsmanship: no motion changed in this patch; the live Easel motion is S1-006/S2-018 under separate review and this prototype draws only the rest/Tier 4 state (geometry identical to v1). admin_usability: no admin screen is in scope; the Studio hint text in featured.work.md §1.2 is assessed under photographic_storytelling and client_conversion as copy only. Same applicable set as REV-S1-008-01 so the scores are comparable.",
+  "scores": {
+    "original_art_direction": {
+      "score": 18,
+      "max": 20,
+      "notes": "D1 Salon is untouched where it should be (header, Easel, collections, visitors, contact band, hero and chapter bar have identical geometry to v1 at 320/390/768/1024/1440) and improved where the review asked: the footer 'Image copyright' label now holds one line with its DRAFT tag left-aligned beneath it, so the footer grid reads cleanly at 320 and 390. The three new featured covers (rings on a succulent, a leather bag in forest light, the Chandrashila stone hut) sit well in the salon palette and hang alternately on the wall at 1440 as before. Deduction: the teaser rooms have no bottom padding at >= 768, so on the ink Films band at 1440 the film credit line sits flush against the band's lower edge (DEF-S2-019-01, low; present in v1 as well); the 80 px contact-band inset versus the 48 px room-label margin noted in REV-S1-008-01 is still there. Further deduction (spec craft): three section specs list motion values outside the ADR-0017 part F / variants.md §3 registry (reveal.rise does not exist; reveal.fade is not allowed for featured.work or collections.strip), DEF-S2-019-02, medium, pre-existing since 3a2b7a7."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "No photograph appears twice on any home composition: 16 distinct photographs on index and zero-testimonials, 12 on hero-first, 0 repeats (v1: 3 repeats). The rule is written as a renderer rule by media-item id, so crops of the same photograph count, and it includes the Studio hint and an all-skipped empty state. The specimen counters now agree with their frames (No. 02 -> '2 of 5', No. 03 -> '3 of 5', Prev enabled). 'No.' is the derived catalogue_no everywhere, shown as 'No. ' + two digits. No text on any photograph; the Play pill still sits under the poster. Minor deduction: the demo trio is now product/still-life heavy (two of three are objects), so Room I says less about weddings and people than v1 did. This is demo content and does not need correcting."
+    },
+    "mobile_ux": {
+      "score": 20,
+      "max": 20,
+      "notes": "Measured by the reviewer: the 390x844 first view is unchanged (same capture bytes as v1); at 390 every teaser still shows the print first (films print y 4184, room label 4555, H2 4581; services and about likewise). The footer at 320 and 390 now keeps 'Image copyright' on one line, the tag drops left-aligned below and the link is 46 px tall. G-12 is unchanged: Contact 117x44 at y 57 at 390x844 (89x44 at 320x568) and all four sheet rows in view after one tap at both sizes, with the same boxes as v1. 0 overflow at 390 and 1440 on all 12 pages (structure.mjs re-run). Page weight at load fell to 340,893 B (DPR 1) and 569,434 B (DPR 2.75), 7 images, which is within 716,800 B."
+    },
+    "accessibility": {
+      "score": 10,
+      "max": 10,
+      "notes": "DEF-S1-008-01 is fixed. In #films, #services and #about the DOM order is p.room, H2, figure.print, div.t-body. The heading list is H1, H2 On the wall, 3 x H3, H2 Collections, H2 Films, H2 Commissions, H2 The photographer, H2 From the visitors' book, H2 Tell us about your day. The firework poster, 'Play film 3:20 Demo' and 'Watch the films' all fall under H2 Films, at 390 and 1440. The Tab sequence is unchanged: 35 stops at 390 and 38 at 1440, and only the three card names differ from v1. Footer link names are still 'Privacy Draft' and 'Image copyright Draft'; an exact role query matches them and 'PrivacyDraft' matches nothing. The card link names are exactly 'No. 06, Two rings, one morning', 'No. 07, Leather, worn in' and 'No. 08, A stone hut above the ranges' (ariaSnapshot and an exact getByRole match, 1 each). Each credit is a sibling paragraph outside the link and is not a Tab stop. Skip link: the banner comes first in the DOM, the skip link is still the first Tab stop, and when focused it sits at y 57.1 (390) and 39.5 (1440). Its 3 px ink ring at y 52.1 to 106.1 lies entirely on the wall header (51.1 to 107.1), at 14.86:1 against the adjacent wall on both sides. Observation only: the ring's top edge is 1 px of wall away from the ink banner. That passes SC 1.4.11, and the 3x zoom shows a visible separation."
+    },
+    "client_conversion": {
+      "score": 10,
+      "max": 10,
+      "notes": "Unchanged and re-checked. Contact is in the sticky header at every width and is the 3rd Tab stop at 390. There are 2 taps to every channel, in the order WhatsApp, Call, Send an inquiry, Email, with identical sheet geometry to v1. The contact band is pixel-identical at 390. The featured cards now announce the story number and title, a cleaner name for voice and screen-reader users who browse the work before enquiring."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 96.3,
+  "verdict": "APPROVED",
+  "acceptance_criteria_check": {
+    "AC1_DEF-S1-008-01": "met (reviewer-measured): DOM order room/H2 -> print -> body in #films/#services/#about (index.html) and t1-t4 (s-teaser.html); heading list as in scores.accessibility; films poster + Play + Watch the films filed under H2 Films at 390 and 1440; visual order print first at 390 (print above room label in every teaser) and at 1440 (print in its columns, text block bottom-aligned, geometry identical to v1 except the t-body wrapper box)",
+    "AC2_DEF-S1-008-02": "met: at 320/390/1440 'Image copyright' is 1 line, DRAFT tag left-aligned below at x = label x (320: label 20,95 tag 20,123); shell/README.md §1 item 5 states the rule incl. reflow below 320",
+    "AC3_DEF-S1-008-03": "met: featured.work.md §1.2 states the de-dup rule (by media item id, render time, includes hero) and the Studio hint and empty-state banner text; 0 repeats on index (16), zero-testimonials (16), hero-first (12)",
+    "AC4_DEF-S1-008-04": "met: s-signature specimens No. 01 '1 of 5', No. 02 '2 of 5', No. 03 '3 of 5' (reviewer DOM read and structure.mjs)",
+    "AC5_DEF-S1-008-05": "met: focused skip ring entirely on the wall header (#1D1B17 on #F2EEE6, 14.86:1 >= 3:1) at 390 and 1440 with the banner present; a11y-map §1 records placement, DOM order, measurements",
+    "AC6_card_link_name_credit": "met: accessible names exactly 'No. 06, Two rings, one morning' / 'No. 07, Leather, worn in' / 'No. 08, A stone hut above the ranges'; credit outside the link, visible, below the mat and within the mat's horizontal span at 390 (20-370) and 1440 (162-708 / 732-1278)",
+    "AC7_catalogue_no": "met: featured.work.md §1.1 names `catalogue_no` (derived, read-only, PD-007) with display 'No. ' + at least two digits (1 -> No. 01, 123 -> No. 123, nowrap); build-pages.mjs catNo() = `No. ${String(n).padStart(2,'0')}`",
+    "AC8_Q7": "met: tokens.md §17 'Q7 — RESOLVED by PD-008' and sections/README.md §3 record removal of both overlay values with upcasters overlay -> media-left / overlay -> below and full-bleed kept; s-teaser keeps one labelled legacy-overlay specimen",
+    "AC9_no_regression": "met: G-12 boxes identical to v1; Tab sequence same length and order (only card names changed); geometry.mjs: header, sig, collections, visitors, contact, hero, chapter bar, form, testimonials, contact-cta 'same geometry' at all 5 widths; pixdiff at 390: header, sig, films, about, visitors, contact identical, collections/services pixel-identical (encoding only); 1440 differences are sub-pixel rasterisation from the 90.9 px taller #work section (visually inspected); page weight 340,893 / 569,434 B <= 716,800 B",
+    "AC10_creative_review": "APPROVED 96.3 (this review), bound to 091ed4d",
+    "AC11_reviewer_captures": "met: evidence/screenshots/S2-019/ captured by creative-reviewer from 091ed4d"
+  },
+  "carried_defects": [
+    {
+      "id": "DEF-S1-008-01",
+      "status": "verified",
+      "evidence": "reviewer-measurements.json dom@390/dom@1440 (hs, filing, vis.domOrder); v11-ui-home-{390,1440}-films-chromium.png"
+    },
+    {
+      "id": "DEF-S1-008-02",
+      "status": "verified",
+      "evidence": "reviewer-measurements.json footer320; v11-ui-home-{320,390,1440}-footer-chromium.png; shell/README.md §1 item 5"
+    },
+    {
+      "id": "DEF-S1-008-03",
+      "status": "verified",
+      "evidence": "designer-structure-rerun-091ed4d.json images (0 repeats); featured.work.md §1.2; v11-ui-home-{390,1440}-work-chromium.png"
+    },
+    {
+      "id": "DEF-S1-008-04",
+      "status": "verified",
+      "evidence": "reviewer-measurements.json counters; designer-structure-rerun-091ed4d.json counters"
+    },
+    {
+      "id": "DEF-S1-008-05",
+      "status": "verified",
+      "evidence": "reviewer-measurements.json skip@390/skip@1440; v11-ui-home-{390,1440}-skipfocus-chromium.png; v11 vs v1 zoom-390-skipfocus-3x"
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-S2-019-01",
+      "severity": "low",
+      "status": "open",
+      "location": "index.html section.teaser (#films, #services, #about) at >= 768 (most visible: #films, surface.ink, 1440x900 - v11-ui-home-1440-films-chromium.png, credit line at y ~656-664, band ends y 665); css/site.css .teaser >= 768; teaser.link.md §2/§2.1",
+      "description": "At >= 768 the teaser sections have padding-bottom 0 and the print column's last line ends exactly at the section edge (measured section bottom - content bottom = 0.0 px at 768/1024/1440, in both 3a2b7a7 and 091ed4d). On the ink Films band, the film credit and its DEMO IMAGE tag touch the band's lower edge, so the band looks cut off under the wall label. This is not a regression, since v1 is identical, and it was not raised in REV-S1-008-01. It does not block use.",
+      "required_correction": "Give the teaser section a bottom block padding at >= 768. Use at least the token step used above the print (the band's top inset), or at minimum space.6 below the wall label on smoke/ink themes, so the credit sits inside the band. Record it in teaser.link.md §2. This can ride with the S2 homepage build or the next design patch, with a 1440 capture of #films as evidence.",
+      "responsible_agent": "ui-ux-designer"
+    },
+    {
+      "id": "DEF-S2-019-02",
+      "severity": "medium",
+      "status": "open",
+      "location": "design/ui/sections/featured.work.md §3 line 46 (091ed4d; line 25 at 3a2b7a7); design/ui/sections/collections.strip.md §3 line 20 (same at 3a2b7a7); design/ui/sections/teaser.link.md §5 line 52 (line 36 at 3a2b7a7)",
+      "description": "The section motion lists contradict the approved registry (design/motion/variants.md §3 at bff462f, which is unchanged at 091ed4d, and ADR-0017 part F). featured.work lists none, reveal.rise and reveal.fade, and cites variants.md, but the allowed set is none, reveal.stagger and reveal.exposure. reveal.rise is not a variant at all (only an easing token ease.rise exists), and reveal.fade is not allowed for this type. collections.strip lists none and reveal.fade; the allowed set is none and reveal.stagger. teaser.link (found while verifying) lists none, reveal.rise and reveal.fade; the allowed set is none, reveal.fade and reveal.exposure. Under ADR-0017 part F, closed enums reject unknown values and never map them silently, so a registry or Studio built from these specs would offer invalid or unapproved values. These lines are byte-identical at 3a2b7a7: the defect predates S2-019, was not introduced by this patch and was missed in REV-S1-008-01. No rendered output is affected, because every prototype section renders at motion none. contact.cta and testimonials (none, reveal.fade) are correct. hero.cinematic lists a subset (it omits reveal.exposure), which is not invalid; see the observations.",
+      "required_correction": "Replace the three motion lines with the variants.md §3 sets verbatim: featured.work = none, reveal.stagger, reveal.exposure; collections.strip = none, reveal.stagger; teaser.link = none, reveal.fade, reveal.exposure. Each line should cite variants.md §3 at bff462f / ADR-0017 F. Optionally add reveal.exposure to the hero.cinematic list, or state that it is deliberately not offered in D1. Fix this before S2-004/S2-009 bind the registry lists for these types. Re-review only needs the spec diff, since there is no visual change.",
+      "responsible_agent": "ui-ux-designer"
+    }
+  ],
+  "observations": [
+    "Skip-link ring: the top edge is 1 px of wall from the ink demo banner at 390 (ring y 52.1, banner bottom 51.1). This passes SC 1.4.11, because the adjacent colour is wall at 14.86:1, and the separation is visible at 3x zoom. The 56 px header leaves only 2 px of slack, so this is accepted as is.",
+    "components/skip-link.md ('top-left, 8 px from the edges') and components/matted-print.md wording no longer match the v1.1 shell placement and the PD-008 enums. These files are outside S2-019's paths and no S2-019 AC is broken. Align them in the next ds patch, as the designer notes in pages/home/README.md §9 item 6.",
+    "check-tokens.mjs reports FAIL 'design/motion/ differs from bff462f' because of concurrent S2-018 motion edits, not this artifact. Only the contrast part is in scope, and it passes (238 pairs, 0 failures).",
+    "Designer claims in README/measure.json re-measured and confirmed: weight 340,893 / 569,434 B (exact match); Tab 35/38; skip boxes; 0 repeats; counters; G-12 boxes.",
+    "teaser DOM order now intentionally differs from the visual order on phones for non-focusable content (heading read before the print that is seen above it). This is the correction REV-S1-008-01 asked for, and focus order still equals visual order.",
+    "hero.cinematic.md §motion lists none, entrance.hang and drift.depth, a subset of the registry set none, entrance.hang, reveal.exposure, drift.depth (ADR-0017 Registry list changes). Not invalid, but it should be reconciled with DEF-S2-019-02."
+  ],
+  "re_review_requirements": "This approval binds to 091ed4d only. Any later change under design/ui/, design/prototypes/ui-home/ or design/design-system/tokens.md needs re-review. DEF-S2-019-01 (low) and DEF-S2-019-02 (medium, pre-existing since 3a2b7a7) do not block this approval. DEF-S2-019-02 must be corrected before S2-004/S2-009 bind the featured.work, collections.strip and teaser.link motion lists, and re-checked with a spec diff against variants.md §3. Fix it in the S2 homepage build or the next design patch, and include a 1440 capture of the #films band showing the credit inset from the band edge. The implemented homepage (S2 build) must reproduce the v1.1 DOM order (room/H2 before print), the exact card link names and the credit outside the link, the skip-link placement under the banner, and the featured no-repeat rule. These need re-checking on the implemented page with a heading-list and accessible-name capture.",
+  "report": "evidence/reviews/REV-S2-019-01.md"
+}
