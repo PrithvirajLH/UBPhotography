@@ -1,0 +1,6 @@
+
+> ub-photography@0.0.0 licences
+> node scripts/check-licences.mjs
+
+licence check: 635 packages scanned
+exit 0

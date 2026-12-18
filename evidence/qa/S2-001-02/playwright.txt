@@ -1,0 +1,15 @@
+
+Running 8 tests using 8 workers
+
+  ✓  1 [chromium] › tests\integration\smoke.spec.ts:6:3 › placeholder home page › renders meaningful HTML with JavaScript disabled (325ms)
+  ✓  8 [mobile-chromium] › tests\integration\smoke.spec.ts:6:3 › placeholder home page › renders meaningful HTML with JavaScript disabled (226ms)
+  ✓  2 [webkit] › tests\integration\smoke.spec.ts:6:3 › placeholder home page › renders meaningful HTML with JavaScript disabled (516ms)
+  ✓  4 [webkit] › tests\integration\smoke.spec.ts:19:3 › placeholder home page › ships zero JavaScript and has no serious or critical axe violations (995ms)
+  ✓  7 [chromium] › tests\integration\smoke.spec.ts:19:3 › placeholder home page › ships zero JavaScript and has no serious or critical axe violations (1.7s)
+  ✓  6 [firefox] › tests\integration\smoke.spec.ts:6:3 › placeholder home page › renders meaningful HTML with JavaScript disabled (3.5s)
+  ✓  5 [mobile-chromium] › tests\integration\smoke.spec.ts:19:3 › placeholder home page › ships zero JavaScript and has no serious or critical axe violations (4.4s)
+  ✓  3 [firefox] › tests\integration\smoke.spec.ts:19:3 › placeholder home page › ships zero JavaScript and has no serious or critical axe violations (4.4s)
+
+  8 passed (8.4s)
+exit 0
+elapsed 10s

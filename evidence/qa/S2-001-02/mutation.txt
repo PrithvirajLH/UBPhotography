@@ -1,0 +1,33 @@
+## M1 remove session:false
+0
+[2m18:43:04[22m [34m[@astrojs/cloudflare][39m Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+{"name":"ub-photography","compatibilityDate":"2026-12-01","env":{"SESSION":{"type":"kv"},"ASSETS":{"type":"assets"}}}
+  "type": "kv",
+}
+ ❯ tests/integration/build-bindings.test.ts:22:44
+     20|       const cfg = JSON.parse(readFileSync(join(workersDir, w, 'worker.…
+     21|       const env = cfg.env ?? {};
+     22|       expect(env.SESSION, `${w}: SESSION`).toBeUndefined();
+       |                                            ^
+     23|       expect(env.IMAGES, `${w}: IMAGES`).toBeUndefined();
+     24|       for (const [name, b] of Object.entries(env)) {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  18:43:16
+   Duration  212ms (transform 46%, setup 24%, import 15%, tests 9%, worker 6%)
+vitest exit 1
+Updated 1 path from the index
+## M2 remove imageService passthrough
+[2m18:43:18[22m [34m[@astrojs/cloudflare][39m Enabling image processing with Cloudflare Images for production with the "IMAGES" Images binding.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/build-bindings.test.ts > built worker configs declare no KV or Images bindings > declares only the ASSETS binding (no SESSION, no IMAGES, no kv/images types)
+AssertionError: default: IMAGES: expected { type: 'images' } to be undefined
+      Tests  1 failed | 1 passed (2)
+Updated 1 path from the index
+## M3 delete build output
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: default worker.config.json missing; run npm run build: expected false to be true // Object.is equality
+      Tests  2 failed (2)
+## restore
+      Tests  17 passed (17)

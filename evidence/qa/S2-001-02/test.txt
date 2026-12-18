@@ -1,0 +1,14 @@
+
+> ub-photography@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt2
+
+
+ Test Files  6 passed (6)
+      Tests  17 passed (17)
+   Start at  13:48:30
+   Duration  1.96s (tests 53%, transform 24%, import 13%, setup 9%, worker 1%)
+
+exit 0

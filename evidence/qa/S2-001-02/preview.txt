@@ -1,0 +1,5 @@
+{"message":"\n astro  v15.0.0 ready in 293 ms\n\n┃ Local    http://localhost:4398/\n","label":"@astrojs/cloudflare","level":"info"}
+✨ Parsed 1 valid header rule.
+GET / 200 OK (39ms)
+GET /nope 404 Not Found (6ms)
+The Workers runtime crashed unexpectedly and is being restarted (crash #1). Any additional runtime output above may indicate the cause.

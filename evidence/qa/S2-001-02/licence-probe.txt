@@ -1,0 +1,9 @@
+[GPL-3.0] exit 1
+[AGPL-3.0-only] exit 1
+[UNKNOWN] exit 1
+[] exit 1
+[MIT] exit 0
+[BlueOak-1.0.0] exit 0
+[CC0-1.0] exit 0
+[0BSD] exit 0
+[MIT AND GPL-3.0] exit 1

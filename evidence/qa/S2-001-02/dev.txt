@@ -1,0 +1,9 @@
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"[optimizer] bundling dependencies...","label":"vite","level":"info"}
+{"message":"Generated 4ms","label":"types","level":"info"}
+{"message":"[optimizer] bundling dependencies...","label":"vite","level":"info"}
+{"message":" astro  v7.5.1 ready in 24300 ms\n┃ Local    http://localhost:4397/\n┃ Network  use --host to expose","label":"SKIP_FORMAT","level":"info"}
+{"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"{\"message\":\"[200] / 62ms\",\"label\":null,\"level\":\"info\"}","label":"vite","level":"info"}
+{"message":"{\"message\":\"[200] / 43ms\",\"label\":null,\"level\":\"info\"}","label":"vite","level":"info"}
+{"message":"The Workers runtime crashed unexpectedly and is being restarted (crash #1). Any additional runtime output above may indicate the cause.","label":"vite","level":"warn"}

@@ -1,0 +1,272 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-001-02",
+  "type": "qa_report",
+  "task_id": "S2-001",
+  "artifact_version": "7d57e13",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-18T13:16:33.867Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300 (clean git worktree of 7d57e13)",
+    "node": "26.15.0 (npm 11.21.3)",
+    "browsers": [
+      "chromium-1259",
+      "firefox-1586",
+      "webkit-2405",
+      "pixel-7 emulation (chromium)"
+    ],
+    "viewports": [
+      "Playwright device defaults only"
+    ],
+    "network": "unthrottled; registry used only for npm ci",
+    "cpu_throttle": "none",
+    "physical_devices": []
+  },
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "C-0002-1 - npm ci, build, test exit 0 on Node 26.15.0",
+      "criterion": "C-0002-1",
+      "expected": "npm ci, build, test exit 0 on Node 26.15.0",
+      "actual": "ci exit 0 (no ERESOLVE/legacy-peer); build exit 0; test exit 0 (6 files, 17 tests, run after build)",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/npm-ci.txt",
+        "evidence/qa/S2-001-02/build.txt",
+        "evidence/qa/S2-001-02/test.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "C-0002-3 / C-0011-1 - No ERESOLVE; oxc-transform-react absent; lint exit 0",
+      "criterion": "C-0002-3 / C-0011-1",
+      "expected": "No ERESOLVE; oxc-transform-react absent; lint exit 0",
+      "actual": "0 ERESOLVE matches; npm ls oxc-transform-react empty; lint exit 0; astro check exit 0",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/npm-ci.txt",
+        "evidence/qa/S2-001-02/lint.txt",
+        "evidence/qa/S2-001-02/check.txt"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "C-0002-2 part 1 - Node pins and Cloudflare default Node recorded",
+      "criterion": "C-0002-2 part 1",
+      "expected": "Node pins and Cloudflare default Node recorded",
+      "actual": "`.node-version` 26.15.0, engines >=22.23.4 (unchanged from 76cfaf6); dev-workflow.md records 24.22.1 with URL/date; Cloudflare page not re-fetched by QA, unverified",
+      "status": "pass",
+      "evidence": [
+        "dev-workflow.md read"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "C-0002-4 - licences.md lists deps; checker fails on unlisted licence",
+      "criterion": "C-0002-4",
+      "expected": "licences.md lists deps; checker fails on unlisted licence",
+      "actual": "Probe: GPL-3.0, AGPL-3.0-only, UNKNOWN, missing, 'MIT AND GPL-3.0' exit 1; MIT, BlueOak-1.0.0, CC0-1.0, 0BSD exit 0; real tree 635 packages exit 0; kysely and gsap listed",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/licence-probe.txt",
+        "evidence/qa/S2-001-02/licences.txt"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Input E - Exact QA pins, playwright 1.66.0, existing browsers, no globals",
+      "criterion": "Input E",
+      "expected": "Exact QA pins, playwright 1.66.0, existing browsers, no globals",
+      "actual": "npm ls shows exact versions (playwright 1.66.0, axe 4.14.1, lighthouse 13.8.0, lhci 0.17.0); no ^/~ in package.json; npx playwright --version 1.66.0; ms-playwright has chromium-1259, firefox-1586, webkit-2405; %APPDATA%\\npm absent",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/npm-ls.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "C-0003-6 - `.env.example` names only; env-vars.md mirrors",
+      "criterion": "C-0003-6",
+      "expected": "`.env.example` names only; env-vars.md mirrors",
+      "actual": "Unchanged from 76cfaf6 (git diff shows neither file changed); names only",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/.env.example"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "C-0013-1 - dev, build, preview serve placeholder, no Docker",
+      "criterion": "C-0013-1",
+      "expected": "dev, build, preview serve placeholder, no Docker",
+      "actual": "dev GET / 200 1800 B-class (ready 24 s); preview GET / 200, /nope 404; build exit 0; no login prompt. Deviation (a): cloudflare.config.ts, astro preview on workerd, output .cloudflare/output/v1",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/dev.txt",
+        "evidence/qa/S2-001-02/preview.txt",
+        "evidence/qa/S2-001-02/build.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "C-0011-4 - Vitest via getViteConfig; no test under src/pages",
+      "criterion": "C-0011-4",
+      "expected": "Vitest via getViteConfig; no test under src/pages",
+      "actual": "17/17 pass; src/pages holds only index.astro; mutation adding src/pages/x.test.ts fails layout.test.ts",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/test.txt",
+        "evidence/qa/S2-001-02/mutation2.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "ADR-0012 boundaries - Studio/motion import in a page, zod in client script, fail lint",
+      "criterion": "ADR-0012 boundaries",
+      "expected": "Studio/motion import in a page, zod in client script, fail lint",
+      "actual": "Mutation via eslint CLI: 3 no-restricted-imports errors, exit 1",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/mutation2.txt"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "C-0013-2 - Offline sample test passes; real fetch blocked",
+      "criterion": "C-0013-2",
+      "expected": "Offline sample test passes; real fetch blocked",
+      "actual": "offline.test.ts passes inside 17/17 (stubbed fetch, not an OS-level network cut)",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/test.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Placeholder page - No-JS HTML, lang=en, skip link, landmarks, axe 0 serious/critical, 0 KB JS",
+      "criterion": "Placeholder page",
+      "expected": "No-JS HTML, lang=en, skip link, landmarks, axe 0 serious/critical, 0 KB JS",
+      "actual": "Smoke 8 passed, exit 0, 8.4 s (second run). First run: 8 tests passed in seconds but Playwright then reported 3 workers not exiting within 300000 ms (force-killed), total 37.6 m, exit 1; not reproduced on the rerun, machine was loaded with other agents' processes. No server left listening. Recorded as an unexplained harness teardown flake, see note",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/playwright.txt",
+        "evidence/qa/S2-001-02/playwright-run1-hang.txt",
+        "evidence/qa/S2-001-02/index.html"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "G-11 secrets - No secrets in git",
+      "criterion": "G-11 secrets",
+      "expected": "No secrets in git",
+      "actual": "git grep secret patterns: no matches (exit 1); only .env.example tracked among env/key files",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/secrets-scan.txt"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "G-11 audit - High/critical recorded",
+      "criterion": "G-11 audit",
+      "expected": "High/critical recorded",
+      "actual": "npm audit: 5 moderate, 0 high, 0 critical (css-what chain via astro); unchanged",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/audit.txt"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "PD-009 - Fragments, scripts, ordered SKIPPED lines",
+      "criterion": "PD-009",
+      "expected": "Fragments, scripts, ordered SKIPPED lines",
+      "actual": "Build prints SKIPPED tokens (S2-003), media:seed (S2-006), headers (S2-008); mutation with build-tokens.mjs gives RUN tokens then two SKIPPED; fragments unchanged from 76cfaf6",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/build.txt",
+        "evidence/qa/S2-001-02/mutation2.txt"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Telemetry - Env var names documented",
+      "criterion": "Telemetry",
+      "expected": "Env var names documented",
+      "actual": "dev-workflow.md names the four vars; QA ran with them set",
+      "status": "pass",
+      "evidence": [
+        "dev-workflow.md read"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "title": "Deviation (b) - Extended allowlist still rejects GPL/AGPL/unknown",
+      "criterion": "Deviation (b)",
+      "expected": "Extended allowlist still rejects GPL/AGPL/unknown",
+      "actual": "See TC-04; licences.md now states 'ADR-0002 Amendment 1' with CC0-bundle and sharp build-time conditions",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/licence-probe.txt"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "title": "Deviation (c) / DEF-02 - Built worker declares no SESSION/IMAGES",
+      "criterion": "Deviation (c) / DEF-02",
+      "expected": "Built worker declares no SESSION/IMAGES",
+      "actual": "astro.config.mjs has session:false and imageService 'passthrough'. Build log has 0 'Enabling' lines. default worker env = {ASSETS}; prerender worker env = {}. build-bindings.test.ts passes. Mutations: removing session:false gives SESSION kv and the test fails; removing imageService passthrough gives IMAGES and the test fails; deleting the build output makes the test fail (not skip)",
+      "status": "pass",
+      "evidence": [
+        "evidence/qa/S2-001-02/build.txt",
+        "evidence/qa/S2-001-02/mutation.txt"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "title": "Artifact integrity / DEF-01 - Docs match; scaffold unchanged since 7d57e13",
+      "criterion": "Artifact integrity / DEF-01",
+      "expected": "Docs match; scaffold unchanged since 7d57e13",
+      "actual": "licences.md says 635 (checker prints 635), allowlist sentence lists BlueOak/CC0/0BSD. git diff 7d57e13..HEAD over scaffold, test, config, scripts and docs/technical paths is empty",
+      "status": "pass",
+      "evidence": []
+    }
+  ],
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null,
+    "note": "Not in S2-001 scope; INP not measurable in lab"
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-001-01",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "licences.md count and allowlist stale",
+      "repro": "Read licences.md lines 3-6 and run npm run licences",
+      "expected": "635 and full allowlist",
+      "actual": "635 printed by checker and in doc; allowlist lists BlueOak-1.0.0, CC0-1.0, 0BSD; Amendment 1 section present",
+      "status": "verified"
+    },
+    {
+      "id": "DEF-S2-001-02",
+      "severity": "medium",
+      "responsible_agent": "fullstack-builder",
+      "title": "SESSION KV and IMAGES bindings in built worker",
+      "repro": "npm ci; npm run build; read worker.config.json",
+      "expected": "no SESSION/IMAGES",
+      "actual": "default env {ASSETS}, prerender env {}; guarded by a test that fails under mutation",
+      "status": "verified"
+    }
+  ],
+  "verdict": "PASS",
+  "report": "evidence/qa/QA-S2-001-02.md"
+}

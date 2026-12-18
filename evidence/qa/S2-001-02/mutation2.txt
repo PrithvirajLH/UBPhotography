@@ -1,0 +1,21 @@
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt2\src\pages\bad1.ts
+  1:1  error  '../studio/App' import is restricted from being used by a pattern. ADR-0012: public pages and sections must not import src/studio  no-restricted-imports
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt2\src\pages\bad2.ts
+  1:1  error  '../motion/App' import is restricted from being used by a pattern. ADR-0012: import src/motion only through the lazy loader  no-restricted-imports
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt2\src\scripts-client\bad3.ts
+  1:1  error  'zod' import is restricted from being used. ADR-0012: client scripts must not import zod at runtime  no-restricted-imports
+
+✖ 3 problems (3 errors, 0 warnings)
+
+boundary mutation lint exit 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/s2-001/layout.test.ts > ADR-0012 layout > has no test file under src/pages/
+      Tests  1 failed (1)
+RUN tokens
+tokens ran
+SKIPPED media:seed (S2-006 not landed)
+SKIPPED headers (S2-008 not landed)
+prebuild exit 0
