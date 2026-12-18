@@ -2996,9 +2996,9 @@
       "accessibility": "Binding §8.3 flash reading (SC 2.3.1); rail ends keep focus stable and 'n of m' honest; reduced motion -> Tier 4 unchanged (R-030).",
       "performance": "No ADR-0017 part A number changes; all prototype measurements re-run and labelled desktop emulation (R-002).",
       "mandatory": true,
-      "artifact_version": "0c3584f",
+      "artifact_version": "a6ae2b2",
       "evidence": {},
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
