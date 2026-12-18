@@ -1912,7 +1912,11 @@
       "evidence": {},
       "status": "in_review",
       "blockers": [
-        "PD-014 gate: QA may start only after S2-020 is done; QA then diffs registry motion lists against the revised section specs",
+        {
+          "text": "PD-014 gate: QA may start only after S2-020 is done; QA then diffs registry motion lists against the revised section specs",
+          "resolved": true,
+          "resolved_by": "S2-020 done 2026-12-18"
+        },
         "PD-017: QA verifies only the S2-004 acceptance criteria at artifact_version ef99b25; the C-A-0010-3 registry gaps found by the S2-005 builder are owned by S2-021 and are neither an S2-004 defect nor a QA fail reason"
       ],
       "attempt_count": 0,
@@ -3389,14 +3393,41 @@
       "mandatory": true,
       "artifact_version": "09668b2",
       "evidence": {
+        "artifacts": [
+          "design/design-system/components/skip-link.md",
+          "design/design-system/components/matted-print.md",
+          "design/design-system/components/viewer.md",
+          "design/design-system/tokens.json",
+          "design/design-system/tools/check-tokens.mjs",
+          "design/ui/sections/signature.experience.md",
+          "evidence/screenshots/S2-020"
+        ],
         "commits": [
           "09668b2"
         ],
+        "reviews": [
+          "evidence/reviews/REV-S2-020-01.json"
+        ],
         "notes": [
-          "Designer handoff: check-tokens exit 0 (orchestrator re-run exit 0, all checks passed); creative review attempt 1 dispatched"
-        ]
+          "Creative attempt 1 APPROVED 90.6 (77/85) at 09668b2",
+          "Defects DEF-S2-020-01,03..08 carried to S2-022 (none critical/high); DEF-02 fixed by OD-003; AC2 amended PD-018"
+        ],
+        "acceptance": {
+          "AC1 skip-link.md states the v1.1 placement exactly as ": "PASS - REV-S2-020-01 AC1 (skip link 8,57 @390 / 8,39.5 @1440)",
+          "AC2 matted-print.md's poster row states that the Play ": "PASS - AC2 as amended by PD-018: only hit viewer.md:35 (viewer facade, excluded) + tokens.md:68 (classified, carried S2-022 DEF-S2-020-03); grep in REV-S2-020-01",
+          "AC3 check-tokens.mjs compares design/motion/ against t": "PASS - check-tokens exit 0 at a6ae2b2 (reviewer + orchestrator)",
+          "AC4 Diff limited to this task's owned_paths; no contra": "PASS - owned_paths per OD-003; 238 pairs/0 failures; single value t4 250->334",
+          "AC5 Creative review APPROVED >= 90 with no open critic": "PASS - REV-S2-020-01 APPROVED 90.6 at 09668b2, no critical/high",
+          "AC6 DEF-S2-019-02: the motion-variant lists read exact": "PASS - DEF-S2-019-02 verified; reveal.rise 0 hits",
+          "AC7 hero.cinematic.md §3 lists its variants.md §3 row ": "PASS - hero.cinematic row verbatim",
+          "AC8 DEF-S2-019-01: teaser.link.md §2 states a bottom b": "PASS - DEF-S2-019-01 verified (65.5/97.5 px)",
+          "AC9 DA-3: viewer.md §3 loading row reads \"a 200 ms ste": "PASS - DA-3 exact wording",
+          "AC10 DA-4: viewer.md §9 no longer says \"Programmatic sl": "PASS - DA-4 exact wording",
+          "AC11 DA-6: viewer.md §4 states the fixed caption reserv": "PASS - DA-6 (precision gap DEF-S2-020-06 carried to S2-022, low)",
+          "AC12 DEF-S2-018-04: signature.experience.md §2/§3 match": "PASS - DEF-S2-018-04 verified (891x606, photo 855x570, sizes 855)"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -3574,7 +3605,7 @@
       "accessibility": "More keeps a >= 44 px tall target with aria-expanded/aria-controls inside the reservation (WCAG 2.2 SC 2.5.8, aim 44 px); the PLACEHOLDER tag survives the ellipsis; the Tier 4 swap rule keeps <= 2 flashes per second (SC 2.3.1, MOTION-STANDARDS); no contrast pair changes.",
       "performance": "n/a (no shipped asset change); the Easel elevation values are CSS-only shadows already budgeted in signature-spec v4.",
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,

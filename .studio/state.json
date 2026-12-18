@@ -9,7 +9,6 @@
     "S2-006",
     "S2-014",
     "S2-005",
-    "S2-020",
     "S2-008"
   ],
   "blocked_tasks": [],
@@ -204,7 +203,15 @@
     },
     "S2-020": {
       "creative": 1,
-      "history": []
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "09668b2",
+          "verdict": "APPROVED",
+          "score": 90.6,
+          "record": "evidence/reviews/REV-S2-020-01.json"
+        }
+      ]
     },
     "S2-008": {
       "qa": 1,
@@ -267,5 +274,5 @@
     "2026-12-18: S2-004 merged at 1b3dca6 (branch ef99b25); orchestrator re-run on main: build 0, vitest 490/490. Builder design choices to confirm in QA/planner: all definitions version 2 (v1->v2 vocabulary upcaster; seeds write v2); hero default layout framed per approved spec; publishRequired listed not enforced. docs/technical registry note not written (outside owned paths).",
     "2026-12-18: merged S2-006 (4eaebe1), S2-005 (38c7746), S2-002 (e380ad4). Integrated main: build 0 (postbuild budgets PASS), vitest 839/839. Repo lint fails 3 errors in tests/qa (S2-013 harness) -> returned to QA agent."
   ],
-  "updated_at": "2026-12-18T14:30:02.555Z"
+  "updated_at": "2026-12-18T14:37:49.940Z"
 }
