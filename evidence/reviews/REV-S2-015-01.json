@@ -1,0 +1,157 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S2-015-01",
+  "type": "creative_review",
+  "task_id": "S2-015",
+  "artifact": "design/motion/portfolio.md (portfolio-motion-v1)",
+  "artifact_version": "e208943",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-18T08:09:46Z",
+  "evidence_inspected": [
+    "design/motion/portfolio.md@e208943 (read in full, 738 lines; `git diff --quiet e208943 -- design/motion/portfolio.md` clean)",
+    "design/design-system/tokens.json motion group (every $value listed by script and matched against portfolio.md §0.1: all 22 rows exist with matching values)",
+    "design/motion/motion-tokens.md, variants.md (motion-spec-v2 at bff462f), tiers.md §2.1-§2.3 and §7.1 (allowStart / nextAllowed, L1-L7), budgets.md §3 and §3.1",
+    "design/motion/signature-spec.md@0c3584f §8.2 row 665 (DA-1 check only; not reviewed) and §5.2 T4 spacing (Q4 context only)",
+    "design/design-system/components/viewer.md and chapter-bar.md (ds-v1.1)",
+    "design/ui/sections/featured.work.md §46 and teaser.link.md §52 (CL-1 check)",
+    "planning/DECISIONS.md: UD-004, ADR-0017 parts A/B/C/F, ADR-0017 Amendment 1 part G",
+    "planning/tasks.json S2-015 (7 acceptance criteria); docs/MOTION-STANDARDS.md; docs/QUALITY-STANDARDS.md; docs/PRODUCT-REQUIREMENTS.md P20, P21",
+    "Reviewer recomputation (node, scratch only): ease.fade values at 50/240, 100/240, 100/200 ms (0.314, 0.706, 0.802: match); 10-degree field at 390 (129.9 x 97.5); every layer-memory figure in §1.3, §2.2, §10.3 (all match to 0.1 MB)",
+    "Hand re-derivation of the §0.5 VL bound, including adversarial sequences (open/step/step at 0/10/20 ms; open/close/reopen; LQIP + sharpen)",
+    "No screenshots: the artifact is a specification with no prototype or rendered surface (brief: screenshots not required)"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "excluded_categories_reason": "client_conversion and admin_usability do not apply to a motion specification document (same exclusion as REV-S1-005-01/02).",
+  "scores": {
+    "original_art_direction": {
+      "score": 18,
+      "max": 20,
+      "notes": "The spec stays in D1 Salon's exhibition language: a print that exposes onto a mat that is already there (R3), a viewer that opens 'like a light switched on in a dark room', instant close 'like stepping back from a print', and a Tier 4 that is the hung exhibition at rest. It turns down FLIP thumbnail flights, Ken Burns, drag-follow, sliding underlines and a poster cross-fade (§12.1), all for reasons. Commit-based swipe and the shared gesture tokens tie the viewer to the Easel (ADR-0016). Deduction: apart from R3, most of the vocabulary is plain fades. That is right for a portfolio surface, but the distinctive character comes from restraint, not invention."
+    },
+    "photographic_storytelling": {
+      "score": 19,
+      "max": 20,
+      "notes": "§0.3 gives the most rigorous operational definition so far of 'never animate over the photograph being viewed'. Each fade is incoming-only over an opaque ink underlay, so every pixel changes once in one direction. Zoom and pan are direct manipulation only. Reveals never run on a photograph already on screen. There is no progress bar and no spinner, and film posters cut instantly to the first frame. The 5 s dwell is measured from settle, so every photograph gets the same full-opacity study time. Deduction: when the caption height changes (§2.1), the outgoing photograph is abruptly cropped at the bottom for the 200 ms fade, which the spec does not acknowledge (DEF-S2-015-06)."
+    },
+    "mobile_ux": {
+      "score": 18,
+      "max": 20,
+      "notes": "Every card specifies 390 x 844 first. The chip bar never moves the page (scrollTo on the scroller, never scrollIntoView, with a scrollY assertion) and suspends while the visitor touches or focuses it. The LQIP step lands within 200 ms with no spinner. Native scrolling is never fought, and the swipe thresholds match the Easel. Deductions: a VL-deferred re-open leaves the tile unresponsive for up to about 1 s, with no feedback beyond the pressed state (DEF-S2-015-02). The unresolved T3 memory reading could turn every T3 phone viewer fade into a cut (DEF-S2-015-04)."
+    },
+    "motion_craftsmanship": {
+      "score": 13,
+      "max": 15,
+      "notes": "Exceptionally complete. There is an interruption matrix, single property ownership, finish() everywhere with no reversals, reveal edge cases (filmstrip, masonry, chapter jumps, bfcache, load more), test hooks, and a budget section whose numbers all recompute. The spec is CSS/WAAPI only with no library JS. Deductions: buildability gaps in the tier contract. mode() reads a `data-tier` attribute that tiers.md never defines, and T4 states without `data-motion=\"reduce\"` (A4 cap 4, A5 no WAAPI) resolve to 'full' (DEF-S2-015-03). The VL ordering that the bound depends on is stated only in the interruption rows, not in §0.5 (DEF-S2-015-05)."
+    },
+    "accessibility": {
+      "score": 8,
+      "max": 10,
+      "notes": "Focus moves in the trigger task. Live regions are written at acceptance. There is a reduced-motion or Tier 4 equivalent for every transition (§8.1). Chip jumps are instant under reduce, with focus on the heading before the scroll. Flash safety is analysed under part G for every transition, with QA patterns. Deductions: under E4 a manual step during the slideshow loses its position announcement (DEF-S2-015-01, AC7). Delayed focus moves (VL-deferred open, F3, F6) can steal focus, and the AC3 exception is not declared (DEF-S2-015-02)."
+    }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 89.4,
+  "verdict": "REJECTED",
+  "acceptance_criteria_check": {
+    "AC1_adr0017_variants_and_tokens_only": "met: all 22 §0.1 tokens exist in tokens.json with matching values; every section's variants match variants.md §3; no new variant or token is used; rejected ideas are listed in §12.1",
+    "AC2_interruptible_and_reduced_motion_equivalent": "met: §0.6, §2.3, the §8.1 matrix and an Interruption/RM row on every card",
+    "AC3_nothing_over_viewed_photo_and_focus_within_100ms": "partly met: the nothing-over-photo rule is met (§0.3, §2.1); focus is at 0 ms in the normal path, but the VL-deferred open places focus up to about 1000 ms after the trigger, and §14 does not declare this exception (DEF-S2-015-02)",
+    "AC4_390_first": "met",
+    "AC5_creative_review": "not met (this review)",
+    "AC6_UD004_F1": "met: C1 behaviour is chosen by mode() at click time; there is no CSS smooth scrolling; C3 scrolls only the scroller",
+    "AC7_UD004_F4": "partly met: the 5 s dwell, viewer.slide/ease.fade, the reduced-motion instant cut and the stop on a manual step are specified, but the E4 mechanism as written loses the position announcement after a manual step while playing (DEF-S2-015-01)"
+  },
+  "designer_claim_checks": {
+    "tokens_exist": "verified: every token exists in motion-tokens.md/variants.md and in published tokens.json",
+    "viewer_limiter_bound": "verified, conditional: at most 3 transitions per field position per window (method A <= 1, literal <= 3) holds only if a running fade is finish()ed and recorded before allowStart is evaluated; with check-then-finish, open/step/step at 0/10/20 ms followed by Close gives 4 transitions (literal 4); see DEF-S2-015-05",
+    "slide_change_monotone_opaque_underlay": "verified (§2.1, V3); exception: the caption-height crop (DEF-S2-015-06)",
+    "close_instant_every_tier": "verified (V2, §8.1)",
+    "film_poster_to_player_instant_focus_pause": "verified (F3); a focus-steal guard is missing (DEF-S2-015-02)",
+    "reveal_controller_zero_initial_route_bytes": "verified in intent (lazy Stage B import); the code that runs Stage B and sets the tier on S3 pages without an Easel is unspecified (DEF-S2-015-03)",
+    "bounds_analytic": "confirmed: all bounds are analytic and recompute. Nothing needs measuring before build. A decision is needed before S3-011: the T3 memory reading (DEF-S2-015-04). Measured during build: viewer layer memory at 390 DPR 2.75 and 1440x900 DPR 2 (S3-011), P-grid at 390 and 1440 (S3-010), P-flick/P-alt/P-toggle/P-cold/P-show (S3-011/S3-016)"
+  },
+  "rulings": {
+    "Q3_layer_memory_guard": "Guard ON as specified. Exempting viewer fades from the T3 ceiling would loosen a binding MOTION §3 / ADR-0014 number, which needs a user decision; the reviewer cannot grant it. An instant open is the designed Tier 4 equivalent, not a degradation. Conditions: (1) evaluate the guard once per viewer instance at open, and again only on resize or orientation, not per step, so the cadence never flips mid-browse; (2) before Stage B, 16 MB is accepted; (3) S3-011 measures real layer memory (layer tree or tracing) at 390 DPR 2.75 and 1440x900 DPR 2; (4) the guard formula follows the outcome of DEF-S2-015-04.",
+    "DA-1": "viewer.md wins. It is the approved UI component spec (REV-S1-007-01) and owns control placement: a 96x44 Play/Pause, first in the top toolbar. signature-spec.md §8.2 must align in its next version (fold into the S2-018 correction cycle if REV-S2-018 requires one, otherwise v4). portfolio.md is right to follow viewer.md.",
+    "DA-2": "portfolio.md §0.4 wins. S2-015 AC3 and AC7 require the position announcement within 100 ms, so 'settled state' must mean the accepted logical position, never intermediate pixel states. motion-tokens.md adds the clarification in its next version. This depends on DEF-S2-015-01 being fixed so that the accepted position is actually announced.",
+    "DA-3": "motion-tokens.md wins. It owns the values, and dur.quick.caption 150 ms names 'LQIP -> photo fade'. ui-ux-designer corrects the viewer.md §3 loading row to a 200 ms step to the LQIP plus a 150 ms sharpen, in the next ds delta.",
+    "DA-4": "portfolio.md wins. It is stricter and derived from the binding ADR-0017 Amendment 1 part G. The motion-tokens.md §7 wording 'programmatic changes only' and the viewer.md §9 wording 'programmatic slide changes' are hazardous if read literally (manual 6/s flicking would be unlimited); both must be updated. Token values are unchanged; the token description should note that viewer use records completion times."
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-015-01",
+      "severity": "medium",
+      "status": "open",
+      "location": "design/motion/portfolio.md §3.2 E4 and the 'Detecting a manual step' bullet; E3 ('not re-written')",
+      "description": "The slideshow detects a manual step from an unexpected onChange, which fires after the S3-011 controller has accepted the step and written the slide region. At that moment the region is still aria-live=off, because the slideshow is playing. E3/E4 then switch the region to polite without rewriting it, so the manual step's position is never announced. This contradicts E4's own 'whose region text is then announced politely' and the AC7 announcement rule.",
+      "required_correction": "Specify a mechanism that guarantees the announcement. Either (a) the controller exposes a pre-change hook or a change source ('user' | 'slideshow'), so the slideshow stops and sets the region to polite before the controller writes the text (add this to the Q1 controller-API request); or (b) on E4 the slideshow sets the region to polite and then rewrites the current text in the same task. Add a §11 test hook: after a manual step while playing, the region is polite and its text was written after the switch.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-02",
+      "severity": "medium",
+      "status": "open",
+      "location": "design/motion/portfolio.md §2.2 V1 'VL' row; §4 F3 and F6 focus columns; §14 row 3",
+      "description": "Three focus moves can run long after the trigger: a VL-deferred open (focus placed at nextAllowed, up to about 1000 ms), F3 (focus to Pause when the first frame is ready, which is network-bound), and F6 (iframe.focus() on load). (a) None is conditional, so if the visitor has moved focus meanwhile (Tab elsewhere, or another control), focus is stolen. (b) The V1 deferral exceeds AC3's 100 ms, yet §14 marks AC3 as 'met' without declaring the exception.",
+      "required_correction": "(a) Make every deferred focus move conditional: perform it only if document.activeElement is still the triggering element (or body, after the trigger was removed); otherwise do not move focus, and announce through the existing status mechanism where one exists. (b) Declare the VL-deferred open in §0.4 and §14 as an explicit, flash-safety-driven exception to AC3 (SC 2.3.1, level A, outranks the timing AC). Give the tile aria-busy or a pressed state for the wait, and add a test hook. The reviewer accepts the deferral itself once it is declared.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-03",
+      "severity": "medium",
+      "status": "open",
+      "location": "design/motion/portfolio.md §0.2 mode(); §1.1 A1, A5; §2.4; §10.1 'Initial-route JS' row",
+      "description": "mode() reads html[data-tier=\"3\"], which it attributes to tiers.md Stage B, but tiers.md defines no data-tier attribute (grep finds it only in portfolio.md). Tier 4 states that do not set data-motion=\"reduce\" (A4 session cap 4, A5 no WAAPI, the runtime cap to 4 after two context losses) resolve to 'full'. On a browser without WAAPI, the viewer would then call element.animate. The spec also does not say which code runs Stage B (B1-B3) and imports the reveal controller on S3 pages without an Easel, so the '0 KB new initial-route' claim rests on an unstated host.",
+      "required_correction": "Define the tier DOM contract: either raise a doc-alignment request for tiers.md to write data-tier in Stage A/B (with values 1-4), or read the tier from a named API. Map tier 4 (from any rule) and the absence of WAAPI to 'still' in mode(). State where Stage B classification and the reveal-controller import() live on S3 pages with and without an Easel, and that their bytes are inside the existing 0.8 KB bootstrap; alternatively, let the lazy reveal controller apply B1-B3 itself.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-04",
+      "severity": "medium",
+      "status": "open",
+      "location": "design/motion/portfolio.md §2.4 layer-memory guard; §10.3 memory table and bullets",
+      "description": "The guard and §10.3 compare only the transient motion layer with the T3 16 MB ceiling and set retained decoded photos aside as content. ADR-0017 part A, as applied in budgets.md §3, checks an all-inclusive row (motion-caused plus current and next decoded photo, including the photo 'present at T4 too') against the same ceiling. Under that precedent the T3 viewer at 390 peaks at about 9.96-11.85 MB of layer plus 11.7-14.0 MB of retained images = 21.7-25.9 MB, over 16 MB. The spec does not reconcile the two readings, and the outcome changes visible behaviour on T3 phones (fade or instant cut).",
+      "required_correction": "State both readings with numbers. Propose one (the reviewer considers the motion-caused-only reading defensible for transient UI layers over content present at T4). Route it to product-planner for a dated note on ADR-0017 before S3-011 starts. Make the §2.4 guard formula follow the recorded reading.",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-05",
+      "severity": "low",
+      "status": "open",
+      "location": "design/motion/portfolio.md §0.5 'The viewer limiter VL' and 'Bound (derivation)'; §11 hook 4",
+      "description": "The ≤ 3 transitions per window bound holds only if a running fade is finish()ed and its completion recorded before allowStart is evaluated. The V3 interruption row and §2.3 imply this order, but §0.5, the normative VL section, does not state it. With check-then-finish, open at 0, step at 10, step at 20 and Close at 230 put 4 transitions in one window (literal 4 > 3).",
+      "required_correction": "Add normative pseudo-code to §0.5: finish running fade -> record completion -> allowStart(t, S) -> start or defer. Add a §11 unit case for the 0/10/20 ms sequence (expected: the third request is deferred to 1010 ms).",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-06",
+      "severity": "low",
+      "status": "open",
+      "location": "design/motion/portfolio.md §2.1 'Caption-height changes'; §2.2 V3 Flash row",
+      "description": "When the next caption is taller, the photo area shrinks at the start of the change, and the frozen outgoing photograph is instantly cropped at the bottom by the static clip for the 200 ms fade. This is an instant luminance change (photograph -> caption ink) that the 'one transition per field position per change' statement does not cover. It is also a small craft blemish on a photograph.",
+      "required_correction": "Either bound it analytically, showing the cropped strip area against the 25 % field threshold for a full-height 2:3 or 9:16 photo, or remove it. The reviewer recommends the Q2 fixed caption reservation (2 lines + 'More' at 390), which eliminates the crop; coordinate with ui-ux-designer (S2-014).",
+      "responsible_agent": "motion-designer"
+    },
+    {
+      "id": "DEF-S2-015-07",
+      "severity": "low",
+      "status": "open",
+      "location": "design/motion/portfolio.md §1.3 R1 Flash row and §9.1 R1; §4 F6",
+      "description": "The R1 flash argument uses only the 390 geometry (at most 4 tiles per field). At 1440 the field is about 480 x 360 px, larger than any tile, so no single tile can reach 25 % and the count depends on aggregate masks across a row, which is not argued. F6 asserts that the YouTube swap is 'near-neutral' (the player's first paint equals the thumbnail), but this is an unlabelled assumption: the player may paint black first.",
+      "required_correction": "Add the ≥ 1024 R1 argument (aggregate same-sign masks across a concurrently fading row collapse to one run per sign). Label the F6 neutrality as an assumption for S3-012 QA to confirm.",
+      "responsible_agent": "motion-designer"
+    }
+  ],
+  "cross_lane_notes": [
+    "CL-1 confirmed, and wider than raised: design/ui/sections/teaser.link.md §52 also lists the non-existent `reveal.rise` (registry: none, reveal.fade, reveal.exposure). Route this to the S2-019 owner together with featured.work.md and collections.strip.md.",
+    "Q4 (Easel Tier 4 250 ms spacing allows literal 4 per second) is plausible and outside this task; it is for REV-S2-018."
+  ],
+  "re_review_requirements": "Submit a new portfolio.md version (portfolio-motion-v2) with a new artifact_version that resolves DEF-S2-015-01 to -04 (required for approval) and preferably -05 to -07, plus a change table mapping each defect to its section. The S2-015 approval binds only to that version. DEF-S2-015-04 needs the planner's recorded reading, or a proposal flagged for the planner, cited in the spec. The re-review checks: the E4 announcement mechanism with a test hook; conditional deferred focus and a declared AC3 exception; the tier DOM contract including A4/A5 and the Stage B host; the T3 memory reading and the resulting guard formula; the VL pseudo-code and the 0/10/20 ms unit case. No screenshots are needed for a spec-only revision.",
+  "report": "evidence/reviews/REV-S2-015-01.md"
+}
