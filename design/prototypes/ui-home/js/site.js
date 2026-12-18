@@ -103,7 +103,7 @@
     var img = stage.querySelector('img'), source = stage.querySelector('source');
     var prev = rail.querySelector('[data-prev]'), next = rail.querySelector('[data-next]'), ff = rail.querySelector('[data-ff]');
     var nEl = rail.querySelector('[data-n]'), label = sec.querySelector('[data-label]'), live = sec.querySelector('[data-easel-live]');
-    var cur = 0, full = false, lastSwap = 0, pending = null, token = 0;
+    var cur = Math.min(Math.max(parseInt(sec.getAttribute('data-start') || '0', 10) || 0, 0), frames.length - 1), full = false, lastSwap = 0, pending = null, token = 0;   /* v1.1 (DEF-S1-008-04): a specimen drawn at frame n starts its counter at n */
     function apply(i, fullOn, announce) {
       var f = frames[i];
       if (source) source.srcset = f.o;
@@ -258,7 +258,7 @@
       var r = el.getBoundingClientRect(); if (!r.width || !r.height || getComputedStyle(el).visibility === 'hidden') { if (!el.classList.contains('skip')) return; }
       n++;
       var b = doc.createElement('span'); b.className = 'fo-badge'; b.textContent = n;
-      b.style.left = (r.left + scrollX - 4) + 'px'; b.style.top = (el.classList.contains('skip') ? 4 : r.top + scrollY - 6) + 'px';
+      b.style.left = (r.left + scrollX - 4) + 'px'; b.style.top = (el.classList.contains('skip') ? (banner ? banner.offsetHeight : 0) + 4 : r.top + scrollY - 6) + 'px';
       doc.body.appendChild(b);
     });
   });

@@ -31,21 +31,34 @@ const ALT = {
   'wedding-mehndi-hands-ritual-plate': 'Overhead view of two hands covered in intricate mehndi, held over a steel plate ringed by small bowls of ritual offerings.',
   'event-lamp-flame-dark': 'A single small flame burning on top of a carved ceramic lamp against a dark teal background.',
   'event-firework-burst-night': 'A single pink-and-white firework bursting high above a dark waterfront dotted with small lights.',
+  // S2-019 (v1.1, DEF-S1-008-03): distinct covers for featured stories No. 06-08 (alt text from _shared/LICENCES.md)
+  'wedding-rings-succulent': 'Two wedding bands resting on a pale blue-green succulent rosette in a small white pot, on a grey stone ledge in low light.',
+  'product-leather-duffel-bag': 'A brown leather duffel bag resting on the ground in a sun-dappled woodland.',
+  'landscape-chandrashila-stone-hut': 'A stone hut on a rocky ridge above layered blue mountain ranges under streaks of cloud.',
 };
 const AUTHOR = {
   'wedding-hands-held-ceremony': 'Saad', 'event-prayer-candles': 'Igor Ovsyannykov', 'architecture-jal-mahal-jaipur': 'Bhushan Sadani',
   'landscape-gurudongmar-lake-peaks': 'Sudarshan Bhat', 'product-spices-flatlay-dark': 'Kirsty Hughes', 'wedding-mehndi-hands-ritual-plate': 'Pablo Heimplatz',
   'event-lamp-flame-dark': 'Hans Vivek', 'event-firework-burst-night': 'Adam Whitlock', 'wedding-bridal-bouquet-roses': 'Orio Nguyen',
   'event-sparkler-sparks-dark': 'Jenu Prasad', 'landscape-tea-hill-munnar': 'Bhupesh Talwar', 'architecture-brick-arcade-dehradun': 'Aman', 'product-wire-wrapped-pendant': 'Michael Kelly',
+  'wedding-rings-succulent': 'Artsy Vibes', 'product-leather-duffel-bag': 'Harsh Jadav', 'landscape-chandrashila-stone-hut': 'Aditya Siva',
 };
 // "No." = the story (project) number; "n of m" = a frame, shown only in the Easel rail or the viewer (DEF-S1-002-02, PC-7).
+// v1.1 (PD-007): the number is the project's derived, read-only `catalogue_no` (integer, first-publish order, never reused),
+// displayed as "No. " + at least two digits by catNo(). The `no` string below is that display value, kept for ids and anchors.
+const catNo = (n) => `No. ${String(n).padStart(2, '0')}`;
 const STORIES = [
-  { no: '01', cat: 'Weddings', title: 'Hands, henna and gold', year: 2026, img: 'wedding-hands-held-ceremony', cap: 'Bangles and henna during the ceremony.' },
-  { no: '02', cat: 'Events and festivals', title: 'A night of small flames', year: 2026, img: 'event-prayer-candles', cap: 'Candles lit one by one through the evening.' },
-  { no: '03', cat: 'Architecture', title: 'Stone, water, stillness', year: 2025, img: 'architecture-jal-mahal-jaipur', cap: 'A palace on still water, early light.' },
-  { no: '04', cat: 'Landscapes and travel', title: 'Still water, high peaks', year: 2025, img: 'landscape-gurudongmar-lake-peaks', cap: 'Peaks held in a high lake.' },
-  { no: '05', cat: 'Products and still life', title: 'Spice, wood and smoke', year: 2025, img: 'product-spices-flatlay-dark', cap: 'Whole spices on a dark table.' },
+  { catalogue_no: 1, no: '01', cat: 'Weddings', title: 'Hands, henna and gold', year: 2026, img: 'wedding-hands-held-ceremony', cap: 'Bangles and henna during the ceremony.' },
+  { catalogue_no: 2, no: '02', cat: 'Events and festivals', title: 'A night of small flames', year: 2026, img: 'event-prayer-candles', cap: 'Candles lit one by one through the evening.' },
+  { catalogue_no: 3, no: '03', cat: 'Architecture', title: 'Stone, water, stillness', year: 2025, img: 'architecture-jal-mahal-jaipur', cap: 'A palace on still water, early light.' },
+  { catalogue_no: 4, no: '04', cat: 'Landscapes and travel', title: 'Still water, high peaks', year: 2025, img: 'landscape-gurudongmar-lake-peaks', cap: 'Peaks held in a high lake.' },
+  { catalogue_no: 5, no: '05', cat: 'Products and still life', title: 'Spice, wood and smoke', year: 2025, img: 'product-spices-flatlay-dark', cap: 'Whole spices on a dark table.' },
+  // v1.1 (DEF-S1-008-03): featured.work on the home page shows these three, whose covers are not Easel frames (featured.work.md §1.2)
+  { catalogue_no: 6, no: '06', cat: 'Weddings', title: 'Two rings, one morning', year: 2025, img: 'wedding-rings-succulent', cap: 'The rings, before the ceremony.' },
+  { catalogue_no: 7, no: '07', cat: 'Products and still life', title: 'Leather, worn in', year: 2025, img: 'product-leather-duffel-bag', cap: 'A travel bag in forest light.' },
+  { catalogue_no: 8, no: '08', cat: 'Landscapes and travel', title: 'A stone hut above the ranges', year: 2024, img: 'landscape-chandrashila-stone-hut', cap: 'Morning on the ridge.' },
 ];
+const EASEL_STORIES = STORIES.slice(0, 5); // the Easel's five frames = covers of No. 01-05
 const COLLECTIONS = [
   { rn: 'i', title: 'Weddings and ceremonies', n: 6, img: 'wedding-bridal-bouquet-roses' },
   { rn: 'ii', title: 'Events and festivals', n: 5, img: 'event-sparkler-sparks-dark' },
@@ -120,8 +133,10 @@ ${preloadLcp}<link rel="stylesheet" href="css/tokens.css">
 <style>.no-js .rail,.js .allprints{display:none}</style>
 </head>`;
 
-const header = (current = '') => `<a class="skip" href="#main">Skip to content</a>
-<p class="demo-banner" data-banner><b>PLACEHOLDER</b> · Demo site · brand facts and demo photographs are not UB Photography’s</p>
+// v1.1 (DEF-S1-008-05): the skip link follows the demo banner in the DOM (still the first Tab stop), so when focused it
+// shows below the banner, over the wall header, where its ink ring is visible (a11y-map §1).
+const header = (current = '') => `<p class="demo-banner" data-banner><b>PLACEHOLDER</b> · Demo site · brand facts and demo photographs are not UB Photography’s</p>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-surface="wall">
   <a class="wordmark" href="index.html" aria-label="UB Photography (placeholder wordmark), home">${wordmark()}</a>
   <nav class="nav-main" aria-label="Main">${NAV.map(([l, h]) => `<a href="${h}"${current === l ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
@@ -135,7 +150,7 @@ const footer = () => `<footer class="site-footer" data-surface="wall">
       <a class="wordmark" href="index.html" aria-label="UB Photography (placeholder wordmark), home">${wordmark(false)}</a>
       <p class="foot-fine">Typographic wordmark ${PH()} until the owner supplies a logo. Photography and films · serving city and region ${PH()}</p>
     </div>
-    <nav class="foot-nav" aria-label="Footer"><ul role="list">${[...NAV, ['Contact', '#contact']].map(([l, h]) => `<li><a href="${h}"${l === 'Contact' ? ' data-open-sheet aria-haspopup="dialog" aria-controls="contact-sheet" aria-expanded="false"' : ''}>${l}</a></li>`).join('')}<li><a href="#main">Privacy <span class="ph">Draft</span></a></li><li><a href="#main">Image copyright <span class="ph">Draft</span></a></li></ul></nav>
+    <nav class="foot-nav" aria-label="Footer"><ul role="list">${[...NAV, ['Contact', '#contact']].map(([l, h]) => `<li><a href="${h}"${l === 'Contact' ? ' data-open-sheet aria-haspopup="dialog" aria-controls="contact-sheet" aria-expanded="false"' : ''}>${l}</a></li>`).join('')}<li><a href="#main"><span class="fl">Privacy</span><span class="ph">Draft</span></a></li><li><a href="#main"><span class="fl">Image copyright</span><span class="ph">Draft</span></a></li></ul></nav>
     <div>
       <p class="foot-contact"><span>WhatsApp, Call and Email: +91 XXXXX XXXXX · owner email ${PH()}</span></p>
       <p class="foot-fine">Instagram · YouTube ${PH('Placeholder handles')}</p>
@@ -184,13 +199,13 @@ const specTag = (t) => `<p class="spec-tag" aria-hidden="true"><b>SPECIMEN</b> �
 
 // ---------- sections ----------
 // signature.experience (Easel rest = Tier 4 still); layouts stage-full | stage-inset
-const EASEL_FRAMES = STORIES.map((s) => ({ ...s }));
-const easelLabel = (s) => `<span class="no-row"><span class="no">No. ${s.no}</span> · ${esc(s.cat)}</span><span class="title t-m">${esc(s.title)}</span><span class="cap">${esc(s.cap)} ${PH("Placeholder caption")}</span><span class="credit">${credit(s.img)}</span><a class="link-view" href="#story-${s.no}">View the story ${I.arrow}</a>`;
+const EASEL_FRAMES = EASEL_STORIES.map((s) => ({ ...s }));
+const easelLabel = (s) => `<span class="no-row"><span class="no">${catNo(s.catalogue_no)}</span> · ${esc(s.cat)}</span><span class="title t-m">${esc(s.title)}</span><span class="cap">${esc(s.cap)} ${PH("Placeholder caption")}</span><span class="credit">${credit(s.img)}</span><a class="link-view" href="#story-${s.no}">View the story ${I.arrow}</a>`;
 const signature = ({ layout = 'stage-full', theme = 'wall', id = 'sig', h = 'h1', frame = 0 } = {}) => {
   const f = EASEL_FRAMES[frame];
   const data = EASEL_FRAMES.map((s) => ({ no: s.no, img: s.img, dom: R[s.img].dom, alt: ALT[s.img], m: srcset(s.img, '4x5'), o: srcset(s.img, 'orig'), label: easelLabel(s) }));
   const isH1 = h === 'h1';
-  return `<section class="sig${layout === 'stage-inset' ? ' sig--inset' : ''}" data-surface="${theme}" aria-labelledby="${id}-h" data-easel>
+  return `<section class="sig${layout === 'stage-inset' ? ' sig--inset' : ''}" data-surface="${theme}" aria-labelledby="${id}-h" data-easel data-start="${frame}">
   <figure class="easel-fig">
     <div class="stage" data-stage>
       <div class="photo-win">${picArt(f.img, layout === 'stage-inset' ? 'calc(100vw - 64px)' : 'calc(100vw - 24px)', '(min-width: 1440px) 1164px, calc(100vw - 132px)', { eager: true, priority: isH1, cls: 'easel-img' })}<span class="e4c e4c--l" aria-hidden="true"></span><span class="e4c e4c--r" aria-hidden="true"></span></div>
@@ -204,7 +219,7 @@ const signature = ({ layout = 'stage-full', theme = 'wall', id = 'sig', h = 'h1'
     <figcaption class="wall-label" data-label>${easelLabel(f)}</figcaption>
   </figure>
   <p class="vh" aria-live="polite" data-easel-live></p>
-  <details class="allprints wall-label"><summary>All ${EASEL_FRAMES.length} prints</summary><ul role="list">${EASEL_FRAMES.map((s) => `<li>No. ${s.no} · ${esc(s.title)}</li>`).join('')}</ul></details>
+  <details class="allprints wall-label"><summary>All ${EASEL_FRAMES.length} prints</summary><ul role="list">${EASEL_FRAMES.map((s) => `<li>${catNo(s.catalogue_no)} · ${esc(s.title)}</li>`).join('')}</ul></details>
   <script type="application/json" data-frames>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <div class="sig-text">
     <${h} id="${id}-h" class="t-xl">Photographs that keep the feeling of the day.</${h}>
@@ -223,7 +238,7 @@ const hero = ({ layout = 'framed', theme = 'wall', id = 'hero', h = 'h1', priori
     const O = largest(s.img, '21x9');
     pic = `<picture><source media="(min-width: 1024px)" srcset="${srcset(s.img, '21x9')}" sizes="100vw" width="${O.w}" height="${O.h}">${img4x5(s.img, 'calc(100vw - 24px)', { eager: true, priority })}</picture>`;
   } else pic = picArt(s.img, 'calc(100vw - 24px)', lgSizes, { eager: true, priority });
-  const label = `<figcaption class="wall-label"><span class="no-row"><span class="no">No. ${s.no}</span> · ${esc(s.cat)} · ${esc(s.title)}</span><span class="credit">${credit(s.img)}</span></figcaption>`;
+  const label = `<figcaption class="wall-label"><span class="no-row"><span class="no">${catNo(s.catalogue_no)}</span> · ${esc(s.cat)} · ${esc(s.title)}</span><span class="credit">${credit(s.img)}</span></figcaption>`;
   const text = `<div class="hero-text">
       <p class="kicker t-label">Photography and films · city, India ${PH()}</p>
       <${h} id="${id}-h" class="t-xl">Photographs that keep the feeling of the day.</${h}>
@@ -237,23 +252,27 @@ const hero = ({ layout = 'framed', theme = 'wall', id = 'hero', h = 'h1', priori
 const secHead = (room, hId, title, intro = '', hTag = 'h2') => `<header class="sec-head">${room ? `<p class="room t-label">${room}</p>` : ''}<${hTag} id="${hId}" class="t-l">${title}</${hTag}>${intro ? `<p class="intro">${intro}</p>` : ''}</header>`;
 
 // featured.work; layouts stacked | mosaic | carousel
-const card = (s, { sizes = '(min-width: 1024px) 40vw, (min-width: 768px) 45vw, calc(100vw - 64px)', tid } = {}) => `<a class="card" href="#story-${s.no}" aria-labelledby="${tid}" aria-describedby="${tid}-m">
+// v1.1: the link's accessible name is exactly "No. nn, <title>": aria-label built from the same two fields that print the
+// visible number and H3 (aria-labelledby would join them with a space and no pause). The meta line is the description.
+// The credit is a sibling after the link, so it is never part of the link (featured.work.md §6).
+const card = (s, { sizes = '(min-width: 1024px) 40vw, (min-width: 768px) 45vw, calc(100vw - 64px)', tid } = {}) => `<a class="card" href="#story-${s.no}" aria-label="${esc(`${catNo(s.catalogue_no)}, ${s.title}`)}" aria-describedby="${tid}-m">
       <div class="mat ratio-45-wrap">${img4x5(s.img, sizes, { alt: '', cls: 'ratio-45' })}</div>
-      <div class="wall-label"><span class="no-row"><span class="no">No. ${s.no}</span> · ${esc(s.cat)}</span><h3 class="t-m" id="${tid}">${esc(s.title)}</h3><span class="meta" id="${tid}-m">${esc(s.cat)} · ${s.year} ${PH('Placeholder project')}</span><span class="link-view">View the story ${I.arrow}</span><span class="credit">${credit(s.img)}</span></div>
-    </a>`;
-const featured = ({ layout = 'stacked', theme = 'wall', id = 'work', room = 'Room I', items = [1, 2, 3] } = {}) => {
+      <div class="wall-label"><span class="no-row"><span class="no">${catNo(s.catalogue_no)}</span> · ${esc(s.cat)}</span><h3 class="t-m" id="${tid}">${esc(s.title)}</h3><span class="meta" id="${tid}-m">${esc(s.cat)} · ${s.year} ${PH('Placeholder project')}</span><span class="link-view">View the story ${I.arrow}</span></div>
+    </a>
+    <p class="credit card-credit">${credit(s.img)}</p>`;
+const featured = ({ layout = 'stacked', theme = 'wall', id = 'work', room = 'Room I', items = [5, 6, 7] } = {}) => {
   const list = items.map((i) => STORIES[i]);
   const head = secHead(room, `${id}-h`, 'On the wall', `Selected stories, chosen by the owner in UB Studio. ${PH('Placeholder selection')}`);
   if (layout === 'carousel') {
     return `<section id="${id}" class="featured" data-surface="${theme}" aria-labelledby="${id}-h">${head}
   <div class="carousel" aria-roledescription="carousel" aria-labelledby="${id}-h" data-carousel>
-    <ul class="scroller" role="list" data-scroller>${list.map((s, k) => `<li>${card(s, { sizes: '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 85vw', tid: `${id}-t${k}` })}</li>`).join('')}</ul>
+    <ul class="scroller" role="list" data-scroller>${list.map((s, k) => `<li class="card-item">${card(s, { sizes: '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 85vw', tid: `${id}-t${k}` })}</li>`).join('')}</ul>
     <div class="car-ctrl"><button class="btn-icon" type="button" data-cprev aria-disabled="true"><span class="vh">Previous project</span>${I.prev}</button><span class="counter"><span data-cn>1</span> of ${list.length}</span><button class="btn-icon" type="button" data-cnext><span class="vh">Next project</span>${I.next}</button></div>
   </div>
 </section>`;
   }
   return `<section id="${id}" class="featured" data-surface="${theme}" aria-labelledby="${id}-h">${head}
-  <ol class="cards cards--${layout}" role="list">${list.map((s, k) => `<li>${card(s, { sizes: layout === 'mosaic' && k === 0 ? '(min-width: 1024px) 55vw, (min-width: 768px) 90vw, calc(100vw - 64px)' : undefined, tid: `${id}-t${k}` })}</li>`).join('')}</ol>
+  <ol class="cards cards--${layout}" role="list">${list.map((s, k) => `<li class="card-item">${card(s, { sizes: layout === 'mosaic' && k === 0 ? '(min-width: 1024px) 55vw, (min-width: 768px) 90vw, calc(100vw - 64px)' : undefined, tid: `${id}-t${k}` })}</li>`).join('')}</ol>
   <p class="more-row"><a class="btn-line" href="#work-index">See all work</a></p>
 </section>`;
 };
@@ -273,7 +292,8 @@ const collections = ({ layout = 'strip', theme = 'smoke', id = 'collections', ro
 </section>`;
 };
 
-// teaser.link; layouts media-left | media-right | overlay (renders as media-left; DEF-S1-007-02) | text-only
+// teaser.link; layouts media-left | media-right | text-only (PD-008). A stored legacy 'overlay' is upcast on read to media-left.
+// v1.1 (DEF-S1-008-01): DOM order is .t-head (room + H2) -> .print -> .t-body; CSS grid keeps the print first on phones.
 const TEASERS = {
   films: { room: 'Room III', h: 'Films', body: 'Short films from weddings and celebrations, with the sound off until you choose. The full films live on the Films page.', cta: 'Watch the films', href: '#films', img: 'event-firework-burst-night', film: true },
   services: { room: 'Room IV', h: 'Commissions', body: 'Weddings and ceremonies, events and celebrations, places, spaces and products. Scope and inclusions are written by the owner.', cta: 'See the services', href: '#services', img: 'wedding-mehndi-hands-ritual-plate' },
@@ -281,7 +301,7 @@ const TEASERS = {
 };
 const teaser = ({ which = 'services', layout = 'media-left', theme = 'wall', id } = {}) => {
   const t = TEASERS[which]; id ??= which;
-  const render = layout === 'overlay' ? 'media-left' : layout;
+  const render = layout === 'overlay' ? 'media-left' : layout; // upcaster overlay -> media-left (PD-008)
   let media = '';
   if (render !== 'text-only') {
     if (t.film) {
@@ -292,8 +312,9 @@ const teaser = ({ which = 'services', layout = 'media-left', theme = 'wall', id 
     }
   }
   return `<section id="${id}" class="teaser teaser--${render}" data-surface="${theme}" aria-labelledby="${id}-h"${layout === 'overlay' ? ' data-stored-layout="overlay"' : ''}>
-  <div class="t-wrap">${media}
-    <div class="t-body"><p class="room t-label">${t.room}</p><h2 id="${id}-h" class="t-l">${t.h}</h2><p>${t.body} ${PH('Placeholder copy')}</p><a class="link-view" href="${t.href}">${t.cta} ${I.arrow}</a></div>
+  <div class="t-wrap">
+    <div class="t-head"><p class="room t-label">${t.room}</p><h2 id="${id}-h" class="t-l">${t.h}</h2></div>${media}
+    <div class="t-body"><p>${t.body} ${PH('Placeholder copy')}</p><a class="link-view" href="${t.href}">${t.cta} ${I.arrow}</a></div>
   </div>
 </section>`;
 };
@@ -364,10 +385,10 @@ pages.push(specPage('s-collections.html', 'collections.strip: every layout', 'La
   ['collections.strip · layout grid · theme surface.wall', collections({ layout: 'grid', theme: 'wall', id: 'c2' })],
   ['collections.strip · layout strip · theme surface.ink', collections({ theme: 'ink', id: 'c3' })],
 ]));
-pages.push(specPage('s-teaser.html', 'teaser.link: every layout', 'Layouts media-left (default), media-right, overlay (rendered as media-left: no text over a photograph, DEF-S1-007-02) and text-only. Spec: design/ui/sections/teaser.link.md.', [
+pages.push(specPage('s-teaser.html', 'teaser.link: every layout', 'Layouts media-left (default), media-right and text-only (PD-008), plus one stored legacy overlay value shown as its upcast result, media-left. In every layout the room label and H2 come first in the DOM; the print still leads visually on phones (v1.1, DEF-S1-008-01). Spec: design/ui/sections/teaser.link.md.', [
   ['teaser.link · layout media-left · theme surface.wall (default)', teaser({ which: 'services', id: 't1' })],
   ['teaser.link · layout media-right · theme surface.smoke', teaser({ which: 'about', layout: 'media-right', theme: 'smoke', id: 't2' })],
-  ['teaser.link · layout overlay (stored value) → rendered as media-left · theme surface.ink', teaser({ which: 'films', layout: 'overlay', theme: 'ink', id: 't3' })],
+  ['teaser.link · stored legacy layout overlay → upcast to media-left on read (PD-008) · theme surface.ink', teaser({ which: 'films', layout: 'overlay', theme: 'ink', id: 't3' })],
   ['teaser.link · layout text-only · theme surface.wall', teaser({ which: 'about', layout: 'text-only', id: 't4' })],
 ]));
 pages.push(specPage('s-contact-cta.html', 'contact.cta: every layout', 'Layouts panel (default), banner and inline, on ink (default), wall and smoke. Spec: design/ui/sections/contact.cta.md.', [

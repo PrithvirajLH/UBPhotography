@@ -58,7 +58,7 @@ for (const [w, h] of [[390, 844], [375, 667], [320, 568], [1440, 900]]) {
         if (!e.childNodes.length || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return;
         if (e.closest('.ph, .spec-tag, .vh')) return;
         const fs = parseFloat(getComputedStyle(e).fontSize); sizes[fs] = (sizes[fs] || 0) + 1;
-        if (e.matches('main p:not(.t-fine):not(.note):not(.foot-fine):not(.kicker):not(.room):not(.ph)') && !e.closest('.wall-label, .cdet, .t-label, .ph')) minBody = Math.min(minBody, fs);
+        if (e.matches('main p:not(.t-fine):not(.note):not(.foot-fine):not(.kicker):not(.room):not(.ph):not(.credit)') && !e.closest('.wall-label, .cdet, .t-label, .ph')) minBody = Math.min(minBody, fs);
       });
       return { sizesPx: sizes, minReadingParagraphPx: minBody };
     });

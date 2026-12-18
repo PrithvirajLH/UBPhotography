@@ -1,11 +1,11 @@
-# Home page — composition, first viewport, budget and maps (S1-008, ui-home-v1)
+# Home page — composition, first viewport, budget and maps (S1-008, ui-home-v1.1)
 
 | | |
 |---|---|
-| Status | Draft for independent creative review (S1-008 attempt 1). Not self-approved. |
+| Status | **ui-home-v1.1** (S2-019 attempt 1): draft for independent creative re-review. Not self-approved. ui-home-v1 was approved at 3a2b7a7 (REV-S1-008-01, 92.5). The v1 → v1.1 change table is in `design/prototypes/ui-home/README.md`. |
 | Direction | D1 Salon (UD-003), palette `salon`, accent `sindoor` |
 | Design system | ds-v1.1 (tokens.md §18 change log) |
-| Motion authority | `design/motion/` at bff462f (not modified) |
+| Motion authority | `design/motion/` at bff462f (not modified by this design) |
 | Prototype | `design/prototypes/ui-home/`. Run `node design/prototypes/ui-home/serve.mjs` and open http://127.0.0.1:4175/ |
 
 Placeholder content (G-10):
@@ -17,9 +17,9 @@ Placeholder content (G-10):
 | # | Section | Layout | Theme | Room | Content (demo) |
 |---|---|---|---|---|---|
 | 1 | `signature.experience` | stage-full | wall | — | 5 story covers No.01–05; H1 "Photographs that keep the feeling of the day." |
-| 2 | `featured.work` | stacked | wall | I "On the wall" | Stories No.02–04 (no repeat of frame 1), See all work |
+| 2 | `featured.work` | stacked | wall | I "On the wall" | Stories **No. 06–08** (v1.1): none of their covers is an Easel frame, so no photograph appears twice on the page (featured.work.md §1.2, DEF-S1-008-03). Card link names "No. 06, Two rings, one morning" etc.; credits outside the links. See all work |
 | 3 | `collections.strip` | strip | smoke | II "Collections" | 5 collections, room numerals i–v |
-| 4 | `teaser.link` (films) | media-left | ink | III "Films" | Firework poster 16:9, Play pill below the print |
+| 4 | `teaser.link` (films) | media-left | ink | III "Films" | Firework poster 16:9, Play pill below the print. v1.1: room label and H2 first in the DOM, print first on screen (teaser.link.md §2.1) |
 | 5 | `teaser.link` (services) | media-right | wall | IV "Commissions" | Mehndi print (DEF-S1-002-05) |
 | 6 | `teaser.link` (about) | media-left | wall | V "The photographer" | Lamp-flame print as a labelled stand-in for the owner portrait (DEF-S1-002-05) |
 | 7 | `testimonials` | stack | smoke | VI "From the visitors' book" | 3 placeholder items (UD-005). Zero state: not rendered. |
@@ -40,7 +40,7 @@ Measured in Chromium (`screenshots/measure.json` → `firstView`; capture `scree
 | **Photo (LCP)** | 12, 119, 366 × 458 | **yes** |
 | Rail (Full frame, Prev, 1 of 5, Next) | 20, 601, 350 × 44 | yes |
 | Wall label (No. 01 · Weddings, title, caption, credit) | from y 645 | yes, through "View the story" |
-| H1 title block | y 870 | first scroll |
+| H1 title block | y 884 | first scroll |
 
 The LCP element is `img.easel-img` (PerformanceObserver: `IMG.easel-img`, start ≈ 64–88 ms on localhost).
 The LCP rendition at DPR ≥ 2 is `wedding-hands-held-ceremony-4x5-828`. The production target is **828 w AVIF ≤ 100 KB**; the prototype's JPEG stand-in is **96,228 B**. At DPR 1 the browser picks the 480 w file (28,195 B).
@@ -70,32 +70,27 @@ Lazy images below the fold are not requested until scrolled near (`loading="lazy
 
 | Resource | DPR 1 | DPR 2.75 (high-density Android) |
 |---|---|---|
-| HTML | 36,465 | 36,465 |
-| CSS (tokens.css + site.css, unminified) | 53,434 | 53,434 |
-| JS (site.js, unminified; includes the prototype capture aids) | 18,791 | 18,791 |
-| Fonts (3 woff2) | 73,252 | 73,252 |
-| Images | 173,121 (8) | 437,321 (8) |
-| **Total** | **355,063 B (347 KiB)** | **619,263 B (605 KiB)** |
+| **Total, v1.1** (measure.json → `weight`) | **340,893 B (333 KiB)**, 7 images | **569,434 B (556 KiB)**, 7 images |
+| Total, v1 (for comparison) | 355,063 B, 8 images | 619,263 B, 8 images |
 | Budget | ≤ 700 KB (716,800 B) | ≤ 700 KB |
 
-Zero-testimonials home at DPR 2.75: 617,716 B.
+v1.1 per type is in `screenshots/measure.json` → `weight["index.html@dpr1"].byType`. Zero-testimonials home at DPR 2.75: 567,887 B. The v1 per-type split was HTML 36,465 · CSS 53,434 · JS 18,791 · fonts 73,252 · images 173,121 / 437,321.
 
 Images at load, DPR 2.75 (bytes):
 
 | Image | Bytes | Note |
 |---|---|---|
 | hands-held 4x5-828 | 96,228 | LCP |
-| candles 4x5-828 | 96,185 | Featured |
-| jal-mahal 4x5-828 | 92,677 | Featured |
-| gurudongmar 4x5-828 | 93,537 | Featured (fetched early by Chromium's lazy-load distance margin) |
+| rings 4x5-828 | 58,403 | Featured No. 06 (v1.1) |
+| leather bag 4x5-828 | 93,126 | Featured No. 07 (v1.1) |
+| Chandrashila 4x5-828 | 93,366 | Featured No. 08 (v1.1) |
 | bridal 4x5-320 | 14,485 | Collection thumb |
 | sparkler 4x5-320 | 14,697 | Collection thumb |
 | tea hill 4x5-320 | 14,371 | Collection thumb |
-| brick 4x5-320 | 15,141 | Collection thumb |
 
-The fifth thumb (pendant, 13,774 B) loads on scroll.
+In v1.1 the brick (15,141 B) and pendant (13,774 B) thumbs load on scroll (v1 fetched brick at load).
 
-At DPR 1 the four 4:5 images are 480 w files (28,120–29,477 B each).
+At DPR 1 the 4:5 images are 480 w files (featured covers 25,083–29,987 B each). The table lists the seven v1.1 images loaded at DPR 2.75 (measure.json → weight["index.html@dpr2.75"].images).
 The pendant thumb, the films poster, the mehndi and lamp prints, and Easel frames 2–5 load only on scroll or request.
 
 The JPEG stand-ins are larger than the production AVIF will be, so production should come in lower. Production also minifies the CSS and JS and drops the prototype-only capture aids.
@@ -130,10 +125,19 @@ The prototype ships no motion library. ADR-0017 records the GSAP removal recomme
 | DEF-S1-007-02 | teaser `overlay` renders as media-left, plus the Q7 recommendation | sections/README.md §3; tokens.md §9, §17 Q7; matted-print.md |
 | DEF-S1-007-03 | Consistency fixes (row icon-box tokens, type.error, form copy, sheet panel fade, section-heading intro, focus-ring arithmetic, lamp derivation) | tokens.md §18 items 3a–3g |
 | Q6 | viewer.md §5: a manual step stops the slideshow | components/viewer.md |
+| **DEF-S1-008-01** (v1.1) | Teaser room label and H2 first in the DOM; print first on screen by grid rows | teaser.link.md §2.1; a11y-map §2 (DOM heading list); measure.json → `v11.headings`, `v11.filing`, `geometryV1vsV11` |
+| **DEF-S1-008-02** (v1.1) | Footer label nowrap; Draft tag follows or drops left-aligned below | shell/README.md §1 item 5; measure.json → `v11.footer` |
+| **DEF-S1-008-03** (v1.1) | No-repeat rule against the Easel plus a Studio hint; featured shows No. 06–08 | featured.work.md §1.2; measure.json → `v11.images` (0 repeats) |
+| **DEF-S1-008-04** (v1.1) | Specimen counters start at the drawn frame ("2 of 5", "3 of 5") | s-signature.html; measure.json → `v11.counters` |
+| **DEF-S1-008-05** (v1.1) | Skip link after the banner in the DOM, shown under it over the wall header | a11y-map §1; shell/README.md §1; measure.json → `v11.tab.skip@390` |
+| Decision 4 (v1.1) | Card link name = "No. nn, title"; credit outside the link | featured.work.md §6; measure.json → `v11.names`, `v11.credits` |
+| PD-007 / PD-008 (v1.1) | `catalogue_no` with "No. " + two digits; Q7 resolved (overlay values removed with upcasters, full-bleed kept) | featured.work.md §1.1; sections/README.md §3; tokens.md §17 |
 
 ## 9. Open questions
-1. **Planner:** "No." needs a derived catalogue-number field (read-only, first-publish order) on projects. The content model has none.
+1. ~~Planner: catalogue number~~ — decided by PD-007 (`catalogue_no`, featured.work.md §1.1).
 2. **Motion-designer:** confirm that `signature.experience stage-inset` may use W = viewport − 2m below 600 (280 at 320 = PC-5), and that the chamfer lines are omitted at rest.
-3. **S2 registry:** adopt the Q7 recommendation (drop the `overlay` values, keep `full-bleed`).
+3. ~~S2 registry: Q7~~ — decided by PD-008 (sections/README.md §3).
+6. **ds patch (v1.1):** align `components/skip-link.md` §1/§3 ("top-left, 8 px from the edges") with the v1.1 placement under the demo banner (a11y-map §1). Out of this task's paths.
+7. **Planner / S2-009:** the featured.work no-repeat rule (featured.work.md §1.2) needs the renderer and the Studio hint in the S2 registry/Studio tasks.
 4. **Owner (carried):** may placeholder testimonials appear in public builds? The default is designs only (UD-005).
 5. **Owner:** an owner portrait for the about teaser, and the real phone/WhatsApp/email values.

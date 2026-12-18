@@ -1,6 +1,8 @@
-# Home section types: layout registry (S1-008, ui-home-v1)
+# Home section types: layout registry (S1-008, ui-home-v1.1)
 
-Status: draft for creative review (S1-008 attempt 1). Design system: ds-v1.1 (`design/design-system/tokens.json`).
+Status: **ui-home-v1.1** (S2-019 attempt 1), draft for creative re-review. ui-home-v1 was approved at 3a2b7a7 (REV-S1-008-01, 92.5). Design system: ds-v1.1 (`design/design-system/tokens.json`, unchanged by v1.1).
+
+v1.1 deltas in this folder: `teaser.link` DOM order (teaser.link.md §2.1, DEF-S1-008-01); `teaser.link` layout enum without `overlay` (PD-008, §3 below); `featured.work` `catalogue_no` (PD-007), the no-repeat rule against the Easel (DEF-S1-008-03) and the credit outside the card link (featured.work.md §1.1, §1.2, §6). The prototype change table is in `design/prototypes/ui-home/README.md`.
 Direction: D1 Salon (UD-003), default palette `salon`, accent `sindoor`. The palette options salon.stone and neel are not used.
 
 This folder specifies the seven home section types, covering every layout variant at every breakpoint. The S2 registry
@@ -12,7 +14,7 @@ task (S2-009) turns it into the schema. Field names and limits come from `planni
 | `signature.experience` | stage-full, stage-inset | [signature.experience.md](signature.experience.md) | `s-signature.html`, `index.html` |
 | `featured.work` | stacked, mosaic, carousel | [featured.work.md](featured.work.md) | `s-featured.html` |
 | `collections.strip` | strip, grid | [collections.strip.md](collections.strip.md) | `s-collections.html` |
-| `teaser.link` | media-left, media-right, overlay (renders media-left), text-only | [teaser.link.md](teaser.link.md) | `s-teaser.html` |
+| `teaser.link` | media-left, media-right, text-only (`overlay` removed, upcast to media-left; PD-008) | [teaser.link.md](teaser.link.md) | `s-teaser.html` |
 | `contact.cta` | panel, banner, inline | [contact.cta.md](contact.cta.md) | `s-contact-cta.html` |
 | `testimonials` | stack, single, carousel | [testimonials.md](testimonials.md) | `s-testimonials.html`, `home-zero-testimonials.html` |
 
@@ -33,23 +35,24 @@ The specs list widths 320, 390, 768, 1024, 1440 and 1920. The values 360, 375 an
 ## 2. Rules shared by every section type
 
 - **Themes.** Every section accepts `theme` ∈ {`surface.wall`, `surface.smoke`, `surface.ink`}, rendered through `[data-surface]` roles (tokens.md §2). On the home page, two adjacent sections never share smoke or ink. Wall may repeat, separated by `layout.sectionGap`.
-- **No text on photographs** (D1). Headings, captions, credits and controls sit on the wall or the mat, never over pixels of a photograph. That rule is why `teaser.link overlay` renders as `media-left` (§3) and why the film Play pill sits under the poster, not on it.
-- **Wall label.** Every print has a wall label (`components/matted-print.md`) below it, or beside it at ≥ 1024 where the layout says so. The label holds the story number and category ("No. 02 · Events and festivals"), the title, an optional caption and the credit. "No." always means a story (project). A frame inside a story is only ever "n of m" (in the Easel rail and the viewer). This is DEF-S1-002-02.
+- **No text on photographs** (D1). Headings, captions, credits and controls sit on the wall or the mat, never over pixels of a photograph. That rule is why `teaser.link` has no `overlay` layout and `caption_display` has no `overlay` value (§3, PD-008) and why the film Play pill sits under the poster, not on it.
+- **Wall label.** Every print has a wall label (`components/matted-print.md`) below it, or beside it at ≥ 1024 where the layout says so. The label holds the story number and category ("No. 02 · Events and festivals"; the number is the project's derived, read-only `catalogue_no`, shown as "No. " + at least two digits, PD-007, featured.work.md §1.1), the title, an optional caption and the credit. "No." always means a story (project). A frame inside a story is only ever "n of m" (in the Easel rail and the viewer). This is DEF-S1-002-02.
 - **Section motion.** Every section accepts `motion` from the closed set in `design/motion/variants.md`: `none` plus the variants listed per type. Each variant has a Tier 4 equivalent, which is the rest state with nothing hidden. The prototype renders every section at `none`, so captures never hide content. The S1-006 prototype shows live motion.
 - **Images.** Renditions come from the S2 image pipeline in AVIF, with WebP and JPEG fallbacks, at widths 320/480/640/828/1280/1920 (ADR-0014). The prototype serves JPEG files of the same widths as a conservative stand-in, because JPEG is heavier than AVIF at equal quality. While a photo loads, its box shows the photo's dominant colour (`--wait`). The box has fixed `width`/`height` attributes, so CLS = 0.
 - **States.** Every section defines loading, empty and error behaviour. "Empty" never draws an empty box: a section whose required content resolves to nothing is **not rendered** (no heading, no gap). The owner sees why in the UB Studio preview banner ("This section is hidden: no published projects"). The Studio side is S2-008.
 - **Placeholders (G-10).** Every invented fact carries a visible `PLACEHOLDER` tag (type.tag, `--placeholder` role). No client names, testimonials, awards, phone numbers or email addresses are invented.
 
-## 3. Overlay rendering rules (DEF-S1-007-02) and Q7
+## 3. Overlay values and Q7: **resolved by PD-008** (v1.1)
 
-| Stored value | D1 renders as | Why | Recommendation for S2 |
+Q7 is closed. PD-008 (planning/DECISIONS.md, accepted) adopted the S1-008 recommendation: both `overlay` values are **removed** from the S2 enums, each with an upcaster applied on read, and `hero.cinematic` `full-bleed` is **kept**.
+
+| Stored value | Upcast on read to | Why | Decision (PD-008) |
 |---|---|---|---|
-| `teaser.link.layout = overlay` | `media-left` | Text over a photograph breaks D1's rule and fails contrast on bright Indian outdoor screens | Remove from the enum; upcaster `overlay → media-left` |
-| `caption_display = overlay` (media items) | `below` | Same rule | Remove; upcaster `overlay → below` |
-| `hero.cinematic.layout = full-bleed` | Viewport-wide matted print at ≥ 768, identical to framed below 768 | It is a real composition, not text on a photo | **Keep** |
+| `teaser.link.layout = overlay` | `media-left` | Text over a photograph breaks D1's rule and fails contrast on bright Indian outdoor screens | Removed; enum is `media-left` · `media-right` · `text-only`; upcaster `overlay → media-left` |
+| `caption_display = overlay` (media items) | `below` | Same rule | Removed; enum is `below` · `none`; upcaster `overlay → below` |
+| `hero.cinematic.layout = full-bleed` | — (not upcast) | Viewport-wide matted print at ≥ 768, identical to framed below 768: a real composition, not text on a photo | **Kept** |
 
-In the prototype, `s-teaser.html` shows a stored `overlay` rendering as media-left. The markup carries `data-stored-layout="overlay"` so a reviewer can check it.
-Q7 is recorded in tokens.md §17. The S2 registry task decides whether to adopt these recommendations.
+Studio never offers a removed value. In the prototype, `s-teaser.html` keeps one specimen of a stored legacy `overlay` value, rendered as its upcast result (media-left); the markup carries `data-stored-layout="overlay"` so a reviewer can check it. tokens.md §17 Q7 records the same resolution. The S2 registry task (S2-009) implements the enums and upcasters.
 
 ## 4. Content limits honoured by the layouts
 

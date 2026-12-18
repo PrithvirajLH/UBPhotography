@@ -16,6 +16,8 @@ $src  = Resolve-Path (Join-Path $here '..\..\_shared\assets')
 $out  = Join-Path $here '..\assets\img'
 New-Item -ItemType Directory -Force $out | Out-Null
 
+# S2-019 (ui-home-v1.1, DEF-S1-008-03): the last three manifest rows are the distinct featured covers of stories No. 06-08
+# (rings, duffel bag, Chandrashila), so no photograph appears twice on the home page.
 # Budget per output width (bytes), ADR-0014: thumbs <= 40 KB @640 (we hold 320/480 lower), mobile hero <= 100 KB @828,
 # inline desktop <= 180 KB @1280, desktop hero <= 200 KB @1920.
 $budget = @{ 320 = 15000; 480 = 30000; 640 = 40000; 828 = 100000; 1280 = 180000; 1920 = 200000 }
@@ -44,6 +46,9 @@ event-sparkler-sparks-dark|4x5|0.45|0.5|320,480
 landscape-gurudongmar-lake-peaks|4x5|0.5|0.5|320,480
 architecture-brick-arcade-dehradun|4x5|0.5|0.5|320,480
 product-wire-wrapped-pendant|4x5|0.5|0.5|320,480
+wedding-rings-succulent|4x5|0.5|0.5|320,480,828
+product-leather-duffel-bag|4x5|0.5|0.5|320,480,828
+landscape-chandrashila-stone-hut|4x5|0.5|0.5|320,480,828
 '@
 
 $ratio = @{ '4x5' = 0.8; '16x9' = 16/9; '21x9' = 21/9 }

@@ -1,4 +1,22 @@
-# ui-home — S1-008 homepage and global shell prototype (ui-home-v1, ds-v1.1)
+# ui-home — homepage and global shell prototype (ui-home-v1.1, ds-v1.1)
+
+Version: **ui-home-v1.1** (S2-019, attempt 1). ui-home-v1 (S1-008) was approved at 3a2b7a7 (REV-S1-008-01, 92.5). v1.1 fixes the review's five defects and applies PD-007 and PD-008; tokens.json is unchanged.
+
+## v1 → v1.1 change table
+| # | Item | v1 (3a2b7a7) | v1.1 | Files | Proof |
+|---|---|---|---|---|---|
+| 1 | **DEF-S1-008-01** (medium) teaser heading order | Print, wall label and Play link came before the room label and H2 in the DOM, so heading navigation filed the films poster under "Collections" | DOM order is `.t-head` (room + H2) → `.print` → `.t-body` (body + link) in every layout. Below 768 a one-column grid puts the print in row 1, so the print still leads visually; ≥ 768 uses `grid-template-rows: 1fr auto auto` with the print spanning all rows. Focus order unchanged | `tools/build-pages.mjs` (teaser), `css/site.css` (teaser) | Heading list and filing in `screenshots/measure.json` → `v11.headings`, `v11.filing`; `geometryV1vsV11`: all 65 teaser instances (13 × 5 widths) have identical element geometry to v1; index 390 films and about section captures are pixel-identical |
+| 2 | **DEF-S1-008-02** (low) footer Draft tag | "Image copyright" wrapped at 320/390 and its tag floated mid-cell | Label in `span.fl` (nowrap); the link wraps as a flex row (gap 6 / 2), so the tag follows on the line or drops left-aligned under the label. One column and wrapping allowed below 320 CSS px (reflow) | `build-pages.mjs` (footer), `site.css` (.foot-nav) | `v11.footer`: label 1 line at 320/390/1440, tag `leftAlignedBelow: true`; names unchanged (`v11.footerNames`) |
+| 3 | **DEF-S1-008-03** (low) photographs shown twice | Featured showed stories No. 02–04 = Easel frames 2–4 | Featured shows stories **No. 06–08** with three new demo covers (rings, leather bag, Chandrashila); the rule and Studio hint are in featured.work.md §1.2 | `build-pages.mjs` (STORIES), `tools/resize.ps1` (3 manifest rows), `assets/img/` (9 new renditions), `assets/renditions.csv` | `v11.images`: 0 repeats on index (16 photographs), zero-testimonials (16) and hero-first (12) |
+| 4 | **DEF-S1-008-04** (low) specimen counters | Stage-inset (No. 02) and ink (No. 03) specimens showed "1 of 5" | The section carries `data-start`; site.js starts the counter (and Prev state) at the drawn frame: "2 of 5", "3 of 5" | `build-pages.mjs` (signature), `js/site.js` | `v11.counters` |
+| 5 | **DEF-S1-008-05** (low) skip-link ring on the banner | Focused link at top 8 px on the ink banner; ink ring invisible; box 50 tall | Banner first in the DOM, then the skip link (still the first Tab stop); `top: auto; margin-top: 6px` places it under the banner over the wall header; `type.ui` makes it 44 tall per skip-link.md | `build-pages.mjs` (header), `site.css` (.skip), `site.js` (focus-map marker) | `v11.tab.skip@390/1440`: ring entirely on the header (14.86:1); a11y-map §1 |
+| 6 | Card link name and credit (designer decision 4) | Name = title, credit inside the link (read as description) | Name is exactly "No. 06, Two rings, one morning" (`aria-label` from the same fields); the credit is a sibling `p.credit` after the link, under the print (≥ 1024: in the print's columns via a subgrid link) | `build-pages.mjs` (card), `site.css` (.card-credit, stacked grid) | `v11.names`, `v11.credits` (outside the link, visible, below the print at 390 and 1440) |
+| 7 | `catalogue_no` (PD-007) | Spec field `number`; template printed `No. ${no}` | Stories carry `catalogue_no` (integer); `catNo()` renders "No. " + two-digit minimum everywhere (Easel, hero, cards, "All prints") | `build-pages.mjs` | featured.work.md §1.1 |
+| 8 | Q7 (PD-008) | `overlay` rendered as media-left, pending S2 | `overlay` removed from the enum; the specimen is relabelled "stored legacy overlay → upcast to media-left" | `build-pages.mjs` (s-teaser labels) | sections/README.md §3, tokens.md §17 |
+| 9 | Tools | — | New: `tools/structure.mjs` (headings, filing, names, credits, Tab stops, skip box, G-12 taps, footer, repeats, counters), `tools/geometry.mjs` (v1 vs v1.1 geometry), `tools/pixdiff.mjs`. `measure.mjs` now skips credits in the reading-size check (credits are `type.fine` by rule) | `tools/` | — |
+
+Unchanged (re-checked against v1 by the same tools): G-12 taps (Contact 117 × 44 at y 57; all four rows in view after one tap at 390 × 844 and 320 × 568; identical boxes), the Tab sequence (35 stops at 390, 38 at 1440; only the three card names differ), the header, Easel, collections, visitors, contact band, hero, chapter bar and form (identical geometry at 5 widths; byte-identical section captures at 390 for most), 0 overflow in 108 checks, LCP element, every target ≥ 44, reading text ≥ 17 px.
+Page weight at load, 390 × 844: **340,893 B at DPR 1 and 569,434 B at DPR 2.75** (v1: 355,063 / 619,263), 7 images (v1: 8; the old Gurudongmar early fetch is gone), within 716,800 B.
 
 This is a static, self-contained HTML/CSS/JS prototype of the UB Photography home page and shell in the D1 Salon direction, built mobile first. It is a **design prototype, not production code**. Every brand fact is a visibly tagged PLACEHOLDER (G-10).
 
@@ -42,10 +60,10 @@ Query aids (prototype only, not part of the design):
 | `tools/capture.mjs`, `tools/find-overflow.mjs` | Working captures (`screenshots/`) and an overflow finder |
 | `serve.mjs` | Static server on port 4175 |
 
-The tools use Playwright 1.66 from the npx cache (`npx -y playwright@1.66 --version` fetches it), or `PW_MODULE=<path to playwright package>`. Nothing is installed into the project.
+The tools use Playwright 1.66 from the npx cache (`npx -y playwright@1.66.0 --version` fetches it), or `PW_MODULE=<path to playwright package>`. Nothing is installed into the project.
 
 Single captures can use the brief's command, for example:
-`npx -y playwright@1.66 screenshot --viewport-size="390,844" http://127.0.0.1:4175/index.html ui-home-390-chromium.png`
+`npx -y playwright@1.66.0 screenshot --viewport-size="390,844" http://127.0.0.1:4175/index.html ui-home-390-chromium.png`
 
 ## Image formats and budget
 Production serves AVIF (with WebP/JPEG fallbacks) from the S2 pipeline. This prototype serves **JPEG files at the same widths as a conservative stand-in**: JPEG is heavier than AVIF at equal quality, so the measured weights are upper bounds. LCP: `wedding-hands-held-ceremony-4x5-828.jpg`, 96,228 B (target AVIF ≤ 100 KB). See `design/ui/pages/home/README.md` §5 for the measured page weight.
@@ -68,6 +86,9 @@ Every photograph is CC0 1.0 Universal (public domain dedication), from Wikimedia
 | landscape-tea-hill-munnar | Bhupesh Talwar | https://commons.wikimedia.org/wiki/File:Munnar,_India_(Unsplash).jpg | https://unsplash.com/photos/-lk96OJC_qc |
 | architecture-brick-arcade-dehradun | Aman | https://commons.wikimedia.org/wiki/File:Forest_Research_Institute,_Dehradun,_India_(272763).jpg | https://unsplash.com/photos/tbqRvplP_20 |
 | product-wire-wrapped-pendant | Michael Kelly | https://commons.wikimedia.org/wiki/File:Twisted_wire_jewelry_(Unsplash).jpg | https://unsplash.com/photos/51j9zGKT074 |
+| wedding-rings-succulent (v1.1) | Artsy Vibes | https://commons.wikimedia.org/wiki/File:The_rings_(Unsplash).jpg | https://unsplash.com/photos/rb4Fse4yjNM |
+| product-leather-duffel-bag (v1.1) | Harsh Jadav | https://commons.wikimedia.org/wiki/File:Leather_duffel_bag_on_the_ground_(Unsplash).jpg | https://unsplash.com/photos/BvTUSOqEcGE |
+| landscape-chandrashila-stone-hut (v1.1) | Aditya Siva | https://commons.wikimedia.org/wiki/File:Chandrashila,_Tungnath,_India_(Unsplash).jpg | https://unsplash.com/photos/HlQi14Q_iO0 |
 
 Licence: https://creativecommons.org/publicdomain/zero/1.0/legalcode.en. CC0 does not clear trademark, publicity or property rights (CC0 §4).
 

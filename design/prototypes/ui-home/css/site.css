@@ -45,9 +45,12 @@ button{font:inherit;color:inherit}
 .demo-banner b{font-weight:700;letter-spacing:.08em}
 
 /* ---------- skip link ---------- */
-.skip{position:absolute;left:8px;top:-100px;z-index:var(--z-skip);display:inline-flex;align-items:center;min-height:44px;padding:12px 16px;
+.skip{position:absolute;left:8px;top:-100px;z-index:var(--z-skip);display:inline-flex;align-items:center;min-height:44px;padding:12px 16px;font-size:var(--type-ui-size);line-height:var(--type-ui-lh);   /* v1.1: type.ui per skip-link.md, so the box is 44 tall (v1 inherited body 17/1.5 and measured 50) */
+ 
   background:var(--component-skip-bg);color:var(--component-skip-text);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.skip:focus{top:8px}
+/* v1.1 (DEF-S1-008-05): the skip link follows the demo banner in the DOM; top:auto gives its static position under the banner
+   (any banner height, or the top of the page without one), so the focused link and its ink ring sit on the wall header. */
+.skip:focus{top:auto;margin-top:6px}
 
 /* ---------- buttons and links (components/button.md, link.md) ---------- */
 .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--size-button-height);padding:0 20px;border:0;
@@ -157,6 +160,9 @@ button{font:inherit;color:inherit}
 /* ---------- featured.work (sections/featured.work.md; components/project-card.md) ---------- */
 .cards{display:grid;gap:var(--space-9)}
 .card{display:block;color:inherit;text-decoration:none;margin:0 var(--m)}
+/* v1.1: the credit sits outside the card link, below the print and label (featured.work.md §6) */
+.card-credit{margin:6px var(--m) 0;font-size:var(--type-fine-size);line-height:var(--type-fine-lh);color:var(--muted)}
+.wall-label .no{white-space:nowrap}
 .card .wall-label{padding:12px 0 0}
 .card h3{margin:4px 0 2px}
 .card .meta{color:var(--muted)}
@@ -165,7 +171,7 @@ button{font:inherit;color:inherit}
   scrollbar-width:none;overscroll-behavior-x:contain}
 .scroller::-webkit-scrollbar{display:none}
 .scroller > li{flex:0 0 85%;scroll-snap-align:start}
-.scroller .card{margin:0}
+.scroller .card,.scroller .card-credit{margin-inline:0}
 .car-ctrl{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:8px var(--m) 0}
 
 /* ---------- collections.strip (sections/collections.strip.md) ---------- */
@@ -186,13 +192,18 @@ button{font:inherit;color:inherit}
 /* ---------- teaser.link (sections/teaser.link.md) ---------- */
 .teaser{padding:var(--layout-section-gap-base) 0 0}
 .teaser .print{margin:0 var(--m)}
-.teaser .t-body{padding:20px var(--m) 0}
-.teaser .t-body .room{color:var(--accent-text);letter-spacing:.16em}
-.teaser .t-body h2{margin:6px 0 10px}
+/* v1.1 (DEF-S1-008-01): DOM order .t-head (room + H2) -> .print -> .t-body; below 768 the grid rows keep the print first */
+.teaser .t-wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.teaser .print{grid-row:1}
+.teaser .t-head{grid-row:2;padding:20px var(--m) 0}
+.teaser .t-body{grid-row:3;padding:0 var(--m)}
+.teaser .t-head .room{color:var(--accent-text);letter-spacing:.16em;max-width:var(--layout-measure-text)}   /* v1 got the measure from .t-body p */
+.teaser .t-head h2{margin:6px 0 10px}
 .teaser .t-body p{max-width:var(--layout-measure-text)}
 .teaser .t-body .link-view{margin-top:12px}
 .teaser .print .wall-label{padding:12px 0 0}
-.teaser--text-only .t-body{border-top:var(--border-hairline) solid var(--rule);margin:0 var(--m);padding:20px 0 0}
+.teaser--text-only .t-head{border-top:var(--border-hairline) solid var(--rule);margin:0 var(--m);padding:20px 0 0}
+.teaser--text-only .t-body{margin:0 var(--m);padding:0}
 .poster{position:relative}
 .play-pill{position:static;margin-top:12px;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 8px;   /* below the print, never on it: D1 puts no text on photographs */
   border-radius:var(--radius-pill);background:transparent;border:var(--border-control) solid currentColor;color:var(--text);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
@@ -246,6 +257,14 @@ button{font:inherit;color:inherit}
 .site-footer .wordmark{margin:0}
 .foot-nav ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin:16px 0}
 .foot-nav a,.foot-contact a{display:flex;align-items:center;min-height:44px;text-underline-offset:4px}
+/* v1.1 (DEF-S1-008-02): the label never wraps; the Draft tag follows it, or drops left-aligned below it (shell README §1) */
+.foot-nav a{flex-wrap:wrap;align-content:center;column-gap:6px;row-gap:2px}
+.foot-nav .fl{white-space:nowrap}
+.foot-nav a .ph{margin-left:0}
+@media (max-width:319.98px){   /* reflow (zoom >= 200 % on a 320 phone): one column, and the label may wrap rather than overflow */
+  .foot-nav ul{grid-template-columns:minmax(0,1fr)}
+  .foot-nav .fl{white-space:normal}
+}
 .foot-group{margin-top:16px}
 .foot-contact{display:flex;flex-wrap:wrap;gap:0 16px}
 .foot-fine{margin-top:12px;font-size:var(--type-fine-size);line-height:var(--type-fine-lh);color:var(--muted)}
@@ -306,15 +325,18 @@ html[data-motion="auto"] .sheet.is-in{transform:none;transition:transform var(--
   .hero--full-bleed .hero-print .mat{--W:100cqw}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px var(--layout-gutter-md);margin:0 var(--m)}
   .cards .card{margin:0}
+  .cards .card-credit{margin-inline:0}
   .cards--mosaic .card:first-child{grid-column:1 / -1}
   .scroller > li,.tm-car .scroller > li{flex-basis:calc((100% - 12px) / 2)}
   .col-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px var(--layout-gutter-md)}
-  .teaser .t-wrap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--layout-gutter-md);margin:0 var(--m);align-items:end}
-  .teaser .print{grid-column:1 / 5;margin:0}
-  .teaser .t-body{grid-column:5 / 9;padding:0 0 12px}
-  .teaser--media-right .print{grid-column:5 / 9;grid-row:1}
-  .teaser--media-right .t-body{grid-column:1 / 5;grid-row:1}
-  .teaser--text-only .t-body{grid-column:2 / 8;margin:0;padding-top:24px}
+  .teaser .t-wrap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:1fr auto auto;column-gap:var(--layout-gutter-md);margin:0 var(--m);align-items:end}
+  .teaser .print{grid-column:1 / 5;grid-row:1 / 4;margin:0}
+  .teaser .t-head{grid-column:5 / 9;grid-row:2;padding:0}
+  .teaser .t-body{grid-column:5 / 9;grid-row:3;padding:0 0 12px}
+  .teaser--media-right .print{grid-column:5 / 9;grid-row:1 / 4}
+  .teaser--media-right .t-head,.teaser--media-right .t-body{grid-column:1 / 5}
+  .teaser--text-only .t-head{grid-column:2 / 8;margin:0;padding-top:24px}
+  .teaser--text-only .t-body{grid-column:2 / 8;margin:0}
   .tm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) var(--layout-gutter-md)}
   .tm-single{max-width:640px;margin-left:calc(var(--m) + (100% - 2 * var(--m)) / 8)}
   .cta-band--inline .channels{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -374,7 +396,11 @@ html[data-motion="auto"] .sheet.is-in{transform:none;transition:transform var(--
   /* featured */
   .cards{max-width:var(--layout-container-max);margin:0 auto;padding:0 var(--m);box-sizing:content-box}
   .cards--stacked{grid-template-columns:none;gap:96px}
-  .cards--stacked .card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--layout-gutter-lg);align-items:end}
+  /* v1.1: the list item is the 12-column grid; the link is a subgrid in row 1 and the credit sits in row 2 under the print */
+  .cards--stacked > li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--layout-gutter-lg)}
+  .cards--stacked .card{grid-column:1 / -1;grid-row:1;display:grid;grid-template-columns:subgrid;align-items:end}
+  .cards--stacked .card-credit{grid-row:2;grid-column:2 / 7;margin:10px 0 0}
+  .cards--stacked li:nth-child(even) .card-credit{grid-column:7 / 12}
   .cards--stacked .card .mat{grid-column:2 / 7}
   .cards--stacked .card .wall-label{grid-column:8 / 12;padding:0 0 24px}
   .cards--stacked li:nth-child(even) .card .mat{grid-column:7 / 12;grid-row:1}
@@ -398,10 +424,11 @@ html[data-motion="auto"] .sheet.is-in{transform:none;transition:transform var(--
   .teaser{padding-top:var(--layout-section-gap-lg)}
   .teaser .t-wrap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--layout-gutter-lg);max-width:var(--layout-container-max);margin:0 auto;padding:0 var(--m);box-sizing:content-box}
   .teaser .print{grid-column:1 / 7}
+  .teaser .t-head{grid-column:8 / 12}
   .teaser .t-body{grid-column:8 / 12;padding-bottom:24px}
   .teaser--media-right .print{grid-column:7 / 13}
-  .teaser--media-right .t-body{grid-column:2 / 6}
-  .teaser--text-only .t-body{grid-column:4 / 10}
+  .teaser--media-right .t-head,.teaser--media-right .t-body{grid-column:2 / 6}
+  .teaser--text-only .t-head,.teaser--text-only .t-body{grid-column:4 / 10}
   .teaser .print .mat{box-shadow:var(--elevation-print-rest-lg)}
   /* testimonials */
   .tm-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px var(--layout-gutter-lg);max-width:var(--layout-container-max);margin:0 auto;padding:0 var(--m);box-sizing:content-box;align-items:start}
