@@ -1,6 +1,10 @@
 # teaser.link — layouts and states
 
-Spec version: **ui-home-v1.1** (S2-019; was ui-home-v1, S1-008, approved at 3a2b7a7). Specimen: `s-teaser.html`. The v1.1 deltas are DOM order (§2.1, DEF-S1-008-01) and the layout enum (§2, PD-008); every look is unchanged. The home page uses three teasers:
+Spec version: **ui-home-v1.2** (S2-020, ds-v1.2; was ui-home-v1.1, S2-019, approved at 091ed4d, REV-S2-019-01). Specimen: `s-teaser.html`. The v1.1 deltas are DOM order (§2.1, DEF-S1-008-01) and the layout enum (§2, PD-008); every look is unchanged.
+
+**v1.2 change note (S2-020; PD-012, PD-014; source REV-S2-019-01 §5):** (1) **DEF-S2-019-01**: a bottom block padding for `section.teaser` at ≥ 768 (§2.2). (2) **DEF-S2-019-02**: the motion list in §3 is copied verbatim from `design/motion/variants.md` §3 (it listed a "rise" reveal that does not exist in the registry). Nothing else changed.
+
+The home page uses three teasers:
 
 | Room | Teaser | Theme | Layout | Image |
 |---|---|---|---|---|
@@ -44,12 +48,24 @@ The heading leads in the DOM, so heading navigation files each room's print, wal
 - **Spacing is unchanged:** `.t-head` carries v1's 20 px top padding (below 768) and the H2's 10 px bottom margin; `.t-body` has none. For `text-only`, the hairline rule moves from the old body block to `.t-head`.
 - **Proof:** `tools/structure.mjs` (`headings`, `filing`, `visual`); README v1.1 table; `screenshots/measure.json` → `v11`.
 
+### 2.2 Bottom block padding at ≥ 768 (v1.2, DEF-S2-019-01)
+At ≥ 768 the print spans all three grid rows and bottom-aligns, so its wall label (credit line) is the lowest content in the section. In v1.1 the section had no bottom padding and the credit touched the band's lower edge (0 px on ink at 1440). v1.2 adds:
+
+| Theme | 320–767 | 768–1023 | ≥ 1024 (1024, 1440, 1920) |
+|---|---|---|---|
+| **smoke, ink** (a coloured band) | unchanged: 0 (the 44 px CTA link is the last row and leaves about 12 px of band under its text) | **`padding-bottom: layout.section.gap.base` (64 px)**, equal to the band's top inset at this width | **`padding-bottom: layout.section.gap.lg` (96 px)**, equal to the band's top inset |
+| **wall** | unchanged: 0 | **`padding-bottom: space.6` (24 px)** | **`padding-bottom: space.6` (24 px)** |
+
+- **Why these values.** A smoke or ink teaser is a coloured room, so its lower inset matches its upper inset and the band reads as one framed room, like the contact band (64 / 96 top and bottom). A wall teaser sits on the same wall as its neighbours, so the band edge is invisible; 24 px keeps the credit clear of the next section's edge when that section is a coloured band, without doubling the 96 px room gap. `text-only` follows the same rule (its last row is the CTA link).
+- **Measured** (ui-home v1.2 working copy, Chromium, `screenshots/measure.json` → `s2020.teaserGap`): gap from the lowest visible content to the section's lower edge for `#films` (ink) is **65.3 px at 768, 97.3 px at 1024, 1440 and 1920** (v1.1: 1.3 px); for the wall teasers `#services` and `#about` it is **25.3–27.5 px** (v1.1: 1.3–3.5 px). 390 is unchanged (12.4 px). Capture: `screenshots/s2-020-films-1440-chromium.png` (also `-768`, `-1024`).
+- **CSS (prototype `css/site.css`):** `.teaser{padding-bottom:var(--space-6)}` and `.teaser[data-surface="smoke"],.teaser[data-surface="ink"]{padding-bottom:var(--layout-section-gap-base)}` from 768; the smoke/ink value becomes `--layout-section-gap-lg` from 1024. No new token.
+
 - **Film teaser:** the poster is a matted 16:9 print. The Play pill ("Play film 3:20", `radius.pill`, the approved D1 pattern) sits below the print, in the wall label, never over the photograph. The pill links to the Films page. No video loads on the home page.
 - **About teaser:** no portrait, client names or awards appear until the owner supplies them. The prototype's demo image is visibly labelled as a stand-in.
 
 ## 3. Themes, motion
 - **Themes:** wall, smoke, ink.
-- **Motion:** `none`, `reveal.rise` and `reveal.fade`. Tier 4 shows the rest state.
+- **Motion (v1.2, DEF-S2-019-02):** `none`, `reveal.fade`, `reveal.exposure`. Copied verbatim from `design/motion/variants.md` §3, row `teaser.link`, `about.profile` (l.78, unchanged since `bff462f`; ADR-0017 part F; also identical at the S2-018 approved `a6ae2b2`). The registry binds this list from variants.md §3, never from this file (PD-014). Tier 4 and reduced motion show the rest state.
 
 ## 4. Images
 - 4:5 at 320/480/828. Film posters are 16:9 at 640/828/1280.

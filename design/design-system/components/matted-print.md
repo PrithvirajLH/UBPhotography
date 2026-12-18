@@ -1,6 +1,7 @@
 # Matted print, picture/figure and wall label
 
-- **ds-v1.1** (delta: teaser.link `overlay` rendering rule, DEF-S1-007-02) · The unit of the whole site (D1 §1). Used by:
+- **ds-v1.2** (ds-v1.1 delta: teaser.link `overlay` rendering rule, DEF-S1-007-02) · The unit of the whole site (D1 §1). Used by:
+- **ds-v1.2 change (S2-020, PD-012; source: S2-019 / REV-S2-019-01 §6 "Component wording"):** the **poster** row now states the ui-home v1.1 rule (`design/ui/sections/teaser.link.md` v1.1, D1): the Play pill sits **below the poster, in the wall label, never over the photograph**. The ds-v1 wording that placed the pill on the poster is withdrawn. Nothing else changed.
   - `hero.cinematic`;
   - `signature.experience`: its rest composition, which is the Tier 4 Easel still, with the rail in `easel-rail.md`;
   - `featured.work` (through `project-card.md`);
@@ -35,7 +36,7 @@
 | **pair / triptych** | `image.mat.pair` 8 | 4:5 each | `elevation.print.rest` | 2 × 169 / 3 × 109 with a 12 gutter |
 | **wide** (`story.media` `full-bleed` with a landscape frame) | 12; the mat spans the viewport | **whole frame** (intrinsic), never cropped | `elevation.print.rest` (top hairline + E1 bottom band) | full width |
 | **offset-left / offset-right** | 12 / 16 / 18 | 4:5 | `print.rest` | 350 at 390; at ≥ 1024 cols 2–7 or 6–11 |
-| **poster** (film) | 12 / 16 / 18 | 16:9 | `print.rest` | 350; the Play pill sits centred on the poster (`button.md`) |
+| **poster** (film) | 12 / 16 / 18 | 16:9 | `print.rest` | 350. **The Play pill (`button.md` play pill) sits below the poster, as the first item of the wall label, and never over the photograph** (`teaser.link.md` v1.1 §2, D1: no text or control on a photograph). DOM order inside the figure: mat (poster) → figcaption (Play pill, label row, credit) |
 | **on ink** | mat unchanged (`color.paper`) | — | shadow invisible on ink, but the mat edge is 16.34:1 | — |
 - **`hero.cinematic` `full-bleed`:** D1 renders it as a hero print with a 12 px mat spanning the viewport. A truly matless edge-to-edge photo is not offered in D1 (it would break the print language), and the S1-008 registry note records this. The `split` layout is the ≥ 1024 7 / 5 composition.
 

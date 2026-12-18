@@ -127,6 +127,22 @@ button{font:inherit;color:inherit}
 .e4c{position:absolute;top:0;width:var(--mat);height:6px;background:var(--elevation-easel-e4c);pointer-events:none}                              /* E4c corners */
 .e4c--l{left:calc(-1 * var(--mat))}
 .e4c--r{right:calc(-1 * var(--mat))}
+/* S2-020 (DEF-S2-018-04; signature-spec v4 §1.2 at a6ae2b2): E4c is always paired with the top blade's chamfer line, drawn at
+   rest on every tier. Static chamfer values published by the spec: 390 below 1024, 1440 from 1024 (other geometries are computed
+   by the shared rest function in the build). Weight 1 for the first 1 px from the blade's inner edge, linear to 0 at 2 px: drawn
+   here as a 1 px line at alpha a plus a 1 px line at a/2 (the pixel mean of the ramp). ::before = top + bottom lines (full stage
+   width, across the E4c corners); ::after = left + right lines (between the top and bottom blades). */
+.stage{--phc:calc(var(--pw) / var(--ar, .8));
+  --chT0:.050;--chT1:.056;--chL0:.046;--chL1:.055;--chB0:.002;--chB1:.012;--chR0:.003;--chR1:.019}
+.stage::before,.stage::after{content:"";position:absolute;pointer-events:none;background-repeat:no-repeat}
+.stage::before{left:0;width:var(--W);top:calc((var(--H) - var(--phc)) / 2 - 2px);height:calc(var(--phc) + 4px);
+  background-image:linear-gradient(to right,rgba(0,0,0,calc(var(--chT0) / 2)),rgba(0,0,0,calc(var(--chT1) / 2))),linear-gradient(to right,rgba(0,0,0,var(--chT0)),rgba(0,0,0,var(--chT1))),
+    linear-gradient(to right,rgba(0,0,0,var(--chB0)),rgba(0,0,0,var(--chB1))),linear-gradient(to right,rgba(0,0,0,calc(var(--chB0) / 2)),rgba(0,0,0,calc(var(--chB1) / 2)));
+  background-size:100% 1px;background-position:0 0,0 1px,0 calc(var(--phc) + 2px),0 calc(var(--phc) + 3px)}
+.stage::after{left:calc((var(--W) - var(--pw)) / 2 - 2px);width:calc(var(--pw) + 4px);top:calc((var(--H) - var(--phc)) / 2);height:var(--phc);
+  background-image:linear-gradient(to bottom,rgba(0,0,0,calc(var(--chL0) / 2)),rgba(0,0,0,calc(var(--chL1) / 2))),linear-gradient(to bottom,rgba(0,0,0,var(--chL0)),rgba(0,0,0,var(--chL1))),
+    linear-gradient(to bottom,rgba(0,0,0,var(--chR0)),rgba(0,0,0,var(--chR1))),linear-gradient(to bottom,rgba(0,0,0,calc(var(--chR0) / 2)),rgba(0,0,0,calc(var(--chR1) / 2)));
+  background-size:1px 100%;background-position:0 0,1px 0,calc(var(--pw) + 2px) 0,calc(var(--pw) + 3px) 0}
 .rail{display:flex;align-items:center;gap:8px;height:var(--size-rail-height);margin:12px var(--m) 0}
 .rail .btn-ff{min-height:44px;min-width:var(--size-rail-fullFrame-width);padding:0 12px;margin-right:auto;font-size:16px;white-space:nowrap}
 .rail .btn-ff svg{display:none}   /* 104 px holds the words "Full frame" at 16 px; the glyph is dropped, the words carry the meaning */
@@ -329,6 +345,9 @@ html[data-motion="auto"] .sheet.is-in{transform:none;transition:transform var(--
   .cards--mosaic .card:first-child{grid-column:1 / -1}
   .scroller > li,.tm-car .scroller > li{flex-basis:calc((100% - 12px) / 2)}
   .col-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px var(--layout-gutter-md)}
+  /* S2-020 (DEF-S2-019-01): bottom block padding >= 768 so the print's credit never touches the band edge (teaser.link.md §2.2) */
+  .teaser{padding-bottom:var(--space-6)}
+  .teaser[data-surface="smoke"],.teaser[data-surface="ink"]{padding-bottom:var(--layout-section-gap-base)}   /* = the band's top inset at 768 */
   .teaser .t-wrap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:1fr auto auto;column-gap:var(--layout-gutter-md);margin:0 var(--m);align-items:end}
   .teaser .print{grid-column:1 / 5;grid-row:1 / 4;margin:0}
   .teaser .t-head{grid-column:5 / 9;grid-row:2;padding:0}
@@ -369,12 +388,23 @@ html[data-motion="auto"] .sheet.is-in{transform:none;transition:transform var(--
   .sec-head h1,.sec-head h2{grid-column:4 / 13;margin:0}
   .sec-head .intro{grid-column:4 / 11}
   /* Easel */
-  .sig{padding-top:32px}
+  /* S2-020 (DEF-S2-018-04): signature-spec v4 §1.1 rows from 1024 (a6ae2b2). H first: ph = 78svh - header - banner - gap 24 - 2m,
+     pw = ph x 3/2, W = pw + 2m (even 18 px mat on all four sides); if W > track = min(1200, viewport - 2 x 48), W = track.
+     1440 x 900 (production, no banner): stage 891 x 606, photo window 855 x 570. The stage is centred in the track. */
+  .sig{padding-top:24px}
   .sig{--W:min(var(--layout-stage-maxW), calc(100cqw - 2 * var(--m)))}
+  .sig:not(.sig--inset){--pwlg:min(calc((78svh - var(--hdr) - var(--banner-h) - 24px - 2 * var(--mat)) * 1.5), calc(min(var(--layout-stage-maxW), 100cqw - 2 * var(--m)) - 2 * var(--mat)));--W:calc(var(--pwlg) + 2 * var(--mat))}
+  .sig:not(.sig--inset) .stage{--pw:var(--pwlg);--H:calc(var(--pwlg) / 1.5 + 2 * var(--mat))}
   .stage{--ar:var(--ar-lg, 1.5)}
-  .stage{box-shadow:var(--elevation-easel-e1-lgReference),var(--elevation-easel-e3)}   /* E1 at the lg reference geometry (signature-spec §1.2) */
+  /* E1 from the one-lamp formula (spec §1.2): o = 1.5 x edge / 159, blur = 0.535u, u = clamp(W / 97.5, 4, 8); 1440: 8.41 / 5.72 / 4.28.
+     elevation.easel.e1.lgReference (W 1200, H 800) is a stale reference value and is not used here (ds open question). */
+  .stage{box-shadow:calc(var(--W) * 1.5 / 159) calc(var(--H) * 1.5 / 159) calc(0.535 * clamp(4px, var(--W) / 97.5, 8px)) 0 rgba(0,0,0,.20),var(--elevation-easel-e3);
+    --chT0:.041;--chT1:.051;--chL0:.047;--chL1:.052;--chB0:.004;--chB1:.020;--chR0:.001;--chR1:.008}
+  /* E4c at 1440 (spec §1.2): o 2.02, sigma 2.14, strip ceil(o + 2.5 sigma + 0.5) = 8 px; stops at o + sigma x {-2.5..2.5}, alpha 0.20 Phi */
+  .e4c{height:8px;background:linear-gradient(to bottom,rgba(0,0,0,0.1988) -3.330px,rgba(0,0,0,0.1866) -1.190px,rgba(0,0,0,0.1547) 0.415px,rgba(0,0,0,0.1000) 2.020px,rgba(0,0,0,0.0453) 3.625px,rgba(0,0,0,0.0134) 5.230px,rgba(0,0,0,0.0012) 7.370px,rgba(0,0,0,0) 7.870px)}
   .sig--inset{--W:min(800px, calc((100cqw - 2 * var(--m)) * 8 / 12))}
   .sig-text{max-width:min(var(--layout-stage-maxW), calc(100% - 2 * var(--m)));margin-inline:auto;padding:24px 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--layout-gutter-lg)}
+  .sig:not(.sig--inset) .sig-text{max-width:var(--W)}   /* S2-020: the title block aligns to the v4 stage (8 of 12 D1 columns at 1440) */
   .sig-text > *{grid-column:5 / 13}
   .sig-text .lede{grid-column:5 / 11}
   .easel-fig .wall-label{max-width:calc(var(--W) * 4 / 12)}
@@ -422,6 +452,7 @@ html[data-motion="auto"] .sheet.is-in{transform:none;transition:transform var(--
   .col-grid{max-width:var(--layout-container-max);margin:0 auto;padding:0 var(--m);box-sizing:content-box;gap:48px var(--layout-gutter-lg);grid-template-columns:repeat(5,minmax(0,1fr))}
   /* teaser */
   .teaser{padding-top:var(--layout-section-gap-lg)}
+  .teaser[data-surface="smoke"],.teaser[data-surface="ink"]{padding-bottom:var(--layout-section-gap-lg)}   /* S2-020: = the band's top inset at >= 1024 */
   .teaser .t-wrap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--layout-gutter-lg);max-width:var(--layout-container-max);margin:0 auto;padding:0 var(--m);box-sizing:content-box}
   .teaser .print{grid-column:1 / 7}
   .teaser .t-head{grid-column:8 / 12}

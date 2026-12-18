@@ -1,4 +1,14 @@
-# ui-home — homepage and global shell prototype (ui-home-v1.1, ds-v1.1)
+# ui-home — homepage and global shell prototype (ui-home-v1.2, ds-v1.2)
+
+## v1.1 → v1.2 change table (S2-020; PD-012, PD-014, PD-016; not an approval)
+| # | Item | v1.1 (091ed4d) | v1.2 | Files | Proof |
+|---|---|---|---|---|---|
+| 1 | **DEF-S2-019-01** (low) teaser bottom padding | `section.teaser` padding-bottom 0 at ≥ 768; credit 1.3 px from the band edge | ≥ 768: wall `space.6` (24); smoke / ink = the band's top inset (64 at 768, 96 from 1024). 390 unchanged | `css/site.css` (teaser, 768 and 1024 blocks) | `measure.json` → `s2020.teaserGap` (#films 65.3 / 97.3 / 97.3 px at 768 / 1024 / 1440); `screenshots/s2-020-films-{768,1024,1440}-chromium.png` |
+| 2 | **DEF-S2-018-04** (medium) Easel ≥ 1024 | Stage W = min(1200, track), H from 78svh: 1200 × 596 at 1440, photo 840 × 560, side mats 180; E1 `lgReference`; E4c 6 px without chamfer | signature-spec v4 §1.1: H first, W from H, even 18 px mat, 24 px gap; **891 × 606, photo 855 × 570 at 1440 × 900** (production; demo with banner 840 × 572). E1 from the lamp formula (8.41 / 5.72 / 4.28 at 1440). E4c 8 px profile at ≥ 1024, always with the chamfer lines (static v4 values, 390 set below 1024). Title block aligned to the stage width | `css/site.css` (stage, Easel ≥ 1024) | `measure.json` → `s2020.easel`; `screenshots/s2-020-easel-1440x900-{production,demo}-chromium.png`, `s2-020-easel-zoom2x-top{left,right}-1440-production-chromium.png`, `s2-020-easel-zoom3x-topleft-390-chromium.png` |
+| 3 | Easel `sizes` | `calc(100vw - 24px)` / `(min-width: 1440px) 1164px, calc(100vw - 132px)` | Photo-window width per breakpoint (signature.experience.md §5); preload `imagesizes` identical | `tools/build-pages.mjs` (`EASEL_SIZES_*`), pages regenerated | 1024 × 768 DPR 1 picks 828 w; 1440 × 900 picks 1280 w |
+
+390 first view: the only pixel change is the chamfer lines inside the stage (max channel delta 14); 0 horizontal overflow on index, s-signature, s-teaser, home-zero-testimonials and home-hero-first at 320, 375, 390 and 1440 (`s2020.overflow`). The motion lists of the section specs are documentation only (the prototype renders `none`).
+
 
 Version: **ui-home-v1.1** (S2-019, attempt 1). ui-home-v1 (S1-008) was approved at 3a2b7a7 (REV-S1-008-01, 92.5). v1.1 fixes the review's five defects and applies PD-007 and PD-008; tokens.json is unchanged.
 

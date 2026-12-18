@@ -1,6 +1,7 @@
 # featured.work — layouts and states
 
-Spec version: **ui-home-v1.1** (S2-019; was ui-home-v1, S1-008, approved at 3a2b7a7). Specimen: `s-featured.html`. On the home page it is Room I, stacked, on the wall.
+Spec version: **ui-home-v1.2** (S2-020, ds-v1.2; was ui-home-v1.1, S2-019, approved at 091ed4d, REV-S2-019-01). Specimen: `s-featured.html`. On the home page it is Room I, stacked, on the wall.
+**v1.2 change note (S2-020; PD-012, PD-014; source REV-S2-019-01 DEF-S2-019-02):** the §3 motion list is copied verbatim from `design/motion/variants.md` §3. v1.1 listed a "rise" reveal that does not exist in the registry, and `reveal.fade`, which is not allowed for this type. Nothing else changed.
 v1.1 deltas: the catalogue number field is `catalogue_no` (§1.1, PD-007); the de-duplication rule against the Easel and its Studio hint (§1.2, DEF-S1-008-03); the credit moves outside the card link (§6, REV-S1-008-01 designer decision 4). Layouts, sizes and themes are unchanged.
 
 ## 1. Fields (content model §4.3)
@@ -43,7 +44,7 @@ The "See all work" link sits after the cards as a line button.
 
 ## 3. Themes, motion
 - **Themes:** wall (default), smoke, ink.
-- **Motion:** `none`, `reveal.rise` and `reveal.fade` (variants.md). Tier 4 and reduced motion show the rest state.
+- **Motion (v1.2, DEF-S2-019-02):** `none`, `reveal.stagger`, `reveal.exposure`. Copied verbatim from `design/motion/variants.md` §3, row `featured.work` (l.73, unchanged since `bff462f`; ADR-0017 part F; also identical at the S2-018 approved `a6ae2b2`). The registry binds this list from variants.md §3, never from this file (PD-014). The home composition uses `none` (prototype). Tier 4 and reduced motion show the rest state.
 - **Carousel scroll:** smooth scroll only when motion is allowed; otherwise it jumps.
 
 ## 4. Images

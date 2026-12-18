@@ -1,6 +1,6 @@
 # hero.cinematic — layouts and states
 
-Spec version: ui-home-v1 (S1-008). Specimens: `s-hero.html` (every layout, wall and ink) and `home-hero-first.html`
+Spec version: **ui-home-v1.2** (S2-020, ds-v1.2; was ui-home-v1, S1-008, approved at 3a2b7a7 and unchanged in v1.1). **v1.2 change note (S2-020; PD-014; source REV-S2-019-01 §6 observation):** the §3 motion list now carries the full `variants.md` §3 row verbatim (v1 omitted `reveal.exposure`), says where each value may apply, and drops the wrong "≥ 1024 only" qualifier on `drift.depth` (variants.md §2 defines it at 390 too). Nothing else changed. Specimens: `s-hero.html` (every layout, wall and ink) and `home-hero-first.html`
 (the home page with the hero in place of the Easel). On the home page `signature.experience` comes first. The hero is the
 alternative first section, and it is also what the Easel falls back to when fewer than three source images are published.
 
@@ -29,7 +29,9 @@ Wall label: the story number and title ("No. 01 · Weddings · Hands, henna and 
 
 ## 3. Themes and motion
 - **Themes:** wall (default), smoke, ink (`s-hero.html` shows ink).
-- **Motion variants:** `none` (prototype), `entrance.hang`, and `drift.depth` (≥ 1024 only, Tier 1/2) from `design/motion/variants.md`.
+- **Motion variants (v1.2):** `none`, `entrance.hang`, `reveal.exposure`, `drift.depth`. Copied verbatim from `design/motion/variants.md` §3, row `hero.cinematic` (l.71, unchanged since `bff462f`; ADR-0017 part F; also identical at the S2-018 approved `a6ae2b2`). The registry binds this list from variants.md §3, never from this file (PD-014).
+  - **How the values apply** (variants.md §2 shared rules, restated, not changed): `entrance.hang` is the one first-paint exception and never animates the photo (the LCP). `reveal.exposure` and `drift.depth` are never applied to elements in the initial viewport at load, so **when the hero is the first section (`home-hero-first.html`, or the Easel fallback) `reveal.exposure` is allowed by the registry but has no visible effect: the print renders at rest**. It animates only for a hero placed below the first viewport. `drift.depth` runs at Tier 1/2 only (static at Tier 3/4), ±8 px at 390 and ±16 px at ≥ 1024, on the print wrapper.
+  - **Home composition:** the prototype uses `none`; `entrance.hang` is the recommended value when the hero is first.
 - **Tier 4:** the rest composition shown, with nothing hidden and nothing offset.
 - **Reduced motion:** identical to Tier 4.
 

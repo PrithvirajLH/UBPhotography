@@ -97,6 +97,10 @@ const img4x5 = (name, sizes, { eager = false, priority = false, alt = ALT[name] 
   return `<img class="${cls}" style="--wait:${R[name].dom}" src="assets/img/${pick(name, '4x5', 480).file}" srcset="${srcset(name, '4x5')}" sizes="${sizes}" width="${L.w}" height="${L.h}" alt="${esc(alt)}"${priority ? ' fetchpriority="high"' : ''}${eager ? '' : ' loading="lazy"'} decoding="async">`;
 };
 // art-directed picture: 4:5 below 1024, whole frame (3:2) from 1024
+// S2-020 (DEF-S2-018-04): the Easel stage-full `sizes` equals the photo-window width per breakpoint (signature.experience.md §5,
+// signature-spec v4 §1.1 at a6ae2b2). vh, not svh: on phones vh is the large viewport, so the hint can only overestimate.
+const EASEL_SIZES_SM = '(min-width: 768px) min(100vw - 112px, 62.4vh - 70.4px), (min-width: 600px) min(100vw - 104px, 62.4vh - 64px), min(100vw - 24px, 62.4vh - 64px)';
+const EASEL_SIZES_LG = 'min(117vh - 198px, 100vw - 132px, 1164px)';
 const picArt = (name, sizesSmall, sizesLg, opts = {}) => {
   const O = largest(name, 'orig');
   return `<picture><source media="(min-width: 1024px)" srcset="${srcset(name, 'orig')}" sizes="${sizesLg}" width="${O.w}" height="${O.h}">${img4x5(name, sizesSmall, opts)}</picture>`;
@@ -208,7 +212,7 @@ const signature = ({ layout = 'stage-full', theme = 'wall', id = 'sig', h = 'h1'
   return `<section class="sig${layout === 'stage-inset' ? ' sig--inset' : ''}" data-surface="${theme}" aria-labelledby="${id}-h" data-easel data-start="${frame}">
   <figure class="easel-fig">
     <div class="stage" data-stage>
-      <div class="photo-win">${picArt(f.img, layout === 'stage-inset' ? 'calc(100vw - 64px)' : 'calc(100vw - 24px)', '(min-width: 1440px) 1164px, calc(100vw - 132px)', { eager: true, priority: isH1, cls: 'easel-img' })}<span class="e4c e4c--l" aria-hidden="true"></span><span class="e4c e4c--r" aria-hidden="true"></span></div>
+      <div class="photo-win">${picArt(f.img, layout === 'stage-inset' ? 'calc(100vw - 64px)' : EASEL_SIZES_SM, layout === 'stage-inset' ? '(min-width: 1440px) 1164px, calc(100vw - 132px)' : EASEL_SIZES_LG, { eager: true, priority: isH1, cls: 'easel-img' })}<span class="e4c e4c--l" aria-hidden="true"></span><span class="e4c e4c--r" aria-hidden="true"></span></div>
     </div>
     <div class="rail" role="group" aria-label="Print controls" data-rail>
       <button class="btn-line btn-ff" type="button" aria-pressed="false" data-ff>${I.frame}<span>Full frame</span></button>
@@ -347,7 +351,7 @@ const contactCta = ({ layout = 'panel', theme = 'ink', id = 'contact' } = {}) =>
 };
 
 // ---------- pages ----------
-const lcpPreload = (name) => `<link rel="preload" as="image" href="assets/img/${pick(name, '4x5', 828).file}" imagesrcset="${srcset(name, '4x5')}" imagesizes="calc(100vw - 24px)" media="(max-width: 1023.98px)" fetchpriority="high">\n`;
+const lcpPreload = (name, sizes = 'calc(100vw - 24px)') => `<link rel="preload" as="image" href="assets/img/${pick(name, '4x5', 828).file}" imagesrcset="${srcset(name, '4x5')}" imagesizes="${sizes}" media="(max-width: 1023.98px)" fetchpriority="high">\n`;
 const homeMain = ({ tcount = 3 } = {}) => [
   signature({}),
   featured({}),
@@ -359,8 +363,8 @@ const homeMain = ({ tcount = 3 } = {}) => [
   contactCta({}),
 ].join('\n');
 const pages = [];
-pages.push(page('index.html', 'Home', homeMain(), { preloadLcp: lcpPreload('wedding-hands-held-ceremony') }));
-pages.push(page('home-zero-testimonials.html', 'Home with zero testimonials', homeMain({ tcount: 0 }), { preloadLcp: lcpPreload('wedding-hands-held-ceremony') }));
+pages.push(page('index.html', 'Home', homeMain(), { preloadLcp: lcpPreload('wedding-hands-held-ceremony', EASEL_SIZES_SM) }));
+pages.push(page('home-zero-testimonials.html', 'Home with zero testimonials', homeMain({ tcount: 0 }), { preloadLcp: lcpPreload('wedding-hands-held-ceremony', EASEL_SIZES_SM) }));
 pages.push(page('home-hero-first.html', 'Home, hero.cinematic first', [hero({ priority: true }), featured({}), collections({}), teaser({ which: 'films', theme: 'ink' }), teaser({ which: 'services', layout: 'media-right' }), teaser({ which: 'about' }), testimonials({}), contactCta({})].join('\n'), { preloadLcp: lcpPreload('wedding-hands-held-ceremony') }));
 
 const specPage = (file, title, intro, blocks) => page(file, title, `<header class="sec-head"><p class="room t-label">Section specimens</p><h1 class="t-l" id="spec-h">${title}</h1><p class="intro">${intro}</p></header>\n${blocks.map(([t, html]) => specTag(t) + '\n' + html).join('\n')}`);

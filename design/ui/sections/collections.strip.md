@@ -1,6 +1,7 @@
 # collections.strip — layouts and states
 
-Spec version: ui-home-v1 (S1-008). Specimen: `s-collections.html`. On the home page it is Room II, strip, on smoke.
+Spec version: **ui-home-v1.2** (S2-020, ds-v1.2; was ui-home-v1, S1-008, approved at 3a2b7a7 and unchanged in v1.1). Specimen: `s-collections.html`. On the home page it is Room II, strip, on smoke.
+**v1.2 change note (S2-020; PD-012, PD-014; source REV-S2-019-01 DEF-S2-019-02):** the §3 motion list is copied verbatim from `design/motion/variants.md` §3. v1 listed `reveal.fade`, which is not allowed for this type. Nothing else changed.
 
 ## 1. Fields (content model §4.3)
 `heading` (T1 80, default "Collections"), `source` (`all` | `selected`), `collection_ids` (≤ 20 when selected).
@@ -17,7 +18,7 @@ With more than 5 collections the lg strip wraps to further rows of 5. Nothing is
 
 ## 3. Themes, motion
 - **Themes:** smoke (home), wall, ink.
-- **Motion:** `none` and `reveal.fade`. Tier 4 shows the rest state.
+- **Motion (v1.2, DEF-S2-019-02):** `none`, `reveal.stagger`. Copied verbatim from `design/motion/variants.md` §3, row `collections.strip`, `work.index`, `collection.projects`, `films.index`, `gallery.grid`, `services.list`, `recognition.list` (l.74, unchanged since `bff462f`; ADR-0017 part F; also identical at the S2-018 approved `a6ae2b2`). The registry binds this list from variants.md §3, never from this file (PD-014). Tier 4 shows the rest state.
 
 ## 4. Images
 - Thumbs at 4:5 in 320/480 renditions. Strip below 1024 uses `sizes="64px"`, so DPR 1–3 picks the 320 w file (13.7–15.1 KB each in the JPEG stand-in).

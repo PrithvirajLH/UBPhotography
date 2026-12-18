@@ -1,18 +1,18 @@
-# UB Photography design tokens (ds-v1.1)
+# UB Photography design tokens (ds-v1.2)
 
-- **Task:** S1-007 (ds-v1, APPROVED 93.8 at `030c7ff`, REV-S1-007-01) · **Patch:** S1-008 · **Label:** `ds-v1.1` · **Owner:** ui-ux-designer · **Date:** 2026-12-18 · **Status:** ds-v1.1 ready for creative re-review together with S1-008. This document is not an approval. **Section 18 lists every ds-v1.1 change** (DEF-S1-007-01, -02, -03 and the Q6 design decision).
+- **Task:** S1-007 (ds-v1, APPROVED 93.8 at `030c7ff`, REV-S1-007-01) · **Patch:** S1-008 · **Label:** `ds-v1.1` · **Owner:** ui-ux-designer · **Date:** 2026-12-18 · **Status:** ds-v1.1 ready for creative re-review together with S1-008. This document is not an approval. **Section 18 lists every ds-v1.1 change** (DEF-S1-007-01, -02, -03 and the Q6 design decision). **ds-v1.2** (S2-020, PD-012 / PD-014 / PD-016) republishes one motion token value from motion-spec-v4 and moves the validator's motion baseline to `a6ae2b2`; **section 19 lists every ds-v1.2 change**.
 - **Single source of truth:** `design/design-system/tokens.json`. The builder converts it to `tokens.css` in S2-003. This file explains every token. Section 13 lists them all, and section 12 holds the full contrast table. Both are generated from tokens.json and checked by the validator.
 - **Direction:** D1 "Salon" (ADR-0016; owner preference UD-003). Working names and values come from `design/ui/directions/D1/README.md` §2–§4 at `cf6d43a`. Section 14 lists every change from those working names.
-- **Motion:** the `motion` group is copied verbatim from `design/motion/motion-tokens.md` **motion-spec-v2 at commit `bff462f`**. The Easel rest-edge values come from `signature-spec.md` §1.2 and the hero print shadow name from `variants.md` §2 at the same commit (section 11).
+- **Motion:** the `motion` group is copied verbatim from `design/motion/motion-tokens.md` **motion-spec-v4 at commit `a6ae2b2`** (S2-018, REV-S2-018-02 APPROVED 94.1; ds-v1.2). Until ds-v1.2 it cited motion-spec-v2 at `bff462f`; the only value that differs between the two is `t4.swap.minSpacingMs` (§19). The Easel rest-edge values come from `signature-spec.md` §1.2 and the hero print shadow name from `variants.md` §2 at the same commit (section 11).
 - **Validate:** `node design/design-system/tools/check-tokens.mjs`. It needs Node ≥ 20 and Git, and exits 1 on any failure. `--write` regenerates the two generated blocks, and `--md` prints the contrast table.
-  Last run (ds-v1.1): 360 tokens, every reference resolves, 45 motion rows verbatim, 9 breakpoints, 2 families, 73,252 B fonts, one 21,032 B preload, 2 palettes, **238 contrast pairs and 0 failures**.
+  Last run (ds-v1.2, S2-020): 360 tokens, every reference resolves, 45 motion rows verbatim at `a6ae2b2` (51 tokens), 9 breakpoints, 2 families, 73,252 B fonts, one 21,032 B preload, 2 palettes, **238 contrast pairs and 0 failures**.
 - **Placeholders:** no brand fact is defined here. The wordmark tokens style a typographic PLACEHOLDER (brand facts B1/B2), and every placeholder renders with the PLACEHOLDER label component (`components/placeholder-label.md`).
 
 ## Contents
 1. How the builder consumes tokens · 2. Colour · 3. Theme binding (RN-07) · 4. Typography and fonts · 5. Space, grid and breakpoints ·
 6. Sizes and targets · 7. Borders, radius and the focus ring · 8. Elevation and the matted print · 9. Image composition ·
 10. Z-index and layers · 11. Motion · 12. Contrast table (generated) · 13. Token inventory (generated) · 14. Changes from the D1 working names ·
-15. Carried defects · 16. Self-check against the acceptance criteria (not approval) · 17. Open questions · 18. ds-v1.1 change log
+15. Carried defects · 16. Self-check against the acceptance criteria (not approval) · 17. Open questions · 18. ds-v1.1 change log · 19. ds-v1.2 change log
 
 ---
 
@@ -311,13 +311,13 @@ Geometry is unchanged: 390 × 482 stage, 12 px mat, 366 × 458 photo (signature-
 
 - **The contact sheet, menu and viewer** are native `<dialog>` opened with `showModal()`. They render in the browser **top layer** with an inert background, so they need no z-index.
 
-## 11. Motion (verbatim, motion-spec-v2 at `bff462f`)
+## 11. Motion (verbatim, motion-spec-v4 at `a6ae2b2`; was motion-spec-v2 at `bff462f` until ds-v1.2)
 - **Contents:** 45 table rows of `motion-tokens.md` §1–§3 are carried by 51 tokens.
   - Rows naming several tokens are split: `ease.sheet.in` / `ease.sheet.out`, `easel.slot.width` / `.height`, and the five `gesture.*` values.
   - Every token keeps the spec's exact name as its key.
   - Each carries `$extensions.ub.specKey` and `spec`, the **verbatim first and value cells** of its source row.
-  - The validator re-reads the file at `bff462f` with `git show` and compares the strings byte for byte. It also confirms that `design/motion/` in the working copy equals `bff462f`.
-- **16 rule values** that are not table rows are quoted from the same files at `bff462f`, and each quote is checked as a substring of its source:
+  - The validator re-reads the file at `a6ae2b2` (`MOTION_COMMIT`; ds-v1.2, was `bff462f`) with `git show` and compares the strings byte for byte. It also confirms that `design/motion/` in the working copy equals `a6ae2b2`.
+- **16 rule values** that are not table rows are quoted from the same files at `a6ae2b2` (all 16 quotes are still present verbatim there), and each quote is checked as a substring of its source:
   - IntersectionObserver threshold and rootMargin, stagger caps, the slideshow interval;
   - the viewer slide and open timings, sheet translate and reduced-motion rules;
   - the variant parameters from `variants.md` §2;
@@ -1062,7 +1062,7 @@ Generated from tokens.json (360 tokens). Every token path is listed with its typ
 | `motion.easel.rest.edge` | reference | `{elevation.easel.*}` | Rest-state edges E1-E5 and E4c. 390 defaults are published in elevation.easel.*; the controller recomputes them at runtime. |
 | `motion.flash.window.maxStarts` | number | `2` | Sliding window: fewer than 2 cycle starts in (t - 1000, t]. Tiers 1-3. |
 | `motion.flash.window.ms` | duration | `1000ms` | Sliding-window length on the wall clock (never paused). |
-| `motion.t4.swap.minSpacingMs` | duration | `250ms` | Tier 4 minimum spacing between swaps. |
+| `motion.t4.swap.minSpacingMs` | duration | `334ms` | Tier 4 minimum spacing between swaps, measured between the frame timestamps that apply swaps (<= 3 swaps start in any half-open 1000 ms window). ds-v1.2: republished from motion-tokens.md v4 at a6ae2b2 (was 250ms; DEF-S2-018-03, ADR-0017 PN-2). |
 | `motion.gesture.edge` | dimension | `20px` | Swipe must start more than 20 px from both viewport edges. |
 | `motion.gesture.commit` | dimension | `32px` | Swipe commits at \|dx\| >= 32 px. |
 | `motion.gesture.ratio` | number | `1.5` | Swipe commits only if \|dx\| >= 1.5 x \|dy\|. |
@@ -1153,3 +1153,43 @@ ds-v1 was approved at `030c7ff` (REV-S1-007-01, 93.8). ds-v1.1 changes only what
 | 5 | Same rule as DEF-S1-007-01, found while designing the S1-008 shell | The ≥ 1024 header nav gap was 4; it is now **8**, so nav targets meet the ≥ 8 px spacing rule and a focused nav link's ring never touches its neighbour | `components/header.md` §1, §4 |
 
 **Validator:** `node design/design-system/tools/check-tokens.mjs` passes after the patch: 360 tokens, all documented, 238 contrast pairs, 0 failures, motion verbatim at `bff462f`.
+
+## 19. ds-v1.2 change log (S2-020 patch; re-review required)
+ds-v1.1 was approved with S1-008 / S2-019. ds-v1.2 makes the design system agree with the approved motion spec v4
+(`a6ae2b2`, REV-S2-018-02) and with the ui-home v1.1 shell and section specs (REV-S2-019-01). **Decisions:** PD-012,
+PD-014, PD-016. **Sources:** REV-S2-019-01 (DEF-S2-019-01, -02, §6 observations), REV-S2-018-01 / -02 (DEF-S2-018-04,
+the token republish, the check-tokens baseline), REV-S2-015-01 / -02 (DA-3, DA-4, DA-6).
+
+**Token values: exactly one change, republished from motion-tokens.md v4 §3 (DEF-S2-018-03, ADR-0017 PN-2).** No colour,
+type, space, radius, elevation, z-index or breakpoint value changed, and no contrast pair was added or removed (238 pairs,
+0 failures, as before).
+
+| Token | Old → new | `$extensions.ub.spec` (verbatim value cell of motion-tokens.md §3 at `a6ae2b2`) | Meaning |
+|---|---|---|---|
+| `motion.t4.swap.minSpacingMs` (the motion-tokens v4 table calls it "tokens.json `motion.flash.t4SwapMinSpacingMs`", after its suggested §8 shape; in this file the token keeps its spec name `t4.swap.minSpacingMs`) | **250ms → 334ms** | `**334 ms** (v4; was 250)` | A Tier 4 swap is applied only in a frame ≥ 334 ms after the frame that applied the previous swap, so ≤ 3 swaps start in any half-open 1000 ms window (a tightening) |
+
+| # | Item | Change | Files |
+|---|---|---|---|
+| 1 | Validator baseline (PD-012, R-058) | `MOTION_COMMIT` `bff462f` → **`a6ae2b2`** (S2-018's approved artifact_version). Every other check is unchanged. Result: 45 rows of motion-tokens.md §1–§3 carried by 51 tokens (same counts as at `bff462f`), 16 quotes found, `design/motion/` equals `a6ae2b2`, contrast 238 / 0, exit 0 | `tools/check-tokens.mjs` (constant and header comment only) |
+| 2 | Token republish | The value above; `meta.version` ds-v1.1 → **ds-v1.2**; `meta.motionSource` → motion-spec-v4 / `a6ae2b2`; `meta.changelog` names this section. The generated inventory row (§13) was regenerated with `--write` | `tokens.json`, §13 here, header and §11 citations here |
+| 3 | Skip link placement (PD-012; S2-019 open item) | States the ui-home v1.1 rule of `shell/a11y-map.md` §1: DOM banner → skip link → header; focused at its static position under the banner (`top: auto; margin-top: 6px`), top of page without a banner. "8 px from the top edge" withdrawn | `components/skip-link.md` |
+| 4 | Film poster Play pill (PD-012; S2-019 open item) | The poster row says the pill sits **below the poster in the wall label, never over the photograph** (`teaser.link.md` v1.1, D1) | `components/matted-print.md` |
+| 5 | DA-3 | Viewer loading row: a 200 ms step to the LQIP (`viewer.slide`), then a 150 ms sharpen (`dur.quick.caption`); instant cuts via `dominant_color` at T4 | `components/viewer.md` §3 |
+| 6 | DA-4 | Viewer limiter: every rendered viewer change (manual and slideshow) plus the open, with close recorded, at every tier; completion times | `components/viewer.md` §9 |
+| 7 | DA-6 | Fixed caption reservation per viewer instance, **cap 102 px** (compact 66 px below 400 px tall), "More" defined at 390 and 1440, coordination note for S2-014 | `components/viewer.md` §1, §4, §4.1 |
+| 8 | Film item scope note | The viewer's film facade keeps its approved behaviour (portfolio.md at `67ddcb4`); the note explains why the D1 wall-print rule does not change it. No behaviour change | `components/viewer.md` §2 |
+
+**Section specs changed in the same patch (ui-home v1.2; outside this file):** `design/ui/sections/featured.work.md`,
+`collections.strip.md`, `teaser.link.md` (motion lists verbatim from `variants.md` §3, DEF-S2-019-02; teaser bottom
+padding ≥ 768, DEF-S2-019-01), `hero.cinematic.md` (full `variants.md` §3 row), `signature.experience.md` (motion spec v4
+rows, `sizes`, E4c with the chamfer lines, 334 ms; DEF-S2-018-04). Prototype: `design/prototypes/ui-home/` (CSS for the
+teaser padding and the v4 Easel geometry, `sizes` in `tools/build-pages.mjs`, pages regenerated).
+
+**Known stale text, deferred (no value change allowed in this patch):** §8.2 still describes `elevation.easel.e1.lgReference`
+for W 1200 × H 800, `elevation.easel.e4c` as 12 × 6 px strips, and the chamfer as "no static default is published".
+signature-spec v4 §1.2 now publishes the 1440 E1 (`8.41px 5.72px 4.28px`), the 5 px / 8 px E4c strips and static chamfer
+values. Until a ds token patch republishes them, **`design/ui/sections/signature.experience.md` v1.2 §4 is the reference for
+those static values**, and the build computes them with the shared rest function in any case (open question for the planner).
+The §8.2 heading's "at `bff462f`" refers to values that are unchanged at `a6ae2b2`.
+
+**Validator:** `node design/design-system/tools/check-tokens.mjs` exits 0 after the patch (all checks passed).
