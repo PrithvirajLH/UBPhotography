@@ -1,8 +1,9 @@
 # Dependencies & Critical Path
 
 Owner: product-planner. The graph the machine checks is `tasks.json` (`dependencies`); `validate-studio` rejects unknown
-ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S2 plan
-(2026-12-18; S2-003 += S2-002, S2-010 += S2-019; lanes in `sprints/S2-plan.md` §3). Before: S1-004
+ids and cycles. This document explains the graph, the critical path and the safe parallel lanes. Last refined: S2-001 deviation
+decisions (2026-12-18; new S2-020, S2-017 += S2-020). Before: S2 plan (2026-12-18; S2-003 += S2-002, S2-010 += S2-019;
+lanes in `sprints/S2-plan.md` §3). Earlier: S1-004
 (2026-12-17; UD-004 edges for S3-015..017 and S7-007). Previous: S0-007 (2026-12-12). Per-task file ownership is in each task's `owned_paths`.
 
 ## Rules used in the graph
@@ -64,6 +65,7 @@ S2-001 ─┬─► S2-002 ─► S2-009 ─┐
         ├─► S2-008 ─────────────────────────────────────────────► S2-017
         └─► S2-013 (QA harness) ─────────────────────────────────► S2-017
 Design track (parallel): S2-018 (motion) ∥ S2-019 (ui) first, then S2-014 (ui, S3 pages, after S2-019), S2-015 (motion, S3 motion)
+S2-018 + S2-019 ─► S2-020 (ds wording + check-tokens baseline; ui-ux-designer) ─► S2-017
 ```
 Parallel lanes once S2-001 is done — **superseded by `sprints/S2-plan.md` §3 (2026-12-18)**; kept for history:
 - L1 builder: S2-002 → S2-009 (`scripts/check-budgets.mjs`, `src/motion/` runtime)
@@ -154,3 +156,16 @@ deployment, optional for sprint closure).
 - `node scripts/validate-studio.mjs`: 105 tasks, dependencies valid, no cycles. Project critical path recomputed from
   tasks.json: unchanged at 43 tasks (S1-010 → S2-003 → S2-010 → S2-011 → S2-012 → S2-017 → S3-004 …). Inside S2, by
   effort: S2-001 → S2-004 → S2-007 → S2-010 → S2-011 → S2-012 → S2-017 → S2-016.
+
+## S2-001 deviation dependency changes (2026-12-18)
+- **New S2-020** (ui-ux-designer; deps S2-018, S2-019): ds-v1 `skip-link.md` and `matted-print.md` wording aligned to
+  ui-home v1.1, and the `check-tokens.mjs` motion baseline moved from `bff462f` to S2-018's approved version (PD-012).
+- **S2-017 += S2-020**: the integration run requires `check-tokens` exit 0 on the integrated commit.
+- No edge from S2-020 to S2-010/S2-011: their PD-012 precedence ACs name ui-home v1.1 as the source, so the builders do not
+  wait for the wording patch. Files are disjoint (`design/design-system/components/{skip-link,matted-print}.md`,
+  `design/design-system/tools/check-tokens.mjs`; no other task owns them).
+- **Ownership (no edge):** `cloudflare.config.ts` → S2-008 (PD-010); `src/sections/rules/featured-no-repeat.ts` and
+  `tests/unit/featured-work/` → S2-011 (PD-011). Both disjoint from every other S2 task's `owned_paths`.
+- Critical path recomputed from tasks.json: unchanged at 43 tasks. S2-020's chain to S2-017 (… S1-008 → S2-018 → S2-020 →
+  S2-017) is shorter than the S1-010 → S2-003 → S2-010 → S2-011 → S2-012 → S2-017 chain. `validate-studio`: 106 tasks,
+  dependencies valid, no cycles.

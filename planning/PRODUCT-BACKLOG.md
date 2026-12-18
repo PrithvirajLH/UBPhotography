@@ -54,7 +54,7 @@ Goal: Three visual directions and three motion concepts, the selected signature 
 | S1-009 | ADR-0017: motion budget refinement and registry enum binding (motion/theme names) | planning | product-planner | — | S1-005, S1-007 | done |
 | S1-010 | S1 integration: design handoff index and sprint demo | ops | orchestrator | — | S1-006, S1-008, S1-009 | done |
 
-## S2 — Foundation & cinematic homepage slice (19 tasks, sprint planned: `sprints/S2-plan.md`)
+## S2 — Foundation & cinematic homepage slice (20 tasks, sprint active: `sprints/S2-plan.md`)
 
 Goal: Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, registry, sanitisation, security headers) and the cinematic homepage vertical slice across motion tiers on the static seed adapter; dual-track S3 designs.
 
@@ -76,9 +76,10 @@ Goal: Foundation scaffold (toolchain, QA devDependencies, budgets, tokens, regis
 | S2-014 | S3 page designs (dual-track): work index, collection, project story, films, gallery viewer, film player states | design | ui-ux-designer | creative | S1-007, S1-008, S2-019 | backlog |
 | S2-015 | S3 motion specs: gallery reveals, viewer transitions, film facade transitions | motion | motion-designer | creative | S1-005, S1-006 | ready |
 | S2-016 | User task: owner physical-device check #1 (S2 homepage) on a mid-range Android phone and an iPhone | ops | user | user | S2-017 | backlog |
-| S2-017 | S2 integration: regression on the integrated commit and sprint demo (runnable homepage increment) | qa | qa-performance | qa | S2-002, S2-003, S2-005, S2-007, S2-008, S2-010, S2-011, S2-012, S2-013 | backlog |
+| S2-017 | S2 integration: regression on the integrated commit and sprint demo (runnable homepage increment) | qa | qa-performance | qa | S2-002, S2-003, S2-005, S2-007, S2-008, S2-010, S2-011, S2-012, S2-013, S2-020 | backlog |
 | S2-018 | Motion spec v3 and Easel prototype v2: S1-006 review fixes before the motion build | motion | motion-designer | creative | S1-006, S1-008 | ready |
 | S2-019 | Homepage design patch (ui-home v1.1): S1-008 review fixes before the homepage build | design | ui-ux-designer | creative | S1-008 | ready |
+| S2-020 | Design-system patch: skip-link and matted-print wording aligned to ui-home v1.1; check-tokens motion baseline moved to the S2-018 approved version | design | ui-ux-designer | creative | S2-018, S2-019 | backlog |
 
 ## S3 — Portfolio, collections & cinematography (17 tasks, sprint planned)
 
@@ -265,16 +266,26 @@ ids `C-A-<adr>-<n>`) to the acceptance criteria of 19 tasks. The full text of ea
   demo: `sprints/S2-plan.md`. PD-009 sets the shared-file protocol for parallel builder lanes.
 - New edges: S2-003 += S2-002; S2-010 += S2-019. New risks R-052 … R-055.
 
+## S2-001 deviation decisions (2026-12-18)
+- ADR-0018: `@astrojs/cloudflare` 15 uses `cloudflare.config.ts` and the `cf` CLI (wrangler not installed); local preview is
+  `astro preview` on workerd; build output `.cloudflare/output/v1/`; `session: false` and `imageService: 'passthrough'`
+  (S2-008). ADR-0002 Amendment 1: BlueOak-1.0.0, CC0-1.0, 0BSD accepted; argparse (PSF-2.0) and `@img/sharp-*` exceptions
+  accepted with conditions. PD-010: `cloudflare.config.ts` → S2-008; `scripts/` scoped per file. PD-011: featured.work
+  no-repeat rule (S2-011 render, S2-007 seed, S5-011 design, S6-002 Studio hint). PD-012: new S2-020 (ds wording +
+  check-tokens baseline). PD-013: npm audit moderates accepted as R-057.
+- ACs refined: S2-001 (wording only), S2-002, S2-006, S2-007, S2-008, S2-010, S2-011, S2-013, S2-016, S2-017, S3-003,
+  S3-005, S5-010, S5-011, S6-002. New risks R-056 … R-058.
+
 ## Counts
 | Sprint | Tasks | of which user tasks |
 |---|---|---|
 | S0 | 8 | 1 |
 | S1 | 10 | 0 |
-| S2 | 19 | 1 |
+| S2 | 20 | 1 |
 | S3 | 17 | 5 |
 | S4 | 15 | 6 |
 | S5 | 12 | 3 |
 | S6 | 8 | 0 |
 | S7 | 7 | 0 |
 | S8 | 9 | 3 |
-| **Total** | 105 | 19 |
+| **Total** | 106 | 19 |

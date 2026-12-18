@@ -260,6 +260,10 @@ rework rounds on S0-004.
 - **Licence / cost:** all tools are free. npm registry downloads are covered by S0-008(b) (QA tools) and by the S2
   scaffold task.
 - **Sources:** A1, A2, A25, BA §1; builder concurrence `docs/technical/S0-adr-concurrence.md` (V8, V10, C-0002-3, C-0002-4).
+- **Amendment 1 (S2-001 licence allowlist, 2026-12-18; decision and status unchanged).** BlueOak-1.0.0, CC0-1.0 and 0BSD join
+  the allowlist; argparse (PSF-2.0) becomes a named exception; the `@img/sharp-*` prefix exception implements the existing
+  LGPL clause. Full text, reasons and conditions: "ADR-0002 Amendment 1" in the S2-001 deviations section at the end of this
+  file. **The `wrangler` 4.173.1 row above is superseded by ADR-0018** (wrangler is not installed; `cf` 1.1.0 replaces it).
 
 ## ADR-0003 — Framework and rendering model: Astro 7 on Cloudflare Workers; React 19 only for UB Studio
 - **Status:** accepted (provisional; re-open triggers below) · **Date:** 2026-12-12
@@ -843,6 +847,9 @@ rework rounds on S0-004.
 - **Licence / cost:** MIT / Apache-2.0 / MPL-2.0; $0. Lighthouse mobile reference profile: simulated Slow 4G, 150 ms RTT,
   1,638.4 Kbps, 4x CPU [A19].
 - **Sources:** A1, A19, A23, A25; BA §10; builder concurrence `docs/technical/S0-adr-concurrence.md` (ADR-0011 OBJECT, V8).
+- **Superseded in part by ADR-0018 (2026-12-18):** "`wrangler dev`/preview" in the Lighthouse row and "Astro/wrangler" in
+  the BA agreement line now read `astro preview` (workerd, @astrojs/cloudflare 15) or a local compressing static server over
+  the build output (C-0011-2 unchanged: compressed responses only). The tool choices and licences are unchanged.
 
 ## ADR-0012 — Repository layout: single Astro project, no monorepo
 - **Status:** accepted · **Date:** 2026-12-12
@@ -885,6 +892,9 @@ rework rounds on S0-004.
   files are builder-owned.
 - **Licence / cost:** n/a.
 - **Sources:** A24 (Astro project structure, accessed 2026-12-12); BA §0, §11; ARCHITECTURE-PRINCIPLES layout section; S0-001 (pnpm/corepack absent).
+- **Superseded in part by ADR-0018 (2026-12-18):** the root file `wrangler.jsonc` in the layout above is replaced by
+  `cloudflare.config.ts`; build output is `.cloudflare/output/v1/` (git-ignored), not `dist/`. One project, one lockfile and
+  the `src/` layout are unchanged.
 
 ## ADR-0013 — Development workflow: Docker NOT required; ffmpeg NOT required (R-010, R-011)
 - **Status:** accepted · **Date:** 2026-12-12
@@ -921,6 +931,11 @@ rework rounds on S0-004.
   tasks (Neon UA-4, Mux UA-6, Cloudflare UA-1/UA-2/UA-7) and deployments (UA-8/UA-9) remain for S0-007 to create.
 - **Licence / cost:** wrangler is MIT OR Apache-2.0; $0.
 - **Sources:** A1, A4, A14, A17, S16; S0-003 §8; BA §1, §5.1, §6.2.
+- **Superseded in part by ADR-0018 (2026-12-18):** "the workerd tooling from npm (`wrangler` 4.173.1)" and "wrangler is MIT OR
+  Apache-2.0" now read: workerd via `@astrojs/cloudflare` 15 / `@cloudflare/vite-plugin`, configured by `cloudflare.config.ts`
+  with the `cf` 1.1.0 CLI (MIT OR Apache-2.0). C-0013-1 now reads "`astro dev`, `astro build` and `astro preview`". Docker
+  and ffmpeg remain not required; the bindings-emulation question (R2/KV without an account) stays unverified and is not
+  needed in S2 (no bindings, ADR-0018). Cost unchanged ($0).
 
 ## ADR-0014 — Performance budgets (initial; mobile-first, UD-001)
 - **Status:** accepted · **Date:** 2026-12-12
@@ -1622,3 +1637,233 @@ An objection backed by evidence re-opens the ADR.
   https://eslint.org/docs/latest/use/configure/configuration-files (accessed 2026-12-18); npm scripts: "Pre and post
   commands with matching names will be run for those as well (e.g. premyscript, myscript, postmyscript)",
   https://docs.npmjs.com/cli/v11/using-npm/scripts (accessed 2026-12-18).
+
+---
+
+# S2-001 deviations: planner decisions (2026-12-18)
+
+Recorded by product-planner from the orchestrator brief on the S2-001 build handoff (commit `76cfaf6`, status `in_review`,
+QA attempt 1 running in parallel). Files read: `cloudflare.config.ts`, `astro.config.mjs`, `scripts/check-licences.mjs`,
+`docs/technical/dev-workflow.md`, `docs/technical/licences.md`. Read-only checks by the planner on 2026-12-18:
+`npm audit --json` (0 low, 5 moderate, 0 high, 0 critical), `npm ls css-what svgo`, and
+`node design/design-system/tools/check-tokens.mjs` (1 failure: "design/motion/ differs from bff462f").
+Nothing in this section changes S2-001's status, evidence or `artifact_version`.
+
+## ADR-0018 — Cloudflare adapter 15 toolchain: `cloudflare.config.ts` + `cf` CLI replace wrangler; build output `.cloudflare/output/v1/`; sessions off, no runtime image service
+- **Status:** accepted · **Date:** 2026-12-18 · **Supersedes in part:** the wrangler references in ADR-0002 (dependency
+  table row `wrangler` 4.173.1), ADR-0011 (Lighthouse run command "`wrangler dev`/preview"; "Astro/wrangler"), ADR-0012
+  (`wrangler.jsonc` in the root layout), ADR-0013 (workerd tooling "`wrangler` 4.173.1"; licence line) and the builder
+  concurrence condition **C-0013-1** text ("the wrangler preview"). ADR-0003 is **not** superseded: Option 2, the static
+  default, the on-demand route list and "`session: false`" all stand, and this ADR makes the last one enforceable.
+- **Context:** ADR-0003 selected Astro 7.5.1 + `@astrojs/cloudflare` 15.0.0. The S2-001 build found that adapter 15 no longer
+  reads `wrangler.jsonc`: the build fails with "Found `wrangler.jsonc` but no `cloudflare.config.ts`". The Astro adapter
+  guide (verified by the planner, [D1]) states: "The new version of the adapter drops the use of `wrangler` in favor of the
+  new `cf` CLI", "Migrate the Wrangler configuration to the new `cloudflare.config.ts`", and "Environment variables and
+  bindings are defined in your `cloudflare.config.ts` configuration file". The same page says `astro preview` "runs using
+  Cloudflare's `workerd` runtime". It also says that, by default, a KV namespace named `SESSION` and an Images binding named
+  `IMAGES` are "automatically provisioned when you deploy", that `imageService` defaults to `'cloudflare-binding'`, and
+  that "If your project does not use sessions, you can set `session: false`", after which no KV binding is configured.
+  The builder installed `cf` 1.1.0 (MIT OR Apache-2.0, per `docs/technical/licences.md`), did not install wrangler, and
+  observed the build output at `.cloudflare/output/v1/` with static assets (prerendered HTML included) at
+  `.cloudflare/output/v1/workers/default/assets/`, plus an adapter-generated `_headers` that sets `Cache-Control` only for
+  `/_astro/*`. The guide does not name the output directory (it uses `./dist` as an example), so the path is the
+  builder's observation on adapter 15.0.0 and must be re-checked on any adapter upgrade. Current `astro.config.mjs` sets
+  neither `session: false` nor `imageService`, so both defaults (SESSION KV, IMAGES binding) are live in the build.
+- **Options:**
+  1. **Adopt the adapter 15 toolchain as built** (`cloudflare.config.ts` via `cf/config`, `cf` CLI as a devDependency,
+     `astro preview` on workerd, output in `.cloudflare/output/v1/`), and make the S2 configuration explicit: sessions off,
+     image service `passthrough`, no bindings. Trade-off: `cf` 1.1.0 is a young CLI, and every task text that assumed
+     wrangler or `dist/` must be corrected (done below).
+  2. **Downgrade the adapter to a wrangler-based major (13.x) with wrangler 4.** Trade-off: ADR-0003's source [A4] says
+     adapter 15 is the line for Astro ≥ 7.4, and the only older pairing npm itself proposes is `@astrojs/cloudflare`
+     13.1.1 with `astro` 5.15.9 (`npm audit` fix, 2026-12-18); this reverses ADR-0003's Astro 7 choice, and none of its
+     re-open triggers has fired.
+  3. **Keep a `wrangler.jsonc` beside `cloudflare.config.ts` and install wrangler for preview.** Trade-off: two config
+     files for one Worker, one of them unread by the adapter (drift risk), plus a large unused dependency.
+  4. **Do nothing (keep the ADR text as is).** Trade-off: the build fails; S2-001 cannot pass C-0002-1.
+- **Decision:** **Option 1.**
+  1. Worker configuration lives in `cloudflare.config.ts` (`defineConfig` from `cf/config`). In S2 it declares the Worker
+     name and compatibility date only, and **no bindings** (no KV, R2, D1, Images or secrets). Later bindings (R2 in S5,
+     the Images binding for ingest per ADR-0008, secrets via `cf` per [D1]) are added by the task that needs them, each
+     named in that task's `owned_paths` and serialized like a dependency change (PD-009/PD-010).
+  2. `astro.config.mjs` sets **`session: false`** (ADR-0003) and the adapter option **`imageService: 'passthrough'`**
+     (ADR-0008: pre-generated renditions, "Astro's image service is set to `compile`/passthrough, so no runtime
+     optimisation happens"). `compile` is allowed only if S2-006 needs Astro's build-time image service, recorded in its
+     handoff. `cloudflare-binding` and `cloudflare` are not allowed. Effect: the adapter declares no `SESSION` KV and no
+     `IMAGES` binding, so a later `cf deploy` would not auto-provision either resource in the owner's account. Owner of
+     the change: **S2-008** (PD-010), verified by a test on the generated Worker configuration.
+  3. Local commands: `npm run dev` (`astro dev`), `npm run build` (`astro build`), `npm run preview` (`astro preview` on
+     workerd). These replace "`wrangler dev`" and "the wrangler preview" wherever tasks or conditions name them.
+  4. Build output: **`.cloudflare/output/v1/`**; client-served files at **`.cloudflare/output/v1/workers/default/assets/`**.
+     Every script or test that reads the build (S2-002 budgets, S2-008 built `_headers` and secrets guard, S2-006 bundle
+     scan, S2-013 Lighthouse server, S2-017) reads this path, **fails when it is missing or yields zero routes/files**
+     (no vacuous pass), and never reads a stale `dist/`.
+  5. The adapter-generated `_headers` is part of the output. S2-008 verifies the **built** file contains the security
+     rules from the header table and keeps the `/_astro/*` caching rule (or an equivalent rule from the table).
+  6. Deploy uses `cf deploy`. It stays out of scope until the user approves it (S3-003 for spike/preview Workers, S5-002 /
+     S6-004 for Workers Builds, UA-9 / S8-009 for production). `cf login`, `wrangler login` or any account prompt is a
+     stop-and-report blocker, as before.
+  7. **C-0013-1 now reads:** "In the S2 scaffold on this Windows machine, `astro dev`, `astro build` and `astro preview`
+     (workerd) start and serve a page with exit 0 and no Docker; the exact commands go in `docs/technical/`." The
+     measured standard (three commands, exit 0, no Docker) is unchanged; only the command name changes. **C-0011-2** is
+     unchanged in substance (Lighthouse only on compressed responses); because whether `astro preview` compresses is not
+     yet observed, S2-013 records it and otherwise uses a local compressing static server over the build output.
+- **Effect on free-tier and no-account constraints:** unchanged. The target stays Cloudflare Workers Free with static
+  assets served before the Worker [A4][A6]; no paid plan, product or account is introduced. Local dev, build, preview and
+  tests need no Cloudflare account (builder observation in S2-001; QA attempt 1 confirms or refutes it). The one new
+  exposure is deploy-time auto-provisioning of SESSION KV and IMAGES: it would create resources in the owner's account
+  (and consume the KV write quota ADR-0003 avoids, and Images free transformations [A9]) without a separate decision.
+  Decision 2 removes both before any deploy can happen, and S3-003's approval request must list every resource the deploy
+  creates.
+- **Consequences:** Task texts updated in `planning/tasks.json` (2026-12-18): S2-001 (AC 7 and AC 14 wording,
+  out_of_scope item 4, `owned_paths` notes; no measured standard changed), S2-002, S2-006, S2-008, S2-013, S2-016, S2-017,
+  S3-003, S3-005, S5-010. Proposed `docs/` edits for the orchestrator: `docs/technical/S0-adr-concurrence.md` C-0013-1 and
+  C-0011-2 (dated note, builder-owned; carry in the next builder task that touches the file, S2-009 already owns a dated
+  note there) and the ADR-0012 layout in `docs/ARCHITECTURE-PRINCIPLES.md` if it names `wrangler.jsonc`. New risk R-056.
+  Reversible: if `cf` or adapter 15 proves unworkable, Option 2 or 3 is re-evaluated as a new ADR.
+- **Licence / cost:** `cf` 1.1.0 MIT OR Apache-2.0 (on the ADR-0002 allowlist), `@astrojs/cloudflare` 15.0.0 MIT; wrangler
+  (MIT OR Apache-2.0) is no longer a dependency. $0.
+- **Builder concurrence:** originated by fullstack-builder (S2-001 handoff; `docs/technical/dev-workflow.md` "Cloudflare
+  adapter 15 differs from ADR-0003's text"). Concurrence on decision 2 (session/imageService) and decision 4 (no vacuous
+  pass): pending — relayed with S2-008.
+- **Sources:** [D1] https://docs.astro.build/en/guides/integrations-guide/cloudflare/ (accessed 2026-12-18; sections
+  "Upgrading to v15", `imageService`, `sessionKVBindingName`, "Sessions", "Preview"); A4, A6, A9 (S0-004 table);
+  ADR-0008 decision text; `docs/technical/dev-workflow.md` (S2-001).
+
+### ADR-0002 Amendment 1 — Licence allowlist after the S2-001 install (BlueOak-1.0.0, CC0-1.0, 0BSD; argparse; @img/sharp-*)
+- **Status:** accepted (amends ADR-0002; ADR-0002 decision and status unchanged) · **Date:** 2026-12-18
+- **Context:** ADR-0002 lists MIT, ISC, BSD-2/3, Apache-2.0, MIT OR Apache-2.0, MPL-2.0 (unmodified, dev only), LGPL only
+  for dynamically linked native binaries in build/dev tooling (sharp/libvips), and the GSAP Standard exception. The S2-001
+  tree (636 packages) also contains BlueOak-1.0.0 (6 packages: @isaacs/nonrecursive-glob-match, common-ancestor-path,
+  graceful-fs, lru-cache, minimatch, sax), CC0-1.0 (3: @speed-highlight/core, mdn-data, language-subtag-registry), 0BSD
+  (tslib) and PSF-2.0 (argparse 3.0.4). The builder extended `ALLOWED` and added named exceptions in
+  `scripts/check-licences.mjs` and asked the planner to accept or reject each.
+- **Options:** (a) accept each with conditions (chosen); (b) reject and replace the parents (astro, eslint, vite tooling
+  pull these transitively, so this means dropping core tools); (c) keep the strict list and fail the check (status quo:
+  `npm run licences` exits 1 and S2-001 fails C-0002-4).
+- **Decision (each item):**
+  | Item | Verdict | Reason | Condition |
+  |---|---|---|---|
+  | BlueOak-1.0.0 | **accept** (allowlist) | OSI-approved [L1] permissive licence with an express patent grant and no copyleft or source-disclosure duty [L1][L2] | none beyond notice retention |
+  | 0BSD | **accept** (allowlist) | OSI-approved, public-domain-equivalent; no attribution duty [L1][L3]; tslib may ship in client/Worker bundles, which is fine | none |
+  | CC0-1.0 | **accept** (allowlist) | Public-domain dedication with a fallback licence and no copyleft [L4]; FSF-libre, not OSI-approved [L1]; the 3 packages are data (mdn-data, language-subtag-registry) or a dev-time syntax highlighter | CC0 grants **no patent licence** (CC0 §4(a)) [L4]; acceptable for data and dev tooling. A CC0 package that lands in a client or Worker bundle is listed by name in `docs/technical/licences.md` |
+  | argparse 3.0.4, PSF-2.0 | **accept** (named exception, package name + exact licence string) | Permissive, no copyleft; requires keeping the copyright notice and licence text [L5]. The SPDX id `PSF-2.0` is **not** marked OSI-approved or FSF-libre on the SPDX list [L1] (the composite `Python-2.0` that contains it is both), which is why it is a named exception and not an allowlist entry; transitive dev tooling (js-yaml) | exception stays keyed to the name `argparse` and the string `PSF-2.0`; another PSF-licensed package needs its own entry |
+  | `@img/sharp-*`, Apache-2.0 AND LGPL-3.0-or-later | **accept** (prefix exception) | Already permitted by ADR-0002 ("LGPL only for dynamically linked native binaries in build/dev tooling (sharp/libvips)"); the prebuilt libvips is used unmodified as a separate shared library (ADR-0002 / BA §1 reading) [L6] | sharp runs **only at build time** (S2-006 prebuild); no sharp module or libvips binary may appear in the client or Worker output (new S2-006 AC). If sharp is ever needed at runtime, this amendment is re-opened |
+- **Observation (not a change):** `isAllowed()` returns `true` for the name `gsap` regardless of its licence string. GSAP is
+  not installed in S2-001. When S2-009 decides GSAP (PD-006), the exception should match the declared licence string as
+  argparse does; recorded as a note on S2-009's licence row, no new task.
+- **Consequences:** `scripts/check-licences.mjs` as committed at `76cfaf6` matches this decision. Proposed `docs/` change
+  for the orchestrator: in `docs/technical/licences.md`, retitle "Allowlist extension (needs planner confirmation)" to
+  "Allowlist extension (accepted, ADR-0002 Amendment 1)" and add the CC0 bundle-listing and sharp build-time conditions
+  (the file is S2-001-owned; carry it in an S2-001 rework if QA returns one, else in the next serialized licences.md
+  change under PD-009). Any further licence outside this list still fails the check and needs a planner decision.
+- **Licence / cost:** as above; $0.
+- **Builder concurrence:** originated by fullstack-builder (S2-001 handoff, `docs/technical/licences.md`); CONCUR implied
+  by the proposal; the sharp build-time condition is relayed with S2-006.
+- **Sources:** [L1] https://spdx.org/licenses/ (accessed 2026-12-18: BlueOak-1.0.0 OSI Y; 0BSD OSI Y; CC0-1.0 FSF Y, OSI
+  blank; PSF-2.0 both blank; Python-2.0 both Y; LGPL-3.0-or-later both Y); [L2] https://blueoakcouncil.org/license/1.0.0 (not re-fetched; licence text); [L3]
+  https://spdx.org/licenses/0BSD.html (not re-fetched; licence text); [L4] https://creativecommons.org/publicdomain/zero/1.0/legalcode (accessed 2026-12-18; §4(a) "No
+  trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected");
+  [L5] https://docs.python.org/3/license.html (not re-fetched; PSF licence text); [L6] https://sharp.pixelplumbing.com/install (accessed 2026-12-18: "Ready-compiled sharp and
+  libvips binaries are provided"; the page does not state the libvips licence or linkage, so the LGPL-3.0-or-later term is
+  read from the installed `@img/sharp-*` `package.json` licence fields as listed in `docs/technical/licences.md`, and the
+  dynamic-linking reading is BA §1 / ADR-0002's, not re-verified here); internal: `scripts/check-licences.mjs` and `docs/technical/licences.md` at `76cfaf6`.
+
+### PD-010 — `cloudflare.config.ts` ownership and per-file `scripts/` scope (PD-009 builder conditions) (accepted, reversible)
+- **Status:** accepted · **Date:** 2026-12-18
+- **Context:** The S2-001 builder recorded **CONCUR-WITH-CONDITIONS** on PD-009 (S2-001 handoff, relayed by the
+  orchestrator 2026-12-18): (1) assign `cloudflare.config.ts`, which after S2-001 is in nobody's `owned_paths`; (2) scope
+  `scripts/` per file, per task. ADR-0018 adds adapter options (`session`, `imageService`) to `astro.config.mjs`, which
+  PD-009 already gives to S2-008.
+- **Options:** (a) S2-008 owns both `cloudflare.config.ts` and the adapter options (chosen: one task holds every Worker /
+  security configuration file, so the session and binding test and the header table are verified together);
+  (b) a new tiny config task (adds a node and a QA gate for a few lines); (c) leave it unowned and route each change through
+  the orchestrator (status quo; the AC would have no owner).
+- **Decision:** (a). After S2-001, `cloudflare.config.ts` is edited in S2 only by **S2-008** (added to its `owned_paths`
+  with the session/imageService/no-binding ACs). From S3, the task that adds a binding owns the file for that change, and
+  such changes are serialized like dependency changes (PD-009 rule 3). **`scripts/` is never owned as a directory:** each
+  task names its script files (S2-001 `scripts/check-licences.mjs`, `scripts/prebuild.mjs`; S2-002
+  `scripts/check-budgets.mjs`; S2-003 `scripts/build-tokens.mjs`; S2-006 `scripts/process-seed-media.mjs`; S2-008
+  `scripts/build-headers.mjs`), and a task that needs a new script or a shared helper under `scripts/` gets it added to
+  its `owned_paths` by the planner first. `scripts/validate-*.mjs` and `scripts/hooks/` remain studio infrastructure,
+  outside every builder task.
+- **Consequences:** PD-009 builder concurrence is now **recorded: CONCUR-WITH-CONDITIONS, both conditions met** by this
+  decision (S2-plan exit criterion 6, PD-009 part). The S2-008 lane (B3) owns one more root file; no lane overlap arises
+  because no other S2 task edits it.
+- **Licence / cost:** none; $0.
+- **Builder concurrence:** CONCUR-WITH-CONDITIONS (PD-009), conditions satisfied here; record: S2-001 build handoff.
+- **Sources:** internal: `planning/tasks.json` `owned_paths` (S2-001 … S2-019, read 2026-12-18); `cloudflare.config.ts`
+  and `astro.config.mjs` at `76cfaf6`; ADR-0018.
+
+### PD-011 — `featured.work` no-repeat rule: one pure function, rendered in S2-011, hinted in UB Studio (accepted)
+- **Status:** accepted · **Date:** 2026-12-18
+- **Context:** S2-019 (ui-home v1.1, `featured.work.md` §1.2, DEF-S1-008-03) defines: on a page with a
+  `signature.experience`, `featured.work` skips each project whose `cover` media id is one of that Easel's `source_media`
+  (also the same page's `hero.cinematic` media); skipped at render time, stored `project_ids` untouched; all skipped →
+  section not rendered; a Studio hint per skipped project and an all-skipped preview banner. The spec names
+  "S2-008 / S4 page builder" for the hint; S2-008 is the security task and the page builder is S6-002 (designs S5-011), so
+  the spec's task reference is read as S6-002 / S5-011 (no design edit needed; the hint text is binding, the task id is not).
+- **Options:** (a) one pure function in `src/sections/rules/featured-no-repeat.ts`, owned and tested by S2-011, returning
+  kept and skipped ids; the renderer and the Studio both call it (chosen); (b) implement in the renderer and re-implement
+  in the admin (two copies drift); (c) enforce at save time in the Studio (changes stored data, contradicts the spec).
+- **Decision:** (a). ACs added: S2-011 (render rule + unit tests), S2-007 (seed content satisfies the rule, so the seed
+  featured section renders No. 06–08 and skips none), S5-011 (hint and banner designed at 390 px), S6-002 (hint and banner
+  implemented from the same function, accessible). Applies to this page only, never across pages.
+- **Consequences:** S2-011 `owned_paths` += `src/sections/rules/featured-no-repeat.ts`, `tests/unit/featured-work/`
+  (disjoint from S2-004's `src/sections/definitions/`, `upcasters/`, `index.ts`). The S6 admin imports a public-section
+  rule, which is allowed by the ADR-0012 boundary (studio may import sections; the reverse is banned).
+- **Licence / cost:** none; $0.
+- **Builder concurrence:** pending — relayed with S2-011.
+- **Sources:** `design/ui/sections/featured.work.md` §1.2 and `design/ui/pages/home/README.md` item 7 at `091ed4d`
+  (S2-019 artifact_version, read 2026-12-18).
+
+### PD-012 — Design-system wording patch and `check-tokens` motion baseline: new task S2-020; precedence until it lands (accepted, reversible)
+- **Status:** accepted · **Date:** 2026-12-18
+- **Context:** S2-019 left two ds-v1 component texts contradicting the approved shell/section specs:
+  `components/skip-link.md` ("top-left, 8 px from the edges") vs `shell/a11y-map.md` §1 v1.1 (after the demo banner,
+  static position under it), and `components/matted-print.md` ("the Play pill sits centred on the poster") vs
+  `teaser.link.md` v1.1 and D1 (pill below the poster in the wall label, never over the photograph). Separately,
+  `design/design-system/tools/check-tokens.mjs` hard-checks that `design/motion/` is unchanged since `bff462f`; the S2-018
+  work-in-progress swept into `6b0726c` already changed `design/motion/budgets.md` and `signature-spec.md`, so the check
+  **fails on HEAD today** ("design/motion/ differs from bff462f"; planner run 2026-12-18). At S2-019's artifact_version
+  `091ed4d` the motion directory is unchanged, so the check passes there.
+- **Options:** (a) one small ui-ux-designer task S2-020 after S2-018 and S2-019, gating only S2-017, with explicit
+  precedence ACs on the builders meanwhile (chosen); (b) fold into S2-014 (mixes a design-system change that the S2 build
+  reads with a large S3 page-design approval; S2-014 forbids home-spec edits); (c) fold into S2-019 (in review; any change
+  voids its approval).
+- **Decision:** (a). Until S2-020 is done: **ui-home v1.1 shell/section specs take precedence over ds-v1 component text**
+  (S2-010 skip-link AC, S2-011 Play-pill AC), and creative reviewers run `check-tokens.mjs` at the artifact_version under
+  review; on commits after `6b0726c` and before S2-020, the single failure "design/motion/ differs from bff462f" is a known
+  baseline gap (R-058), not a token defect, provided every other check passes. S2-020 moves the baseline to S2-018's
+  approved artifact_version and must exit 0.
+- **Consequences:** new task S2-020 (deps S2-018, S2-019; S2-017 += S2-020); new risk R-058. Not on the critical path
+  (S2-018 → S2-009 → S2-012 → S2-017 is longer).
+- **Licence / cost:** none; $0.
+- **Builder concurrence:** n/a (design-system task).
+- **Sources:** `design/design-system/components/skip-link.md`, `matted-print.md` (poster row),
+  `design/ui/shell/a11y-map.md` §1, `design/ui/sections/teaser.link.md` (film teaser paragraph),
+  `design/design-system/tools/check-tokens.mjs` (`MOTION_COMMIT = 'bff462f'`), read 2026-12-18.
+
+### PD-013 — `npm audit` moderate findings (css-what via svgo via astro): accepted residual risk, no downgrade (accepted, reversible)
+- **Status:** accepted · **Date:** 2026-12-18
+- **Context:** `npm audit` on the S2-001 tree reports 5 moderate, 0 high, 0 critical: `css-what` 7.0.0 (GHSA-4x64-245j-54h4
+  selector delimiter re-emission; GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff stack exhaustion on deeply nested
+  selectors; fixed in 8.1.0) reached through `css-select` 6.0.0 → `svgo` 4.1.0 → `astro` 7.5.1, and reported up to
+  `@astrojs/cloudflare`. npm's only offered fix is `astro` 5.15.9 / adapter 13.1.1 (semver-major downgrade). S2-001 AC 12
+  (G-11) requires high/critical findings fixed or listed as defects; moderates are not covered by it.
+- **Options:** (a) accept as a tracked risk, no downgrade, re-check each integration (chosen); (b) downgrade to Astro 5
+  (reverses ADR-0003, breaks adapter 15, ADR-0018); (c) force `css-what@8.1.0` via `package.json` `overrides` (a major
+  bump under `css-select` 6 with no upstream support; possible SVG optimisation breakage; a serialized dependency change);
+  (d) record as defects (G-11 does not require it; would block on an upstream fix outside our control).
+- **Decision:** (a), recorded as **R-057**. Exposure reasoning: svgo runs in the Astro build over SVG files we commit; no
+  untrusted selector or SVG input reaches it in S2–S4, and it is not part of the client or Worker output (S2-008 and S2-006
+  output scans read the build). Option (c) may be tried later as a serialized PD-009 change if astro does not ship a fixed
+  svgo by S3 end. Re-open when: any finding becomes high/critical; svgo or css-what appears in the Worker or client
+  bundle; or admin uploads start accepting SVG (S5; ADR-0008 already rasterises logos, so SVG upload stays out).
+- **Consequences:** S2-017 gains an AC: `npm audit` on the integrated commit shows 0 high/critical and the moderate list
+  matches R-057 (or new findings are raised). No defect is opened.
+- **Licence / cost:** none; $0.
+- **Builder concurrence:** n/a (disposition only); the builder may propose option (c) with test evidence.
+- **Sources:** https://github.com/advisories/GHSA-4x64-245j-54h4, https://github.com/advisories/GHSA-2xp8-p559-r942,
+  https://github.com/advisories/GHSA-9j36-46c5-8qff (advisory URLs as returned by `npm audit --json`, run by the planner
+  2026-12-18; affected range `>=2.0.0 <8.1.0` / `>=3.0.0 <8.1.0`); `npm ls css-what svgo` (2026-12-18).

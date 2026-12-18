@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-18T06:39:02.806Z",
+  "updated_at": "2026-12-18T07:39:16.155Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -1577,7 +1577,7 @@
         "Section registry (S2-004)",
         "Real page designs",
         "Any account, deployment or global install",
-        "`wrangler login` or any Cloudflare authentication: local `wrangler dev`/preview needs no account; if any command asks for login or an account, stop and report a blocker (user decision)"
+        "`cf login`, `wrangler login` or any Cloudflare authentication: local `astro preview` on workerd (ADR-0018) needs no account; if any command asks for login or an account, stop and report a blocker (user decision)"
       ],
       "deliverables": [
         "Root config files",
@@ -1593,14 +1593,14 @@
         "C-0002-4: docs/technical/licences.md lists every direct dependency and named transitive (incl. kysely MIT, GSAP Standard licence exception) and scripts/check-licences.mjs fails on an unlisted licence (fixture test)",
         "Input E / S0-008(b): the user-approved QA devDependencies are installed project-local only and pinned to exact versions in package.json (no ^ or ~; S1 retrospective P-08): @playwright/test 1.66.0, @axe-core/playwright and axe-core 4.14.1, lighthouse 13.8.0, @lhci/cli 0.17.0; `npx playwright --version` (project-local, no -y, no @version) reports exactly 1.66.0 and the installed browser builds (chromium-1259, firefox-1586, webkit-2405) are used without a new browser download; no global install",
         "C-0003-6: .env.example lists variable names only, split into \"build\" and \"runtime\" groups; docs/technical/env-vars.md mirrors it",
-        "C-0013-1: `astro dev`, `astro build` and the wrangler preview start and serve the placeholder page with exit 0 and no Docker on this Windows machine; exact commands in docs/technical/dev-workflow.md",
+        "C-0013-1 (command name per ADR-0018; no measured standard changed): `astro dev`, `astro build` and `astro preview` (workerd runtime via @astrojs/cloudflare 15 configured by cloudflare.config.ts; wrangler is not used) start and serve the placeholder page with exit 0 and no Docker on this Windows machine; exact commands in docs/technical/dev-workflow.md",
         "C-0011-4 / ADR-0012: Vitest runs Astro-aware modules through getViteConfig; no test file exists under src/pages/ (lint or test asserts it)",
         "ADR-0012 import boundaries: a fixture importing src/studio or src/motion from a public page, or zod/better-auth/@neondatabase/serverless from a client script, fails lint",
         "C-0013-2: offline fake/skip convention documented; a sample external-service test passes with the network disabled",
         "Placeholder home page renders meaningful HTML with JavaScript disabled, lang=\"en\", a skip link and landmarks; axe 0 serious/critical; initial JS 0 KB",
         "G-11: no secrets in Git; `npm audit` high/critical findings recorded and either fixed or listed as defects",
         "PD-009 extension points: (a) eslint.config.mjs only composes fragments imported from config/eslint/*.mjs, and S2-001 creates the stub fragments config/eslint/tokens.mjs (owned by S2-003) and config/eslint/security.mjs (owned by S2-005), each exporting an empty array; (b) package.json pre-declares the S2 scripts `budgets` (scripts/check-budgets.mjs), `tokens` (scripts/build-tokens.mjs), `media:seed` (scripts/process-seed-media.mjs) and `headers` (scripts/build-headers.mjs), and `prebuild` runs scripts/prebuild.mjs, which runs tokens -> media:seed -> headers in that order and prints `SKIPPED <step> (<task id> not landed)` for a step whose script file does not exist yet (never a silent skip; a test asserts the message); (c) the S2 dependencies known now are installed with exact versions and listed in docs/technical/licences.md: zod (S2-004/S2-005), sharp (S2-006) and one EXIF reader for tests (S2-006); `npm ls --depth=0` output is attached to the build handoff",
-        "Telemetry off for reproducible offline runs: docs/technical/dev-workflow.md states how Astro and Wrangler telemetry are disabled (environment variable names, no values that are secrets); the network is needed only for `npm install`/`npm ci` from the public npm registry, and the handoff lists every package fetched"
+        "Telemetry off for reproducible offline runs: docs/technical/dev-workflow.md states how Astro and Cloudflare CLI telemetry are disabled (`cf`, ADR-0018; a Wrangler variable may remain for transitive tooling) (environment variable names, no values that are secrets); the network is needed only for `npm install`/`npm ci` from the public npm registry, and the handoff lists every package fetched"
       ],
       "required_tests": [
         "npm install / build / test / lint exit codes",
@@ -1625,7 +1625,7 @@
         "package.json",
         "package-lock.json",
         "astro.config.mjs",
-        "wrangler.jsonc",
+        "cloudflare.config.ts (created by S2-001; later S2 edits only by S2-008, PD-010)",
         "tsconfig.json",
         ".node-version",
         ".env.example",
@@ -1660,7 +1660,11 @@
         "R-009 residual",
         "Input E (S0-008(b))",
         "PD-009 (shared-file protocol, S1 retrospective P-12)",
-        "S1 retrospective P-08 (exact pins)"
+        "S1 retrospective P-08 (exact pins)",
+        "ADR-0018 (2026-12-18): AC 7 and AC 14 wording, out_of_scope item 4 and owned_paths notes corrected from wrangler to cloudflare.config.ts / astro preview; no measured standard changed",
+        "ADR-0002 Amendment 1 (licence allowlist: BlueOak-1.0.0, CC0-1.0, 0BSD; argparse, @img/sharp-* exceptions accepted)",
+        "PD-010 (PD-009 builder concurrence CONCUR-WITH-CONDITIONS recorded; conditions met)",
+        "PD-013 / R-057 (npm audit: 5 moderate, 0 high/critical; AC 12 covers high/critical only)"
       ]
     },
     {
@@ -1691,13 +1695,14 @@
       "acceptance_criteria": [
         "C-0014-1: the script follows the built HTML script and modulepreload graph per route, adds declared third-party sizes, and fails (non-zero exit) above 60 KB gzip; a 61 KB fixture proves the failure",
         "C-0014-5: it prints per-route totals for JS, CSS, HTML, fonts and images before interaction; nothing is excluded silently (exclusions listed by name)",
-        "C-0013-3: it runs only on production build output (`dist/`), refusing to run against a dev server",
+        "C-0013-3 (path per ADR-0018): it runs only on production build output, reading prerendered HTML and assets from `.cloudflare/output/v1/workers/default/assets/`, and refuses to run against a dev server; it exits non-zero when that directory is missing or yields 0 routes (no vacuous pass) and never reads a stale `dist/`",
         "C-0005-4 capability: it can assert that a route's initial graph contains no `three` module (fixture with three in the initial graph fails)",
         "CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB checks implemented per ADR-0014"
       ],
       "required_tests": [
         "Unit fixtures: 59 KB pass, 61 KB fail, three-in-graph fail",
-        "npm run budgets on the S2-001 build"
+        "npm run budgets on the S2-001 build",
+        "Unit fixtures: missing build-output directory -> non-zero exit; output directory with 0 HTML routes -> non-zero exit"
       ],
       "required_approvals": [
         "qa"
@@ -1722,7 +1727,8 @@
         "C-0013-3",
         "C-0005-4 (capability)",
         "R-031",
-        "PD-009"
+        "PD-009",
+        "ADR-0018 (build output path)"
       ]
     },
     {
@@ -1980,11 +1986,13 @@
         "C-0008-4 (seed path): a GPS-tagged fixture produces renditions with zero EXIF GPS tags (read with an EXIF parser in the test); orientation and ICC applied",
         "<Picture> emits <picture> with AVIF/WebP srcset + sizes, explicit width/height, loading=\"lazy\" except the LCP image which gets fetchpriority=\"high\" and a preload and is never lazy",
         "Focal point applied with object-position + aspect-ratio only; changing a focal point triggers no re-encode (seed path; admin path in S5-008 / C-0008-6)",
-        "Each manifest carries width, height, dominant colour and an inline placeholder <= 300 bytes; provenance.is_placeholder=true and the licence record copied from S1-001 (R-029)"
+        "Each manifest carries width, height, dominant colour and an inline placeholder <= 300 bytes; provenance.is_placeholder=true and the licence record copied from S1-001 (R-029)",
+        "ADR-0002 Amendment 1 (sharp LGPL binaries, build time only): a test scans the production build output `.cloudflare/output/v1/` (client assets and Worker bundle) and finds no `sharp` or `@img/sharp-*` module and no libvips binary; the scan fails if it reads 0 files"
       ],
       "required_tests": [
         "Vitest: manifest shape, GPS fixture, LCP attributes",
-        "Measured size table in docs/technical/budget-validation.md"
+        "Measured size table in docs/technical/budget-validation.md",
+        "Build-output scan: no sharp/@img/sharp-*/libvips in client or Worker output"
       ],
       "required_approvals": [
         "qa"
@@ -2013,7 +2021,9 @@
         "C-0008-6 (seed path)",
         "R-031 (§3 item 13)",
         "§11.3 S2 static seed adapter (<Picture> part)",
-        "PD-009"
+        "PD-009",
+        "ADR-0002 Amendment 1 (sharp build-time condition)",
+        "ADR-0018 (build output path)"
       ]
     },
     {
@@ -2052,7 +2062,8 @@
         "A test fails if a seed brand-fact field holds a non-placeholder value without an owner approval reference",
         "Demo projects are labelled demo content; no client names, awards, prices or testimonials are invented (G-10; creative-reviewer check in S2-011)",
         "UD-004: the seed build also validates PR-17 (chapters) and PR-18 (watermark renditions) from content-model §5.4; fixtures with a dangling chapter_id and with non-contiguous chapter sections fail; seed site settings have watermark.enabled=false",
-        "catalogue_no (PD-007): the seed assigns each published demo project a unique `catalogue_no` in seed first-publish order starting at 1; a seed test fails on a duplicate, on a missing value for a published project, on a value for a never-published project, and on a seed change that reassigns an existing project's number"
+        "catalogue_no (PD-007): the seed assigns each published demo project a unique `catalogue_no` in seed first-publish order starting at 1; a seed test fails on a duplicate, on a missing value for a published project, on a value for a never-published project, and on a seed change that reassigns an existing project's number",
+        "PD-011 / featured.work.md §1.2: the seed homepage's featured.work lists projects whose cover media ids are not among the signature.experience source_media or the hero.cinematic media (the prototype's No. 06-08 pattern), so the no-repeat rule skips none on the seed and the section renders; a unit test on the seed asserts no media id appears twice across hero.cinematic, signature.experience and featured.work"
       ],
       "required_tests": [
         "Vitest seed validation suite",
@@ -2081,7 +2092,8 @@
         "RN-04 -> R-037",
         "R-005",
         "UD-004 (user scope additions, 2026-12-17)",
-        "PD-007 (catalogue_no)"
+        "PD-007 (catalogue_no)",
+        "PD-011 (featured.work no-repeat seed content)"
       ]
     },
     {
@@ -2101,27 +2113,34 @@
         "One shared header table used by `_headers` (static) and Worker code",
         "Astro 7 CSP configuration (verify the config key; A21 unverified)",
         "frame-ancestors as a header",
-        "Secrets guard test"
+        "Secrets guard test",
+        "Worker configuration: cloudflare.config.ts and the adapter options in astro.config.mjs; sessions off, no runtime image service, no bindings in S2 (ADR-0003, ADR-0008, ADR-0018, PD-010)",
+        "The adapter writes its own `_headers` into the build output (Cache-Control for /_astro/*); the generated security rules and the caching rule must both reach the built file (ADR-0018)"
       ],
       "out_of_scope": [
         "Studio/API/preview header verification (S5-006, S4-009, S6-003; full in S8-003)"
       ],
       "deliverables": [
         "Header table module",
-        "Generated public/_headers",
+        "Generated public/_headers, verified in the built `.cloudflare/output/v1/workers/default/assets/_headers`",
         "Security tests",
         "docs/technical/security-headers.md"
       ],
       "acceptance_criteria": [
         "C-0015-2 (public static part): a test against the production build asserts HSTS, X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy (camera, microphone, geolocation denied), CSP, and frame-ancestors 'none' + X-Frame-Options DENY on a public static page",
         "C-0015-3 (home): public CSP has no unsafe-inline/unsafe-eval in script-src; the Astro 7 CSP config key and delivery mechanism are verified and recorded (resolves A21 unverified); 0 CSP violations in the Playwright home journey console",
-        "C-0015-6: a secrets guard test fails when a fixture server-only secret name appears in dist/ client assets or in a module reachable from src/studio or src/scripts-client",
-        "The header table is the single source for both `_headers` and Worker-set headers ([A26])"
+        "C-0015-6: a secrets guard test fails when a fixture server-only secret name appears in the client-served build output (`.cloudflare/output/v1/workers/default/assets/`, ADR-0018) or in a module reachable from src/studio or src/scripts-client; the guard fails if it scans 0 files",
+        "The header table is the single source for both `_headers` and Worker-set headers ([A26])",
+        "Built `_headers` (ADR-0018): a test reads `.cloudflare/output/v1/workers/default/assets/_headers` from the production build (not public/_headers) and asserts that every header-table rule for public static pages is present, that the adapter's `/_astro/*` Cache-Control rule is kept (or replaced by an equivalent immutable rule from the header table, recorded in docs/technical/security-headers.md), and that no path receives two conflicting values for the same header",
+        "ADR-0003 / ADR-0008 / ADR-0018 (sessions and images): astro.config.mjs sets `session: false` and the adapter option `imageService: 'passthrough'` (or `'compile'` only if S2-006 needs Astro's build-time image service, recorded in the handoff; never `'cloudflare-binding'` or `'cloudflare'`); a test reads the adapter-generated Worker configuration under `.cloudflare/output/v1/` (exact file named in the handoff) and asserts that no KV namespace binding (SESSION) and no Images binding (IMAGES) is declared, so a later deploy would provision neither",
+        "PD-010: cloudflare.config.ts declares no bindings in S2 (no KV, R2, D1, Images or secrets); any change to the Worker name or compatibilityDate is listed in the handoff; `npm run check` and `npm run build` exit 0 with the file"
       ],
       "required_tests": [
         "Header assertions on production build",
         "CSP violation listener in Playwright",
-        "Secrets guard fixture"
+        "Secrets guard fixture",
+        "Generated Worker configuration: no SESSION KV and no IMAGES binding",
+        "Built _headers assertion on the production build output"
       ],
       "required_approvals": [
         "qa"
@@ -2141,13 +2160,16 @@
         "scripts/build-headers.mjs",
         "tests/integration/security/",
         "docs/technical/security-headers.md",
-        "astro.config.mjs (CSP/security section; the only S2 task after S2-001 that edits it, PD-009)"
+        "astro.config.mjs (CSP/security section and the adapter options `session` and `imageService`; the only S2 task after S2-001 that edits it, PD-009/PD-010)",
+        "cloudflare.config.ts (Worker configuration; the only S2 task after S2-001 that edits it, PD-010)"
       ],
       "traceability": [
         "C-0015-2 (static part)",
         "C-0015-3 (home)",
         "C-0015-6",
-        "PD-009"
+        "PD-009",
+        "ADR-0018 (output path, built _headers, sessions off, imageService)",
+        "PD-010 (cloudflare.config.ts ownership)"
       ]
     },
     {
@@ -2285,7 +2307,8 @@
         "Contact sheet: order WhatsApp, Call, Form, Email (UD-002 D3); focus moves into the dialog and returns to the trigger; Escape and backdrop close it; placeholder contact values are labelled and non-dialable (R-037)",
         "Shell works with JavaScript disabled (Contact falls back to a link to /contact; no dead button)",
         "Implementation matches the creative-approved S1-008 spec version (deviations listed in the build handoff)",
-        "Footer and skip link follow the S2-019 approved ui-home v1.1 shell spec: at 320 and 390 the footer 'Image copyright' DRAFT tag follows the v1.1 rule (DEF-S1-008-02), and the focused skip link's focus ring meets 3:1 against adjacent colours with the demo banner present, placed as a11y-map §1 v1.1 states (DEF-S1-008-05; QA screenshot + contrast measurement)"
+        "Footer and skip link follow the S2-019 approved ui-home v1.1 shell spec: at 320 and 390 the footer 'Image copyright' DRAFT tag follows the v1.1 rule (DEF-S1-008-02), and the focused skip link's focus ring meets 3:1 against adjacent colours with the demo banner present, placed as a11y-map §1 v1.1 states (DEF-S1-008-05; QA screenshot + contrast measurement)",
+        "PD-012 precedence: the skip link follows design/ui/shell/a11y-map.md §1 (ui-home v1.1): after the demo banner in DOM order and the first Tab stop, focused at its static position directly below the banner (`top: auto`, 6 px margin), or at the top of the page when there is no banner; where design/design-system/components/skip-link.md (ds-v1, 'top-left, 8 px from the edges') differs, a11y-map v1.1 wins until S2-020 aligns the component spec; verified at 390 and 1440 with and without the banner"
       ],
       "required_tests": [
         "QA Playwright shell suite across 3 browsers and 9 viewports",
@@ -2315,7 +2338,8 @@
         "UD-002 D2/D3",
         "RN-04 -> R-037",
         "R-030 (Contact reachable by keyboard)",
-        "S2-019 (DEF-S1-008-02, DEF-S1-008-05: shell parts of the design patch)"
+        "S2-019 (DEF-S1-008-02, DEF-S1-008-05: shell parts of the design patch)",
+        "PD-012 (v1.1 shell spec over ds-v1 skip-link text)"
       ]
     },
     {
@@ -2366,13 +2390,16 @@
         "Motion variants used are CSS/WAAPI only and resolve to none under reduced motion (R-030)",
         "featured.work card: the credit is rendered outside the card link, so the link's accessible name is only the story label ('No.' + catalogue_no) and the title; the credit stays visible below the print (accessible-name assertion in an e2e case; REV-S1-008-01)",
         "teaser.link renders the room label and H2 before the print, wall label and Play link in DOM order while keeping the approved print-first visual order (S2-019 spec; DEF-S1-008-01); the e2e heading-order case files each room's media under its own H2",
-        "Layouts match the S2-019 approved ui-home v1.1 specs where they supersede S1-008 (teaser.link, featured.work, signature specimen counters); the footer and skip-link parts of v1.1 are built and verified in S2-010, which owns src/components/shell/"
+        "Layouts match the S2-019 approved ui-home v1.1 specs where they supersede S1-008 (teaser.link, featured.work, signature specimen counters); the footer and skip-link parts of v1.1 are built and verified in S2-010, which owns src/components/shell/",
+        "PD-011 / featured.work.md §1.2 (DEF-S1-008-03): at render time featured.work skips every project whose `cover` media item id is among the same page's signature.experience `source_media` or hero.cinematic `media` (compared by media id, so another crop of the same photograph also counts); the remaining projects keep the stored order and re-flow as the Partial state; if all are skipped the section is not rendered (no empty heading or landmark); stored `project_ids` are not modified; the rule never applies across pages. It is implemented once as a pure function in src/sections/rules/featured-no-repeat.ts returning the kept projects and the skipped project ids (the S6-002 Studio-hint input); unit tests cover none / some / all skipped, a different crop of the same media id, hero-only overlap and a page without signature.experience",
+        "PD-012 precedence: the film teaser's Play pill sits below the poster in the wall label, never over the photograph (teaser.link.md v1.1, D1); where design/design-system/components/matted-print.md (ds-v1, 'Play pill centred on the poster') differs, teaser.link.md v1.1 wins until S2-020 aligns the component spec; verified at 390 and 1440"
       ],
       "required_tests": [
         "QA Playwright home suite",
         "Lighthouse mobile",
         "axe",
-        "Budget script"
+        "Budget script",
+        "Unit: featured.work no-repeat rule (tests/unit/featured-work/)"
       ],
       "required_approvals": [
         "qa",
@@ -2395,13 +2422,17 @@
         "src/sections/renderers/teaser-link.astro",
         "src/sections/renderers/contact-cta.astro",
         "src/pages/index.astro",
-        "src/scripts-client/carousel.ts"
+        "src/scripts-client/carousel.ts",
+        "src/sections/rules/featured-no-repeat.ts",
+        "tests/unit/featured-work/"
       ],
       "traceability": [
         "§11.3 S2 homepage slice sections",
         "R-030 (S2 motion build)",
         "S2-019 (DEF-S1-008-01..05 design patch)",
-        "REV-S1-008-01 (featured card credit outside the link)"
+        "REV-S1-008-01 (featured card credit outside the link)",
+        "PD-011 (featured.work no-repeat render rule)",
+        "PD-012 (teaser.link v1.1 over ds-v1 matted-print text)"
       ]
     },
     {
@@ -2532,7 +2563,7 @@
       ],
       "acceptance_criteria": [
         "Harness runs from a clean checkout of a commit hash with documented commands; uses the S2-001 project-local packages and the S0-008 browsers",
-        "C-0011-2: Lighthouse runs against a server that returns gzip or brotli (content-encoding asserted in the run log); uncompressed `wrangler dev` output is never used for Lighthouse",
+        "C-0011-2: Lighthouse runs against a server that returns gzip or brotli (content-encoding asserted in the run log); uncompressed output is never used for Lighthouse. The run log records whether `astro preview` (workerd, ADR-0018) returns compressed responses; if it does not, the harness serves the production build output `.cloudflare/output/v1/workers/default/assets/` through a local compressing static server (localhost only; Node built-ins or an existing dependency, any new dependency is a serialized PD-009 change) documented in tests/qa/README.md, and the differences from `astro preview` are listed",
         "Emulation is labelled emulation in every record; TBT is never reported as INP",
         "A smoke run on the S2-001 placeholder produces a valid ubstudio.qa/v1 record that validate-gates accepts structurally",
         "All tools run from the S2-001 project-local, exactly pinned binaries (`npx playwright`, `npx lighthouse`, without -y or @version); the run log records `npx playwright --version` = 1.66.0 and the Chromium path used by Lighthouse; every target URL is 127.0.0.1/localhost (no external site in any evidence run)"
@@ -2557,7 +2588,8 @@
       ],
       "traceability": [
         "C-0011-2",
-        "S1 retrospective P-08, P-13"
+        "S1 retrospective P-08, P-13",
+        "ADR-0018 (astro preview replaces wrangler dev; build output path)"
       ]
     },
     {
@@ -2705,7 +2737,7 @@
         "S2-017"
       ],
       "scope": [
-        "The orchestrator serves the S2 integrated build on the local network (wrangler preview bound to the LAN; no deployment) or, if S3-003 is already approved, a preview URL",
+        "The orchestrator serves the S2 integrated build on the local network (`astro preview --host` (workerd, ADR-0018) bound to the LAN; no deployment) or, if S3-003 is already approved, a preview URL",
         "The owner follows a 10-step checklist and reports device model, OS, browser and results",
         "Serving on the LAN may need a Windows Defender Firewall inbound rule and binding the preview to a LAN address: a system change made only with the owner's explicit consent at the time, removed after the check; if the owner declines, the record states \"not performed\" (PD-004)"
       ],
@@ -2742,7 +2774,8 @@
         "R-006 (§3 item 14)",
         "R-002",
         "R-003",
-        "DEF-S1-003-19 / ADR-0017 amendment 1 M2 flag"
+        "DEF-S1-003-19 / ADR-0017 amendment 1 M2 flag",
+        "ADR-0018 (preview command)"
       ]
     },
     {
@@ -2764,7 +2797,8 @@
         "S2-010",
         "S2-011",
         "S2-012",
-        "S2-013"
+        "S2-013",
+        "S2-020"
       ],
       "scope": [
         "Full G-01..G-12 matrix on the integrated commit",
@@ -2796,7 +2830,10 @@
         "Renderer and routing on the integrated commit: the Tier 1/2 chunk is the raw WebGL2 path (no `three` module in any route graph, budget script) and mobileT2Route is unset (the mobile T2 emulation profile renders the canvas path)",
         "Regression: S2-001..S2-012 test suites all pass on the integrated commit",
         "Demo script executed and recorded: (1) `npm ci && npm run build && npm run preview`; (2) open / at 390x844 with JS disabled -> photo, nav, Contact visible; (3) enable JS, open the Contact sheet, count taps to each channel; (4) force Tier 1, 2, 3, 4 via the debug flag and toggle OS reduced motion; (5) disable WebGL -> Tier 4 still; (6) run `npm run budgets` and show the per-route table; (7) show the Lighthouse mobile report",
-        "PD-009: the `npm run build` log on the integrated commit contains no `SKIPPED` prebuild step (tokens, media:seed and headers all ran)"
+        "PD-009: the `npm run build` log on the integrated commit contains no `SKIPPED` prebuild step (tokens, media:seed and headers all ran)",
+        "PD-013 / R-057 (G-11): `npm audit` on the integrated commit reports 0 high and 0 critical; the moderate findings are listed with their advisory ids and match the R-057 disposition (css-what via css-select/svgo/astro), and any other finding is raised as a defect or a planner risk",
+        "ADR-0018: the build log shows output under `.cloudflare/output/v1/`; the budget script, the built-_headers and secrets-guard tests and the S2-006 output scan each report a non-zero count of routes or files read from it",
+        "PD-012: `node design/design-system/tools/check-tokens.mjs` exits 0 on the integrated commit (S2-020 baseline)"
       ],
       "required_tests": [
         "Full QA suite on the integrated commit hash"
@@ -2823,7 +2860,10 @@
         "C-0014-3",
         "Sprint demo requirement",
         "ADR-0017 amendment 1 (parts E, G)",
-        "PD-009"
+        "PD-009",
+        "ADR-0018",
+        "PD-012 (S2-020)",
+        "PD-013 (R-057)"
       ]
     },
     {
@@ -2991,6 +3031,70 @@
       ]
     },
     {
+      "id": "S2-020",
+      "epic": "E01-CREATIVE",
+      "sprint": "S2",
+      "title": "Design-system patch: skip-link and matted-print wording aligned to ui-home v1.1; check-tokens motion baseline moved to the S2-018 approved version",
+      "type": "design",
+      "business_objective": "Builders and reviewers read one consistent design system: the component specs no longer contradict the approved homepage specs, and the token check is green again, so later pages do not inherit a misplaced skip link or a Play button over a photograph.",
+      "priority": "P1",
+      "complexity": "XS",
+      "recommended_agent": "ui-ux-designer",
+      "dependencies": [
+        "S2-018",
+        "S2-019"
+      ],
+      "scope": [
+        "components/skip-link.md: placement text aligned to design/ui/shell/a11y-map.md §1 (ui-home v1.1): after the demo banner in DOM order, static position below it (`top: auto`, 6 px margin), top of page without a banner",
+        "components/matted-print.md poster row: the Play pill sits below the poster in the wall label, never over the photograph (teaser.link.md v1.1, D1)",
+        "tools/check-tokens.mjs: move the motion baseline (`MOTION_COMMIT`, currently bff462f) to the S2-018 approved artifact_version, keeping every other check unchanged",
+        "One change note per file (ds version line) naming PD-012 and the S2-019 source"
+      ],
+      "out_of_scope": [
+        "Any token value, component behaviour or contrast pair change",
+        "design/ui/** (approved under S2-019) and design/motion/** (S2-018)",
+        "tokens.md and tokens.json (unless S2-018 changed design/motion/motion-tokens.md §1-§3, which its scope does not include; then stop and report to the orchestrator)"
+      ],
+      "deliverables": [
+        "Revised design/design-system/components/skip-link.md and matted-print.md",
+        "Revised design/design-system/tools/check-tokens.mjs (baseline only) and its run output"
+      ],
+      "acceptance_criteria": [
+        "skip-link.md states the v1.1 placement exactly as a11y-map.md §1 (DOM order banner -> skip link -> header; `top: auto` static position with 6 px margin under the banner; top of page without a banner) and no longer states 'top-left, 8 px from the edges' as the rule for pages with a banner",
+        "matted-print.md's poster row states that the Play pill sits below the poster in the wall label and never over the photograph, citing teaser.link.md v1.1 and D1; no text in design/design-system/ still says the pill is centred on the poster (grep output attached)",
+        "check-tokens.mjs compares design/motion/ against the S2-018 approved artifact_version instead of bff462f; `node design/design-system/tools/check-tokens.mjs` exits 0 on this task's artifact_version (output attached); the motion verbatim check still reads design/motion/motion-tokens.md §1-§3 and matches the same number of motion tokens as at bff462f (51), or lists each difference",
+        "Diff limited to the three owned files; no token value or contrast pair changes (check-tokens pair count unchanged at 238, 0 failures)",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09)"
+      ],
+      "required_tests": [
+        "node design/design-system/tools/check-tokens.mjs (exit 0)",
+        "grep of design/design-system/ for the superseded placement and pill wording (0 hits)"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "n/a (design documents and a local Node check; no network).",
+      "accessibility": "Skip link stays the first Tab stop with a focus ring of at least 3:1 (WCAG 2.2 SC 2.4.1, 1.4.11), as approved in a11y-map v1.1; the Play control never covers photograph content (D1).",
+      "performance": "n/a (no shipped asset change).",
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "owned_paths": [
+        "design/design-system/components/skip-link.md",
+        "design/design-system/components/matted-print.md",
+        "design/design-system/tools/check-tokens.mjs"
+      ],
+      "traceability": [
+        "PD-012",
+        "S2-019 open items (skip-link placement, matted-print Play pill)",
+        "R-058 (check-tokens red on HEAD since 6b0726c)",
+        "S1-007 (ds-v1 owner)"
+      ]
+    },
+    {
       "id": "S3-001",
       "epic": "E10-PLATFORM",
       "sprint": "S3",
@@ -3114,7 +3218,7 @@
         "S3-001"
       ],
       "scope": [
-        "Approval for agents to run `wrangler deploy` of spike and preview Workers to the owner's workers.dev subdomain, with noindex headers, no real personal data and teardown after measurement",
+        "Approval for agents to run `cf deploy` (ADR-0018; formerly `wrangler deploy`) of spike and preview Workers to the owner's workers.dev subdomain, with noindex headers, no real personal data and teardown after measurement",
         "Covers the S3-005, S3-006 and S3-007 measurements, optional device-check previews and the S4-009/S5-005/S6-003/S8-003 CPU re-measurements",
         "The orchestrator asks the user with the exact action, cost (expected $0 unless stated), data shared and reversibility; no agent performs the action before the approval is recorded"
       ],
@@ -3132,7 +3236,8 @@
         "Approval scope states which Workers may be deployed and that production deployment remains UA-9 (S8-009)",
         "Fallback if declined: spikes report \"not measured\", ADR-0003/0006 stay provisional, and product-planner raises a user decision before S5",
         "If declined or deferred: product-planner re-plans the dependent tasks to the named fallback and updates the risk entries that reference this approval; no dependent task starts on an assumed approval",
-        "No secret value appears in Git, planning files or evidence (names only)"
+        "No secret value appears in Git, planning files or evidence (names only)",
+        "ADR-0018: the approval request lists every Cloudflare resource the deploy creates in the owner's account (the Worker, and any binding or namespace `cf` would auto-provision; expected none, because S2-008 sets `session: false` and `imageService: 'passthrough'`), and the S2-008 binding test passes on the commit to be deployed"
       ],
       "required_tests": [
         "node scripts/validate-studio.mjs passes after the state edit"
@@ -3153,7 +3258,8 @@
         "UA-8",
         "R-015",
         "R-020",
-        "R-021"
+        "R-021",
+        "ADR-0018 (cf deploy; auto-provisioning check)"
       ]
     },
     {
@@ -3229,7 +3335,7 @@
       ],
       "scope": [
         "Deploy the S2 build plus stub on-demand routes: 12-section draft-preview stub (registry renderers), inquiry POST stub (Zod + Neon insert), finalize stub calling env.IMAGES",
-        "Measure from Workers observability, not wrangler dev",
+        "Measure from Workers observability, not local preview (`astro preview` on workerd, ADR-0018)",
         "Tear down after measurement",
         "Builder concurrence (S0-007 amendments): a `_redirects` probe, a `/media`-shaped stub and a limit-sized AST parse stub are added to the deployed spike (C-A-0003-4, C-A-0007-3, C-A-0010-3)"
       ],
@@ -3244,7 +3350,7 @@
       ],
       "acceptance_criteria": [
         "C-0003-1: a prerendered page and a static asset request do not appear as Worker invocations in the dashboard; 20 consecutive requests to / return headers consistent with static serving",
-        "C-0003-2 (preview + inquiry): p95 and max CPU time of the 12-section draft-preview stub and the inquiry POST stub are each < 10 ms on the deployed Free Worker, read from Workers observability over >= 50 requests each; wrangler dev numbers are not accepted",
+        "C-0003-2 (preview + inquiry): p95 and max CPU time of the 12-section draft-preview stub and the inquiry POST stub are each < 10 ms on the deployed Free Worker, read from Workers observability over >= 50 requests each; local preview numbers (`astro preview`/workerd) are not accepted",
         "C-0008-1: on the Free account env.IMAGES transforms a 5 MB JPEG to AVIF (quality set explicitly) and WebP without error; the dashboard transformation count rises by the expected number",
         "C-0008-4 (binding path): renditions of a GPS-tagged fixture carry zero EXIF GPS tags",
         "R-017: inquiry-stub wall time p50/p95 (method stated) and Neon cold-start latency recorded",
@@ -3285,7 +3391,8 @@
         "R-022",
         "C-A-0003-4",
         "C-A-0007-3",
-        "C-A-0010-3"
+        "C-A-0010-3",
+        "ADR-0018 (local preview command)"
       ]
     },
     {
@@ -5863,7 +5970,7 @@
         "The generated matrix (C-0015-5) passes and covers 100 % of the route table",
         "C-A-0006-3 (independent re-run): the privilege-matrix test is re-run independently against the S5-004 golden file on a Neon branch and passes with zero differences",
         "C-A-0006-8 (independent re-run): the pg_proc catalog test for SECURITY DEFINER functions is re-run independently and passes",
-        "C-A-0006-4 (independent check): the runtime secret list of the Worker (wrangler config and secret names) contains no DATABASE_URL_BUILD, and no module outside the db factory references DATABASE_URL_* (C-A-0007-2 path fuzz is not available until S6-005 and is re-run in S8-003)"
+        "C-A-0006-4 (independent check): the runtime secret list of the Worker (cloudflare.config.ts and the `cf` secret names, ADR-0018) contains no DATABASE_URL_BUILD, and no module outside the db factory references DATABASE_URL_* (C-A-0007-2 path fuzz is not available until S6-005 and is re-run in S8-003)"
       ],
       "required_tests": [
         "QA security suite"
@@ -5891,7 +5998,8 @@
         "C-0015-5",
         "C-A-0006-3",
         "C-A-0006-8",
-        "C-A-0006-4"
+        "C-A-0006-4",
+        "ADR-0018 (Worker config file)"
       ]
     },
     {
@@ -5927,7 +6035,8 @@
         "The publish dialog shows \"live in about N minutes\" and the four statuses with their meaning (C-0003-4 input)",
         "The 390 px builder layout is specified with no horizontal scroll (C-0010-3 input)",
         "Creative review APPROVED >= 90 (G-09)",
-        "UD-004 F1: the chapter picker is specified at 390 px, lists only the project chapters plus \"No chapter\", and the builder section list shows chapter grouping and the PR-17 error state"
+        "UD-004 F1: the chapter picker is specified at 390 px, lists only the project chapters plus \"No chapter\", and the builder section list shows chapter grouping and the PR-17 error state",
+        "PD-011 / featured.work.md §1.2: the builder designs specify, at 390 px, the featured.work Studio hint under the project picker for each skipped project and the all-skipped preview banner, with the exact approved texts, `type.fine` and the info glyph"
       ],
       "required_tests": [
         "Playwright screenshots of the prototype"
@@ -5951,7 +6060,8 @@
       "traceability": [
         "§11.3 S6 (design input)",
         "RN-02 -> R-035 / RN-03 -> R-036 UI cues",
-        "UD-004 (user scope additions, 2026-12-17)"
+        "UD-004 (user scope additions, 2026-12-17)",
+        "PD-011 (featured.work Studio hint design)"
       ]
     },
     {
@@ -6124,7 +6234,8 @@
         "The editor never offers free colour, font, spacing, HTML, CSS or JS input (closed-enum test)",
         "If Tiptap breaks the admin budget, the textarea fallback (ADR-0010) is used and recorded",
         "C-A-0010-5: editor mapping test: pasting hostile HTML (scripts, styles, javascript: anchors, images, tables, Word markup) into the editor yields only allowlisted nodes in the saved AST; Tiptap is configured to the same node set (headings 2-3; no underline, strike or code); the server rejects a hand-crafted POST containing extra nodes with 400 (test)",
-        "UD-004 F1: chapterable sections in project documents show a chapter picker (project chapters + \"No chapter\"); the picker is keyboard operable, the section list shows each section chapter label, and the PR-17 error is shown inline (e2e)"
+        "UD-004 F1: chapterable sections in project documents show a chapter picker (project chapters + \"No chapter\"); the picker is keyboard operable, the section list shows each section chapter label, and the PR-17 error is shown inline (e2e)",
+        "PD-011 / featured.work.md §1.2: under the featured.work project picker, each project skipped by the no-repeat rule shows the hint \"<Project title> is not shown here because its cover is already a print on the Easel above. Pick another story, or change its cover.\" in type.fine with the info glyph, linked to the picker by aria-describedby; when all are skipped the preview banner reads \"This section is hidden: every story you picked is already on the Easel. Pick other stories.\"; the skipped ids come from src/sections/rules/featured-no-repeat.ts (S2-011), with no second copy of the rule in admin code; e2e cases with 1 of 3 and 3 of 3 projects skipped"
       ],
       "required_tests": [
         "QA builder e2e",
@@ -6152,7 +6263,8 @@
         "C-0010-2",
         "C-0010-3",
         "C-A-0010-5",
-        "UD-004 (user scope additions, 2026-12-17)"
+        "UD-004 (user scope additions, 2026-12-17)",
+        "PD-011 (featured.work Studio hint)"
       ]
     },
     {

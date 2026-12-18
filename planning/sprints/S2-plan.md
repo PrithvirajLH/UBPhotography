@@ -14,10 +14,11 @@
 - **Binding inputs:** `design/HANDOFF-S1.md` (approved versions), ADR-0002 … ADR-0015, ADR-0016, ADR-0017 + Amendment 1
   (raw WebGL2, ≤ 40 KB gate, `mobileT2Route` unset, part G flash reading), PD-005 … PD-009, UD-001 (390 px first),
   UD-002 D1–D11, UD-004, UD-005, QUALITY-STANDARDS G-01 … G-12, MOTION-STANDARDS, content model (`S0-content-model.md`,
-  including §3.4 `catalogue_no` and §14).
+  including §3.4 `catalogue_no` and §14). **Amended 2026-12-18** by the S2-001 deviation decisions: ADR-0018 (adapter 15
+  toolchain, `.cloudflare/output/v1/`), ADR-0002 Amendment 1 (licences), PD-010 … PD-013, new task S2-020 (§12).
 
 ## 1. Scope
-In scope: S2-001 … S2-019 (19 tasks, all mandatory; 1 user task). Out of scope: deployment, any Cloudflare/Neon/Mux/R2
+In scope: S2-001 … S2-020 (20 tasks, all mandatory; 1 user task). Out of scope: deployment, any Cloudflare/Neon/Mux/R2
 account, preview URLs (S3-003), the inquiry form (S4-008), the Neon adapter (S6-006), page designs beyond S3 (S3-013
 onward), admin anything.
 
@@ -42,7 +43,8 @@ onward), admin anything.
 | 3 | S2-010 | Global shell + Contact sheet | fullstack-builder | S2-003, S2-007, S1-008, **S2-019** | qa, creative | backlog |
 | 4 | S2-011 | Homepage sections (Tier 4 path first) | fullstack-builder | S2-010, S2-006, S2-004, S2-019 | qa, creative | backlog |
 | 5 | S2-012 | Signature Tiers 1–3 on the homepage | fullstack-builder | S2-009, S2-011, S2-018 | qa, creative | backlog |
-| 6 | S2-017 | S2 integration: regression + demo | qa-performance | S2-002, 003, 005, 007, 008, 010, 011, 012, 013 | qa | backlog |
+| 2 | S2-020 | Design-system wording patch + check-tokens baseline (PD-012) | ui-ux-designer | S2-018, S2-019 | creative | backlog |
+| 6 | S2-017 | S2 integration: regression + demo | qa-performance | S2-002, 003, 005, 007, 008, 010, 011, 012, 013, **020** | qa | backlog |
 | 7 | S2-016 | **User task:** owner device check #1 | user | S2-017 | user | backlog |
 
 Bold dependencies were added by this plan (see §10). Ready now: **S2-001, S2-015, S2-018, S2-019**; every other S2 task has
@@ -62,14 +64,14 @@ Lane ownership is the union of each task's `owned_paths` in `tasks.json`. Every 
 
 | Lane | Agent | Tasks in order | owned_paths (union; per-task detail in tasks.json) |
 |---|---|---|---|
-| **B0 scaffold** (alone, first) | fullstack-builder | S2-001 | `package.json`, `package-lock.json`, `astro.config.mjs`, `wrangler.jsonc`, `tsconfig.json`, `.node-version`, `.env.example`, `eslint.config.mjs`, `config/eslint/`, `vitest.config.ts`, `playwright.config.ts`, `src/pages/index.astro` (placeholder), `src/layouts/`, `scripts/check-licences.mjs`, `scripts/prebuild.mjs`, `tests/unit/` (setup only), `tests/integration/` (smoke only), `docs/technical/{dev-workflow,licences,env-vars}.md` |
-| **B1 contracts → home** (critical) | fullstack-builder | S2-004 → S2-007 → S2-010 → S2-011 → S2-012 | S2-004 `src/sections/definitions/`, `src/sections/upcasters/`, `src/sections/index.ts`, `src/lib/content/types.ts`, `tests/unit/sections/` · S2-007 `src/content/`, `src/lib/data/static/`, `src/lib/data/types.ts`, `tests/unit/seed/` · S2-010 `src/layouts/Base.astro`, `src/components/shell/`, `src/scripts-client/contact-sheet.ts`, `tests/unit/shell/` · S2-011 `src/sections/renderers/{hero-cinematic,signature-experience,featured-work,collections-strip,teaser-link,contact-cta}.astro`, `src/pages/index.astro`, `src/scripts-client/carousel.ts` · S2-012 `src/motion/scene/`, `src/motion/shaders/`, `src/motion/tier3/`, `tests/unit/motion/scene/`, `src/sections/renderers/signature-experience.astro` (motion mount only) |
+| **B0 scaffold** (alone, first) | fullstack-builder | S2-001 | `package.json`, `package-lock.json`, `astro.config.mjs`, `cloudflare.config.ts` (ADR-0018; `wrangler.jsonc` not created), `tsconfig.json`, `.node-version`, `.env.example`, `eslint.config.mjs`, `config/eslint/`, `vitest.config.ts`, `playwright.config.ts`, `src/pages/index.astro` (placeholder), `src/layouts/`, `scripts/check-licences.mjs`, `scripts/prebuild.mjs`, `tests/unit/` (setup only), `tests/integration/` (smoke only), `docs/technical/{dev-workflow,licences,env-vars}.md` |
+| **B1 contracts → home** (critical) | fullstack-builder | S2-004 → S2-007 → S2-010 → S2-011 → S2-012 | S2-004 `src/sections/definitions/`, `src/sections/upcasters/`, `src/sections/index.ts`, `src/lib/content/types.ts`, `tests/unit/sections/` · S2-007 `src/content/`, `src/lib/data/static/`, `src/lib/data/types.ts`, `tests/unit/seed/` · S2-010 `src/layouts/Base.astro`, `src/components/shell/`, `src/scripts-client/contact-sheet.ts`, `tests/unit/shell/` · S2-011 `src/sections/renderers/{hero-cinematic,signature-experience,featured-work,collections-strip,teaser-link,contact-cta}.astro`, `src/pages/index.astro`, `src/scripts-client/carousel.ts`, `src/sections/rules/featured-no-repeat.ts`, `tests/unit/featured-work/` (PD-011) · S2-012 `src/motion/scene/`, `src/motion/shaders/`, `src/motion/tier3/`, `tests/unit/motion/scene/`, `src/sections/renderers/signature-experience.astro` (motion mount only) |
 | **B2 budgets → tokens → motion runtime** | fullstack-builder | S2-002 → S2-003 → S2-009 | S2-002 `scripts/check-budgets.mjs`, `tests/unit/check-budgets/` · S2-003 `scripts/build-tokens.mjs`, `src/styles/`, `src/assets/fonts/`, `public/fonts/`, `tests/unit/tokens/`, `config/eslint/tokens.mjs` · S2-009 `src/motion/{tier-controller,gpu-registry,loader,animate}.ts`, `src/scripts-client/tier-bootstrap.ts`, `tests/unit/motion/` (excluding `scene/`), `docs/technical/motion-budget.md`, `docs/technical/S0-adr-concurrence.md` (dated note only) |
-| **B3 media → sanitise → headers** | fullstack-builder | S2-006 → S2-005 → S2-008 | S2-006 `scripts/process-seed-media.mjs`, `src/components/Picture.astro`, `src/lib/media/`, `public/media-seed/`, `tests/unit/media/`, `docs/technical/budget-validation.md` · S2-005 `src/lib/richtext/`, `src/lib/security/sanitise/`, `tests/unit/sanitise/`, `config/eslint/security.mjs` · S2-008 `src/lib/security/headers.ts`, `public/_headers`, `scripts/build-headers.mjs`, `tests/integration/security/`, `docs/technical/security-headers.md`, `astro.config.mjs` (CSP section only) |
+| **B3 media → sanitise → headers** | fullstack-builder | S2-006 → S2-005 → S2-008 | S2-006 `scripts/process-seed-media.mjs`, `src/components/Picture.astro`, `src/lib/media/`, `public/media-seed/`, `tests/unit/media/`, `docs/technical/budget-validation.md` · S2-005 `src/lib/richtext/`, `src/lib/security/sanitise/`, `tests/unit/sanitise/`, `config/eslint/security.mjs` · S2-008 `src/lib/security/headers.ts`, `public/_headers`, `scripts/build-headers.mjs`, `tests/integration/security/`, `docs/technical/security-headers.md`, `astro.config.mjs` (CSP section + adapter `session`/`imageService`), `cloudflare.config.ts` (PD-010) |
 | **Q QA** | qa-performance | S2-013, then the QA gate of each build task as it lands, then S2-017 | `tests/qa/`, `evidence/tests/`, `evidence/performance/`, `evidence/screenshots/` (S2-017) |
 | **M motion design** | motion-designer | S2-018 → S2-015 (S2-015 may run as a second instance in parallel; paths are disjoint) | S2-018 `design/motion/signature-spec.md`, `design/motion/budgets.md`, `design/prototypes/motion-signature/` · S2-015 `design/motion/portfolio.md` |
-| **U UI design** | ui-ux-designer | S2-019 → S2-014 | S2-019 `design/ui/sections/{teaser.link,featured.work,README}.md`, `design/ui/shell/{a11y-map,README}.md`, `design/ui/pages/home/README.md`, `design/design-system/tokens.md`, `design/prototypes/ui-home/` · S2-014 `design/ui/pages/{work,collection,project,films}/`, `design/ui/sections/<type>.md` for the 9 S3 types, additive rows in `design/ui/sections/README.md`, `design/prototypes/ui-portfolio/` |
-| **Gate** | creative-reviewer | reviews of S2-018, S2-019, S2-015, S2-014, S2-010, S2-011, S2-012 | `evidence/reviews/**`, `evidence/screenshots/S2-0nn/**` |
+| **U UI design** | ui-ux-designer | S2-019 → S2-014; S2-020 after S2-018 is approved (a second instance may run it in parallel with S2-014; paths disjoint) | S2-019 `design/ui/sections/{teaser.link,featured.work,README}.md`, `design/ui/shell/{a11y-map,README}.md`, `design/ui/pages/home/README.md`, `design/design-system/tokens.md`, `design/prototypes/ui-home/` · S2-014 `design/ui/pages/{work,collection,project,films}/`, `design/ui/sections/<type>.md` for the 9 S3 types, additive rows in `design/ui/sections/README.md`, `design/prototypes/ui-portfolio/` · S2-020 `design/design-system/components/{skip-link,matted-print}.md`, `design/design-system/tools/check-tokens.mjs` |
+| **Gate** | creative-reviewer | reviews of S2-018, S2-019, S2-015, S2-014, S2-020, S2-010, S2-011, S2-012 | `evidence/reviews/**`, `evidence/screenshots/S2-0nn/**` |
 | **Records** | product-planner | ADR-0005 / ADR-0017 part D note after S2-009; re-plans | `planning/**` |
 
 **Why these lanes are safe.**
@@ -116,18 +118,18 @@ re-tests everything on the integrated commit.
 | S2-006 | Possible **user decision** (budget exception) | If any of the 3 `budget-test` photos exceeds 100 KB as an 828 w AVIF at the chosen quality, the measured size goes to the user as a budget exception. The builder may not relax the budget (QUALITY-STANDARDS; ADR-0014). | S2-011's LCP AC, only if the exception occurs | Pick another licensed hero, or keep the budget and lower quality within the creative bar. Never a silent relaxation. |
 | S2-007 | **Open owner question, default applies** | UD-005 interpretation: placeholder testimonials appear in the S1-008 designs, but the public seed keeps `testimonials` hidden with zero items (UD-002 D9). If the owner wants labelled placeholder testimonials visible in the runnable S2–S4 builds, that is a new user decision. | Never: the default is the current AC | Hidden, zero items (current S2-007 AC) |
 | S2-004 / S2-003 | **Open owner question, default applies** | Keep the `salon.stone` palette option and the `neel` accent? (`state.next_actions` question 1) | Never: ADR-0017 part F binds both as approved | Keep both. Removing them later is an enum tightening with an upcaster (R-039 pattern). |
-| S2-001 | **Network (npm registry)**; project-local installs only | `npm install` from the public npm registry. Expected packages (exact versions chosen and licence-checked by the builder per ADR-0002/0003/0011): `astro` 7.x, `@astrojs/cloudflare`, `wrangler` (pulls the `workerd` Windows binary as an npm optional dependency), `typescript`, ESLint 10 + `typescript-eslint` + `eslint-plugin-astro` + `eslint-plugin-jsx-a11y-x`, `vitest`, `zod`, `sharp` (pulls the `@img/sharp-win32-x64` prebuilt as an npm optional dependency), one EXIF reader for tests, and the S0-008(b) user-approved QA packages `@playwright/test` 1.66.0, `@axe-core/playwright` + `axe-core` 4.14.1, `lighthouse` 13.8.0, `@lhci/cli` 0.17.0. **No global install, no browser download** (the Playwright packages do not fetch browsers on install; the S0-008 builds are reused), **no `wrangler login`**. | — | Persistent registry failure → blocker for the user (R-054). Never `--legacy-peer-deps` (C-0002-3) or another registry. |
+| S2-001 | **Network (npm registry)**; project-local installs only | `npm install` from the public npm registry. Expected packages (exact versions chosen and licence-checked by the builder per ADR-0002/0003/0011): `astro` 7.x, `@astrojs/cloudflare` 15, `cf` (replaces wrangler per ADR-0018; `workerd` arrives as an npm dependency of the adapter tooling), `typescript`, ESLint 10 + `typescript-eslint` + `eslint-plugin-astro` + `eslint-plugin-jsx-a11y-x`, `vitest`, `zod`, `sharp` (pulls the `@img/sharp-win32-x64` prebuilt as an npm optional dependency), one EXIF reader for tests, and the S0-008(b) user-approved QA packages `@playwright/test` 1.66.0, `@axe-core/playwright` + `axe-core` 4.14.1, `lighthouse` 13.8.0, `@lhci/cli` 0.17.0. **No global install, no browser download** (the Playwright packages do not fetch browsers on install; the S0-008 builds are reused), **no `cf login` / `wrangler login`**. | — | Persistent registry failure → blocker for the user (R-054). Never `--legacy-peer-deps` (C-0002-3) or another registry. |
 | S2-003 | No network | Fonts are already vendored and subset (`design/prototypes/ui-directions/assets/fonts/`, tokens.md §4). They are copied, so no subsetting tool and no Python is needed. A font-metrics devDependency for the fallback overrides is optional and is a serialized dependency change (PD-009). | — | — |
 | S2-008 / S2-001 | Web reading only | The builder verifies the Astro 7 CSP config key (A21, unverified) and the Workers Builds default Node version from documentation pages (cite URL + access date). This needs no install and no account. | — | If unreachable: "not reachable on <date>" (P-13). S2-008 falls back to hash CSP via the shared header table. |
 | S2-013 | No new install | Lighthouse launches the S0-008 Playwright Chromium through `CHROME_PATH`. No Chrome download or system Chrome. | — | — |
 | all | **Nothing needs an external account, purchase, paid tier or deployment in S2.** | No task is blocked on the user today. | — | — |
 
 ## 6. Exit criteria
-1. S2-001 … S2-019 are `done` and `node scripts/validate-gates.mjs --sprint S2` passes. S2-016 counts as done with a
+1. S2-001 … S2-020 are `done` and `node scripts/validate-gates.mjs --sprint S2` passes. S2-016 counts as done with a
    recorded owner outcome, which may be "performed" or "not performed / declined" (PD-004).
 2. Every implementation task (S2-001 … S2-012) has a QA PASS bound to its `artifact_version` (commit hash). S2-017 passes
    on one integrated commit, and the S2-001 … S2-012 suites all pass there.
-3. S2-010, S2-011, S2-012, S2-014, S2-015, S2-018 and S2-019 each have a creative APPROVED review (≥ 90, no open
+3. S2-010, S2-011, S2-012, S2-014, S2-015, S2-018, S2-019 and S2-020 each have a creative APPROVED review (≥ 90, no open
    critical/high) bound to their current `artifact_version`.
 4. On the integrated commit, `npm run budgets` passes every ADR-0014 budget (initial JS ≤ 60 KB gzip, CSS ≤ 30 KB,
    HTML ≤ 40 KB, fonts ≤ 80 KB, home weight at load ≤ 700 KB). The Tier 1/2 chunk is ≤ 40 KB gzip on the raw WebGL2
@@ -138,7 +140,8 @@ re-tests everything on the integrated commit.
    with a planner decision. No critical or high defect is open.
 6. Builder concurrence on ADR-0017 Amendment 1 part E is recorded (S2-009). An OBJECT re-opens part E before S2-012.
    The GSAP outcome (C-0005-2) is recorded, and the planner has written the ADR-0005 / ADR-0017 part D note. Builder
-   concurrence on PD-009 is recorded in the S2-001 handoff.
+   concurrence on PD-009 is recorded in the S2-001 handoff (recorded 2026-12-18: CONCUR-WITH-CONDITIONS, conditions met by
+   PD-010). Builder concurrence on ADR-0018 decisions 2 and 4 is recorded in the S2-008 handoff.
 7. The demo (§7) has been executed and recorded on the integrated commit.
 8. A checkpoint commit is recorded, and product-planner has written `planning/retrospectives/S2-retrospective.md`.
 
@@ -164,7 +167,7 @@ re-tests everything on the integrated commit.
   S2-009 adds a dated note under C-0005-1 and C-0005-3 recording that ADR-0017 Amendment 1 part E restates them for the
   raw WebGL2 path, with the builder's verdict; the original text stays unchanged (S2-009 AC, `owned_paths`).
 - **S2-001** carries the PD-009 extension points, exact pins (P-08) and telemetry-off notes. If any command asks for
-  `wrangler login` or a Cloudflare account, the builder stops and reports a blocker.
+  `cf login`, `wrangler login` or a Cloudflare account, the builder stops and reports a blocker.
 - **S2-003** copies the vendored fonts into `public/fonts/` (tokens.md §4). Its font AC reads the S2-002 budget output,
   hence the new dependency.
 - **S2-009** measures the GSAP-free and GSAP-core variants in the same build (PD-006). The planner then writes the
@@ -182,7 +185,8 @@ R-002 (Tier 2 frame rate), R-006 (no physical devices: S2-016), R-007 (GSAP lice
 ranges: S2-001), R-030 (motion accessibility, flash reading), R-031 (budgets on real assets: S2-002, S2-006, S2-009),
 R-037 (placeholders: S2-007, S2-010), R-040 (enum names: S2-004), R-050 (raw WebGL2 plumbing), R-051 (review fixes before
 the build: dependency-enforced), and the new R-052 (shared root files), R-053 (tool pinning), R-054 (network installs) and
-R-055 (session interruption).
+R-055 (session interruption); added 2026-12-18: R-056 (adapter 15 toolchain, auto-provisioned bindings, output path),
+R-057 (npm audit moderates) and R-058 (check-tokens baseline red on HEAD).
 
 ## 10. Changes made to `planning/tasks.json` with this plan
 - `backlog` → `ready`: S2-001, S2-015. All their dependencies are done.
@@ -195,3 +199,27 @@ R-055 (session interruption).
 S3 build tasks start from the S2-017 integrated commit and from the S2-014 / S2-015 approved designs. The S3 platform
 spikes (S3-001 … S3-004) need user approvals (UA-1, UA-4, UA-8, UA-6). The orchestrator should ask for them near the end
 of S2, so the S3 spike lane does not wait on a reply.
+
+## 12. S2-001 deviation decisions (2026-12-18)
+Decisions in `planning/DECISIONS.md` (section "S2-001 deviations"): ADR-0018, ADR-0002 Amendment 1, PD-010 … PD-013.
+- **Build output and commands (ADR-0018).** `npm run build` writes `.cloudflare/output/v1/`; client-served files are in
+  `.cloudflare/output/v1/workers/default/assets/`. `npm run preview` is `astro preview` on workerd. Every task that reads the
+  build reads that path and fails on a missing directory or zero files (S2-002, S2-006, S2-008, S2-013, S2-017). The demo
+  (§7 step 1) is unchanged in wording.
+- **S2-008** now also owns `cloudflare.config.ts` and the adapter options: `session: false`, `imageService: 'passthrough'`,
+  no bindings, and a test that the generated Worker config has no SESSION KV and no IMAGES binding. It verifies the **built**
+  `_headers` (security rules + the adapter's `/_astro/*` caching rule).
+- **S2-013**: records whether `astro preview` compresses; if not, Lighthouse uses a local compressing static server over the
+  build output (C-0011-2 unchanged).
+- **S2-006**: a build-output scan proves sharp/libvips never ship (ADR-0002 Amendment 1).
+- **S2-007 / S2-011**: featured.work no-repeat rule (PD-011): seed content satisfies it; S2-011 renders it via one pure
+  function that S6-002 reuses for the Studio hint.
+- **S2-010 / S2-011**: until S2-020 lands, ui-home v1.1 (a11y-map §1, teaser.link.md) wins over ds-v1 component text for the
+  skip link and the Play pill (PD-012).
+- **S2-020** (new, ui-ux-designer, after S2-018 approval): aligns `skip-link.md` and `matted-print.md`, moves the
+  `check-tokens.mjs` motion baseline; gates S2-017 only. Until then, reviewers treat the single check-tokens line
+  "design/motion/ differs from bff462f" on commits after `6b0726c` as the known baseline gap (R-058).
+- **S2-017**: + `npm audit` 0 high/critical with moderates matching R-057; + non-zero file counts from the output readers;
+  + check-tokens exit 0.
+- **S2-001** (in review, QA attempt 1): AC 7 and AC 14 wording changed from wrangler to `astro preview` / `cf` (no measured
+  standard changed); status, evidence and `artifact_version` untouched.
