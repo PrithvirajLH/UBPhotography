@@ -69,3 +69,9 @@ React admin is confirmed when the admin lands (C-0011-1 follow-up).
 
 npm 11 reports `workerd` (and earlier `esbuild`) postinstall scripts as "not yet covered by allowScripts". Both work without running
 them in this tree (build, preview and tests pass), so no approval was recorded. Do not run `npm install-scripts approve` without the orchestrator.
+
+## No KV or Images bindings (ADR-0003, ADR-0018, PD-010)
+
+`astro.config.mjs` sets `session: false` and the adapter option `imageService: 'passthrough'`; `cloudflare.config.ts` declares no bindings.
+The built `.cloudflare/output/v1/workers/*/worker.config.json` therefore declares only `ASSETS`. Asserted by
+`tests/integration/build-bindings.test.ts` (fails if the build output is missing, so run `npm run build` first).

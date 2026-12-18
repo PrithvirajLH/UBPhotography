@@ -6,6 +6,8 @@ import cloudflare from '@astrojs/cloudflare';
 // PD-009: after S2-001 this file is edited only by S2-008 (CSP / security section).
 export default defineConfig({
   output: 'static',
-  adapter: cloudflare(),
+  // ADR-0003 / ADR-0018 / PD-010: no SESSION KV and no IMAGES binding; images are not transformed at runtime.
+  session: false,
+  adapter: cloudflare({ imageService: 'passthrough' }),
   devToolbar: { enabled: false },
 });
