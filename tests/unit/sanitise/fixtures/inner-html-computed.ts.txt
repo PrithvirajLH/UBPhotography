@@ -1,0 +1,4 @@
+export function f(el: HTMLElement, x: string) {
+  el["innerHTML"] = x;
+  el["outerHTML"] = x;
+}

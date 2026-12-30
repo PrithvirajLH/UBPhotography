@@ -11,6 +11,16 @@ const restricted = [
   },
   { selector: 'JSXAttribute[name.type="JSXNamespacedName"][name.namespace.name="set"][name.name.name="text"]', message: 'set:text is unnecessary; use an expression child.' },
   { selector: 'Property[key.name="dangerouslySetInnerHTML"]', message: `dangerouslySetInnerHTML: ${MSG}` },
+  { selector: 'Property[key.value="dangerouslySetInnerHTML"]', message: `dangerouslySetInnerHTML: ${MSG}` },
+  { selector: 'AssignmentExpression[left.computed=true][left.property.value=/^(innerHTML|outerHTML)$/]', message: `innerHTML/outerHTML assignment: ${MSG}` },
+  {
+    selector: 'CallExpression[callee.object.name="Object"][callee.property.name="assign"] > ObjectExpression > Property[key.name=/^(innerHTML|outerHTML)$/]',
+    message: `Object.assign innerHTML/outerHTML: ${MSG}`,
+  },
+  {
+    selector: 'CallExpression[callee.object.name="Object"][callee.property.name="assign"] > ObjectExpression > Property[key.value=/^(innerHTML|outerHTML)$/]',
+    message: `Object.assign innerHTML/outerHTML: ${MSG}`,
+  },
   { selector: 'AssignmentExpression[left.property.name=/^(innerHTML|outerHTML)$/]', message: `innerHTML/outerHTML assignment: ${MSG}` },
   { selector: 'CallExpression[callee.property.name="insertAdjacentHTML"]', message: `insertAdjacentHTML: ${MSG}` },
   { selector: 'CallExpression[callee.object.name="document"][callee.property.name=/^(write|writeln)$/]', message: `document.write: ${MSG}` },

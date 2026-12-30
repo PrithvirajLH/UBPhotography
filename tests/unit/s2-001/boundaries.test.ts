@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { ESLint } from 'eslint';
 
 // ADR-0012 import boundaries, linted from virtual file paths so no fixture needs to sit under src/pages/.
@@ -9,7 +9,13 @@ async function messages(code: string, filePath: string) {
   return (result?.messages ?? []).filter((m) => m.ruleId === 'no-restricted-imports');
 }
 
-describe('import-boundary lint (ADR-0012)', () => {
+// DEF-S2-021-01: the first ESLint call is a cold start (16-20 s measured); warm once under a generous timeout.
+const COLD = 120_000;
+beforeAll(async () => {
+  await messages('export const warm = 1;\n', 'src/lib/__warm.ts');
+}, COLD);
+
+describe('import-boundary lint (ADR-0012)', { timeout: COLD }, () => {
   it('rejects src/studio imported from a public page', async () => {
     expect(await messages("import { App } from '../studio/App';\nexport const x = App;\n", 'src/pages/about.ts')).toHaveLength(1);
   });
