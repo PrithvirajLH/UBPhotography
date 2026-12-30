@@ -2136,3 +2136,10 @@ Recorded by product-planner from the orchestrator brief (items 1–11). Nothing 
 - **Alternatives rejected:** folding everything into S2-024 (wider review blast radius, and S2-024's motion baseline would have to wait for S2-027); giving the motion-designer check-tokens.mjs (outside motion-designer's paths).
 - **Reversible:** yes. If S2-024 is rejected for reasons unrelated to these items, nothing changes here.
 - **Sources:** evidence/reviews/REV-S2-014-02.md §5 (DEF-11..14); evidence/reviews/REV-S2-023-01.md §5 and O-2; design/design-system/tools/check-tokens.mjs lines 27 and 241–243.
+
+## OD-007 — S2-008 not marked done on a PASS record with one AC partly met (2026-12-30, orchestrator)
+QA-S2-008-01 is PASS 12/12, but QA states that AC3 ("a module reachable from src/studio or src/scripts-client") is only
+partly met: the guard scans those directory trees and does not follow imports (DEF-S2-008-01). The done rule requires each
+acceptance criterion to be checked, so the orchestrator does not tick AC3 and does not lower the AC. S2-008 returns to
+in_progress for a small rework (gate attempt 2): the guard walks the static import graph from both roots. QA's verdict is
+unchanged; a retest is bound to the rework commit. Reversible: if the planner amends AC3, the PASS record suffices.

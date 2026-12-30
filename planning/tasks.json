@@ -1927,15 +1927,49 @@
       "performance": "Registry and Zod stay server/build-side; 0 KB added to public client JS.",
       "mandatory": true,
       "artifact_version": "ef99b25",
-      "evidence": {},
-      "status": "in_review",
+      "evidence": {
+        "tests": [
+          "evidence/tests/QA-S2-004-01.json"
+        ],
+        "artifacts": [
+          "src/lib/content/types.ts",
+          "src/sections/definitions",
+          "evidence/tests/S2-004/registry-motion-diff.json"
+        ],
+        "commits": [
+          "ef99b25"
+        ],
+        "notes": [
+          "QA attempt 1 PASS 15/15 at ef99b25; PD-014 motion diff 0 differences; DEF-S2-004-01 low"
+        ],
+        "acceptance": {
+          "AC1 Build/type-check fails on a fixture section type t": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC2 Every definition's `defaults` parses against its s": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC3 Every string field declares a sanitisation class (": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC4 Every motionVariants list contains `none`; every v": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC5 Schemas use z.strictObject; unknown keys rejected ": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC6 Upcaster harness: a v1 -> v2 fixture is upcast on ": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC7 Zod is absent from every public client-script grap": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC8 C-A-0010-4 (registry part): no section definition ": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC9 UD-004 F1: SectionDefinition has `chapterable: boo": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC10 UD-004 F5: site_settings parses `watermark` = {ena": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC11 Q7 (PD-008): the teaser.link `layout` enum is medi": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC12 catalogue_no (PD-007): the project document type c": "PASS - evidence/tests/QA-S2-004-01.md",
+          "AC13 DEF-S2-019-02 gate (PD-014): the motionVariants li": "PASS - evidence/tests/QA-S2-004-01.md"
+        }
+      },
+      "status": "done",
       "blockers": [
         {
           "text": "PD-014 gate: QA may start only after S2-020 is done; QA then diffs registry motion lists against the revised section specs",
           "resolved": true,
           "resolved_by": "S2-020 done 2026-12-18"
         },
-        "PD-017: QA verifies only the S2-004 acceptance criteria at artifact_version ef99b25; the C-A-0010-3 registry gaps found by the S2-005 builder are owned by S2-021 and are neither an S2-004 defect nor a QA fail reason"
+        {
+          "text": "PD-017: QA verifies only the S2-004 acceptance criteria at artifact_version ef99b25; the C-A-0010-3 registry gaps found by the S2-005 builder are owned by S2-021 and are neither an S2-004 defect nor a QA fail reason",
+          "resolved": true,
+          "resolved_by": "QA-S2-004-01 PASS at ef99b25 under PD-017 scope; registry gaps delivered by S2-021"
+        }
       ],
       "attempt_count": 0,
       "owned_paths": [
@@ -2310,10 +2344,14 @@
         ],
         "notes": [
           "Merged at 3a5165f. Orchestrator: lint 0, build 0 (RUN headers, budgets PASS), vitest 855/857 with 2 ESLint 5 s timeouts (DEF-S2-021-01, isolated rerun pass)",
-          "Builder: CSP split into header policy (all non-script/style directives incl. frame-ancestors) + Astro hashed meta (script-src/style-src); style-src-attr unsafe-inline for Picture LQIP (OD-002); concurrence ADR-0018 d2 CONCUR, d4 CONCUR-WITH-CONDITIONS, PD-010 CONCUR"
+          "Builder: CSP split into header policy (all non-script/style directives incl. frame-ancestors) + Astro hashed meta (script-src/style-src); style-src-attr unsafe-inline for Picture LQIP (OD-002); concurrence ADR-0018 d2 CONCUR, d4 CONCUR-WITH-CONDITIONS, PD-010 CONCUR",
+          "QA attempt 1 PASS 12/12 at 3a5165f (QA-S2-008-01), but QA reports AC3 \"module reachable from src/studio or src/scripts-client\" only partly met (DEF-S2-008-01). Orchestrator does not tick AC3; rework attempt 2 to walk the import graph (OD-007)"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-008-01.json"
         ]
       },
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -10439,6 +10477,42 @@
       "report": "evidence/reviews/REV-S2-027-01.json",
       "found_in": "5828b4a",
       "carried_to": "planner to route (next motion touch)"
+    },
+    {
+      "id": "DEF-S2-008-01",
+      "task_id": "S2-008",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-008-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Secrets guard scans src/studio and src/scripts-client directory trees but does not follow imports; a secret in src/lib/server imported from src/studio passes (AC3 \"module reachable from\" partly met)",
+      "report": "evidence/tests/QA-S2-008-01.json",
+      "found_in": "3a5165f",
+      "carried_to": "S2-008 rework attempt 2 (OD-007)"
+    },
+    {
+      "id": "DEF-S2-013-H1",
+      "task_id": "S2-013",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-008-01)",
+      "responsible_agent": "qa-performance",
+      "summary": "tests/qa/run-playwright.mjs --server preview fails ENOENT when test-results/ is missing",
+      "report": "evidence/tests/QA-S2-008-01.json",
+      "found_in": "3a5165f",
+      "carried_to": "qa-performance harness fix (next QA touch)"
+    },
+    {
+      "id": "DEF-S2-004-01",
+      "task_id": "S2-004",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-004-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Missing-renderer gate enforced by npm run check only (build exits 0 because no page imports registry); done-gate/CI must run npm run check",
+      "report": "evidence/tests/QA-S2-004-01.json",
+      "found_in": "ef99b25",
+      "carried_to": "planner: S2-017 CI must run npm run check"
     }
   ]
 }
