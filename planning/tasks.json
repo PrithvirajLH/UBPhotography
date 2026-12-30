@@ -9226,9 +9226,18 @@
     },
     {
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "b0f2ef2",
+      "evidence": {
+        "commits": [
+          "6fec084",
+          "b0f2ef2"
+        ],
+        "notes": [
+          "Merged at b0f2ef2. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1167/1167",
+          "Builder: 3 listed mutants killed; startsWith(#) site is an equivalent mutant; external/missing @import fails closed (builder choice)"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "id": "S2-030",
