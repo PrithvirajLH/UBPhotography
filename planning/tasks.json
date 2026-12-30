@@ -3609,14 +3609,41 @@
       "accessibility": "More keeps a >= 44 px tall target with aria-expanded/aria-controls inside the reservation (WCAG 2.2 SC 2.5.8, aim 44 px); the PLACEHOLDER tag survives the ellipsis; the Tier 4 swap rule keeps <= 2 flashes per second (SC 2.3.1, MOTION-STANDARDS); no contrast pair changes.",
       "performance": "n/a (no shipped asset change); the Easel elevation values are CSS-only shadows already budgeted in signature-spec v4.",
       "evidence": {
+        "artifacts": [
+          "design/design-system/components/easel-rail.md",
+          "design/design-system/components/viewer.md",
+          "design/design-system/tokens.json",
+          "design/design-system/tokens.md",
+          "design/prototypes/ui-home/viewer-caption.html",
+          "evidence/screenshots/S2-022"
+        ],
         "commits": [
           "548c1c4"
         ],
+        "reviews": [
+          "evidence/reviews/REV-S2-022-01.json"
+        ],
         "notes": [
-          "Designer: 12/13 ACs met (AC13 creative pending); check-tokens exit 0 (orchestrator re-run: all checks passed); OD-004 lines fixed"
-        ]
+          "Creative attempt 1 APPROVED 92.9 (79/85) at 548c1c4; new DEF-S2-022-01 (medium, before S3-011), -02/-03 low",
+          "AC12: tokens.md header/contents/§8.3 and tokens.json meta lines follow from in-scope print.hero.lg change (reviewer O-1); accepted by orchestrator"
+        ],
+        "acceptance": {
+          "AC1 DEF-S2-020-01: easel-rail.md states the Tier 4 swa": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC2 `git grep -n \"250 ms\" design/design-system design/": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC3 DEF-S2-020-03: tokens.md:68 names the gallery view": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC4 DEF-S2-020-04: `motion.flash.window.maxStarts.$des": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC5 DEF-S2-020-05: tokens.md §8.2 and tokens.json `ele": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC6 `node design/design-system/tools/check-tokens.mjs`": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC7 DEF-S2-020-06: viewer.md §4.1 gives the More box p": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC8 DEF-S2-020-06 coordination with S2-014 (in creativ": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC9 DEF-S2-020-07: design/prototypes/ui-home/css/token": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC10 DEF-S2-020-08: teaser.link.md §2.2 row 320–767 on ": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC11 O-2: the change table and signature.experience.md ": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC12 Diff limited to this task's owned_paths; one chang": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)",
+          "AC13 Creative review APPROVED >= 90 with no open critic": "PASS - evidence/reviews/REV-S2-022-01.md per-AC table (met)"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -9333,97 +9360,120 @@
       "id": "DEF-S2-020-01",
       "task_id": "S2-020",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-020-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "components/easel-rail.md:83 still says spaced >= 250 ms; restate v4 rule (334 ms between swap-applying frames) before S2-011/S2-012",
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
-      "carried_to": "S2-022"
+      "carried_to": "S2-022",
+      "fixed_in": "548c1c4",
+      "verified_in": "548c1c4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-022-01"
     },
     {
       "id": "DEF-S2-020-02",
       "task_id": "S2-020",
       "severity": "low",
-      "status": "fixed",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-020-01)",
       "responsible_agent": "orchestrator",
       "summary": "design/prototypes/ui-home/ files changed outside S2-020 owned_paths; fixed by OD-003 (owned_paths amended to the brief as dispatched)",
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
-      "fixed_in": "OD-003"
+      "fixed_in": "OD-003",
+      "verified_in": "OD-003",
+      "verification_note": "owned_paths amended by OD-003; accepted in REV-S2-020-01 AC4 closure"
     },
     {
       "id": "DEF-S2-020-03",
       "task_id": "S2-020",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-020-01)",
       "responsible_agent": "product-planner",
       "summary": "AC2 grep wording: amend to wall prints only; next ds patch rewords tokens.md:68 to name the viewer facade",
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
-      "carried_to": "S2-022 (tokens.md:68 wording); AC2 amended by PD-018"
+      "carried_to": "S2-022 (tokens.md:68 wording); AC2 amended by PD-018",
+      "fixed_in": "548c1c4",
+      "verified_in": "548c1c4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-022-01"
     },
     {
       "id": "DEF-S2-020-04",
       "task_id": "S2-020",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-020-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "flash.window.maxStarts description stale vs v4; republish in tokens.json and tokens.md §13",
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
-      "carried_to": "S2-022"
+      "carried_to": "S2-022",
+      "fixed_in": "548c1c4",
+      "verified_in": "548c1c4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-022-01"
     },
     {
       "id": "DEF-S2-020-05",
       "task_id": "S2-020",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-020-01)",
       "responsible_agent": "product-planner",
       "summary": "schedule ds token patch for stale tokens.md §8.2 E1/E4c/chamfer values (decide print.hero.lg) before S2-011/S2-012",
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
-      "carried_to": "S2-022"
+      "carried_to": "S2-022",
+      "fixed_in": "548c1c4",
+      "verified_in": "548c1c4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-022-01"
     },
     {
       "id": "DEF-S2-020-06",
       "task_id": "S2-020",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-020-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "viewer.md §4.1: 64x44 More does not fit caps (104.6>102, 88.3>66); specify placement or recompute caps; coordinate with S2-014",
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
-      "carried_to": "S2-022"
+      "carried_to": "S2-022",
+      "fixed_in": "548c1c4",
+      "verified_in": "548c1c4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-022-01"
     },
     {
       "id": "DEF-S2-020-07",
       "task_id": "S2-020",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-020-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "ui-home prototype js/site.js:130 swaps at 250 ms, css/tokens.css:299 says 250ms, 390 E4c strip 6 px not 5",
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
-      "carried_to": "S2-022"
+      "carried_to": "S2-022",
+      "fixed_in": "548c1c4",
+      "verified_in": "548c1c4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-022-01"
     },
     {
       "id": "DEF-S2-020-08",
       "task_id": "S2-020",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-020-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "smoke/ink teasers below 768 lack bottom padding (~12-20 px under CTA vs ~64 above print), inherited from v1.1",
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
-      "carried_to": "S2-022"
+      "carried_to": "S2-022",
+      "fixed_in": "548c1c4",
+      "verified_in": "548c1c4",
+      "verification_note": "Verified by creative-reviewer in REV-S2-022-01"
     },
     {
       "id": "DEF-S2-014-01",
@@ -9534,6 +9584,42 @@
       "summary": "watermark.md §3 claims bottom-left shown for every photo; only the dark one",
       "report": "evidence/reviews/REV-S2-014-01.json",
       "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-022-01",
+      "task_id": "S2-022",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-022-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "viewer.md §4.1 More box anchored to R bottom touches the 56x56 Next button (0 px gap, 56 px overlap) at 390x844/375x667/320x568/844x390; tokens.md §6 requires >=8 px between targets; fix and re-review before S3-011",
+      "report": "evidence/reviews/REV-S2-022-01.json",
+      "found_in": "548c1c4",
+      "carried_to": "next ds patch (before S3-011; planner to route)"
+    },
+    {
+      "id": "DEF-S2-022-02",
+      "task_id": "S2-022",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-022-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Standard cap: More label centre 15.3 px below credit row it should end; align baseline or reword §4.1",
+      "report": "evidence/reviews/REV-S2-022-01.json",
+      "found_in": "548c1c4",
+      "carried_to": "next ds patch with DEF-S2-022-01"
+    },
+    {
+      "id": "DEF-S2-022-03",
+      "task_id": "S2-022",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-022-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "tokens.md §20 says hero shadow computed per geometry but §8.3 publishes a constant (prototype applies constant at 1024/1440/1920); state one rule",
+      "report": "evidence/reviews/REV-S2-022-01.json",
+      "found_in": "548c1c4",
+      "carried_to": "next ds patch or S2-011 AC (planner)"
     }
   ]
 }
