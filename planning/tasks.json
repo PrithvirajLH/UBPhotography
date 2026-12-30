@@ -9336,10 +9336,25 @@
         ],
         "notes": [
           "Merged at b0f2ef2. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1167/1167",
-          "Builder: 3 listed mutants killed; startsWith(#) site is an equivalent mutant; external/missing @import fails closed (builder choice)"
-        ]
+          "Builder: 3 listed mutants killed; startsWith(#) site is an equivalent mutant; external/missing @import fails closed (builder choice)",
+          "QA attempt 1 PASS 20/20 at b0f2ef2"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-030-01.json"
+        ],
+        "artifacts": [
+          "scripts/check-budgets.mjs",
+          "tests/unit/check-budgets/css-url.test.ts"
+        ],
+        "acceptance": {
+          "AC1 DEF-S2-025-01: re-running the three QA-S2-025-01 m": "PASS - evidence/tests/QA-S2-030-01.md",
+          "AC2 DEF-S2-025-02: a fixture `<div style=\"background-i": "PASS - evidence/tests/QA-S2-030-01.md",
+          "AC3 DEF-S2-025-02: a fixture CSS file with `@import ur": "PASS - evidence/tests/QA-S2-030-01.md",
+          "AC4 All existing check-budgets tests pass; `npm run bu": "PASS - evidence/tests/QA-S2-030-01.md",
+          "AC5 Diff limited to owned_paths": "PASS - evidence/tests/QA-S2-030-01.md"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "id": "S2-030",
@@ -11154,25 +11169,31 @@
       "id": "DEF-S2-025-01",
       "task_id": "S2-025",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-025-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "check-budgets CSS url() unit-test gaps: external-image fail, data: skip and #fragment skip mutants survive",
       "report": "evidence/tests/QA-S2-025-01.json",
       "found_in": "c54554e",
-      "carried_to": "S2-030 (PD-023)"
+      "carried_to": "S2-030 (PD-023)",
+      "fixed_in": "6fec084",
+      "verified_in": "b0f2ef2",
+      "verification_note": "Verified in QA-S2-030-01"
     },
     {
       "id": "DEF-S2-025-02",
       "task_id": "S2-025",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-025-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "style-attribute url() not entity-decoded (&quot; gives false missing image, fails closed); @import url() counted as image",
       "report": "evidence/tests/QA-S2-025-01.json",
       "found_in": "c54554e",
-      "carried_to": "S2-030 (PD-023)"
+      "carried_to": "S2-030 (PD-023)",
+      "fixed_in": "6fec084",
+      "verified_in": "b0f2ef2",
+      "verification_note": "Verified in QA-S2-030-01"
     },
     {
       "id": "DEF-S2-003-01",
@@ -11341,6 +11362,18 @@
       "report": "evidence/tests/QA-S2-003-01.json",
       "found_in": "14b9f2a",
       "carried_to": "S2-003 rework attempt 2 (optional)"
+    },
+    {
+      "id": "DEF-S2-030-01",
+      "task_id": "S2-030",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-030-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "check-budgets <img> path: external <img> problems.push and <img> data: skip mutants survive builder tests (old S2-025 code; behaviour correct)",
+      "report": "evidence/tests/QA-S2-030-01.json",
+      "found_in": "b0f2ef2",
+      "carried_to": "planner to route (low)"
     }
   ]
 }
