@@ -44,8 +44,13 @@ describe('<Picture>', () => {
 
   it('LCP image: fetchpriority=high, eager, never lazy, with an image preload carrying srcset and sizes', async () => {
     const html = await render({ id: 'seed-rippled-dunes', alt: 'Dunes', sizes: '100vw', lcp: true });
-    expect(html).toContain('fetchpriority="high"');
-    expect(html).toContain('loading="eager"');
+    // DEF-S2-006-01: assert on the <img> element itself; the preload <link> also carries fetchpriority="high",
+    // so a whole-document match cannot detect it being dropped from the <img>.
+    const imgTag = html.match(/<img\b[^>]*>/)?.[0] ?? '';
+    expect(imgTag).toMatch(/\sfetchpriority="high"/);
+    expect(imgTag).toContain('loading="eager"');
+    expect(imgTag).not.toContain('loading="lazy"');
+    expect(html).toMatch(/<link[^>]*rel="preload"[^>]*fetchpriority="high"/);
     expect(html).not.toContain('loading="lazy"');
     expect(html).toMatch(/<link[^>]*rel="preload"[^>]*as="image"/);
     expect(html).toMatch(/<link[^>]*imagesrcset="[^"]*828w/);
@@ -62,9 +67,30 @@ describe('<Picture>', () => {
     expect(srcsets(a)).toEqual(srcsets(b));
   });
 
-  it('requires alt (empty string allowed for decorative)', async () => {
+  it('requires alt', async () => {
     await expect(render({ id: 'seed-weathered-pots', sizes: SIZES })).rejects.toThrow(/alt is required/);
-    await expect(render({ id: 'seed-weathered-pots', alt: '', sizes: SIZES })).resolves.toMatch(/<img [^>]*\balt(=""| )/);
+  });
+
+  // DEF-S2-006-02: explicit decorative flag.
+  it('rejects alt="" without decorative, naming the prop', async () => {
+    await expect(render({ id: 'seed-weathered-pots', alt: '', sizes: SIZES })).rejects.toThrow(/decorative/);
+    await expect(render({ id: 'seed-weathered-pots', alt: '', decorative: false, sizes: SIZES })).rejects.toThrow(/requires the explicit .decorative. prop/);
+  });
+
+  it('renders alt="" for alt="" decorative', async () => {
+    const html = await render({ id: 'seed-weathered-pots', alt: '', decorative: true, sizes: SIZES });
+    // Astro serialises an empty string attribute as a bare `alt`, which HTML defines as alt="".
+    expect(html).toMatch(/<img [^>]*\balt(=""|\s|>)/);
+    expect(html).not.toMatch(/<img [^>]*\balt="[^"]/);
+  });
+
+  it('rejects decorative together with non-empty alt', async () => {
+    await expect(render({ id: 'seed-weathered-pots', alt: 'A pot', decorative: true, sizes: SIZES })).rejects.toThrow(/decorative.*requires alt=""/);
+  });
+
+  it('non-empty alt without decorative renders that alt', async () => {
+    const html = await render({ id: 'seed-weathered-pots', alt: 'A pot', sizes: SIZES });
+    expect(html).toMatch(/<img [^>]*\balt="A pot"/);
   });
 
   it('rejects unknown image ids', async () => {

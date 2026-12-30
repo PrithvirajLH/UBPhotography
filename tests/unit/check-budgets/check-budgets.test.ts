@@ -166,6 +166,50 @@ describe('check-budgets: CSS, HTML, fonts, images (C-0014-5)', () => {
     expect(out).toMatch(/FAIL: LCP image/);
   });
 
+  // DEF-S2-002-01: images referenced only through CSS url() are counted, never silently 0.
+  it('fails a 2 MB image referenced only by a stylesheet url(), and the report lists it with its bytes', () => {
+    const root = fixture({
+      'index.html': page('<link rel="stylesheet" href="/_astro/s.css">', '<div class="bg"></div>'),
+      '_astro/s.css': '.bg{background:url(../i/bg.jpg) center/cover}',
+      'i/bg.jpg': blob(2000),
+    });
+    const { result, out } = run(root);
+    expect(result.code).toBe(1);
+    const item = result.routes[0].imageItems.find((i: { name: string }) => i.name === '/i/bg.jpg');
+    expect(item.bytes).toBe(2000000);
+    expect(result.routes[0].totals.images).toBe(2000000);
+    expect(out).toMatch(/image \/i\/bg\.jpg\s+2000\.00 KB\s+\[counted: css url\(\) in \/_astro\/s\.css\]/);
+    expect(out).toMatch(/FAIL: page weight at load/);
+  });
+
+  it('counts url() images from <style> blocks and inline style attributes, skips data: URIs and font urls', () => {
+    const root = fixture({
+      'index.html': page('<style>.a{background-image:url("/i/a.png")}@font-face{font-family:F;src:url(/f.woff2)}</style>', '<div style="background:url(\'/i/b.png\')"></div><div style="background:url(data:image/png;base64,AAAA)"></div>'),
+      'i/a.png': blob(5),
+      'i/b.png': blob(7),
+      'f.woff2': blob(1),
+    });
+    const { result, out } = run(root);
+    const names = result.routes[0].imageItems.map((i: { name: string }) => i.name).sort();
+    expect(names).toEqual(['/i/a.png', '/i/b.png']);
+    expect(result.routes[0].totals.images).toBe(12000);
+    expect(out).toContain('[counted: css url() in inline <style>]');
+    expect(out).toContain('[counted: css url() in inline style attribute]');
+  });
+
+  it('does not double count an image used by both <img> and CSS url(), and flags missing or external CSS images', () => {
+    const root = fixture({
+      'index.html': page('<link rel="stylesheet" href="/s.css">', '<img src="/i/a.png">'),
+      's.css': '.a{background:url(/i/a.png)}.b{background:url(/i/gone.png)}.c{background:url(https://cdn.example.test/x.png)}',
+      'i/a.png': blob(3),
+    });
+    const { result, out } = run(root);
+    expect(result.routes[0].totals.images).toBe(3000);
+    expect(out).toContain('missing image /i/gone.png');
+    expect(out).toContain('external CSS url() image');
+    expect(out).toContain('excluded: https://cdn.example.test/x.png - external CSS url() image');
+  });
+
   it('applies 700 KB to home and 900 KB to other routes', () => {
     const imgs = (kb: number) => ({ 'i/a.avif': blob(kb) });
     const body = '<img src="/i/a.avif">';

@@ -229,6 +229,7 @@ export function analyseRoute(assetsDir, htmlFile, options = {}) {
   // follow CSS: @font-face
   const cssItems = [];
   const cssTexts = [...inlineCss];
+  const cssSources = inlineCss.map((t) => ({ text: t, from: htmlUrl, label: 'inline <style>' }));
   for (const [file, url] of cssFiles) {
     if (!existsSync(file)) {
       problems.push(`missing stylesheet ${url}`);
@@ -237,7 +238,30 @@ export function analyseRoute(assetsDir, htmlFile, options = {}) {
     const buf = readFileSync(file);
     cssItems.push({ name: url, gzip: gz(buf) });
     cssTexts.push(buf.toString('utf8'));
+    cssSources.push({ text: buf.toString('utf8'), from: url, label: url });
   }
+  // DEF-S2-002-01: images referenced only through CSS url() (built stylesheets, <style> blocks, inline style="")
+  // are fetched with the page, so they count toward the image total and page weight. url() inside @font-face is a
+  // font (handled below). data: URIs are skipped (already inside the CSS/HTML bytes). Never silently 0.
+  const cssUrlImages = (text, from, label) => {
+    const stripped = text.replace(/@font-face\s*{[^}]*}/gi, '');
+    for (const u of stripped.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s"']+))\s*\)/gi)) {
+      const ref = (u[1] ?? u[2] ?? u[3] ?? '').trim();
+      if (!ref || ref.startsWith('#')) continue;
+      const r = resolveRef(assetsDir, from, ref);
+      if (r.skip) continue;
+      if (r.external) {
+        notes.excluded.push({ name: r.external, why: `external CSS url() image in ${label}, size unknown` });
+        problems.push(`external CSS url() image before interaction ${r.external} in ${label} (size unknown)`);
+        continue;
+      }
+      if (/\.(woff2?|ttf|otf|eot)$/i.test(r.urlPath)) continue;
+      const prev = imageFiles.get(r.file);
+      imageFiles.set(r.file, { url: r.urlPath, lcp: prev?.lcp, via: prev?.via ?? `css url() in ${label}` });
+    }
+  };
+  for (const c of cssSources) cssUrlImages(c.text, c.from, c.label);
+  for (const m of body.matchAll(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) cssUrlImages(m[1] ?? m[2] ?? '', htmlUrl, 'inline style attribute');
   for (const t of inlineCss) cssItems.push({ name: 'inline:<style>', gzip: gz(Buffer.from(t)) });
   for (const css of cssTexts) {
     for (const ff of css.matchAll(/@font-face\s*{([^}]*)}/gi)) {
@@ -265,7 +289,7 @@ export function analyseRoute(assetsDir, htmlFile, options = {}) {
       problems.push(`missing image ${info.url}`);
       continue;
     }
-    imageItems.push({ name: info.url, bytes: statSync(file).size, lcp: Boolean(info.lcp) });
+    imageItems.push({ name: info.url, bytes: statSync(file).size, lcp: Boolean(info.lcp), via: info.via ?? 'img/picture/preload' });
   }
 
   // JS accounting
@@ -395,7 +419,7 @@ export function checkBudgets({ root = resolve(dirname(fileURLToPath(import.meta.
     for (const j of r.thirdParty) log(`   js3p  ${j.url.padEnd(48)} ${fmt(j.gzip)} (declared)`);
     for (const j of r.cssItems) log(`   css   ${j.name.padEnd(48)} ${fmt(j.gzip)}`);
     for (const j of r.fontItems) log(`   font  ${j.name.padEnd(48)} ${fmt(j.bytes)}${j.preload ? '  [preload]' : ''}`);
-    for (const j of r.imageItems) log(`   image ${j.name.padEnd(48)} ${fmt(j.bytes)}${j.lcp ? '  [lcp]' : ''}`);
+    for (const j of r.imageItems) log(`   image ${j.name.padEnd(48)} ${fmt(j.bytes)}${j.lcp ? '  [lcp]' : ''}${/^css/.test(j.via) ? `  [counted: ${j.via}]` : ''}`);
     log(`   html  ${r.file.padEnd(48)} ${fmt(r.totals.html)}`);
     log(`   motion code in initial graph: ${fmt(r.totals.motionInitial)} (limit ${fmt(BUDGETS.motionInitialGzip.limit)})`);
     for (const x of r.notes.excluded) log(`   excluded: ${x.name} - ${x.why}`);

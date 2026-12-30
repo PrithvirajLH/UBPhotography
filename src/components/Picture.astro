@@ -4,11 +4,12 @@
 // Focal point and crop are CSS only (object-position + aspect-ratio): no re-encode.
 import { getSeedImage, buildSrcset, focalToObjectPosition, fallbackSrc, preloadAttrs } from '../lib/media/picture.mjs';
 
-interface Props {
+// Alt contract (DEF-S2-006-02): alt="" is accepted ONLY together with `decorative`; `decorative` requires alt="".
+// Literal alt values are checked by the type (astro check); dynamic strings are checked by the build-time guard below.
+type DecorativeFor<A extends string> = A extends '' ? { decorative: true } : { decorative?: false };
+type Props<A extends string = string> = { alt: A } & DecorativeFor<A> & {
   /** Seed manifest id (see src/lib/media/seed-manifest.json). */
   id: string;
-  /** Required. Use "" only for purely decorative images. */
-  alt: string;
   /** Required, per use: the approved value for that section (design/ui/sections/*.md). Never hard-coded here. */
   sizes: string;
   /** The single LCP image on a page. */
@@ -18,10 +19,15 @@ interface Props {
   /** Overrides the manifest focal point ({x,y} in 0..1). */
   focal?: { x: number; y: number };
   class?: string;
-}
-const { id, alt, sizes, lcp = false, aspectRatio, focal, class: className } = Astro.props;
+};
+// Widen for the runtime guard: the conditional prop type above exists for call-site checking only.
+const { id, alt, decorative = false, sizes, lcp = false, aspectRatio, focal, class: className } = Astro.props as {
+  id: string; alt: string; decorative?: boolean; sizes: string; lcp?: boolean; aspectRatio?: string; focal?: { x: number; y: number }; class?: string;
+};
 if (sizes === undefined || sizes === '') throw new Error(`<Picture id="${id}">: sizes is required`);
-if (alt === undefined) throw new Error(`<Picture id="${id}">: alt is required (use "" for decorative)`);
+if (alt === undefined) throw new Error(`<Picture id="${id}">: alt is required (use alt="" with the decorative prop for decorative images)`);
+if (alt === '' && decorative !== true) throw new Error(`<Picture id="${id}">: alt="" requires the explicit \`decorative\` prop; add \`decorative\` or write descriptive alt text`);
+if (decorative === true && alt !== '') throw new Error(`<Picture id="${id}">: the \`decorative\` prop requires alt=""; a decorative image must not carry alt text`);
 const img = getSeedImage(id);
 const objectPosition = focalToObjectPosition(focal ?? img.focalPoint);
 const style = [
