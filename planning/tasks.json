@@ -2010,23 +2010,27 @@
       "accessibility": "Rich text renders semantic headings (h2/h3 only) and lists.",
       "performance": "Renderer is build-time/server-side; no client JS.",
       "mandatory": true,
-      "artifact_version": "c32029e",
+      "artifact_version": "679b747",
       "evidence": {
         "commits": [
           "12ae640",
           "e380ad4",
-          "c32029e"
+          "c32029e",
+          "f1d6e43",
+          "554ee7b",
+          "679b747"
         ],
         "notes": [
           "Builder branch 12ae640 merged into main; QA target is integration commit e380ad4 (orchestrator re-run: build 0 with postbuild budgets PASS, vitest 839/839)",
           "QA target moved to c32029e (adds only the tests/qa lint fix) so repo-wide lint is clean",
-          "QA attempt 1 FAIL 9/10 at c32029e (DEF-S2-005-01 medium); rework attempt 2 also fixes DEF-S2-021-01 and DEF-S2-005-02"
+          "QA attempt 1 FAIL 9/10 at c32029e (DEF-S2-005-01 medium); rework attempt 2 also fixes DEF-S2-021-01 and DEF-S2-005-02",
+          "Rework f1d6e43 merged at 554ee7b; QA target 679b747 (adds only QA probe type fixes). Orchestrator on 554ee7b: lint 0, build 0 budgets PASS, vitest 860/860 under parallel load"
         ],
         "tests": [
           "evidence/tests/QA-S2-005-01.json"
         ]
       },
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
