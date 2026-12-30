@@ -1,0 +1,46 @@
+/* Reduced-motion and Save-Data defaults (docs/MOTION-STANDARDS.md tier 4; design/motion/tiers.md §2.1 A1-A3).
+   The head bootstrap writes html[data-motion="reduce"] for an OS reduce, the site switch and Save-Data before first paint.
+   With no JS the attribute is absent, which is tier 4 by construction, so CSS motion is off until it reads "auto".
+   The media queries repeat the same rules so the defaults hold before, or without, the bootstrap. */
+@layer motion {
+  html[data-motion='reduce'] *,
+  html[data-motion='reduce'] *::before,
+  html[data-motion='reduce'] *::after,
+  html:not([data-motion='auto']) *,
+  html:not([data-motion='auto']) *::before,
+  html:not([data-motion='auto']) *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Save-Data: the standard media feature where supported; the bootstrap covers navigator.connection.saveData. */
+  @media (prefers-reduced-data: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

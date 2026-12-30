@@ -1,0 +1,7 @@
+/* Component styles are added by S2-010 / S2-011 (Astro scoped styles are preferred); shared rules only land here. */
+@layer components {
+  .touch-target {
+    min-width: var(--size-target-min);
+    min-height: var(--size-target-min);
+  }
+}

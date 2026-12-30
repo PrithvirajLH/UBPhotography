@@ -1,0 +1,40 @@
+/* Mobile first: the base values are the 390 px values; min-width queries only (tokens.md §5). */
+@layer layout {
+  :root {
+    --page-margin: var(--layout-margin-base);
+    --page-gutter: var(--layout-gutter-base);
+    --section-gap: var(--layout-section-gap-base);
+    --header-height: var(--layout-header-height-base);
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --page-margin: var(--layout-margin-md);
+      --page-gutter: var(--layout-gutter-md);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --page-margin: var(--layout-margin-lg);
+      --page-gutter: var(--layout-gutter-lg);
+      --section-gap: var(--layout-section-gap-lg);
+      --header-height: var(--layout-header-height-lg);
+    }
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--layout-container-max);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  .measure {
+    max-width: var(--layout-measure-text);
+  }
+
+  .section-gap {
+    margin-block: var(--section-gap);
+  }
+}

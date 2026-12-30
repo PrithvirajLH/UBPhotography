@@ -1,0 +1,24 @@
+/* Lint fixture: token-only CSS plus the allowed literals (0, 100%, 100dvh, unitless numbers, strings, urls). */
+.card {
+  color: var(--text);
+  background: var(--bg);
+  border: var(--border-hairline) solid var(--rule);
+  padding: var(--space-4) 0;
+  min-height: 100dvh;
+  width: 100%;
+  opacity: 0.5;
+  z-index: 10;
+  content: "12px #fff 200ms";
+  background-image: url(/img/a-12px-#fff-200ms.png);
+  transition: opacity var(--motion-dur-view) var(--motion-ease-fade);
+}
+@media (min-width: 768px) {
+  .card {
+    margin: 0;
+  }
+}
+@media (max-width: 359.98px) {
+  .card {
+    margin: 0;
+  }
+}

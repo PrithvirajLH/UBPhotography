@@ -1,0 +1,39 @@
+{
+  "tokenVersion": "ds-v1.4",
+  "totalBytes": 73252,
+  "preload": [
+    "/fonts/instrument-serif-400.woff2"
+  ],
+  "files": [
+    {
+      "file": "/fonts/instrument-serif-400.woff2",
+      "bytes": 21032,
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31",
+      "preload": true
+    },
+    {
+      "file": "/fonts/instrument-serif-400-italic.woff2",
+      "bytes": 22128,
+      "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7",
+      "preload": false
+    },
+    {
+      "file": "/fonts/instrument-sans-var.woff2",
+      "bytes": 30092,
+      "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971",
+      "preload": false
+    }
+  ],
+  "fallbacks": {
+    "Instrument Serif Fallback": {
+      "size-adjust": "76.91%",
+      "ascent-override": "128.722%",
+      "descent-override": "40.307%"
+    },
+    "Instrument Sans Fallback": {
+      "size-adjust": "103.51%",
+      "ascent-override": "93.711%",
+      "descent-override": "24.152%"
+    }
+  }
+}
