@@ -1,8 +1,8 @@
 # S1-005 / S2-018 — Signature specification: "The Easel" (Concept C)
 
 - **Task:** S2-018 (spec revision; created under S1-005) · **Owner:** motion-designer · **Version:** **motion-spec-v4.1** (v4.1 = S2-023, change note at the end) ·
-  **Date:** 2026-12-18 · **Status:** ready for creative re-review (S2-018 gate, attempt 2 of 4), together with
-  `design/prototypes/motion-signature/` at motion-proto-v3, `tiers.md` v4, `motion-tokens.md` v4 and `budgets.md` v4.
+  **Date:** 2026-12-30 · **Status:** v4 approved (REV-S2-018-02, 94.1, at `a6ae2b2`); v4.1 approved (REV-S2-023-01, 94.1, at
+  `1e56ddc`); this status line corrected by S2-027 (change note at the end). Prototype: `design/prototypes/motion-signature/` at motion-proto-v3.
 - **Supersedes:** motion-spec-v3 (`0c3584f`, REV-S2-018-01, REJECTED 91.8 on high DEF-S2-018-03), which revised v2
   (`bff462f`, REV-S1-005-02, 95.3, approved). **§0.0 is the v3 → v4 change table**; §0.0a is the v2 → v3 table (still
   applies). No acceptance criterion and no budget number is loosened. §0.1 and §0.2 are kept for history.
@@ -880,3 +880,11 @@ S2-017) and the prototype tools count this way ("method A"):
   leftover. It now reads "Counted: ≤ 3 swaps per window (§5.2)", matching §5.2 as approved in v4 (REV-S2-018-02).
 - **Invariance:** no value, rule, token or criterion changed; every other line is v4 at `a6ae2b2`, at the same line
   numbers (this note is appended at the end for that reason). This file is now **motion-spec-v4.1**.
+
+## v4.1 header correction (S2-027, 2026-12-30; REV-S2-023-01 DEF-S2-023-03; text only)
+- **What:** header lines 4–5 still gave the 2026-12-18 date and the S2-018 attempt-2 pre-review status
+  next to the v4.1 version label. They now give the v4.1 date and the approval status (v4: REV-S2-018-02 at
+  `a6ae2b2`; v4.1: REV-S2-023-01 at `1e56ddc`) and keep the prototype reference.
+- **Invariance:** no value, rule, token, budget or criterion changed; the version label stays **motion-spec-v4.1** and
+  every other line is as at `1e56ddc`, at the same line numbers (two header lines were rewritten in place and this note
+  is appended).

@@ -1,6 +1,6 @@
 # S1-005 / S2-018 — Motion budgets per tier (numeric)
 
-- **Version:** **motion-spec-v4.1** · **Owner:** motion-designer · **Date:** 2026-12-18 · **v4 delta (S2-018 attempt 2):** §2 v3
+- **Version:** **motion-spec-v4.1** · **Owner:** motion-designer · **Date:** 2026-12-30 · **v4 delta (S2-018 attempt 2):** §2 v3
   note: the raw WebGL2 prototype figure is corrected from 11.0 to the measured **11.9 KB** gzip, and the §1 triangle
   estimate from ≈ 42 to the measured 10 (DEF-S2-018-05); no budget (ceiling) changes. · **v3 deltas (S2-018):** (1) new §3.1,
   the retained decoded-image bound (prototype delta 10): **≤ 2 retained decoded images**, counted inside the ADR-0017 part A
@@ -214,3 +214,9 @@ S1-006 should commit a small script with the prototype that reproduces these num
   (REV-S2-018-02, DEF-S2-018-03).
 - **Invariance:** no budget value or ceiling changed; the Tier 4 rule was already ≤ 3 in v4 §5.2 and `motion-tokens.md`
   §3. The note is appended here so every line number stays as at `a6ae2b2`. This file is now **motion-spec-v4.1**.
+
+## v4.1 date correction (S2-027, 2026-12-30; REV-S2-023-01 DEF-S2-023-03; text only)
+- **What:** the header date read 2026-12-18 next to the v4.1 version label. It now reads 2026-12-30, the v4.1 change
+  date (the date of the v4.1 change note above).
+- **Invariance:** no budget value, ceiling or rule changed; the version label stays **motion-spec-v4.1**; every other
+  line is as at `1e56ddc`, at the same line numbers.
