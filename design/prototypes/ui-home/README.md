@@ -1,4 +1,19 @@
-# ui-home — homepage and global shell prototype (ui-home-v1.3, ds-v1.3)
+# ui-home — homepage and global shell prototype (ui-home v1.4, ds-v1.4; approved: v1.3 at 548c1c4)
+
+## v1.3 → v1.4 change table (S2-024; REV-S2-022-01, REV-S2-014-01; PD-019, PD-022; not an approval)
+Two specimens and the shared css only. The homepage composition is unchanged.
+| # | Item | v1.3 (548c1c4) | v1.4 | Files | Proof (`screenshots/s2-024-measure.json`) |
+|---|---|---|---|---|---|
+| 1 | **DEF-S2-022-01** (medium) More / Next gap | More bottom = R bottom: 0 px to Next | More at R bottom − 8: **8 px** to Next at 390 × 844, 844 × 390, 375 × 667 and 320 × 568; Next's ring ends 3 px below More; the clamped caption also ends 72 px before R's inner edge; Prev / Next are focusable stand-ins with the site ring | `viewer-caption.html` | `viewer.*.moreToNextGap` 8, `nextFocus.ringToMoreClear` 3; `s2-024-viewer-caption-*-{chromium,more-next-crop,next-focus,more-focus}.png` |
+| 2 | **DEF-S2-022-02** More label | label centred in the box, 15.3 px below the credit-row centre (390) | label line box = credit-row line box (20.3 px; padding-top 4.6 / 20.3): centre −0.6 px from the credit-row centre at every size | `viewer-caption.html` | `viewer.*.labelCentreMinusCreditCentre` |
+| 3 | **CR-2** heading landing | `scroll-margin-top` 126 / 142 on the heading | `scroll-margin-top: var(--layout-chapterBar-height)` (54) + root 72 / 88: lands at **126.0–126.2** (390) and **141.7–142.5** (1440) | `css/site.css` | `chapterBar.*.jump`, `jumpSmooth`; `s2-024-chipbar-jump-{390,1440}-chromium.png` |
+| 4 | **CR-3** ring in the bar | `border-bottom` (53 px scroller), inline-flex chip on the baseline | inset box-shadow rule (scroller 54), `li { display:flex; align-items:center }`; a 40-character placeholder chip added (2 lines): ring bottom = scroller bottom for 1-line and 2-line chips at 390 and 1440 | `css/site.css`, `chapter-bar.html` | `chapterBar.*.chip-1`, `chip-3`; `s2-024-chipbar-focus-{1line,2line}-{390,1440}-chromium.png` |
+| 5 | **OQ-7** sticky end | bar and chapters loose in `<main>` | bar and chapters share `.story-body`; an "after the story" placeholder section shows the bar leaving with the last chapter | `chapter-bar.html`, `css/site.css` | `chapterBar.*.stickyEnd`; `s2-024-chipbar-sticky-end-*.png` |
+| 6 | chip jump script | native fragment jump | specimen script: focus to the heading, `scrollIntoView` (smooth, auto under reduced motion), as chapter-bar.md §5 / §9 | `chapter-bar.html` | `jump.*.focusOnHeading` |
+| 7 | tokens.css | generated from ds-v1.3 | regenerated from ds-v1.4 (header line only differs: no `$value` changed); the same file is copied byte for byte to ui-portfolio | `css/tokens.css` | SHA-256 equal |
+
+Measurements: `node tools/s2-024-measure.mjs http://127.0.0.1:4177/ http://127.0.0.1:4185/ > screenshots/s2-024-measure.json` (needs both servers). Also checked: hero print shadow at 1024 / 1440 / 1920 equals the `print.hero.lg` constant (tokens.md §8.3, DEF-S2-022-03); the ui-portfolio triptych at 390 / 768 (CR-4); 0 px horizontal overflow on both specimens at 320 and 375.
+
 
 ## v1.2 → v1.3 change table (S2-022; REV-S2-020-01; PD-018; not an approval)
 | # | Item | v1.2 (09668b2) | v1.3 | Files | Proof |

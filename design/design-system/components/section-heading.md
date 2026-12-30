@@ -1,6 +1,7 @@
 # Section heading (room number and title)
 
 - **ds-v1.1** (delta: the intro is `type.body` only, not "fine 16"; chapter scroll-margin 126 / 142; DEF-S1-007-01, -03) · Used by most sections that have a `heading` field (featured.work, collections.strip, work.index, films.index, gallery.grid, services.list, testimonials, recognition.list, contact.cta, and others). It is D1's "Room I · On the wall" device.
+- **ds-v1.4 change (S2-024; REV-S2-014-01 §6 CR-2):** chapter variant row only. The chapter H2 takes `scroll-margin-top: 54px` (`layout.chapterBar.height`), which the browser adds to the root `scroll-padding-top` 72 / 88, so the heading lands at **126 / 142** (`layout.scrollPadding.chapters.*`, values unchanged). ds-v1.1–v1.3 put 126 / 142 on the heading itself, which lands it at 198 / 230. Agrees with `tokens.md` §5.2 and `chapter-bar.md` §4.
 
 ## 1. Anatomy (390)
 ```
@@ -16,7 +17,7 @@ Five rooms of work, chosen …    ← intro (optional): type.body (Sans 17/1.55)
 |---|---|---|
 | **room** | home and work pages | room label + H2 + optional intro |
 | **plain** | story pages, about, services | H2 (+ intro), no room label |
-| **chapter** | the first section of a ceremony chapter (UD-004 F1) | H2 is the chapter label in `type.display.m`, with an `id="chapter-<anchor>"` target, `tabindex="-1"` and `scroll-margin-top` 126 / 142 (`chapter-bar.md`, ds-v1.1) |
+| **chapter** | the first section of a ceremony chapter (UD-004 F1) | H2 is the chapter label in `type.display.m`, with an `id="chapter-<anchor>"` target, `tabindex="-1"` and **`scroll-margin-top: 54px`** (`layout.chapterBar.height`; ds-v1.4, CR-2), added by the browser to the root `scroll-padding-top` 72 / 88 so a chip jump lands it at **126 / 142** (`layout.scrollPadding.chapters.*`; `chapter-bar.md` §4, `tokens.md` §5.2) |
 | **on ink** | `surface.ink` | room label `--accent-text` (`#EE7A66`, 6.23:1); H2 `--text` (14.86:1); intro `--muted` (8.00:1) |
 | **desktop (≥ 1024)** | all | 3 / 9 split: room label in cols 1–3, bottom-aligned with the H2 in cols 4–12. H2 56 px; top padding 96 |
 

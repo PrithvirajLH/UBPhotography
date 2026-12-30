@@ -1,18 +1,18 @@
-# UB Photography design tokens (ds-v1.3)
+# UB Photography design tokens (ds-v1.4)
 
-- **Task:** S1-007 (ds-v1, APPROVED 93.8 at `030c7ff`, REV-S1-007-01) · **Patch:** S1-008 · **Label:** `ds-v1.1` · **Owner:** ui-ux-designer · **Date:** 2026-12-18 · **Status:** ds-v1.1 ready for creative re-review together with S1-008. This document is not an approval. **Section 18 lists every ds-v1.1 change** (DEF-S1-007-01, -02, -03 and the Q6 design decision). **ds-v1.2** (S2-020, PD-012 / PD-014 / PD-016) republishes one motion token value from motion-spec-v4 and moves the validator's motion baseline to `a6ae2b2`; **section 19 lists every ds-v1.2 change**. **ds-v1.3** (S2-022, REV-S2-020-01) republishes the Easel rest-edge tokens `elevation.easel.e1.lgReference`, `elevation.easel.e4c` and `elevation.easel.chamfer` from signature-spec v4 §1.2, re-points `elevation.print.hero.lg`, republishes the v4 `flash.window.maxStarts` description and qualifies the "no text on a photograph" rule; **section 20 lists every ds-v1.3 change**.
+- **Task:** S1-007 (ds-v1, APPROVED 93.8 at `030c7ff`, REV-S1-007-01) · **Patch:** S1-008 · **Label:** `ds-v1.1` · **Owner:** ui-ux-designer · **Date:** 2026-12-18 · **Status:** ds-v1.1 ready for creative re-review together with S1-008. This document is not an approval. **Section 18 lists every ds-v1.1 change** (DEF-S1-007-01, -02, -03 and the Q6 design decision). **ds-v1.2** (S2-020, PD-012 / PD-014 / PD-016) republishes one motion token value from motion-spec-v4 and moves the validator's motion baseline to `a6ae2b2`; **section 19 lists every ds-v1.2 change**. **ds-v1.3** (S2-022, REV-S2-020-01) republishes the Easel rest-edge tokens `elevation.easel.e1.lgReference`, `elevation.easel.e4c` and `elevation.easel.chamfer` from signature-spec v4 §1.2, re-points `elevation.print.hero.lg`, republishes the v4 `flash.window.maxStarts` description and qualifies the "no text on a photograph" rule; **section 20 lists every ds-v1.3 change**. **ds-v1.4** (S2-024, REV-S2-022-01 / REV-S2-014-01; PD-019, PD-020, PD-022) changes descriptions and documentation only, with no `$value` change: the viewer More / Next spacing, the chapter-heading scroll margin, the chip-bar rule and sticky end, the triptych below 768, the watermark master location, the viewer film pill slot, the hero shadow rule, and the motion-spec-v4.1 republish with the validator baseline moved to `1e56ddc`; **section 21 lists every ds-v1.4 change**.
 - **Single source of truth:** `design/design-system/tokens.json`. The builder converts it to `tokens.css` in S2-003. This file explains every token. Section 13 lists them all, and section 12 holds the full contrast table. Both are generated from tokens.json and checked by the validator.
 - **Direction:** D1 "Salon" (ADR-0016; owner preference UD-003). Working names and values come from `design/ui/directions/D1/README.md` §2–§4 at `cf6d43a`. Section 14 lists every change from those working names.
-- **Motion:** the `motion` group is copied verbatim from `design/motion/motion-tokens.md` **motion-spec-v4 at commit `a6ae2b2`** (S2-018, REV-S2-018-02 APPROVED 94.1; ds-v1.2). Until ds-v1.2 it cited motion-spec-v2 at `bff462f`; the only value that differs between the two is `t4.swap.minSpacingMs` (§19). The Easel rest-edge values come from `signature-spec.md` §1.2 and the hero print shadow name from `variants.md` §2 at the same commit (section 11).
+- **Motion:** the `motion` group is copied verbatim from `design/motion/motion-tokens.md` **motion-spec-v4.1 at commit `1e56ddc`** (S2-023, REV-S2-023-01 APPROVED 94.1; ds-v1.4). ds-v1.2 and ds-v1.3 cited motion-spec-v4 at `a6ae2b2`, which has the same values (v4.1 changed one description cell, §21); until ds-v1.2 it cited motion-spec-v2 at `bff462f`, and the only value that differs from v2 is `t4.swap.minSpacingMs` (§19). The Easel rest-edge values come from `signature-spec.md` §1.2 and the hero print shadow name from `variants.md` §2 at the same commit (section 11).
 - **Validate:** `node design/design-system/tools/check-tokens.mjs`. It needs Node ≥ 20 and Git, and exits 1 on any failure. `--write` regenerates the two generated blocks, and `--md` prints the contrast table.
-  Last run (ds-v1.3, S2-022): 360 tokens, every reference resolves, 45 motion rows verbatim at `a6ae2b2` (51 tokens), 9 breakpoints, 2 families, 73,252 B fonts, one 21,032 B preload, 2 palettes, **238 contrast pairs and 0 failures**.
+  Last run (ds-v1.4, S2-024): 360 tokens, every reference resolves, 45 motion rows verbatim at `1e56ddc` (51 tokens), 9 breakpoints, 2 families, 73,252 B fonts, one 21,032 B preload, 2 palettes, **238 contrast pairs and 0 failures**.
 - **Placeholders:** no brand fact is defined here. The wordmark tokens style a typographic PLACEHOLDER (brand facts B1/B2), and every placeholder renders with the PLACEHOLDER label component (`components/placeholder-label.md`).
 
 ## Contents
 1. How the builder consumes tokens · 2. Colour · 3. Theme binding (RN-07) · 4. Typography and fonts · 5. Space, grid and breakpoints ·
 6. Sizes and targets · 7. Borders, radius and the focus ring · 8. Elevation and the matted print · 9. Image composition ·
 10. Z-index and layers · 11. Motion · 12. Contrast table (generated) · 13. Token inventory (generated) · 14. Changes from the D1 working names ·
-15. Carried defects · 16. Self-check against the acceptance criteria (not approval) · 17. Open questions · 18. ds-v1.1 change log · 19. ds-v1.2 change log · 20. ds-v1.3 change log
+15. Carried defects · 16. Self-check against the acceptance criteria (not approval) · 17. Open questions · 18. ds-v1.1 change log · 19. ds-v1.2 change log · 20. ds-v1.3 change log · 21. ds-v1.4 change log
 
 ---
 
@@ -179,7 +179,8 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
 - **Easel stage width W** (signature-spec §1.1): the viewport below 600, the viewport − 80 for 600–1023, and min(1200, track) from 1024 (`layout.stage.maxW`).
 - **Sticky offsets:**
   - `scroll-padding-top` is 72 / 88 (header + 16).
-  - Chapter headings use `scroll-margin-top` **126 / 142** (header + chip bar **54** + 16; ds-v1.1, was 120 / 136), so focused content is never hidden under the header or the bar (SC 2.4.11).
+  - A chapter heading reached by a chip jump **lands at 126 / 142** (header + chip bar **54** + 16; ds-v1.1, was 120 / 136; `layout.scrollPadding.chapters.*`), so focused content is never hidden under the header or the bar (SC 2.4.11).
+  - **How (ds-v1.4, CR-2, REV-S2-014-01):** the chapter heading takes **`scroll-margin-top: 54px` = `layout.chapterBar.height`**, not 126 / 142. The browser **adds** an element's `scroll-margin-top` to the root `scroll-padding-top`, so the heading lands at 72 + 54 = **126** below 1024 and 88 + 54 = **142** from 1024. (Setting 126 / 142 on the heading, as ds-v1.1–v1.3 read, lands it at 198 / 230, measured in S2-014. Raising the root padding to 126 instead is rejected: the browser then treats a focused chip in the sticky bar as obscured and scrolls the page.) Token values unchanged; `layout.scrollPadding.chapters.*` now name the landing position, not the property value.
 
 ### 5.3 Breakpoints (`breakpoint.*`)
 | Token | px | Kind | Behaviour |
@@ -265,6 +266,7 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
   - `print.rest` is the 390 stage (W 390, H 482, u 4): o_x 3.68, o_y 4.55, blur 2.14, so `3.7px 4.6px 2.1px`, the same numbers as E1. It is one constant for every print up to 600 px wide. A 350 px inset print would compute 3.3 / 4.1 / 2.1; the 0.4 px difference is invisible, and one constant keeps every print on the site consistent.
   - `print.rest.lg` is a representative 636 × 636 px print: o_x = o_y = 636 / 106 = **6.0**, u = 6.5, blur 3.5, **rounded down to 3** so the edge stays crisp. One constant for prints 600–900 px wide.
   - `print.hero.lg` is the Easel `e1.lgReference` (ds-v1.3: the v4 desktop geometry W 891, H 606, u 8): **8.41 / 5.72 / 4.28**. It stays defined as the Easel reference rather than a separate constant because both large prints obey the same 78svh height rule at ≥ 1024: the framed hero mat at 1440 × 900 measures 927 × 630 (ui-home prototype), whose formula gives 8.75 / 5.94 / 4.28, within 0.4 px of the Easel value. The old 11.3 / 7.5 / 4.2 described a 1200 × 800 print that never renders (2.5 px too long at 1440).
+  - **One rule (ds-v1.4, DEF-S2-022-03): `elevation.print.hero.lg` is a constant.** The build applies the token value as written at every width ≥ 1024; it does **not** compute the hero shadow per geometry (only the Easel E1 is computed at runtime, signature-spec §3.5). The lamp formula for the rendered hero mat differs from the constant by **1.1 px at 1024 × 768** (772.5 × 527: 7.29 / 4.97 / 4.23), **0.4 px at 1440 × 900** (927 × 630: 8.75 / 5.94 / 4.28) and **2.3 px at 1920 × 1080** (1137.6 × 770.4: 10.73 / 7.27 / 4.28), each the largest single-axis offset difference. **The 2.3 px shortfall at 1920 is accepted:** the direction and blur are the same, the shadow stays a soft edge under 11 px, and one constant keeps the two largest prints under one lamp at the spec's reference desktop (1440 × 900).
 
 ### 8.4 Mat constraints (signature-spec §1.2 (a)–(d), kept)
 - (a) **The mat is one flat colour (`color.paper`) plus E5.** No texture, grain, gradient or border is ever added at rest. Theme grain never reaches it.
@@ -311,13 +313,13 @@ Geometry is unchanged: 390 × 482 stage, 12 px mat, 366 × 458 photo (signature-
 
 - **The contact sheet, menu and viewer** are native `<dialog>` opened with `showModal()`. They render in the browser **top layer** with an inert background, so they need no z-index.
 
-## 11. Motion (verbatim, motion-spec-v4 at `a6ae2b2`; was motion-spec-v2 at `bff462f` until ds-v1.2)
+## 11. Motion (verbatim, motion-spec-v4.1 at `1e56ddc`; motion-spec-v4 at `a6ae2b2` in ds-v1.2–v1.3; motion-spec-v2 at `bff462f` until ds-v1.2)
 - **Contents:** 45 table rows of `motion-tokens.md` §1–§3 are carried by 51 tokens.
   - Rows naming several tokens are split: `ease.sheet.in` / `ease.sheet.out`, `easel.slot.width` / `.height`, and the five `gesture.*` values.
   - Every token keeps the spec's exact name as its key.
   - Each carries `$extensions.ub.specKey` and `spec`, the **verbatim first and value cells** of its source row.
-  - The validator re-reads the file at `a6ae2b2` (`MOTION_COMMIT`; ds-v1.2, was `bff462f`) with `git show` and compares the strings byte for byte. It also confirms that `design/motion/` in the working copy equals `a6ae2b2`.
-- **16 rule values** that are not table rows are quoted from the same files at `a6ae2b2` (all 16 quotes are still present verbatim there), and each quote is checked as a substring of its source:
+  - The validator re-reads the file at `1e56ddc` (`MOTION_COMMIT`; ds-v1.4, was `a6ae2b2` in ds-v1.2–v1.3 and `bff462f` before) with `git show` and compares the strings byte for byte. It also confirms that `design/motion/` in the working copy equals `1e56ddc`.
+- **16 rule values** that are not table rows are quoted from the same files at `1e56ddc` (all 16 quotes are still present verbatim there), and each quote is checked as a substring of its source:
   - IntersectionObserver threshold and rootMargin, stagger caps, the slideshow interval;
   - the viewer slide and open timings, sheet translate and reduced-motion rules;
   - the variant parameters from `variants.md` §2;
@@ -884,8 +886,8 @@ Generated from tokens.json (360 tokens). Every token path is listed with its typ
 | `layout.chapterBar.paddingBlock` | dimension | `5px` | Block padding of the chip scroller = focus ring 3 + offset 2, so overflow-x:auto never clips the ring (ds-v1.1, DEF-S1-007-01). |
 | `layout.scrollPadding.base` | dimension | `72px` | html scroll-padding-top below 1024 = header 56 + 16. |
 | `layout.scrollPadding.lg` | dimension | `88px` | html scroll-padding-top >= 1024 = header 72 + 16. |
-| `layout.scrollPadding.chapters.base` | dimension | `126px` | scroll-margin-top of chapter headings below 1024 = header 56 + chip bar 54 + 16 (SC 2.4.11; ds-v1.1, was 120). |
-| `layout.scrollPadding.chapters.lg` | dimension | `142px` | scroll-margin-top of chapter headings >= 1024 = header 72 + chip bar 54 + 16 (ds-v1.1, was 136). |
+| `layout.scrollPadding.chapters.base` | dimension | `126px` | Where a chapter heading lands below 1024 after a chip jump: header 56 + chip bar 54 + 16 (SC 2.4.11; ds-v1.1, was 120). Not set on the heading itself (ds-v1.4, CR-2): the heading takes scroll-margin-top = layout.chapterBar.height (54), which the browser adds to the root scroll-padding-top layout.scrollPadding.base (72), so 72 + 54 = 126. |
+| `layout.scrollPadding.chapters.lg` | dimension | `142px` | Where a chapter heading lands >= 1024 after a chip jump: header 72 + chip bar 54 + 16 (ds-v1.1, was 136). Not set on the heading itself (ds-v1.4, CR-2): the heading takes scroll-margin-top = layout.chapterBar.height (54), added to the root scroll-padding-top layout.scrollPadding.lg (88), so 88 + 54 = 142. |
 | `layout.sheet.maxHeight` | string | `min(92svh, 640px)` | Contact sheet max height below 768. |
 | `layout.sheet.width.md` | dimension | `420px` | Contact sheet as a right panel from 768. |
 
@@ -1060,7 +1062,7 @@ Generated from tokens.json (360 tokens). Every token path is listed with its typ
 | `motion.easel.rim` | object | `{"exponent":32,"maxOutput":"#FFFFFF"}` | T1 only: Blinn-Phong rim on lamp-facing chamfers. |
 | `motion.easel.grain` | object | `{"amplitudePct":1.5,"scope":"moving blades only"}` | T1 only: +/-1.5% encoded grain on moving blades; never at rest. |
 | `motion.easel.rest.edge` | reference | `{elevation.easel.*}` | Rest-state edges E1-E5 and E4c. 390 defaults are published in elevation.easel.*; the controller recomputes them at runtime. |
-| `motion.flash.window.maxStarts` | number | `2` | Sliding window: an event may start at t only if fewer than 2 recorded events lie in (t − `flash.window.ms`, t]. Wall clock, never paused (spec §5.2). **Easel (Tiers 1–3):** the events are cycle starts. **Viewer (v4 wording, DA-4):** it covers **every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier** (`portfolio.md` §0.5 at 67ddcb4), and the viewer records **completion times** (the frame a fade finishes, or the frame of an instant cut or close), which can only make the window stricter |
+| `motion.flash.window.maxStarts` | number | `2` | Sliding window: an event may start at t only if fewer than 2 recorded events lie in (t − `flash.window.ms`, t]. Wall clock, never paused (spec §5.2). **Easel (Tiers 1–3):** the events are cycle starts. **Easel Tier 4 (v4.1 wording, S2-023):** each swap is a **counted** flash event too (spec §6.3 "Tier 4 swap" row), paced by `t4.swap.minSpacingMs` rather than by this 2-start window, so ≤ 3 swaps start in any half-open 1000 ms window (spec §5.2). **Viewer (v4 wording, DA-4):** it covers **every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier** (`portfolio.md` §0.5 at 67ddcb4), and the viewer records **completion times** (the frame a fade finishes, or the frame of an instant cut or close), which can only make the window stricter |
 | `motion.flash.window.ms` | duration | `1000ms` | Sliding-window length on the wall clock (never paused). |
 | `motion.t4.swap.minSpacingMs` | duration | `334ms` | Tier 4 minimum spacing between swaps, measured between the frame timestamps that apply swaps (<= 3 swaps start in any half-open 1000 ms window). ds-v1.2: republished from motion-tokens.md v4 at a6ae2b2 (was 250ms; DEF-S2-018-03, ADR-0017 PN-2). |
 | `motion.gesture.edge` | dimension | `20px` | Swipe must start more than 20 px from both viewport edges. |
@@ -1219,8 +1221,8 @@ pair was added or removed (238 pairs, 0 failures, as before). Token count unchan
 obey the 78svh height rule at ≥ 1024, so they share the geometry: the framed hero mat measures **927 × 630 at 1440 × 900**
 (ui-home prototype, `tools/s2-022-measure.mjs` → `hero`), and the formula (W/106, H/106, 0.535u) gives 8.75 / 5.94 / 4.28,
 within 0.4 px of the new value; the old value was 2.5 px long on x. At 1024 × 768 (772.5 × 527: 7.29 / 4.97 / 4.23) and
-1920 × 1080 (1137.6 × 770.4: 10.73 / 7.27 / 4.28) the new value is within 1.1 px and 2.3 px (at 1920 the old value happened to be closer, 0.6 px, because 1920 × 1080 approaches its 1200 px width; 1440 × 900 is the reference desktop of the spec, so the constant follows it); the build computes the exact
-value per geometry as for the Easel. One constant keeps one lamp for the two largest prints.
+1920 × 1080 (1137.6 × 770.4: 10.73 / 7.27 / 4.28) the new value is within 1.1 px and 2.3 px (at 1920 the old value happened to be closer, 0.6 px, because 1920 × 1080 approaches its 1200 px width; 1440 × 900 is the reference desktop of the spec, so the constant follows it). ~~the build computes the exact
+value per geometry as for the Easel.~~ *(ds-v1.4, DEF-S2-022-03: struck; it contradicted §8.3. The one rule is §8.3: the build applies the constant at every width ≥ 1024 and the 2.3 px shortfall at 1920 is accepted.)* One constant keeps one lamp for the two largest prints.
 
 | # | Item | Change | Files |
 |---|---|---|---|
@@ -1238,3 +1240,35 @@ leaves; `js/site.js` swap rule from the token; `css/site.css` E4c 5 px, chamfer 
 
 **Validator:** `node design/design-system/tools/check-tokens.mjs` exits 0 after the patch: 360 tokens, 45 motion rows carried
 verbatim by 51 tokens at `a6ae2b2`, 16 quotes, `design/motion/` equals `a6ae2b2`, **238 contrast pairs, 0 failures**.
+
+## 21. ds-v1.4 change log (S2-024 patch; re-review required)
+ds-v1.3 was approved with S2-022 at `548c1c4` (REV-S2-022-01, 92.9). ds-v1.4 closes that review's design-system defects
+(DEF-S2-022-01 medium, -02, -03 low) and its O-2, and adopts the design-system items REV-S2-014-01 accepted (CR-1 with
+S2-023, CR-2, CR-3, CR-4, CR-6, OQ-7). It also republishes motion-spec-v4.1 and moves the validator baseline. **Decisions:**
+PD-019, PD-020, PD-022. **Motion source:** motion-spec-v4.1 / portfolio-motion-v3 at `1e56ddc` (S2-023, REV-S2-023-01,
+94.1). `design/motion/` is not edited. S2-027 had not been committed when this artifact was cut, so `MOTION_COMMIT` is
+`1e56ddc` (PD-022 sequencing rule).
+
+**Token values: none changed.** The tokens.json `$value` diff against `548c1c4` is empty. Only two kinds of field changed:
+three `$description`s (`motion.flash.window.maxStarts`, `layout.scrollPadding.chapters.base` and `.lg`) and `meta`
+(`version`, `motionSource.version` / `commit`, `changelog`). No contrast pair was added or removed (238 pairs, 0 failures),
+and the token count is unchanged (360). Item 9 below is the hero shadow rule, which DEF-S2-022-03 resolves in wording only.
+
+| # | Item (review) | Change | Files |
+|---|---|---|---|
+| 1 | **DEF-S2-022-01** (medium; REV-S2-022-01 §5) | viewer §4.1: the More box sits at **R's bottom − 8 px** (was the bottom edge), so it is **8 px from the 56 × 56 Next target** at both caps, and Next's ring (5 px) ends 3 px below the box. The clamped caption also ends 72 px before R's inner edge, because the box reaches caption line 2 (y 50 against 50.6). Arithmetic restated: **standard 102**: text 74.9 + 10 = 84.9, box y 50 → 94, ink 8, max(84.9, 94 + 8) = 102 ≤ 102; **compact 66**: text 54.6 + 10 = 64.6, box y 14 → 58, ink 8, max(64.6, 58 + 8) = 66 ≤ 66. **The caps (102 / 66), R and the photo areas are unchanged.** Page `viewer.md` §2's cap values stay valid; its two More placement cells are re-worded to match (coordination AC) | `components/viewer.md` §4.1; `design/ui/pages/project/viewer.md` §2; `design/prototypes/ui-home/viewer-caption.html` |
+| 2 | **DEF-S2-022-02** (low) | The More label's line box is the credit row's (20.3 px line-height; padding-top 4.6 standard / 20.3 compact), so the label centre equals the credit-row centre. Measured −0.6 px at 390 × 844 (it was +15.3) | `components/viewer.md` §4.1; specimen |
+| 3 | **CR-1 / DEF-S2-014-06** (viewer.md part; DA-7) | viewer §2 film item: the Play film pill sits in the **nav-row centre slot**, never on the poster, ≥ 8 px clear of Prev and Next (slot 168 px at 320), Tab order Prev > film pill > Next, F1–F6 unchanged, as in portfolio-motion-v3 §2.1 / V7 at `1e56ddc`. The ds-v1.2 scope note is withdrawn. Page `viewer.md` "pending CR-1" markers resolved (§1, §4; §8 row marked resolved) | `components/viewer.md` §2; `design/ui/pages/project/viewer.md` |
+| 4 | **CR-2** (REV-S2-014-01 §6) | §5.2 here, chapter-bar §4 and the section-heading chapter row: the heading's `scroll-margin-top` = `layout.chapterBar.height` (**54**), added by the browser to the root scroll-padding 72 / 88, landing at **126 / 142**. The `layout.scrollPadding.chapters.*` descriptions are restated as landing positions (values unchanged) and the §13 rows regenerated | this file §5.2, §13; `tokens.json`; `components/chapter-bar.md`; `components/section-heading.md`; ui-home `chapter-bar.html`, `css/site.css` |
+| 5 | **CR-3** | chapter-bar: the bottom rule is `box-shadow: inset 0 -1px 0 var(--rule)` (the scroller keeps 54 px); `li { display:flex; align-items:center }` | `components/chapter-bar.md` §1, §3; ui-home specimen |
+| 6 | **OQ-7** | chapter-bar: the sticky range ends with the last chapter, because the bar and the chapter sections share one container | `components/chapter-bar.md` §1, §4; ui-home specimen |
+| 7 | **CR-4** | matted-print: triptych **1 + 2 below 768** (350, then 2 × 169), **3-up from 768** | `components/matted-print.md` §2 |
+| 8 | **CR-6** | watermark master committed in `design/design-system/assets/watermark/` (SVG + 1600 PNG + `README.md`, **PLACEHOLDER — owner to supply**), byte-identical to the ui-portfolio copies; page `watermark.md` §4 points at it | `assets/watermark/`; `design/ui/pages/project/watermark.md` |
+| 9 | **DEF-S2-022-03** (low) | One rule, quoted from §8.3: "**`elevation.print.hero.lg` is a constant.** The build applies the token value as written at every width ≥ 1024; it does **not** compute the hero shadow per geometry … **The 2.3 px shortfall at 1920 is accepted**". The contradicting §20 sentence ("the build computes the exact value per geometry") is struck with a pointer to §8.3. The ui-home prototype renders the constant at 1024, 1440 and 1920 (measured) | this file §8.3, §20 |
+| 10 | **Motion republish** (PD-019, PD-022) | `motion.flash.window.maxStarts.$description` = the motion-tokens.md §3 description cell at `1e56ddc`, verbatim (it now names Tier 4 swaps as counted events). Value stays **2**. §13 row regenerated. `check-tokens.mjs` `MOTION_COMMIT` and its header comment move `a6ae2b2` → **`1e56ddc`**. §11 heading and validator bullet and the header Motion line now cite `1e56ddc` (a consequence of the move) | `tokens.json`; `tools/check-tokens.mjs`; this file header, §11, §13 |
+| 11 | **O-2** (REV-S2-022-01 §6) | home README: the Status, Design system and Motion authority rows name the current versions; the old v1.1 text is in a dated Version history row | `design/ui/pages/home/README.md` |
+| 12 | tokens.css | ui-home `css/tokens.css` regenerated from ds-v1.4 with `tools/build-tokens-css.mjs` and copied byte for byte to ui-portfolio. That supersedes the ds-v1.3 regeneration relayed in REV-S2-014-01 §6. Only the header line differs from ds-v1.3 | `design/prototypes/ui-home/css/tokens.css`, `design/prototypes/ui-portfolio/css/tokens.css` |
+| 13 | meta | `meta.version` ds-v1.3 → **ds-v1.4**; `meta.motionSource` → motion-spec-v4.1 at `1e56ddc`; `meta.changelog` names this section | `tokens.json` |
+
+**Validator:** `node design/design-system/tools/check-tokens.mjs` exits 0 after the patch: 360 tokens, 45 motion rows carried
+verbatim by 51 tokens at `1e56ddc`, 16 quotes, `design/motion/` equals `1e56ddc`, **238 contrast pairs, 0 failures**.

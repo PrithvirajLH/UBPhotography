@@ -1,12 +1,14 @@
-# Home page — composition, first viewport, budget and maps (S1-008, ui-home-v1.1)
+# Home page — composition, first viewport, budget and maps (S1-008; current version: Status row)
 
 | | |
 |---|---|
-| Status | **ui-home-v1.1** (S2-019 attempt 1): draft for independent creative re-review. Not self-approved. ui-home-v1 was approved at 3a2b7a7 (REV-S1-008-01, 92.5). The v1 → v1.1 change table is in `design/prototypes/ui-home/README.md`. |
+| Status | **Approved: ui-home v1.3** at `548c1c4` (S2-022, REV-S2-022-01, 92.9). **In review: ui-home v1.4** (S2-024; viewer-caption and chapter-bar specimens only, no page composition change). Not self-approved. The change tables are in `design/prototypes/ui-home/README.md`. |
+| Version history | 2026-12-18 ui-home-v1 approved at `3a2b7a7` (S1-008, REV-S1-008-01, 92.5) · 2026-12-18 ui-home-v1.1 approved at `091ed4d` (S2-019, REV-S2-019-01, 96.3) · 2026-12-18 ui-home v1.2 approved at `09668b2` (S2-020, REV-S2-020-01, 90.6) · 2026-12-30 ui-home v1.3 approved at `548c1c4` (S2-022, REV-S2-022-01, 92.9) · 2026-12-30 ui-home v1.4 in review (S2-024) |
+| S2-024 change note | ds-v1.4 / ui-home v1.4 (S2-024; REV-S2-022-01 §6 O-2): the title, Status, Design system and Motion authority rows now name the current versions; the old v1.1 status text moved to the dated Version history row. Nothing else in this file changed. |
 | S2-022 change note | ui-home v1.3 (S2-022; REV-S2-020-01 DEF-S2-020-01; OD-004): the Tier 4 row of the motion table states the v4 swap rule (334 ms between swap-applying frames). It said "≥ 250 ms apart" (the withdrawn v2 value). Nothing else in this file changed. |
 | Direction | D1 Salon (UD-003), palette `salon`, accent `sindoor` |
-| Design system | ds-v1.1 (tokens.md §18 change log) |
-| Motion authority | `design/motion/` at bff462f (not modified by this design) |
+| Design system | **Approved: ds-v1.3** at `548c1c4` (REV-S2-022-01; `tokens.md` §20). **In review: ds-v1.4** (S2-024; `tokens.md` §21). Earlier change logs: `tokens.md` §18–§19 |
+| Motion authority | `design/motion/` at `1e56ddc` (motion-spec-v4.1, portfolio-motion-v3; S2-023, REV-S2-023-01; the check-tokens baseline from ds-v1.4). Not modified by this design |
 | Prototype | `design/prototypes/ui-home/`. Run `node design/prototypes/ui-home/serve.mjs` and open http://127.0.0.1:4175/ |
 
 Placeholder content (G-10):

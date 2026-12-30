@@ -2,6 +2,7 @@
 
 - **ds-v1.2** (ds-v1.1 delta: teaser.link `overlay` rendering rule, DEF-S1-007-02) · The unit of the whole site (D1 §1). Used by:
 - **ds-v1.2 change (S2-020, PD-012; source: S2-019 / REV-S2-019-01 §6 "Component wording"):** the **poster** row now states the ui-home v1.1 rule (`design/ui/sections/teaser.link.md` v1.1, D1): the Play pill sits **below the poster, in the wall label, never over the photograph**. The ds-v1 wording that placed the pill on the poster is withdrawn. Nothing else changed.
+- **ds-v1.4 change (S2-024; REV-S2-014-01 §6 CR-4):** the **pair / triptych** row only. Below 768 a triptych is **1 + 2** (the first print full width, the other two below as a pair), not 3 × 109; **3-up from 768**. Matches `design/ui/sections/story.media.md` §2 (S2-014, approved at `ee1437d`). DOM and reading order unchanged; no token change.
   - `hero.cinematic`;
   - `signature.experience`: its rest composition, which is the Tier 4 Easel still, with the rail in `easel-rail.md`;
   - `featured.work` (through `project-card.md`);
@@ -33,7 +34,7 @@
 | **hero** (`hero.cinematic` `framed`) | 12 / 16 / 18 | 4:5 (art-directed) → 3:2 at ≥ 1024 | `elevation.print.hero` (`.lg` ≥ 1024); `entrance.hang` may fade it | full width: stage 390 × 482, photo 366 × 458 |
 | **easel rest** (`signature.experience`) | 12 / 16 / 18 (stage m) | per frame; photo window max 366 × 458 | **`elevation.easel.e1` + `e3`** on `.easel`, static at every tier; E4 / E4c strips and E5 on the blades (`../tokens.md` §8.2) | full width (W = viewport) |
 | **inset** (`story.media` `inset`, featured prints) | 12 / 16 / 18 | 4:5 | `elevation.print.rest` | 350 (inside 20 px margins) |
-| **pair / triptych** | `image.mat.pair` 8 | 4:5 each | `elevation.print.rest` | 2 × 169 / 3 × 109 with a 12 gutter |
+| **pair / triptych** | `image.mat.pair` 8 | 4:5 each | `elevation.print.rest` | pair: 2 × 169 with a 12 gutter. **Triptych (ds-v1.4, CR-4): 1 + 2 below 768**: the first print full width (350), the second and third below it as a pair (2 × 169, gutter 12), so every photograph stays ≥ 153 px wide (3 × 109 would leave 93 px photographs). **3-up from 768** (one row, gutter 16 at 768, 24 from 1024). DOM order First, Second, Third in both arrangements |
 | **wide** (`story.media` `full-bleed` with a landscape frame) | 12; the mat spans the viewport | **whole frame** (intrinsic), never cropped | `elevation.print.rest` (top hairline + E1 bottom band) | full width |
 | **offset-left / offset-right** | 12 / 16 / 18 | 4:5 | `print.rest` | 350 at 390; at ≥ 1024 cols 2–7 or 6–11 |
 | **poster** (film) | 12 / 16 / 18 | 16:9 | `print.rest` | 350. **The Play pill (`button.md` play pill) sits below the poster, as the first item of the wall label, and never over the photograph** (`teaser.link.md` v1.1 §2, D1: no text or control on a photograph). DOM order inside the figure: mat (poster) → figcaption (Play pill, label row, credit) |

@@ -9,8 +9,9 @@
 //  2. Every token path appears in tokens.md (the generated inventory block) and the generated blocks are up to date.
 //  3. Motion group is verbatim: every table row of design/motion/motion-tokens.md §1-§3 at commit MOTION_COMMIT is carried by
 //     tokens whose $extensions.ub.specKey / spec equal the row's first and value cells exactly; quoted rule values are
-//     substrings of the cited file at MOTION_COMMIT. Baseline: a6ae2b2 = motion-spec-v4, S2-018 approved (REV-S2-018-02);
-//     was bff462f (motion-spec-v2) until ds-v1.2 (S2-020, PD-012).
+//     substrings of the cited file at MOTION_COMMIT. Baseline: 1e56ddc = motion-spec-v4.1 / portfolio-motion-v3, S2-023 approved
+//     (REV-S2-023-01; ds-v1.4, S2-024, PD-019 / PD-022); was a6ae2b2 (motion-spec-v4, S2-018, REV-S2-018-02) in ds-v1.2-v1.3
+//     and bff462f (motion-spec-v2) until ds-v1.2 (S2-020, PD-012).
 //  4. Breakpoints include 320, 360, 375, 390, 414, 768, 1024, 1440, 1920.
 //  5. Fonts: <= 2 families; woff2 total <= 80,000 B; exactly one preload <= 30,000 B (ADR-0014).
 //  6. Palettes <= 3; theme enums and upcast map are consistent.
@@ -24,7 +25,7 @@ import { dirname, join } from 'node:path';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..', '..');
 const DS = join(repo, 'design', 'design-system');
-const MOTION_COMMIT = 'a6ae2b2';
+const MOTION_COMMIT = '1e56ddc';
 const args = new Set(process.argv.slice(2));
 let failures = 0;
 const fail = (m) => { failures++; console.log('FAIL ' + m); };

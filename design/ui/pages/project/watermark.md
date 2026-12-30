@@ -37,7 +37,7 @@ Photographs: **light** `landscape-desert-dunes-blue-sky` (sky and sand), **dark*
 Designer's visual check only; legibility at 55 % on the three test frames is for the creative reviewer to judge (AC9).
 
 ## 4. Master asset
-`design/prototypes/ui-portfolio/assets/watermark/ub-mark-placeholder.svg` (vector source) and `ub-mark-placeholder-1600.png` (1600 × 897, transparent, the raster the pipeline composites). Content model §13.2 says the mark is a developer-committed raster; the design system should own it (**CR-6**: adopt into `design/design-system/assets/watermark/` in S2-020 or S3). The pipeline scales the 1600 px master down per rendition with a high-quality filter (never up).
+**`design/design-system/assets/watermark/`** (ds-v1.4, S2-024, CR-6): `ub-mark-placeholder.svg` (vector source) and `ub-mark-placeholder-1600.png` (1600 × 897, transparent, the raster the pipeline composites), with the provenance note `README.md` there (**PLACEHOLDER — owner to supply**; SHA-256 listed). Content model §13.2 says the mark is a developer-committed raster; the design system owns it. `design/prototypes/ui-portfolio/assets/watermark/` keeps a byte-identical prototype copy for the wm pages. The pipeline scales the 1600 px master down per rendition with a high-quality filter (never up).
 
 ## 5. Accessibility
 The mark is part of the image pixels; it never replaces or alters `alt_text`, and it is not announced. It never overlaps captions (captions are outside the image, D1).
