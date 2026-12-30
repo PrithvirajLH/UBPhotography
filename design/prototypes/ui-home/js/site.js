@@ -97,13 +97,18 @@
   syncSwitches();
 
   /* ---------- the Easel: rest composition with Tier 4 instant swaps ---------- */
+  /* ui-home v1.3 (S2-022, REV-S2-020-01 DEF-S2-020-07): the swap spacing is read from the token motion.t4.swap.minSpacingMs
+     (tokens.css --motion-t4-swap-minSpacingMs, 334ms in ds-v1.2+) and applied as signature-spec v4 §5.2's frame rule: a swap is
+     applied only inside an animation frame whose timestamp is >= the spacing after the frame that applied the previous swap.
+     If the token is missing the spacing falls back to a full flash window (1000 ms), which can only be safer. */
+  var SWAP_MS = parseFloat(getComputedStyle(doc.documentElement).getPropertyValue('--motion-t4-swap-minSpacingMs')) || 1000;
   doc.querySelectorAll('[data-easel]').forEach(function (sec) {
     var frames = JSON.parse(sec.querySelector('[data-frames]').textContent);
     var stage = sec.querySelector('[data-stage]'), rail = sec.querySelector('[data-rail]');
     var img = stage.querySelector('img'), source = stage.querySelector('source');
     var prev = rail.querySelector('[data-prev]'), next = rail.querySelector('[data-next]'), ff = rail.querySelector('[data-ff]');
     var nEl = rail.querySelector('[data-n]'), label = sec.querySelector('[data-label]'), live = sec.querySelector('[data-easel-live]');
-    var cur = Math.min(Math.max(parseInt(sec.getAttribute('data-start') || '0', 10) || 0, 0), frames.length - 1), full = false, lastSwap = 0, pending = null, token = 0;   /* v1.1 (DEF-S1-008-04): a specimen drawn at frame n starts its counter at n */
+    var cur = Math.min(Math.max(parseInt(sec.getAttribute('data-start') || '0', 10) || 0, 0), frames.length - 1), full = false, lastSwapFrame = -Infinity, pending = 0, token = 0;   /* v1.1 (DEF-S1-008-04): a specimen drawn at frame n starts its counter at n */
     function apply(i, fullOn, announce) {
       var f = frames[i];
       if (source) source.srcset = f.o;
@@ -127,9 +132,13 @@
       var probe = new Image(); probe.sizes = img.sizes; probe.srcset = fullOn || innerWidth >= 1024 ? f.o : f.m;   /* off-screen decode */
       var go = function () {
         if (my !== token) return;                                  /* latest request wins */
-        var wait = Math.max(0, lastSwap + 250 - performance.now()); /* swaps >= 250 ms apart (t4.swap.minSpacingMs) */
-        clearTimeout(pending);
-        pending = setTimeout(function () { if (my !== token) return; lastSwap = performance.now(); apply(i, fullOn, true); }, wait);
+        cancelAnimationFrame(pending);
+        var tick = function (ts) {                                 /* ts = this frame's timestamp */
+          if (my !== token) return;
+          if (ts - lastSwapFrame < SWAP_MS) { pending = requestAnimationFrame(tick); return; }   /* deferred; the latest request wins */
+          lastSwapFrame = ts; apply(i, fullOn, true);
+        };
+        pending = requestAnimationFrame(tick);
       };
       (probe.decode ? probe.decode() : Promise.resolve()).then(go, go);
     }

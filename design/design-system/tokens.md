@@ -1,18 +1,18 @@
-# UB Photography design tokens (ds-v1.2)
+# UB Photography design tokens (ds-v1.3)
 
-- **Task:** S1-007 (ds-v1, APPROVED 93.8 at `030c7ff`, REV-S1-007-01) · **Patch:** S1-008 · **Label:** `ds-v1.1` · **Owner:** ui-ux-designer · **Date:** 2026-12-18 · **Status:** ds-v1.1 ready for creative re-review together with S1-008. This document is not an approval. **Section 18 lists every ds-v1.1 change** (DEF-S1-007-01, -02, -03 and the Q6 design decision). **ds-v1.2** (S2-020, PD-012 / PD-014 / PD-016) republishes one motion token value from motion-spec-v4 and moves the validator's motion baseline to `a6ae2b2`; **section 19 lists every ds-v1.2 change**.
+- **Task:** S1-007 (ds-v1, APPROVED 93.8 at `030c7ff`, REV-S1-007-01) · **Patch:** S1-008 · **Label:** `ds-v1.1` · **Owner:** ui-ux-designer · **Date:** 2026-12-18 · **Status:** ds-v1.1 ready for creative re-review together with S1-008. This document is not an approval. **Section 18 lists every ds-v1.1 change** (DEF-S1-007-01, -02, -03 and the Q6 design decision). **ds-v1.2** (S2-020, PD-012 / PD-014 / PD-016) republishes one motion token value from motion-spec-v4 and moves the validator's motion baseline to `a6ae2b2`; **section 19 lists every ds-v1.2 change**. **ds-v1.3** (S2-022, REV-S2-020-01) republishes the Easel rest-edge tokens `elevation.easel.e1.lgReference`, `elevation.easel.e4c` and `elevation.easel.chamfer` from signature-spec v4 §1.2, re-points `elevation.print.hero.lg`, republishes the v4 `flash.window.maxStarts` description and qualifies the "no text on a photograph" rule; **section 20 lists every ds-v1.3 change**.
 - **Single source of truth:** `design/design-system/tokens.json`. The builder converts it to `tokens.css` in S2-003. This file explains every token. Section 13 lists them all, and section 12 holds the full contrast table. Both are generated from tokens.json and checked by the validator.
 - **Direction:** D1 "Salon" (ADR-0016; owner preference UD-003). Working names and values come from `design/ui/directions/D1/README.md` §2–§4 at `cf6d43a`. Section 14 lists every change from those working names.
 - **Motion:** the `motion` group is copied verbatim from `design/motion/motion-tokens.md` **motion-spec-v4 at commit `a6ae2b2`** (S2-018, REV-S2-018-02 APPROVED 94.1; ds-v1.2). Until ds-v1.2 it cited motion-spec-v2 at `bff462f`; the only value that differs between the two is `t4.swap.minSpacingMs` (§19). The Easel rest-edge values come from `signature-spec.md` §1.2 and the hero print shadow name from `variants.md` §2 at the same commit (section 11).
 - **Validate:** `node design/design-system/tools/check-tokens.mjs`. It needs Node ≥ 20 and Git, and exits 1 on any failure. `--write` regenerates the two generated blocks, and `--md` prints the contrast table.
-  Last run (ds-v1.2, S2-020): 360 tokens, every reference resolves, 45 motion rows verbatim at `a6ae2b2` (51 tokens), 9 breakpoints, 2 families, 73,252 B fonts, one 21,032 B preload, 2 palettes, **238 contrast pairs and 0 failures**.
+  Last run (ds-v1.3, S2-022): 360 tokens, every reference resolves, 45 motion rows verbatim at `a6ae2b2` (51 tokens), 9 breakpoints, 2 families, 73,252 B fonts, one 21,032 B preload, 2 palettes, **238 contrast pairs and 0 failures**.
 - **Placeholders:** no brand fact is defined here. The wordmark tokens style a typographic PLACEHOLDER (brand facts B1/B2), and every placeholder renders with the PLACEHOLDER label component (`components/placeholder-label.md`).
 
 ## Contents
 1. How the builder consumes tokens · 2. Colour · 3. Theme binding (RN-07) · 4. Typography and fonts · 5. Space, grid and breakpoints ·
 6. Sizes and targets · 7. Borders, radius and the focus ring · 8. Elevation and the matted print · 9. Image composition ·
 10. Z-index and layers · 11. Motion · 12. Contrast table (generated) · 13. Token inventory (generated) · 14. Changes from the D1 working names ·
-15. Carried defects · 16. Self-check against the acceptance criteria (not approval) · 17. Open questions · 18. ds-v1.1 change log · 19. ds-v1.2 change log
+15. Carried defects · 16. Self-check against the acceptance criteria (not approval) · 17. Open questions · 18. ds-v1.1 change log · 19. ds-v1.2 change log · 20. ds-v1.3 change log
 
 ---
 
@@ -65,7 +65,7 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
 
 ### 2.4 Decisions and rationale
 - **Dark-on-warm-light stays the base.** Body text is 14.86:1 on the wall, so it stays readable on mid-range LCD phones in bright daylight (UD-001; D1 README §3).
-- **No text is ever set on a photograph.** Labels sit on the wall or the mat. The only controls drawn over a photo are the film Play pill (opaque ink) and the viewer controls, which sit on the ink viewer chrome and never on the image.
+- **No text is ever set on a photograph.** Labels sit on the wall or the mat. The only control ever drawn over a photograph is the Play pill of the **gallery viewer's film facade** (opaque ink, centred on the film poster inside the viewer; `design/motion/portfolio.md` §2.1 at `67ddcb4`, `components/viewer.md` §2 "film item"), and it is removed with the poster when the film starts. **Wall prints never carry it over the image:** a film poster on the wall (the `teaser.link` film room, featured and story prints) puts the Play pill below the print, in the wall label (D1; `sections/teaser.link.md` v1.1; `components/matted-print.md` poster row). The other viewer controls sit on the ink viewer chrome, never on the image. *(ds-v1.3, S2-022, REV-S2-020-01 DEF-S2-020-03: was "the film Play pill", unqualified.)*
 - **DEF-S1-002-07 is resolved by raising both pairs, not by calling them decorative.** The channel-row border on night was `#4A463E` at 1.83:1 and is now `color.line.ink` `#7A7366` at **3.66:1**. The vermilion primary row on night was `#A3241A` at 2.31:1 and is now `color.sindoor.safelight` `#C93A2B` at **3.38:1**, with white text at 5.09:1. Section 15 gives the details.
 
 ## 3. Theme binding (RN-07 → content-model §4.2)
@@ -233,22 +233,22 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
 - D1's prints now follow the same lamp. Every print casts a short shadow **down and to the right**, and its lamp-side edges (top, left) carry a 1 px hairline.
 - This replaces D1's prototype print shadow (`0 18px 30px -22px`, which fell straight down) and the hero's `box-shadow: none`. That is the change that makes the 390 hero mat visible (DEF-S1-002-01).
 
-### 8.2 Easel rest edges (`elevation.easel.*`; signature-spec §1.2 at `bff462f`)
+### 8.2 Easel rest edges (`elevation.easel.*`; signature-spec v4 §1.2 at `a6ae2b2`; ds-v1.3)
 | Token | Value (390 default) | Where | Rule |
 |---|---|---|---|
 | `elevation.easel.e1` | `3.7px 4.6px 2.1px 0 rgba(0,0,0,.20)` | `.easel` element; on the wall below the stage | **Static at every tier, never animated, never drawn by the canvas.** σ = 1.07 (blur/2), offset 4.55 / 3.68, α₀ = `easel.alpha.shadow` 0.20. **1.75:1 against the mat over the first 2 px**, 1.51 at 4 px, gone by 8 px, so the rail (12 px below) is untouched |
-| `elevation.easel.e1.lgReference` | `11.3px 7.5px 4.2px 0 rgba(0,0,0,.20)` | ≥ 1024 (W 1200, H 800, u 8) | Reference only. The controller computes E1 from o = (edge − lamp)·h_e/(z_L − h_e) and writes it as a custom property |
+| `elevation.easel.e1.lgReference` | `8.41px 5.72px 4.28px 0 rgba(0,0,0,.20)` | ≥ 1024, at the v4 desktop reference geometry (1440 × 900: W 891, H 606, u 8); bottom and right edges | o_y 5.72, o_x 8.41, σ 2.14 (spec v4 §1.2 "Desktop"). Reference only: the controller computes E1 per geometry from o = 1.5 × edge / 159 (= (edge − lamp)·h_e/(z_L − h_e)), blur 0.535u, and writes it as a custom property. *(ds-v1.3: was `11.3px 7.5px 4.2px` for W 1200 × H 800, a geometry that never renders.)* |
 | `elevation.easel.e2` | `none` (optional `0 1px 0 0 rgba(0,0,0,.14)`) | bottom edge | Off, as recommended: E1 carries the bottom edge |
 | `elevation.easel.e3` | `0 -1px 0 0 rgba(0,0,0,.10)` | top edge of the stage, which is lamp-side | 1 px at α 0.10, drawn above the stage over the wall: **1.38:1** against the mat (recomputed; the spec quotes 1.34:1) |
 | `elevation.easel.e4.top` | 7-stop gradient of 0.20·Φ((3.20 − d)/2.15) | 16 px strip on the photo under the top blade | α at the edge 0.186, extent 7.4 px |
 | `elevation.easel.e4.left` | 7-stop gradient of 0.20·Φ((1.30 − d)/1.07) | strip on the photo beside the left blade | α at the edge 0.178, extent 3.4 px |
 | `elevation.easel.e4.bottom` / `.right` | `none` | — | Cast away from the photo; chamfer line only |
-| `elevation.easel.e4c` | 7-stop gradient of 0.20·Φ((1.59 − d)/1.07) | 12 × 6 px corner strips on the left and right blade tops | Cross-shadow under the top blade's edge |
+| `elevation.easel.e4c` | 7-stop gradient of 0.20·Φ((1.59 − d)/1.07) (390). ≥ 1024 reference (1440 × 900): o 2.02, σ 2.14, α₀ 0.20, gradient in `$extensions.ub.lg.value` | Corner strips on the left and right blade tops, under the top blade's edge: **12 × 5 px at 390, 18 × 8 px at 1440** (width = the side mat; height ⌈o + 2.5σ + 0.5⌉) | Cross-shadow. **Always drawn together with the top blade's chamfer line over the same span; omit both or neither** (spec v4 §1.2). *(ds-v1.3: strip was a fixed 12 × 6 px.)* |
 | `elevation.easel.e5` | `linear-gradient(to bottom right, rgba(0,0,0,0), rgba(0,0,0,0.0235))` | blade tops (the visible mat) | Darkening only, ≤ 6/255, ΔL ≤ 0.050 on `#FBF9F4` |
-| `elevation.easel.chamfer` | `0.92 + 0.08·N·L` | 1.5 px chamfer lines | Flat colours computed by the shared rest-edge function. No static default is published, so nothing can drift from the shader |
+| `elevation.easel.chamfer` | object: `factor` `0.92 + 0.08·N·L` plus the static black α per line, `from → to`. **390:** top 0.050 → 0.056, left 0.046 → 0.055, bottom 0.002 → 0.012, right 0.003 → 0.019. **1440:** top 0.041 → 0.051, left 0.047 → 0.052, bottom 0.004 → 0.020, right 0.001 → 0.008 | The blades' inner bevels at rest, every tier (Tier 4 included); the top line runs the full stage width across the E4c corners | α = 1 − factor, linear along each line (top and bottom left → right; left and right top → bottom). Mean width 1.5 px: weight 1 for the first 1.0 px from the blade's inner edge, linear to 0 at 2.0 px. Other geometries: the shared rest function (spec §3.5). CSS: `--elevation-easel-chamfer-<390\|1440>-<edge>-<from\|to>`. *(ds-v1.3: was the factor only, "no static default is published".)* |
 
 - **Gradient stops** are at o + σ·{−2.5, −1.5, −0.75, 0, 0.75, 1.5, 2.5} with α₀·Φ values (spec §3.5). Positions are measured from the photo edge, and negative positions fall under the blade.
-- **These are the 390, 4:5 defaults.** For other aspects and breakpoints the controller (≤ 0.3 KB, shared by T4, T3 and T1/2) writes the values as custom properties on the stage.
+- **These are the 390, 4:5 defaults, plus the published 1440 × 900 references** for E1 (`e1.lgReference`), E4c (`$extensions.ub.lg`) and the chamfer lines. For other aspects and breakpoints the controller (≤ 0.3 KB, shared by T4, T3 and T1/2) writes the values as custom properties on the stage; the published values are the checkpoints it must reproduce.
 
 ### 8.3 Print elevations (`elevation.print.*`)
 | Token | Value | Use |
@@ -256,7 +256,7 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
 | `elevation.print.rest` | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,.20)` | Featured and story prints, project cards, film poster, below 1024 and for any print ≤ 600 px wide |
 | `elevation.print.rest.lg` | same hairlines + `6px 6px 3px 0 rgba(0,0,0,.20)` | Prints wider than 600 px at ≥ 1024. Derivation: see the note under this table (ds-v1.1, DEF-S1-007-03) |
 | `elevation.print.hero` | same as `print.rest` | **`hero.cinematic` print shadow** (`variants.md` §2). It is a separate token because `entrance.hang` may fade it 0 → 1 over 480 ms. The fade is opacity only, on a `::after` layer that carries the shadow. E1 is a different element and is never animated |
-| `elevation.print.hero.lg` | same hairlines + `11.3px 7.5px 4.2px 0 rgba(0,0,0,.20)` | Hero ≥ 1024 (3:2 whole frame) |
+| `elevation.print.hero.lg` | same hairlines + `8.41px 5.72px 4.28px 0 rgba(0,0,0,.20)` | Hero ≥ 1024 (3:2 whole frame). *(ds-v1.3: was `11.3px 7.5px 4.2px`; decision in the note below and §20)* |
 | `elevation.none` | `none` | Sheet, menu, chips, buttons, tiles |
 
 - **How the print shadows follow the one lamp (ds-v1.1, DEF-S1-007-03).** A print is treated as its own small stage under the Easel lamp (signature-spec §3.3). The lamp sits at (−0.5 W, −0.5 H) from the print's top-left corner at height z_L = 160u, the print stands h_e = 1u off the wall, and u = clamp(W / 97.5, 4, 8).
@@ -264,7 +264,7 @@ Each accent has `fill`, `fillHover`, `fillActive`, `onFill` and `text`.
   - Blur = 2σ = 2 × 0.266 × R_L·h_e / (z_L − h_e) = **0.535u**.
   - `print.rest` is the 390 stage (W 390, H 482, u 4): o_x 3.68, o_y 4.55, blur 2.14, so `3.7px 4.6px 2.1px`, the same numbers as E1. It is one constant for every print up to 600 px wide. A 350 px inset print would compute 3.3 / 4.1 / 2.1; the 0.4 px difference is invisible, and one constant keeps every print on the site consistent.
   - `print.rest.lg` is a representative 636 × 636 px print: o_x = o_y = 636 / 106 = **6.0**, u = 6.5, blur 3.5, **rounded down to 3** so the edge stays crisp. One constant for prints 600–900 px wide.
-  - `print.hero.lg` is the Easel `e1.lgReference` (W 1200, H 800, u 8): 11.3 / 7.5 / 4.2.
+  - `print.hero.lg` is the Easel `e1.lgReference` (ds-v1.3: the v4 desktop geometry W 891, H 606, u 8): **8.41 / 5.72 / 4.28**. It stays defined as the Easel reference rather than a separate constant because both large prints obey the same 78svh height rule at ≥ 1024: the framed hero mat at 1440 × 900 measures 927 × 630 (ui-home prototype), whose formula gives 8.75 / 5.94 / 4.28, within 0.4 px of the Easel value. The old 11.3 / 7.5 / 4.2 described a 1200 × 800 print that never renders (2.5 px too long at 1440).
 
 ### 8.4 Mat constraints (signature-spec §1.2 (a)–(d), kept)
 - (a) **The mat is one flat colour (`color.paper`) plus E5.** No texture, grain, gradient or border is ever added at rest. Theme grain never reaches it.
@@ -985,20 +985,20 @@ Generated from tokens.json (360 tokens). Every token path is listed with its typ
 | Token | Type | Value | Purpose |
 |---|---|---|---|
 | `elevation.easel.e1` | shadow | `3.7px 4.6px 2.1px 0 rgba(0,0,0,.20)` | E1 Easel cast shadow on the wall below the stage (390 default) on .easel. Static at every tier, never animated, never drawn by the canvas. 1.75:1 against the mat over d 0-2 px; gone by 8 px (clears the rail). |
-| `elevation.easel.e1.lgReference` | shadow | `11.3px 7.5px 4.2px 0 rgba(0,0,0,.20)` | E1 reference >= 1024 (W 1200, H 800, u 8): bottom and right edges. The controller computes the exact value at runtime. |
+| `elevation.easel.e1.lgReference` | shadow | `8.41px 5.72px 4.28px 0 rgba(0,0,0,.20)` | E1 reference >= 1024 at the signature-spec v4 §1.2 desktop geometry (1440 x 900: stage W 891, H 606, u 8): bottom and right edges, o_y 5.72, o_x 8.41, sigma 2.14 (blur 4.28). ds-v1.3 (S2-022, DEF-S2-020-05): was 11.3px 7.5px 4.2px for W 1200 x H 800, a geometry that never renders. Reference only: the controller computes E1 per geometry, o = 1.5 x edge / 159, blur 0.535u. |
 | `elevation.easel.e2` | shadow | `none` | E2 contact line: off (recommended; E1 carries the bottom edge). Optional value 0 1px 0 0 rgba(0,0,0,.14). |
 | `elevation.easel.e3` | shadow | `0 -1px 0 0 rgba(0,0,0,.10)` | E3 frame-edge hairline on the lamp-side top edge, drawn 1 px above the stage over the wall: alpha 0.10, 1.38:1 against the mat (recomputed; signature-spec quotes 1.34:1). The top edge carries no shadow. |
 | `elevation.easel.e4.top` | string | `linear-gradient(to bottom, rgba(0,0,0,0.1988) -2.175px, rgba(0,0,0,0.1866) -0.025px, rg…` | E4 top blade edge strip on the photo (16 px tall, clipped to the photo-window width): 0.20*Phi((3.20 - d)/2.15); alpha at the edge 0.186, extent 7.4 px. Stop positions from the photo edge (negative = under the blade). |
 | `elevation.easel.e4.left` | string | `linear-gradient(to right, rgba(0,0,0,0.1988) -1.375px, rgba(0,0,0,0.1866) -0.305px, rgb…` | E4 left blade edge strip on the photo (clipped to the photo-window height): 0.20*Phi((1.30 - d)/1.07); alpha at the edge 0.178, extent 3.4 px. |
 | `elevation.easel.e4.bottom` | string | `none` | E4 bottom: cast away from the photo (under the blade). Chamfer line only. |
 | `elevation.easel.e4.right` | string | `none` | E4 right: cast away from the photo. Chamfer line only. |
-| `elevation.easel.e4c` | string | `linear-gradient(to bottom, rgba(0,0,0,0.1988) -1.085px, rgba(0,0,0,0.1866) -0.015px, rg…` | E4c cross-shadow on the left and right blade tops at the two top corners (12 x 6 px strips under the top blade edge): 0.20*Phi((1.59 - d)/1.07). |
+| `elevation.easel.e4c` | string | `linear-gradient(to bottom, rgba(0,0,0,0.1988) -1.085px, rgba(0,0,0,0.1866) -0.015px, rg…` | E4c cross-shadow on the left and right blade tops at the two top corners, under the top blade edge: 0.20*Phi((1.59 - d)/1.07) at 390 (this value), strip = side mat x ceil(o + 2.5 sigma + 0.5) = 12 x 5 px. At >= 1024 (1440 x 900 reference) o 2.02, sigma 2.14, strip 18 x 8 px ($extensions.ub.lg). Always drawn together with the top blade's chamfer line over the same span: omit both or neither (signature-spec v4 §1.2). ds-v1.3 (S2-022, DEF-S2-020-05): strip was a fixed 12 x 6 px. |
 | `elevation.easel.e5` | string | `linear-gradient(to bottom right, rgba(0,0,0,0), rgba(0,0,0,0.0235))` | E5 lamp gradient on the blade tops (the mat): darkening only, top-left to bottom-right, alpha 0 -> 6/255. Delta L <= 0.050 on #FBF9F4. Recompute if color.paper changes. |
-| `elevation.easel.chamfer` | string | `0.92 + 0.08 * N.L` | Chamfer lines (1.5 px at 390) as flat colours: encoded darkening factor of the mat bytes. Computed by the shared rest-edge function at runtime; no static default is published. |
+| `elevation.easel.chamfer` | object | `{"390":{"top":{"from":0.05,"to":0.056},"left":{"from":0.046,"to":0.055},"bottom":{"from…` | Chamfer lines (the blades' inner bevels) at rest, every tier including Tier 4: black alpha = 1 - (0.92 + 0.08 N.L), linear along each line (top and bottom left -> right, left and right top -> bottom). Mean width 1.5 px: weight 1 for the first 1.0 px from the blade's inner edge, linear to 0 at 2.0 px. Static values published by signature-spec v4 §1.2: 390 (W 390, 4:5, u 4) and 1440 (1440 x 900, W 891, 3:2, u 8). Other geometries are computed by the shared rest function (signature-spec §3.5). The top line runs the full stage width, across the E4c corners. ds-v1.3 (S2-022, DEF-S2-020-05): was the factor only, 'no static default is published'. |
 | `elevation.print.rest` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,…` | Matted print at rest below 1024 (featured and story prints, project cards, film poster): E3-style hairlines on the lamp-side top and left edges plus the E1 lamp shadow down-right. One lamp for the whole site. Derivation: the Easel lamp model applied to the print as its own stage (signature-spec §3.3): lamp at (-0.5W, -0.5H), z 160u, h_e 1u, so o_x = 1.5W/159 = W/106, o_y = H/106, blur = 2 x 0.266 x (160u/159) = 0.535u. At the 390 stage (W 390, H 482, u 4) that is 3.7 / 4.6 / 2.1, used as one constant for every print up to 600 px wide. |
 | `elevation.print.rest.lg` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 6px 6px 3px 0 rgba(0,0,0,.20)` | Matted print at rest >= 1024 when the print is wider than 600 px (longer lamp throw). Derivation (ds-v1.1, DEF-S1-007-03): same formula as print.rest for a representative 636 x 636 px print: o_x = o_y = 636/106 = 6.0, u = clamp(636/97.5, 4, 8) = 6.5, blur = 0.535u = 3.5, rounded down to 3 so the edge stays crisp. One constant for prints 600-900 px wide; the hero (W up to 1200) uses print.hero.lg = the Easel lgReference. |
 | `elevation.print.hero` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 3.7px 4.6px 2.1px 0 rgba(0,0,0,…` | hero.cinematic print shadow (variants.md §2), below 1024. Same lamp as E1 but a separate token: entrance.hang may fade it 0 -> 1 on a ::after layer (opacity only). Supplies the DEF-S1-002-01 values: the 390 hero mat reads by its E1 band (1.75:1) and the top hairline. |
-| `elevation.print.hero.lg` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 11.3px 7.5px 4.2px 0 rgba(0,0,0…` | hero.cinematic print shadow >= 1024. |
+| `elevation.print.hero.lg` | shadow | `-1px 0 0 0 rgba(0,0,0,.10), 0 -1px 0 0 rgba(0,0,0,.10), 8.41px 5.72px 4.28px 0 rgba(0,0…` | hero.cinematic print shadow >= 1024: the lamp-side hairlines plus the Easel E1 lgReference (signature-spec v4 §1.2, 1440 x 900). ds-v1.3 (S2-022, DEF-S2-020-05): was 11.3px 7.5px 4.2px (W 1200 x H 800, never rendered); the framed hero mat at 1440 x 900 measures 927 x 630, whose lamp formula (W/106, H/106, 0.535u) gives 8.75 / 5.94 / 4.28, within 0.4 px of this value. |
 | `elevation.none` | shadow | `none` | No elevation: sheet, menu, chips, buttons, tiles. Separation comes from scrims, tone and rules. |
 
 #### theme
@@ -1060,7 +1060,7 @@ Generated from tokens.json (360 tokens). Every token path is listed with its typ
 | `motion.easel.rim` | object | `{"exponent":32,"maxOutput":"#FFFFFF"}` | T1 only: Blinn-Phong rim on lamp-facing chamfers. |
 | `motion.easel.grain` | object | `{"amplitudePct":1.5,"scope":"moving blades only"}` | T1 only: +/-1.5% encoded grain on moving blades; never at rest. |
 | `motion.easel.rest.edge` | reference | `{elevation.easel.*}` | Rest-state edges E1-E5 and E4c. 390 defaults are published in elevation.easel.*; the controller recomputes them at runtime. |
-| `motion.flash.window.maxStarts` | number | `2` | Sliding window: fewer than 2 cycle starts in (t - 1000, t]. Tiers 1-3. |
+| `motion.flash.window.maxStarts` | number | `2` | Sliding window: an event may start at t only if fewer than 2 recorded events lie in (t − `flash.window.ms`, t]. Wall clock, never paused (spec §5.2). **Easel (Tiers 1–3):** the events are cycle starts. **Viewer (v4 wording, DA-4):** it covers **every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier** (`portfolio.md` §0.5 at 67ddcb4), and the viewer records **completion times** (the frame a fade finishes, or the frame of an instant cut or close), which can only make the window stricter |
 | `motion.flash.window.ms` | duration | `1000ms` | Sliding-window length on the wall clock (never paused). |
 | `motion.t4.swap.minSpacingMs` | duration | `334ms` | Tier 4 minimum spacing between swaps, measured between the frame timestamps that apply swaps (<= 3 swaps start in any half-open 1000 ms window). ds-v1.2: republished from motion-tokens.md v4 at a6ae2b2 (was 250ms; DEF-S2-018-03, ADR-0017 PN-2). |
 | `motion.gesture.edge` | dimension | `20px` | Swipe must start more than 20 px from both viewport edges. |
@@ -1193,3 +1193,48 @@ those static values**, and the build computes them with the shared rest function
 The §8.2 heading's "at `bff462f`" refers to values that are unchanged at `a6ae2b2`.
 
 **Validator:** `node design/design-system/tools/check-tokens.mjs` exits 0 after the patch (all checks passed).
+
+## 20. ds-v1.3 change log (S2-022 patch; re-review required)
+ds-v1.2 was approved with S2-020 at `09668b2` (REV-S2-020-01, 90.6). ds-v1.3 closes that review's design-system
+carry-overs before S2-011 / S2-012 (homepage build) and S3-011 (viewer build) bind to these specs. **Decision:** PD-018.
+**Source:** REV-S2-020-01 §5 (DEF-S2-020-01, -03, -04, -05, -06, -07, -08), §6 rulings 1–3, §8 O-2. **Motion source
+unchanged:** motion-spec-v4 at `a6ae2b2`; `design/motion/` is not edited; the validator baseline is unchanged.
+
+**Token values: only the Easel rest-edge values republished from signature-spec v4 §1.2 at `a6ae2b2`, plus
+`elevation.print.hero.lg`.** No colour, type, space, radius, z-index, breakpoint or motion value changed, and no contrast
+pair was added or removed (238 pairs, 0 failures, as before). Token count unchanged (360).
+
+| Token | ds-v1.2 (`09668b2`) | **ds-v1.3** | signature-spec v4 §1.2 at `a6ae2b2` (value by value) |
+|---|---|---|---|
+| `elevation.easel.e1.lgReference` | `11.3px 7.5px 4.2px 0 rgba(0,0,0,.20)` (W 1200 × H 800, never rendered) | **`8.41px 5.72px 4.28px 0 rgba(0,0,0,.20)`** (W 891, H 606, u 8) | "Desktop (v3; 1440 × 900: W = 891, H = 606, u = 8): … o_y = 5.72, o_x = 8.41 and σ = 2.14 (CSS `box-shadow: 8.41px 5.72px 4.28px 0 rgba(0,0,0,.20)`)" → o_x 8.41 = 8.41 ✓, o_y 5.72 = 5.72 ✓, blur 2σ 4.28 = 4.28 ✓, α 0.20 ✓ |
+| `elevation.easel.e4c` `$value` (390) | 7-stop gradient of 0.20·Φ((1.59 − d)/1.07) | **unchanged** (the 390 profile was already v4) | o 1.59 ✓, σ 1.07 ✓, α₀ 0.20 ✓ |
+| `elevation.easel.e4c` strip (390) | 12 × 6 px (`$extensions.ub.strip`, description) | **12 × 5 px** | "⌈o + 2.5σ + 0.5⌉ = 5 px at 390" ✓; "2 × 12 × 5 px at 390" ✓ |
+| `elevation.easel.e4c` ≥ 1024 | not published | **`$extensions.ub.lg`: o 2.02, σ 2.14, α₀ 0.20, strip 18 × 8 px, gradient stops at o + σ·{−2.5 … 2.5}** | "o 2.02, σ 2.14 (1440)" ✓; "8 px at 1440" ✓; "2 × 18 × 8 px at 1440" ✓ |
+| `elevation.easel.e4c` pairing | not stated | "always drawn together with the top blade's chamfer line … omit both or neither" (description) | v3 rule, REV-S1-008-01 ✓ |
+| `elevation.easel.chamfer` `$value` | `"0.92 + 0.08 * N.L"` (string; "no static default is published") | **object** (`$type` string → object): `factor` `0.92 + 0.08 * N.L`; `390` top 0.050 → 0.056, left 0.046 → 0.055, bottom 0.002 → 0.012, right 0.003 → 0.019; `1440` top 0.041 → 0.051, left 0.047 → 0.052, bottom 0.004 → 0.020, right 0.001 → 0.008 | 390: 0.050/0.056 ✓, 0.046/0.055 ✓, 0.002/0.012 ✓, 0.003/0.019 ✓; 1440: 0.041/0.051 ✓, 0.047/0.052 ✓, 0.004/0.020 ✓, 0.001/0.008 ✓; ramp "weight 1 for the first 1.0 px … linear to 0 at 2.0 px" ✓ (description) |
+| `elevation.print.hero.lg` | hairlines + `11.3px 7.5px 4.2px` | hairlines + **`8.41px 5.72px 4.28px`** | Not a spec value: a UI decision (below) |
+
+**`print.hero.lg` decision (designer, recorded for the reviewer):** changed, and it stays defined as the Easel
+`e1.lgReference`. Reason: the old value was the lamp formula for a 1200 × 800 print that never renders. Both large prints
+obey the 78svh height rule at ≥ 1024, so they share the geometry: the framed hero mat measures **927 × 630 at 1440 × 900**
+(ui-home prototype, `tools/s2-022-measure.mjs` → `hero`), and the formula (W/106, H/106, 0.535u) gives 8.75 / 5.94 / 4.28,
+within 0.4 px of the new value; the old value was 2.5 px long on x. At 1024 × 768 (772.5 × 527: 7.29 / 4.97 / 4.23) and
+1920 × 1080 (1137.6 × 770.4: 10.73 / 7.27 / 4.28) the new value is within 1.1 px and 2.3 px (at 1920 the old value happened to be closer, 0.6 px, because 1920 × 1080 approaches its 1200 px width; 1440 × 900 is the reference desktop of the spec, so the constant follows it); the build computes the exact
+value per geometry as for the Easel. One constant keeps one lamp for the two largest prints.
+
+| # | Item | Change | Files |
+|---|---|---|---|
+| 1 | DEF-S2-020-01 (medium) | easel-rail §9: "at least 334 ms between swap-applying frames (`motion.t4.swap.minSpacingMs`, signature-spec v4 at a6ae2b2)"; change note | `components/easel-rail.md` |
+| 2 | DEF-S2-020-03 (tokens.md part; ruling 1) | §2.4: the only Play pill over a photograph is the **gallery viewer's film facade** (portfolio.md §2.1 at `67ddcb4`); wall prints carry the pill in the wall label (D1, teaser.link.md v1.1) | this file §2.4 |
+| 3 | DEF-S2-020-04 (ruling 3) | `motion.flash.window.maxStarts.$description` = the v4 description cell of motion-tokens.md §3 at `a6ae2b2`, verbatim (Easel Tiers 1–3 cycle starts; viewer: every rendered change plus open, close recorded, completion times). Value stays **2**. The §13 row is regenerated. Tier 4 Easel swaps are governed by `t4.swap.minSpacingMs` (≤ 3 per window), which the v4 cell does not restate | `tokens.json`, §13 here |
+| 4 | DEF-S2-020-05 (ruling 2) | The table above; §8.2 rows and heading (now "signature-spec v4 §1.2 at `a6ae2b2`"), §8.3 `print.hero.lg` row and derivation note; the ds-v1.2 "known stale text" paragraph of §19 is resolved | `tokens.json`, §8.2, §8.3 here; `sections/signature.experience.md` §4 |
+| 5 | DEF-S2-020-06 | viewer §4.1: More box anchored to R's bottom-right corner (right − 8, bottom 0, 64 × 44), text lines that share its vertical span end 72 px before R's inner edge; sums 102 ≤ 102 and 66 ≤ 66. **Caps unchanged (102 / 66)**, so `design/ui/pages/project/viewer.md` §2 (S2-014) stays valid | `components/viewer.md` §4.1 |
+| 6 | meta | `meta.version` ds-v1.2 → **ds-v1.3**; `meta.changelog` names this section | `tokens.json` |
+
+**Outside this file, same patch (ui-home v1.3):** `sections/teaser.link.md` §2.2 (DEF-S2-020-08), `sections/signature.experience.md`
+(§4 tokens, O-2 record), `design/prototypes/ui-home/` (tokens.css regenerated; `tools/build-tokens-css.mjs` emits object
+leaves; `js/site.js` swap rule from the token; `css/site.css` E4c 5 px, chamfer from the token, phone teaser padding;
+`viewer-caption.html` geometry specimen; `tools/s2-022-measure.mjs`).
+
+**Validator:** `node design/design-system/tools/check-tokens.mjs` exits 0 after the patch: 360 tokens, 45 motion rows carried
+verbatim by 51 tokens at `a6ae2b2`, 16 quotes, `design/motion/` equals `a6ae2b2`, **238 contrast pairs, 0 failures**.

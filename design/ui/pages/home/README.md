@@ -3,6 +3,7 @@
 | | |
 |---|---|
 | Status | **ui-home-v1.1** (S2-019 attempt 1): draft for independent creative re-review. Not self-approved. ui-home-v1 was approved at 3a2b7a7 (REV-S1-008-01, 92.5). The v1 → v1.1 change table is in `design/prototypes/ui-home/README.md`. |
+| S2-022 change note | ui-home v1.3 (S2-022; REV-S2-020-01 DEF-S2-020-01; OD-004): the Tier 4 row of the motion table states the v4 swap rule (334 ms between swap-applying frames). It said "≥ 250 ms apart" (the withdrawn v2 value). Nothing else in this file changed. |
 | Direction | D1 Salon (UD-003), palette `salon`, accent `sindoor` |
 | Design system | ds-v1.1 (tokens.md §18 change log) |
 | Motion authority | `design/motion/` at bff462f (not modified by this design) |
@@ -99,7 +100,7 @@ The JPEG stand-ins are larger than the production AVIF will be, so production sh
 | Tier | Easel | Sections | Shell |
 |---|---|---|---|
 | 1–3 | Per the motion spec (`design/motion/signature-spec.md`); live in the S1-006 prototype | Variants from `variants.md` (the prototype keeps `none`) | Sheet 240/200 ms translateY |
-| 4 and reduced motion | Rest composition, instant swaps after decode, ≥ 250 ms apart | Rest, nothing hidden | Instant |
+| 4 and reduced motion | Rest composition, instant swaps after decode, at least 334 ms between swap-applying frames (`motion.t4.swap.minSpacingMs`, signature-spec v4 at a6ae2b2), so at most 3 swaps start in any 1000 ms window; earlier requests are deferred and the latest request wins | Rest, nothing hidden | Instant |
 
 The prototype ships no motion library. ADR-0017 records the GSAP removal recommendation.
 

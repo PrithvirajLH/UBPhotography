@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Viewer caption reservation geometry (viewer.md §4.1, ds-v1.3) · PLACEHOLDER · UB Photography (S2-022 specimen)</title>
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+/* S2-022 geometry specimen for components/viewer.md §4.1 (ds-v1.3; REV-S2-020-01 DEF-S2-020-06). Not the viewer: no
+   navigation, slideshow or zoom behaviour. It draws the viewer frame (toolbar 56, photo area, reservation R, nav 56) with a
+   caption taller than the cap, so the collapsed state and the "More" box can be measured. The only script toggles More. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--component-viewer-bg);color:var(--component-viewer-text);font-family:var(--type-fine-family)}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.v{height:100svh;display:grid;grid-template-rows:var(--size-viewer-toolbar) minmax(0,1fr) auto var(--size-viewer-nav);--cap:102px;--pad-i:max(12px, env(safe-area-inset-left));--more-w:64px;--more-h:44px;--more-gap:8px}
+.v-top,.v-nav{display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:var(--type-ui-weight) var(--type-ui-size)/var(--type-ui-lh) var(--type-ui-family);color:var(--component-viewer-muted)}
+.v-top b{color:var(--component-viewer-text)}
+.v-nav span{display:grid;place-items:center;width:56px;height:56px;border:1px dashed var(--component-viewer-muted);font-size:12px}
+.v-photo{min-height:0;position:relative;overflow:hidden}
+.v-photo img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+/* R: fixed caption reservation. This specimen's gallery has a caption taller than the cap, so R = cap. */
+.r{--mode:standard;position:relative;background:var(--component-viewer-bg);height:var(--cap);padding:10px var(--pad-i) 10px;overflow:hidden;font-size:var(--type-fine-size);line-height:var(--type-fine-lh)}
+.v-cap-text{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v-credit{margin:4px 0 0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--component-viewer-muted);padding-right:calc(var(--more-w) + var(--more-gap))}
+.v-credit .ph{flex:none;font-size:11px;line-height:1;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-placeholder-ink);border:1px solid currentColor;padding:2px 4px}
+.v-ct{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.v-more{position:absolute;right:max(8px, env(safe-area-inset-right));bottom:0;width:var(--more-w);height:var(--more-h);padding:0;border:0;background:var(--component-viewer-bg);color:var(--component-viewer-text);font:var(--type-ui-weight) var(--type-ui-size)/1 var(--type-ui-family);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.v-more:focus-visible{outline:2px solid var(--color-wall, #F2EEE6);outline-offset:-2px}
+.r.is-open{height:auto}
+.r.is-open .v-cap-text{display:block}
+.r.is-open .v-credit{white-space:normal;flex-wrap:wrap}
+.r.is-open .v-more{position:static;display:block;margin:0 0 0 auto}
+/* compact: viewport below 400 px tall (phone landscape) and below 1024 wide: 1-line caption; More spans both text lines, so
+   the caption line is also kept clear of it */
+@media (max-height:399px){
+  .v{--cap:66px}
+  .r{--mode:compact}
+  .v-cap-text{-webkit-line-clamp:1;padding-right:calc(var(--more-w) + var(--more-gap))}
+}
+.spec{position:fixed;left:8px;top:60px;font:700 11px/1.2 var(--type-ui-family);letter-spacing:.08em;color:var(--color-placeholder-ink);background:var(--component-viewer-bg);padding:2px 4px;pointer-events:none}
+</style>
+</head>
+<body>
+<p class="spec" aria-hidden="true">SPECIMEN · viewer.md §4.1 geometry · PLACEHOLDER content</p>
+<div class="v" role="dialog" aria-modal="true" aria-label="Photo viewer (specimen)">
+  <div class="v-top"><span>7 of 24</span><b>Play · Zoom · Close (not drawn)</b></div>
+  <div class="v-photo" data-photo><img src="assets/img/wedding-hands-held-ceremony-4x5-828.jpg" width="828" height="1035" alt="A couple's hands held together during the wedding ceremony, bangles and henna visible." aria-describedby="cap-7"></div>
+  <div class="r" data-r>
+    <p class="v-cap-text" id="cap-7">Placeholder caption of about 300 characters to exercise the collapsed state: the bangles were a gift from the bride's grandmother, worn at three family weddings before this one, and the henna was applied the night before by an aunt who has drawn the same peacock motif for every bride in the family since the nineteen-eighties.</p>
+    <p class="v-credit"><span class="ph">Demo image</span><span class="v-ct">Photo: Saad · CC0 1.0 via Wikimedia Commons</span></p>
+    <button class="v-more" type="button" aria-expanded="false" aria-controls="cap-7">More</button>
+  </div>
+  <div class="v-nav"><span>Prev</span><span>Next</span></div>
+</div>
+<script>
+document.querySelector('.v-more').addEventListener('click', function () {
+  var r = this.parentNode, open = !r.classList.contains('is-open');
+  r.classList.toggle('is-open', open); this.setAttribute('aria-expanded', String(open)); this.textContent = open ? 'Less' : 'More';
+});
+</script>
+</body>
+</html>

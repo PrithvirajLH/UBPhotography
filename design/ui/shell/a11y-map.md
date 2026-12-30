@@ -2,6 +2,8 @@
 
 Spec version: **ui-home-v1.1** (S2-019; ui-home-v1 approved at 3a2b7a7). v1.1 deltas: skip-link placement with the demo banner (§1, DEF-S1-008-05); teaser DOM order and the heading list (§2, DEF-S1-008-01); featured card link names (§3). Focus order and tap counts are unchanged (§3).
 
+**S2-022 change note (ui-home v1.3; REV-S2-020-01 DEF-S2-020-01; OD-004):** the Tier 4 row of the reduced-motion table states the v4 swap rule (334 ms between swap-applying frames). It said "≥ 250 ms apart" (the withdrawn v2 value). Nothing else in this file changed.
+
 ## 1. Skip link
 `<a class="skip" href="#main">Skip to content</a>` is the **first Tab stop** on every page. It is visually hidden until focused, then shown as a 44 px tall button in `component.skip.bg` and `component.skip.text` (`type.ui` 16/1.25, 12 × 16 padding), with the standard focus ring (`components/skip-link.md`). Activating it moves focus to `main` (`tabindex="-1"`).
 
@@ -76,7 +78,7 @@ The **focus order** equals the visual order at every breakpoint. Grid placement 
 | Trigger | What changes | Capture |
 |---|---|---|
 | OS `prefers-reduced-motion: reduce`, the footer/menu **Reduce motion** switch (stored as `ub.motion=reduce`), or `?motion=reduce` | `html[data-motion="reduce"]`. The sheet and menu open instantly. Carousels jump instead of smooth-scrolling. The Easel is in Tier 4 (below). Sections stay at rest (no reveals). | `ui-home-reduce-390x844-chromium.png` |
-| Tier 4 (no WebGL, Save-Data, low memory, or reduced motion; tiers.md §6) | The Easel rest composition. Prev, Next and swipe swap instantly after decode, ≥ 250 ms apart. No slideshow or autoplay. A polite live region announces each print. | `ui-home-easel-frame3-390-chromium.png`, `ui-home-easel-fullframe-390-chromium.png` |
+| Tier 4 (no WebGL, Save-Data, low memory, or reduced motion; tiers.md §6) | The Easel rest composition. Prev, Next and swipe swap instantly after decode, at least 334 ms between swap-applying frames (`motion.t4.swap.minSpacingMs`, signature-spec v4 at a6ae2b2), so at most 3 swaps start in any 1000 ms window; earlier requests are deferred and the latest request wins. No slideshow or autoplay. A polite live region announces each print. | `ui-home-easel-frame3-390-chromium.png`, `ui-home-easel-fullframe-390-chromium.png` |
 | No JavaScript | The rail is hidden and the "All 5 prints" disclosure is shown. The Contact link goes to `#contact` (the band). | — |
 
 The reduced-motion composition is pixel-identical to the motion-allowed rest state. Nothing is hidden or offset waiting for an animation, so content never depends on motion.

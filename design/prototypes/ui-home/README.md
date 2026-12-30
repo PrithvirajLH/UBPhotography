@@ -1,4 +1,17 @@
-# ui-home — homepage and global shell prototype (ui-home-v1.2, ds-v1.2)
+# ui-home — homepage and global shell prototype (ui-home-v1.3, ds-v1.3)
+
+## v1.2 → v1.3 change table (S2-022; REV-S2-020-01; PD-018; not an approval)
+| # | Item | v1.2 (09668b2) | v1.3 | Files | Proof |
+|---|---|---|---|---|---|
+| 1 | **DEF-S2-020-07** tokens.css | generated from ds-v1.1 (`--motion-t4-swap-minSpacingMs: 250ms`, old E1 lg reference, chamfer factor only) | regenerated from ds-v1.3: **334ms**, `--elevation-easel-e1-lgReference: 8.41px 5.72px 4.28px`, `--elevation-print-hero-lg` (same E1), `--elevation-easel-chamfer-<390\|1440>-<edge>-<from\|to>`. The generator now emits one property per leaf of an object value | `css/tokens.css`, `tools/build-tokens-css.mjs` | `git diff css/tokens.css` |
+| 2 | **DEF-S2-020-07** Tier 4 swap | `setTimeout` with a 250 ms literal | spacing read from `--motion-t4-swap-minSpacingMs` (fallback 1000 ms if absent); a swap is applied only inside a `requestAnimationFrame` callback whose timestamp is ≥ the spacing after the frame of the previous swap; the latest request wins | `js/site.js` | `s2-022-after.json` → `swaps`: four Next presses 60 ms apart give label swaps 365 and 372 ms apart (v1.2: 250 and 263) |
+| 3 | **DEF-S2-020-07** E4c at 390 | 12 × 6 px | **12 × 5 px**; chamfer line values read from the token (390 and 1440 sets) | `css/site.css` | `s2-022-after.json` → `easel` (390: 12 × 5, 1440: 18 × 8) |
+| 4 | **DEF-S2-020-08** phone teaser inset | smoke / ink teaser padding-bottom 0 below 768 | **`layout.section.gap.base` (64 px)** below 768; wall teasers and ≥ 768 unchanged | `css/site.css` | `s2-022-after.json` → `teasers` (#films 390 / 320: 64.0 px under the CTA box, v1.2 0; wall 0; 768 / 1440 unchanged); `screenshots/s2-022-films-390x844-chromium.png` |
+| 5 | **DEF-S2-020-06** viewer caption geometry | — | new specimen `viewer-caption.html` (not the viewer: frame, R block, collapsed caption, More) for components/viewer.md §4.1 | `viewer-caption.html` | `s2-022-after.json` → `viewer`; `screenshots/s2-022-viewer-caption-{390x844,844x390,375x667,320x568}-chromium.png` |
+| 6 | O-2 record | — | first views at 1024 × 768 and 1440 × 900 measured (no layout change) | — | `s2-022-after.json` → `o2`; `screenshots/s2-022-o2-firstview-*-chromium.png` |
+| 7 | print.hero.lg | hero ≥ 1024 shadow 11.3 / 7.5 / 4.2 | 8.41 / 5.72 / 4.28 (ds-v1.3 token, through tokens.css) | — | `s2-022-after.json` → `hero` |
+
+Measurements: `node tools/s2-022-measure.mjs http://127.0.0.1:4177/ > screenshots/s2-022-after.json` (`s2-022-before.json` is the same script on the v1.2 files). Overflow on the touched pages: `node tools/s2-022-overflow.mjs`: 0 px on index, home-hero-first, s-teaser, s-signature and viewer-caption at 320 × 568, 375 × 667, 390 × 844, 844 × 390, 1024 × 768 and 1440 × 900.
 
 ## v1.1 → v1.2 change table (S2-020; PD-012, PD-014, PD-016; not an approval)
 | # | Item | v1.1 (091ed4d) | v1.2 | Files | Proof |
@@ -68,6 +81,8 @@ Query aids (prototype only, not part of the design):
 | `tools/build-pages.mjs` | Regenerates every page from shared shell and section templates: `node design/prototypes/ui-home/tools/build-pages.mjs` |
 | `tools/measure.mjs` | Designer measurements (overflow, first viewport, type, targets, weight, LCP, sheet/menu keyboard). Output: `screenshots/measure.json` |
 | `tools/capture.mjs`, `tools/find-overflow.mjs` | Working captures (`screenshots/`) and an overflow finder |
+| `tools/s2-022-measure.mjs`, `tools/s2-022-overflow.mjs` | v1.3 working measurements (O-2, teasers, E4c, hero shadow, viewer caption geometry, swap spacing) and overflow on the touched pages |
+| `viewer-caption.html` | Geometry specimen for `components/viewer.md` §4.1 (hand-written, not generated) |
 | `serve.mjs` | Static server on port 4175 |
 
 The tools use Playwright 1.66 from the npx cache (`npx -y playwright@1.66.0 --version` fetches it), or `PW_MODULE=<path to playwright package>`. Nothing is installed into the project.

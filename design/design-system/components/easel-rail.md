@@ -1,6 +1,7 @@
 # Easel stage control rail
 
 - **ds-v1** · `signature.experience` only. The behaviour is owned by `design/motion/signature-spec.md` §1.3 (PC-1..PC-9) and §2 at `bff462f`; this spec defines the component look and markup and must not contradict them. S1-008 places it (DEF-S1-002-09).
+- **ds-v1.3 change note (S2-022; REV-S2-020-01 DEF-S2-020-01, medium):** §9 states the Tier 4 swap rule of signature-spec v4 §5.2 / motion-tokens v4 §3 at `a6ae2b2` (REV-S2-018-02, ADR-0017 PN-2): **at least 334 ms between swap-applying frames** (`motion.t4.swap.minSpacingMs`), so at most 3 swaps start in any half-open 1000 ms window. ds-v1 to ds-v1.2 said "spaced ≥ 250 ms" (the v2 value, withdrawn). Nothing else in this component changed.
 
 ## 1. Anatomy (390 × 844)
 ```
@@ -80,7 +81,7 @@ y 56 ┌──────── stage 390 × 482 (mat 12, photo 366 × 458) ─
 
 ## 9. Motion and Tier 4
 - The rail itself never animates. The Easel cycle runs around the photo per the signature spec, with the flash limiter and so on.
-- **At Tier 4:** instant swaps after off-screen decode, spaced ≥ 250 ms (`motion["t4.swap.minSpacingMs"]`). The rail behaves identically.
+- **At Tier 4:** instant swaps after off-screen decode, with **at least 334 ms between swap-applying frames** (`motion.t4.swap.minSpacingMs`, signature-spec v4 at a6ae2b2): a swap is applied only in a frame whose timestamp is ≥ 334 ms after the frame that applied the previous swap, so ≤ 3 swaps start in any half-open 1000 ms window (60 Hz quantises it to 350 ms). Earlier requests are deferred and the latest wins; a superseded print is never shown (signature-spec v4 §5.2, tiers.md §4). The rail behaves identically: the counter and pressed state still update at once (`dur.ack`).
 
 ## 10. Tokens used
 `size.rail.*`, `size.target.min`, `space.2`, `space.3`, `type.ui`, `--text`, `--bg`, `color.hover.tint`, `color.disabled.text`, `border.control`, `elevation.easel.*`, `motion["dur.ack"]`, `motion["dur.instant"]`, `motion["gesture.*"]`, `motion["t4.swap.minSpacingMs"]`, focus ring.

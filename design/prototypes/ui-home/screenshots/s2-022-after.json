@@ -1,0 +1,547 @@
+{
+ "base": "http://127.0.0.1:4177/",
+ "when": "2026-12-30T16:17:45.254Z",
+ "o2": {
+  "1024x768-demo": {
+   "fold": 768,
+   "stage": {
+    "y": 129.5,
+    "bottom": 598.6,
+    "w": 685.5
+   },
+   "railBottom": 654.6,
+   "h1": {
+    "lines": 3,
+    "top": 974.4,
+    "bottom": 1186.1,
+    "h": 211.6,
+    "lineHeight": 70.56,
+    "text": "Photographs that keep the feeling of the day."
+   },
+   "labelTitle": {
+    "lines": 2,
+    "top": 688.2,
+    "bottom": 772.2,
+    "h": 84,
+    "lineHeight": 42,
+    "text": "Hands, henna and gold"
+   },
+   "labelTop": 654.6,
+   "labelTopVsFold": -113.4,
+   "h1TopVsFold": 206.4
+  },
+  "1024x768-production": {
+   "fold": 768,
+   "stage": {
+    "y": 96,
+    "bottom": 599,
+    "w": 736.5
+   },
+   "railBottom": 655,
+   "h1": {
+    "lines": 3,
+    "top": 974.9,
+    "bottom": 1186.5,
+    "h": 211.6,
+    "lineHeight": 70.56,
+    "text": "Photographs that keep the feeling of the day."
+   },
+   "labelTitle": {
+    "lines": 2,
+    "top": 688.6,
+    "bottom": 772.6,
+    "h": 84,
+    "lineHeight": 42,
+    "text": "Hands, henna and gold"
+   },
+   "labelTop": 655,
+   "labelTopVsFold": -113,
+   "h1TopVsFold": 206.9
+  },
+  "1440x900-demo": {
+   "fold": 900,
+   "stage": {
+    "y": 129.5,
+    "bottom": 701.5,
+    "w": 840
+   },
+   "railBottom": 757.5,
+   "h1": {
+    "lines": 3,
+    "top": 1049.5,
+    "bottom": 1296.5,
+    "h": 246.9,
+    "lineHeight": 82.32,
+    "text": "Photographs that keep the feeling of the day."
+   },
+   "labelTitle": {
+    "lines": 2,
+    "top": 791.1,
+    "bottom": 875.1,
+    "h": 84,
+    "lineHeight": 42,
+    "text": "Hands, henna and gold"
+   },
+   "labelTop": 757.5,
+   "labelTopVsFold": -142.5,
+   "h1TopVsFold": 149.5
+  },
+  "1440x900-production": {
+   "fold": 900,
+   "stage": {
+    "y": 96,
+    "bottom": 702,
+    "w": 891
+   },
+   "railBottom": 758,
+   "h1": {
+    "lines": 3,
+    "top": 1050,
+    "bottom": 1296.9,
+    "h": 246.9,
+    "lineHeight": 82.32,
+    "text": "Photographs that keep the feeling of the day."
+   },
+   "labelTitle": {
+    "lines": 2,
+    "top": 791.6,
+    "bottom": 875.6,
+    "h": 84,
+    "lineHeight": 42,
+    "text": "Hands, henna and gold"
+   },
+   "labelTop": 758,
+   "labelTopVsFold": -142,
+   "h1TopVsFold": 150
+  }
+ },
+ "teasers": {
+  "320": [
+   {
+    "id": "films",
+    "surface": "ink",
+    "paddingBottom": "64px",
+    "gapLowestContent": 81.5,
+    "gapUnderCtaBox": 64
+   },
+   {
+    "id": "services",
+    "surface": "wall",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   },
+   {
+    "id": "about",
+    "surface": "wall",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   }
+  ],
+  "390": [
+   {
+    "id": "films",
+    "surface": "ink",
+    "paddingBottom": "64px",
+    "gapLowestContent": 81.5,
+    "gapUnderCtaBox": 64
+   },
+   {
+    "id": "services",
+    "surface": "wall",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   },
+   {
+    "id": "about",
+    "surface": "wall",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   }
+  ],
+  "768": [
+   {
+    "id": "films",
+    "surface": "ink",
+    "paddingBottom": "64px",
+    "gapLowestContent": 65.5,
+    "gapUnderCtaBox": 76
+   },
+   {
+    "id": "services",
+    "surface": "wall",
+    "paddingBottom": "24px",
+    "gapLowestContent": 25.5,
+    "gapUnderCtaBox": 36
+   },
+   {
+    "id": "about",
+    "surface": "wall",
+    "paddingBottom": "24px",
+    "gapLowestContent": 25.5,
+    "gapUnderCtaBox": 36
+   }
+  ],
+  "1440": [
+   {
+    "id": "films",
+    "surface": "ink",
+    "paddingBottom": "96px",
+    "gapLowestContent": 97.5,
+    "gapUnderCtaBox": 120
+   },
+   {
+    "id": "services",
+    "surface": "wall",
+    "paddingBottom": "24px",
+    "gapLowestContent": 25.5,
+    "gapUnderCtaBox": 48
+   },
+   {
+    "id": "about",
+    "surface": "wall",
+    "paddingBottom": "24px",
+    "gapLowestContent": 25.5,
+    "gapUnderCtaBox": 48
+   }
+  ]
+ },
+ "easel": {
+  "390": {
+   "e4c": [
+    {
+     "w": 12,
+     "h": 5
+    },
+    {
+     "w": 12,
+     "h": 5
+    }
+   ],
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "chamferTop": "0.05 -> 0.056",
+   "swapToken": "334ms"
+  },
+  "1440": {
+   "e4c": [
+    {
+     "w": 18,
+     "h": 8
+    },
+    {
+     "w": 18,
+     "h": 8
+    }
+   ],
+   "stageShadow": "rgba(0, 0, 0, 0.2) 8.40566px 5.71698px 4.28px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "chamferTop": "0.041 -> 0.051",
+   "swapToken": "334ms"
+  }
+ },
+ "hero": {
+  "1024x768": {
+   "w": 772.5,
+   "h": 527,
+   "shadow": "rgba(0, 0, 0, 0.1) -1px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px, rgba(0, 0, 0, 0.2) 8.41px 5.72px 4.28px 0px"
+  },
+  "1440x900": {
+   "w": 927,
+   "h": 630,
+   "shadow": "rgba(0, 0, 0, 0.1) -1px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px, rgba(0, 0, 0, 0.2) 8.41px 5.72px 4.28px 0px"
+  },
+  "1920x1080": {
+   "w": 1137.6,
+   "h": 770.4,
+   "shadow": "rgba(0, 0, 0, 0.1) -1px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px, rgba(0, 0, 0, 0.2) 8.41px 5.72px 4.28px 0px"
+  }
+ },
+ "viewer": {
+  "390x844": {
+   "viewport": [
+    390,
+    844
+   ],
+   "mode": "standard",
+   "R": {
+    "w": 390,
+    "h": 102,
+    "y": 686
+   },
+   "photoArea": {
+    "w": 390,
+    "h": 630
+   },
+   "caption": {
+    "x": 12,
+    "y": 10,
+    "w": 366,
+    "h": 40.6,
+    "bottom": 50.6,
+    "right": 378,
+    "lines": 2,
+    "clipped": true,
+    "contentRight": 378
+   },
+   "credit": {
+    "x": 12,
+    "y": 54.6,
+    "w": 366,
+    "h": 20.3,
+    "bottom": 74.9,
+    "right": 378,
+    "contentRight": 306
+   },
+   "tag": {
+    "x": 12,
+    "y": 56.6,
+    "w": 92.2,
+    "h": 17,
+    "bottom": 73.6,
+    "right": 104.2,
+    "truncated": false,
+    "text": "Demo image"
+   },
+   "creditText": {
+    "x": 112.2,
+    "y": 54.6,
+    "w": 193.8,
+    "h": 20.3,
+    "bottom": 74.9,
+    "right": 306,
+    "ellipsised": true
+   },
+   "more": {
+    "x": 318,
+    "y": 58,
+    "w": 64,
+    "h": 44,
+    "bottom": 102,
+    "right": 382,
+    "ariaExpanded": "false",
+    "ariaControls": "cap-7"
+   },
+   "allInsideR": true,
+   "moreOverlapsText": false,
+   "moreTargetMin44": true
+  },
+  "844x390": {
+   "viewport": [
+    844,
+    390
+   ],
+   "mode": "compact",
+   "R": {
+    "w": 844,
+    "h": 66,
+    "y": 268
+   },
+   "photoArea": {
+    "w": 844,
+    "h": 212
+   },
+   "caption": {
+    "x": 12,
+    "y": 10,
+    "w": 820,
+    "h": 20.3,
+    "bottom": 30.3,
+    "right": 832,
+    "lines": 1,
+    "clipped": true,
+    "contentRight": 760
+   },
+   "credit": {
+    "x": 12,
+    "y": 34.3,
+    "w": 820,
+    "h": 20.3,
+    "bottom": 54.6,
+    "right": 832,
+    "contentRight": 760
+   },
+   "tag": {
+    "x": 12,
+    "y": 36.3,
+    "w": 92.2,
+    "h": 17,
+    "bottom": 53.3,
+    "right": 104.2,
+    "truncated": false,
+    "text": "Demo image"
+   },
+   "creditText": {
+    "x": 112.2,
+    "y": 34.3,
+    "w": 287.6,
+    "h": 20.3,
+    "bottom": 54.6,
+    "right": 399.8,
+    "ellipsised": false
+   },
+   "more": {
+    "x": 772,
+    "y": 22,
+    "w": 64,
+    "h": 44,
+    "bottom": 66,
+    "right": 836,
+    "ariaExpanded": "false",
+    "ariaControls": "cap-7"
+   },
+   "allInsideR": true,
+   "moreOverlapsText": false,
+   "moreTargetMin44": true
+  },
+  "375x667": {
+   "viewport": [
+    375,
+    667
+   ],
+   "mode": "standard",
+   "R": {
+    "w": 375,
+    "h": 102,
+    "y": 509
+   },
+   "photoArea": {
+    "w": 375,
+    "h": 453
+   },
+   "caption": {
+    "x": 12,
+    "y": 10,
+    "w": 351,
+    "h": 40.6,
+    "bottom": 50.6,
+    "right": 363,
+    "lines": 2,
+    "clipped": true,
+    "contentRight": 363
+   },
+   "credit": {
+    "x": 12,
+    "y": 54.6,
+    "w": 351,
+    "h": 20.3,
+    "bottom": 74.9,
+    "right": 363,
+    "contentRight": 291
+   },
+   "tag": {
+    "x": 12,
+    "y": 56.6,
+    "w": 92.2,
+    "h": 17,
+    "bottom": 73.6,
+    "right": 104.2,
+    "truncated": false,
+    "text": "Demo image"
+   },
+   "creditText": {
+    "x": 112.2,
+    "y": 54.6,
+    "w": 178.8,
+    "h": 20.3,
+    "bottom": 74.9,
+    "right": 291,
+    "ellipsised": true
+   },
+   "more": {
+    "x": 303,
+    "y": 58,
+    "w": 64,
+    "h": 44,
+    "bottom": 102,
+    "right": 367,
+    "ariaExpanded": "false",
+    "ariaControls": "cap-7"
+   },
+   "allInsideR": true,
+   "moreOverlapsText": false,
+   "moreTargetMin44": true
+  },
+  "320x568": {
+   "viewport": [
+    320,
+    568
+   ],
+   "mode": "standard",
+   "R": {
+    "w": 320,
+    "h": 102,
+    "y": 410
+   },
+   "photoArea": {
+    "w": 320,
+    "h": 354
+   },
+   "caption": {
+    "x": 12,
+    "y": 10,
+    "w": 296,
+    "h": 40.6,
+    "bottom": 50.6,
+    "right": 308,
+    "lines": 2,
+    "clipped": true,
+    "contentRight": 308
+   },
+   "credit": {
+    "x": 12,
+    "y": 54.6,
+    "w": 296,
+    "h": 20.3,
+    "bottom": 74.9,
+    "right": 308,
+    "contentRight": 236
+   },
+   "tag": {
+    "x": 12,
+    "y": 56.6,
+    "w": 92.2,
+    "h": 17,
+    "bottom": 73.6,
+    "right": 104.2,
+    "truncated": false,
+    "text": "Demo image"
+   },
+   "creditText": {
+    "x": 112.2,
+    "y": 54.6,
+    "w": 123.8,
+    "h": 20.3,
+    "bottom": 74.9,
+    "right": 236,
+    "ellipsised": true
+   },
+   "more": {
+    "x": 248,
+    "y": 58,
+    "w": 64,
+    "h": 44,
+    "bottom": 102,
+    "right": 312,
+    "ariaExpanded": "false",
+    "ariaControls": "cap-7"
+   },
+   "allInsideR": true,
+   "moreOverlapsText": false,
+   "moreTargetMin44": true
+  }
+ },
+ "swaps": {
+  "swapTimes": [
+   819.6,
+   1169.3,
+   1519.4
+  ],
+  "spacings": [
+   349.7,
+   350.1
+  ],
+  "token": "334ms"
+ }
+}

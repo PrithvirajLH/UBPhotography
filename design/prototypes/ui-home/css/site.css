@@ -124,16 +124,18 @@ button{font:inherit;color:inherit}
 .photo-win{position:relative;width:var(--pw);height:calc(var(--pw) / var(--ar, .8))}
 .photo-win::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:var(--elevation-easel-e4-top);pointer-events:none}   /* E4 top */
 .photo-win::after{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:var(--elevation-easel-e4-left);pointer-events:none}  /* E4 left */
-.e4c{position:absolute;top:0;width:var(--mat);height:6px;background:var(--elevation-easel-e4c);pointer-events:none}                              /* E4c corners */
+.e4c{position:absolute;top:0;width:var(--mat);height:5px;background:var(--elevation-easel-e4c);pointer-events:none}                              /* E4c corners: 12 x 5 px at 390 (ui-home v1.3, DEF-S2-020-07; ds-v1.3 elevation.easel.e4c, ceil(o + 2.5 sigma + 0.5)) */
 .e4c--l{left:calc(-1 * var(--mat))}
 .e4c--r{right:calc(-1 * var(--mat))}
 /* S2-020 (DEF-S2-018-04; signature-spec v4 §1.2 at a6ae2b2): E4c is always paired with the top blade's chamfer line, drawn at
    rest on every tier. Static chamfer values published by the spec: 390 below 1024, 1440 from 1024 (other geometries are computed
-   by the shared rest function in the build). Weight 1 for the first 1 px from the blade's inner edge, linear to 0 at 2 px: drawn
+   by the shared rest function in the build). ui-home v1.3 (S2-022, DEF-S2-020-05/-07): the values are read from the ds-v1.3 token
+   elevation.easel.chamfer (tokens.css --elevation-easel-chamfer-<390|1440>-<edge>-<from|to>) instead of literals. Weight 1 for the first 1 px from the blade's inner edge, linear to 0 at 2 px: drawn
    here as a 1 px line at alpha a plus a 1 px line at a/2 (the pixel mean of the ramp). ::before = top + bottom lines (full stage
    width, across the E4c corners); ::after = left + right lines (between the top and bottom blades). */
 .stage{--phc:calc(var(--pw) / var(--ar, .8));
-  --chT0:.050;--chT1:.056;--chL0:.046;--chL1:.055;--chB0:.002;--chB1:.012;--chR0:.003;--chR1:.019}
+  --chT0:var(--elevation-easel-chamfer-390-top-from);--chT1:var(--elevation-easel-chamfer-390-top-to);--chL0:var(--elevation-easel-chamfer-390-left-from);--chL1:var(--elevation-easel-chamfer-390-left-to);
+  --chB0:var(--elevation-easel-chamfer-390-bottom-from);--chB1:var(--elevation-easel-chamfer-390-bottom-to);--chR0:var(--elevation-easel-chamfer-390-right-from);--chR1:var(--elevation-easel-chamfer-390-right-to)}
 .stage::before,.stage::after{content:"";position:absolute;pointer-events:none;background-repeat:no-repeat}
 .stage::before{left:0;width:var(--W);top:calc((var(--H) - var(--phc)) / 2 - 2px);height:calc(var(--phc) + 4px);
   background-image:linear-gradient(to right,rgba(0,0,0,calc(var(--chT0) / 2)),rgba(0,0,0,calc(var(--chT1) / 2))),linear-gradient(to right,rgba(0,0,0,var(--chT0)),rgba(0,0,0,var(--chT1))),
@@ -218,6 +220,9 @@ button{font:inherit;color:inherit}
 .teaser .t-body p{max-width:var(--layout-measure-text)}
 .teaser .t-body .link-view{margin-top:12px}
 .teaser .print .wall-label{padding:12px 0 0}
+/* ui-home v1.3 (S2-022, DEF-S2-020-08; teaser.link.md §2.2): below 768 a smoke or ink teaser is a coloured room, so its lower inset
+   equals its upper inset (layout.section.gap.base, 64 px) under the CTA link. Wall teasers keep 0. */
+.teaser[data-surface="smoke"],.teaser[data-surface="ink"]{padding-bottom:var(--layout-section-gap-base)}
 .teaser--text-only .t-head{border-top:var(--border-hairline) solid var(--rule);margin:0 var(--m);padding:20px 0 0}
 .teaser--text-only .t-body{margin:0 var(--m);padding:0}
 .poster{position:relative}
@@ -397,10 +402,12 @@ html[data-motion="auto"] .sheet.is-in{transform:none;transition:transform var(--
   .sig:not(.sig--inset) .stage{--pw:var(--pwlg);--H:calc(var(--pwlg) / 1.5 + 2 * var(--mat))}
   .stage{--ar:var(--ar-lg, 1.5)}
   /* E1 from the one-lamp formula (spec §1.2): o = 1.5 x edge / 159, blur = 0.535u, u = clamp(W / 97.5, 4, 8); 1440: 8.41 / 5.72 / 4.28.
-     elevation.easel.e1.lgReference (W 1200, H 800) is a stale reference value and is not used here (ds open question). */
+     ui-home v1.3: ds-v1.3 republishes elevation.easel.e1.lgReference as this 1440 value (8.41px 5.72px 4.28px); the stage keeps the
+     formula because the controller computes E1 per geometry (the token is the 1440 checkpoint). */
   .stage{box-shadow:calc(var(--W) * 1.5 / 159) calc(var(--H) * 1.5 / 159) calc(0.535 * clamp(4px, var(--W) / 97.5, 8px)) 0 rgba(0,0,0,.20),var(--elevation-easel-e3);
-    --chT0:.041;--chT1:.051;--chL0:.047;--chL1:.052;--chB0:.004;--chB1:.020;--chR0:.001;--chR1:.008}
-  /* E4c at 1440 (spec §1.2): o 2.02, sigma 2.14, strip ceil(o + 2.5 sigma + 0.5) = 8 px; stops at o + sigma x {-2.5..2.5}, alpha 0.20 Phi */
+    --chT0:var(--elevation-easel-chamfer-1440-top-from);--chT1:var(--elevation-easel-chamfer-1440-top-to);--chL0:var(--elevation-easel-chamfer-1440-left-from);--chL1:var(--elevation-easel-chamfer-1440-left-to);
+    --chB0:var(--elevation-easel-chamfer-1440-bottom-from);--chB1:var(--elevation-easel-chamfer-1440-bottom-to);--chR0:var(--elevation-easel-chamfer-1440-right-from);--chR1:var(--elevation-easel-chamfer-1440-right-to)}
+  /* E4c at 1440 (spec §1.2; ds-v1.3 elevation.easel.e4c $extensions.ub.lg): o 2.02, sigma 2.14, strip ceil(o + 2.5 sigma + 0.5) = 8 px; stops at o + sigma x {-2.5..2.5}, alpha 0.20 Phi */
   .e4c{height:8px;background:linear-gradient(to bottom,rgba(0,0,0,0.1988) -3.330px,rgba(0,0,0,0.1866) -1.190px,rgba(0,0,0,0.1547) 0.415px,rgba(0,0,0,0.1000) 2.020px,rgba(0,0,0,0.0453) 3.625px,rgba(0,0,0,0.0134) 5.230px,rgba(0,0,0,0.0012) 7.370px,rgba(0,0,0,0) 7.870px)}
   .sig--inset{--W:min(800px, calc((100cqw - 2 * var(--m)) * 8 / 12))}
   .sig-text{max-width:min(var(--layout-stage-maxW), calc(100% - 2 * var(--m)));margin-inline:auto;padding:24px 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--layout-gutter-lg)}

@@ -1,5 +1,5 @@
 // build-tokens-css.mjs - generates css/tokens.css for the S1-008 homepage prototype from the design-system source of truth.
-// Node >= 20 built-ins only. Reads design/design-system/tokens.json (ds-v1.1) and writes ../css/tokens.css.
+// Node >= 20 built-ins only. Reads design/design-system/tokens.json (the version is written into the header) and writes ../css/tokens.css.
 // Naming follows tokens.md §1: --<group>-<path with dots as hyphens>; typography becomes -size/-lh/-weight/-ls/-family,
 // and responsive values ($extensions.ub.responsive) become min-width media queries (390 base, mobile first).
 // Surface roles follow tokens.md §1: [data-surface] sets --bg, --text, --muted ... from palette.<p>.<surface> and
@@ -54,6 +54,12 @@ for (const [p, tk] of flat) {
   }
   const v = res(tk.$value);
   if (typeof v === 'string' || typeof v === 'number') root.push(`${name(p)}: ${v};`);
+  /* ui-home v1.3 (S2-022): object values (ds-v1.3 elevation.easel.chamfer) become one property per leaf,
+     --<path>-<key>-<subkey>, e.g. --elevation-easel-chamfer-390-top-from */
+  else if (v && typeof v === 'object' && !Array.isArray(v)) {
+    const leaf = (o, pre) => { for (const [k, x] of Object.entries(o)) { if (x && typeof x === 'object' && !Array.isArray(x)) leaf(x, `${pre}-${k}`); else if (typeof x === 'string' || typeof x === 'number') root.push(`${pre}-${k}: ${x};`); } };
+    leaf(v, name(p));
+  }
 }
 
 // surface roles

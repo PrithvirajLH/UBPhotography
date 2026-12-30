@@ -1,0 +1,274 @@
+{
+ "base": "http://127.0.0.1:4177/",
+ "when": "2026-12-30T16:12:32.587Z",
+ "o2": {
+  "1024x768-demo": {
+   "fold": 768,
+   "stage": {
+    "y": 129.5,
+    "bottom": 598.6,
+    "w": 685.5
+   },
+   "railBottom": 654.6,
+   "h1": {
+    "lines": 3,
+    "top": 974.4,
+    "bottom": 1186.1,
+    "h": 211.6,
+    "lineHeight": 70.56,
+    "text": "Photographs that keep the feeling of the day."
+   },
+   "labelTitle": {
+    "lines": 2,
+    "top": 688.2,
+    "bottom": 772.2,
+    "h": 84,
+    "lineHeight": 42,
+    "text": "Hands, henna and gold"
+   },
+   "labelTop": 654.6,
+   "labelTopVsFold": -113.4,
+   "h1TopVsFold": 206.4
+  },
+  "1024x768-production": {
+   "fold": 768,
+   "stage": {
+    "y": 96,
+    "bottom": 599,
+    "w": 736.5
+   },
+   "railBottom": 655,
+   "h1": {
+    "lines": 3,
+    "top": 974.9,
+    "bottom": 1186.5,
+    "h": 211.6,
+    "lineHeight": 70.56,
+    "text": "Photographs that keep the feeling of the day."
+   },
+   "labelTitle": {
+    "lines": 2,
+    "top": 688.6,
+    "bottom": 772.6,
+    "h": 84,
+    "lineHeight": 42,
+    "text": "Hands, henna and gold"
+   },
+   "labelTop": 655,
+   "labelTopVsFold": -113,
+   "h1TopVsFold": 206.9
+  },
+  "1440x900-demo": {
+   "fold": 900,
+   "stage": {
+    "y": 129.5,
+    "bottom": 701.5,
+    "w": 840
+   },
+   "railBottom": 757.5,
+   "h1": {
+    "lines": 3,
+    "top": 1049.5,
+    "bottom": 1296.5,
+    "h": 246.9,
+    "lineHeight": 82.32,
+    "text": "Photographs that keep the feeling of the day."
+   },
+   "labelTitle": {
+    "lines": 2,
+    "top": 791.1,
+    "bottom": 875.1,
+    "h": 84,
+    "lineHeight": 42,
+    "text": "Hands, henna and gold"
+   },
+   "labelTop": 757.5,
+   "labelTopVsFold": -142.5,
+   "h1TopVsFold": 149.5
+  },
+  "1440x900-production": {
+   "fold": 900,
+   "stage": {
+    "y": 96,
+    "bottom": 702,
+    "w": 891
+   },
+   "railBottom": 758,
+   "h1": {
+    "lines": 3,
+    "top": 1050,
+    "bottom": 1296.9,
+    "h": 246.9,
+    "lineHeight": 82.32,
+    "text": "Photographs that keep the feeling of the day."
+   },
+   "labelTitle": {
+    "lines": 2,
+    "top": 791.6,
+    "bottom": 875.6,
+    "h": 84,
+    "lineHeight": 42,
+    "text": "Hands, henna and gold"
+   },
+   "labelTop": 758,
+   "labelTopVsFold": -142,
+   "h1TopVsFold": 150
+  }
+ },
+ "teasers": {
+  "320": [
+   {
+    "id": "films",
+    "surface": "ink",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   },
+   {
+    "id": "services",
+    "surface": "wall",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   },
+   {
+    "id": "about",
+    "surface": "wall",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   }
+  ],
+  "390": [
+   {
+    "id": "films",
+    "surface": "ink",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   },
+   {
+    "id": "services",
+    "surface": "wall",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   },
+   {
+    "id": "about",
+    "surface": "wall",
+    "paddingBottom": "0px",
+    "gapLowestContent": 17.5,
+    "gapUnderCtaBox": 0
+   }
+  ],
+  "768": [
+   {
+    "id": "films",
+    "surface": "ink",
+    "paddingBottom": "64px",
+    "gapLowestContent": 65.5,
+    "gapUnderCtaBox": 76
+   },
+   {
+    "id": "services",
+    "surface": "wall",
+    "paddingBottom": "24px",
+    "gapLowestContent": 25.5,
+    "gapUnderCtaBox": 36
+   },
+   {
+    "id": "about",
+    "surface": "wall",
+    "paddingBottom": "24px",
+    "gapLowestContent": 25.5,
+    "gapUnderCtaBox": 36
+   }
+  ],
+  "1440": [
+   {
+    "id": "films",
+    "surface": "ink",
+    "paddingBottom": "96px",
+    "gapLowestContent": 97.5,
+    "gapUnderCtaBox": 120
+   },
+   {
+    "id": "services",
+    "surface": "wall",
+    "paddingBottom": "24px",
+    "gapLowestContent": 25.5,
+    "gapUnderCtaBox": 48
+   },
+   {
+    "id": "about",
+    "surface": "wall",
+    "paddingBottom": "24px",
+    "gapLowestContent": 25.5,
+    "gapUnderCtaBox": 48
+   }
+  ]
+ },
+ "easel": {
+  "390": {
+   "e4c": [
+    {
+     "w": 12,
+     "h": 6
+    },
+    {
+     "w": 12,
+     "h": 6
+    }
+   ],
+   "stageShadow": "rgba(0, 0, 0, 0.2) 3.7px 4.6px 2.1px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "chamferTop": ".050 -> .056",
+   "swapToken": "250ms"
+  },
+  "1440": {
+   "e4c": [
+    {
+     "w": 18,
+     "h": 8
+    },
+    {
+     "w": 18,
+     "h": 8
+    }
+   ],
+   "stageShadow": "rgba(0, 0, 0, 0.2) 8.40566px 5.71698px 4.28px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px",
+   "chamferTop": ".041 -> .051",
+   "swapToken": "250ms"
+  }
+ },
+ "hero": {
+  "1024x768": {
+   "w": 772.5,
+   "h": 527,
+   "shadow": "rgba(0, 0, 0, 0.1) -1px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px, rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px"
+  },
+  "1440x900": {
+   "w": 927,
+   "h": 630,
+   "shadow": "rgba(0, 0, 0, 0.1) -1px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px, rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px"
+  },
+  "1920x1080": {
+   "w": 1137.6,
+   "h": 770.4,
+   "shadow": "rgba(0, 0, 0, 0.1) -1px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px -1px 0px 0px, rgba(0, 0, 0, 0.2) 11.3px 7.5px 4.2px 0px"
+  }
+ },
+ "viewer": {},
+ "swaps": {
+  "swapTimes": [
+   766.7,
+   1017.1,
+   1280
+  ],
+  "spacings": [
+   250.4,
+   262.9
+  ],
+  "token": "250ms"
+ }
+}
