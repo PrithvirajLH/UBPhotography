@@ -347,8 +347,15 @@
       ]
     },
     "S2-003": {
-      "qa": 1,
-      "history": []
+      "qa": 2,
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "14b9f2a",
+          "verdict": "FAIL",
+          "record": "evidence/tests/QA-S2-003-01.json"
+        }
+      ]
     },
     "S2-007": {
       "qa": 2,
@@ -460,5 +467,5 @@
     "2026-12-18: three agents (QA S2-002/005/006, S2-014 review, S2-022 designer) idle >40 min on pending tool calls (likely permission prompts); not bypassed; awaiting owner.",
     "2026-12-30: session restarted; resumed QA S2-002/005/006, S2-014 review, S2-022 designer. S2-022 handoff 11/13 ACs met; OD-004 widens owned_paths for two stale 250 ms lines."
   ],
-  "updated_at": "2026-12-30T18:59:53.296Z"
+  "updated_at": "2026-12-30T19:01:59.547Z"
 }

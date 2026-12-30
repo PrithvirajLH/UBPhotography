@@ -1857,10 +1857,14 @@
         ],
         "notes": [
           "Merged at 14b9f2a. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1214/1214",
-          "Findings for routing: (1) check-budgets counts url-less local() fallback @font-face as families -> 4>2 FAIL once global.css is on a page; must land before/with S2-010; (2) SCAFFOLD_EXEMPT src/layouts/Base.astro in config/eslint/tokens.mjs - S2-010 must delete; (3) S2-010 imports global.css, adds font preload, writes data-motion"
+          "Findings for routing: (1) check-budgets counts url-less local() fallback @font-face as families -> 4>2 FAIL once global.css is on a page; must land before/with S2-010; (2) SCAFFOLD_EXEMPT src/layouts/Base.astro in config/eslint/tokens.mjs - S2-010 must delete; (3) S2-010 imports global.css, adds font preload, writes data-motion",
+          "QA attempt 1 FAIL 21/22 at 14b9f2a (DEF-S2-003-02 html root motion); rework attempt 2"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-003-01.json"
         ]
       },
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -11277,6 +11281,66 @@
       "report": "evidence/reviews/REV-S2-026-01.json",
       "found_in": "8e5a88a",
       "carried_to": "planner to route (before S3-012)"
+    },
+    {
+      "id": "DEF-S2-003-02",
+      "task_id": "S2-003",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-003-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Motion layer selectors html[data-motion=reduce] * and html:not([data-motion=auto]) * miss <html> itself; html keeps authored transition/animation/scroll-behavior smooth with no attribute or data-motion=reduce (3 browsers); unit test checks CSS text only",
+      "report": "evidence/tests/QA-S2-003-01.json",
+      "found_in": "14b9f2a",
+      "carried_to": "S2-003 rework attempt 2"
+    },
+    {
+      "id": "DEF-S2-003-03",
+      "task_id": "S2-003",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-003-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Inline style attributes not linted (only <style> blocks)",
+      "report": "evidence/tests/QA-S2-003-01.json",
+      "found_in": "14b9f2a",
+      "carried_to": "S2-010 hardening (planner)"
+    },
+    {
+      "id": "DEF-S2-003-04",
+      "task_id": "S2-003",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-003-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Built CSS drops @layer ordering statement; order holds only by import order; add built-order test",
+      "report": "evidence/tests/QA-S2-003-01.json",
+      "found_in": "14b9f2a",
+      "carried_to": "S2-003 rework attempt 2 (optional) or planner"
+    },
+    {
+      "id": "DEF-S2-003-05",
+      "task_id": "S2-003",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-003-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "No paper surface block emitted; prototype sheet/menu use data-surface=paper; S2-010/011 must read component.sheet/menu tokens or emit paper block",
+      "report": "evidence/tests/QA-S2-003-01.json",
+      "found_in": "14b9f2a",
+      "carried_to": "planner: S2-010/S2-011 brief"
+    },
+    {
+      "id": "DEF-S2-003-06",
+      "task_id": "S2-003",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-003-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Instrument Sans fallback keeps Arial lineGap; no line-gap-override 0% emitted (no visible effect today)",
+      "report": "evidence/tests/QA-S2-003-01.json",
+      "found_in": "14b9f2a",
+      "carried_to": "S2-003 rework attempt 2 (optional)"
     }
   ]
 }
