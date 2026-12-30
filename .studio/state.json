@@ -375,6 +375,7 @@
     "user-specified stop condition"
   ],
   "next_actions": [
+    "MIGRATION (user decision 2026-12-30, option B): finish in-flight agents (S2-003, S2-007, S2-028, S2-030 builders; S2-026 designer; S2-008 QA attempt 2), merge/commit their results, start no new waves (S2-009, S2-029 held), update STATUS.md, push main to origin; user then clones on their device and runs /studio-resume",
     "Wave 3 running: S2-003, S2-007, S2-028, S2-030 (builder worktrees), S2-026 (ui-ux). Next: S2-009 builder; S2-029 motion only after S2-026 artifact committed (PD-023); S2-008 QA attempt 2 at dab3b84",
     "S2 wave 2 running: B1 S2-004, B2 S2-002, B3 S2-006 (fullstack-builder worktrees), Q S2-013 (qa-performance), U S2-014 (ui-ux-designer); S2-018 creative re-review attempt 2 at a6ae2b2. Merge order per S2-plan §3; S2-004 may not enter QA until S2-020 done (PD-014).",
     "Planner: route DEF-S2-021-03 (medium, registry Email -> validateEmail, before S2-007/S2-011), DEF-S2-021-02 (low, validateUrl 061C/180E), DEF-S2-008-01 rework running, DEF-S2-004-01 (CI runs npm run check, S2-017), DEF-S2-013-H1 (harness ENOENT), DEF-S2-027-01 + OQ-A keydown CR, S2-024 OQs, legal.document literals",
@@ -427,5 +428,5 @@
     "2026-12-18: three agents (QA S2-002/005/006, S2-014 review, S2-022 designer) idle >40 min on pending tool calls (likely permission prompts); not bypassed; awaiting owner.",
     "2026-12-30: session restarted; resumed QA S2-002/005/006, S2-014 review, S2-022 designer. S2-022 handoff 11/13 ACs met; OD-004 widens owned_paths for two stale 250 ms lines."
   ],
-  "updated_at": "2026-12-30T17:59:40.434Z"
+  "updated_at": "2026-12-30T18:15:59.177Z"
 }
