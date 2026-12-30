@@ -76,8 +76,8 @@ describe('seed manifest (ADR-0008 metadata, R-029)', () => {
   const images = Object.values(manifest.images) as Array<Record<string, any>>; // eslint-disable-line @typescript-eslint/no-explicit-any
   const licenceRows = parseLicenceRows(readFileSync(join(root, 'design/prototypes/_shared/LICENCES.md'), 'utf8'));
 
-  it('ships exactly the 3 budget-test seed images', () => {
-    expect(images).toHaveLength(3);
+  it('ships exactly the 6 seed images (3 budget-test photographs, 3 S2-007 wedding photographs)', () => {
+    expect(images).toHaveLength(6);
   });
 
   it.each(images.map((i) => [i.id, i]))('%s: dimensions, colour, placeholder <= 300 bytes, provenance', (_id, img) => {

@@ -63,4 +63,8 @@ export const SEED_SET = [
   { id: 'seed-rippled-dunes', file: 'demo-texture-rippled-dunes-monochrome.jpg', focal: { x: 0.5, y: 0.5 } },
   { id: 'seed-weathered-pots', file: 'demo-architecture-weathered-pots-window.jpg', focal: { x: 0.5, y: 0.55 } },
   { id: 'seed-submerged-wood', file: 'demo-texture-submerged-wood.jpg', focal: { x: 0.5, y: 0.5 } },
+  // S2-007 (PD-011): three wedding photographs so the seed home page can show the Easel and the featured work with no repeats.
+  { id: 'seed-hands-held-ceremony', file: 'demo-wedding-hands-held-ceremony.jpg', focal: { x: 0.5, y: 0.5 } },
+  { id: 'seed-mehndi-ritual-plate', file: 'demo-wedding-mehndi-hands-ritual-plate.jpg', focal: { x: 0.5, y: 0.5 } },
+  { id: 'seed-rings-succulent', file: 'demo-wedding-rings-succulent.jpg', focal: { x: 0.5, y: 0.5 } },
 ];
