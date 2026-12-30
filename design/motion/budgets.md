@@ -1,6 +1,6 @@
 # S1-005 / S2-018 — Motion budgets per tier (numeric)
 
-- **Version:** **motion-spec-v4** · **Owner:** motion-designer · **Date:** 2026-12-18 · **v4 delta (S2-018 attempt 2):** §2 v3
+- **Version:** **motion-spec-v4.1** · **Owner:** motion-designer · **Date:** 2026-12-18 · **v4 delta (S2-018 attempt 2):** §2 v3
   note: the raw WebGL2 prototype figure is corrected from 11.0 to the measured **11.9 KB** gzip, and the §1 triangle
   estimate from ≈ 42 to the measured 10 (DEF-S2-018-05); no budget (ceiling) changes. · **v3 deltas (S2-018):** (1) new §3.1,
   the retained decoded-image bound (prototype delta 10): **≤ 2 retained decoded images**, counted inside the ADR-0017 part A
@@ -42,7 +42,7 @@
 | JS heap held by motion | — | ≤ 5 MB | ≤ 5 MB | ≤ 1 MB | ≤ 0.2 MB |
 | Input → acknowledgement | — | ≤ 100 ms (next frame) | same | same | same |
 | Input → blade close start | Q7 ≤ 300 ms | bound **≤ 253 ms** (220 ms + 2 frames; spec §5.4) | same | same | ≤ 250 ms + decode |
-| Luminance events (flashes) | SC 2.3.1: ≤ 3 per s | **≤ 2 per sliding 1000 ms window** (monotone aperture + ≤ 2 cycle starts in (t − 1000, t]; spec §5.2–§5.3) | same | same | ≤ 4 swaps/s (≤ 2 pairs) |
+| Luminance events (flashes) | SC 2.3.1: ≤ 3 per s | **≤ 2 per sliding 1000 ms window** (monotone aperture + ≤ 2 cycle starts in (t − 1000, t]; spec §5.2–§5.3) | same | same | ≤ 3 swaps in any half-open 1000 ms window (spec §5.2; `t4.swap.minSpacingMs`) |
 | Frames at rest | — | **0** | 0 | 0 | 0 |
 | Bytes before `load` | ADR-0014 home ≤ 700 KB | 0 motion bytes (chunk after `load` + idle) | 0 | 0 | 0 |
 
@@ -207,3 +207,10 @@ Examples:
   1.10:1.
 
 S1-006 should commit a small script with the prototype that reproduces these numbers.
+
+## v4.1 change note (S2-023, 2026-12-30; OD-006, REV-S2-022-01 O-5, OD-004; text only)
+- **What:** line 45, the Tier 4 cell of the §1 "Luminance events (flashes)" row, read "≤ 4 swaps/s (≤ 2 pairs)", a v3
+  leftover. It now reads "≤ 3 swaps in any half-open 1000 ms window", matching signature-spec v4 §5.2 as approved
+  (REV-S2-018-02, DEF-S2-018-03).
+- **Invariance:** no budget value or ceiling changed; the Tier 4 rule was already ≤ 3 in v4 §5.2 and `motion-tokens.md`
+  §3. The note is appended here so every line number stays as at `a6ae2b2`. This file is now **motion-spec-v4.1**.

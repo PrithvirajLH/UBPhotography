@@ -1,6 +1,6 @@
 # S1-005 — Motion tokens (values for S1-007 to publish)
 
-- **Version:** **motion-spec-v4** (S2-018 attempt 2) · **Owner of values:** motion-designer · **Publisher:** ui-ux-designer, in
+- **Version:** **motion-spec-v4.1** (S2-018 attempt 2; v4.1 = S2-023, change note at the end) · **Owner of values:** motion-designer · **Publisher:** ui-ux-designer, in
   `design/design-system/tokens.json` (S1-007; HANDOFF-CONTRACTS "Motion ↔ UI").
 - **v4 changes** (S2-018; no v3 of this file existed, the number follows signature-spec). **For S2-020 to republish:**
 
@@ -87,7 +87,7 @@
 | `easel.rim` (T1) | Blinn–Phong exponent 32, output ≤ `#FFFFFF` | |
 | `easel.grain` (T1) | ±1.5 % encoded, moving blades only | → 0 in the convergence |
 | `easel.rest.edge` (E1–E5, E4c) | derived values in `signature-spec.md` §1.2. Computed at runtime from the lamp and geometry (§3.5) and written as CSS custom properties | S1-007 publishes the 390 defaults as elevation tokens: E1 `3.7px 4.6px 2.1px 0 rgba(0,0,0,.20)` |
-| `flash.window.maxStarts` | 2 | Sliding window: an event may start at t only if fewer than 2 recorded events lie in (t − `flash.window.ms`, t]. Wall clock, never paused (spec §5.2). **Easel (Tiers 1–3):** the events are cycle starts. **Viewer (v4 wording, DA-4):** it covers **every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier** (`portfolio.md` §0.5 at 67ddcb4), and the viewer records **completion times** (the frame a fade finishes, or the frame of an instant cut or close), which can only make the window stricter |
+| `flash.window.maxStarts` | 2 | Sliding window: an event may start at t only if fewer than 2 recorded events lie in (t − `flash.window.ms`, t]. Wall clock, never paused (spec §5.2). **Easel (Tiers 1–3):** the events are cycle starts. **Easel Tier 4 (v4.1 wording, S2-023):** each swap is a **counted** flash event too (spec §6.3 "Tier 4 swap" row), paced by `t4.swap.minSpacingMs` rather than by this 2-start window, so ≤ 3 swaps start in any half-open 1000 ms window (spec §5.2). **Viewer (v4 wording, DA-4):** it covers **every rendered viewer change (manual and slideshow) plus the viewer open, with close recorded, at every tier** (`portfolio.md` §0.5 at 67ddcb4), and the viewer records **completion times** (the frame a fade finishes, or the frame of an instant cut or close), which can only make the window stricter |
 | `flash.window.ms` | 1000 | — |
 | `t4.swap.minSpacingMs` | **334 ms** (v4; was 250) | Tier 4 swap spacing, measured between the **frame timestamps** that apply swaps: a swap is applied only in a frame ≥ 334 ms after the frame of the previous swap, so **≤ 3 swaps start in any half-open 1000 ms window** after frame quantisation (60 Hz gives 350 ms). Earlier requests are deferred; the latest wins (spec §5.2, tiers.md §4) |
 | `gesture.edge` / `.commit` / `.ratio` / `.time` / `.abort.dy` | 20 px / 32 px / 1.5 / 500 ms / 24 px | Swipe (spec §2.2) |
@@ -182,3 +182,12 @@
   }
 }
 ```
+
+## v4.1 change note (S2-023, 2026-12-30; S2-022 open question 3, REV-S2-022-01 O-5, OD-004; description only)
+- **What:** the §3 `flash.window.maxStarts` description cell (line 90) now also names **Tier 4 Easel swaps as counted
+  flash events**, paced by `t4.swap.minSpacingMs` (≤ 3 swaps per window), as approved in signature-spec v4 §5.2
+  (REV-S2-018-02). Before, the cell named only Tier 1–3 cycle starts and the viewer, so a reader could miss Tier 4.
+- **Invariance:** the first cell (`flash.window.maxStarts`) and the value cell (**2**) are unchanged, so the check-tokens
+  verbatim check 3 still matches; no other token, value or row changed. The note is appended here so every line number
+  stays as at `a6ae2b2`. This file is now **motion-spec-v4.1**. **For S2-024 to republish:** the
+  `motion.flash.window.maxStarts` `$description` takes the new cell verbatim (PD-019).

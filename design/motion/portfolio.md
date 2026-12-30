@@ -1,6 +1,15 @@
 # S2-015 — Portfolio motion specification (S3): reveals, viewer, slideshow, film facade, chapter jumps
 
-- **Version:** **portfolio-motion-v2** · **Owner:** motion-designer · **Date:** 2026-12-18 · **Task:** S2-015 (attempt 2)
+- **Version:** **portfolio-motion-v3** · **Owner:** motion-designer · **Date:** 2026-12-30 · **Task:** S2-023 (attempt 1;
+  v1–v2 were S2-015)
+- **v3 changes (S2-023; position and text only, no motion value changed):** the change table is **§16**. (1) **CR-1 /
+  DEF-S2-014-06** (REV-S2-014-01 §5, §6): in the viewer, the film Play pill moves from the poster centre to the
+  **nav-row centre slot** between Prev and Next (§0.3, §2.1, V7, §4 viewer note, §11 item 15). F1–F6 timings, easings,
+  states, focus moves and announcements are unchanged; Tab order follows CR-7. **Fallback:** if this amendment is not
+  approved (4-attempt cap, PD-020), the v2 position stands: the viewer pill stays centred on the poster, exactly as at
+  `67ddcb4`. (2) **OQ-6** (REV-S2-014-01 §6): **adopted.** The C2 band runs from the viewport top to the activation line,
+  with a one-shot `scrollend` backstop; the rule is unchanged (§5 C2, §11 item 16). Page-wall film pills (`film.feature`,
+  `story.media`) are not touched. Approved base: v2 at `67ddcb4` (REV-S2-015-02), unchanged at `a6ae2b2`.
 - **v2 changes:** the rework for REV-S2-015-01 (REJECTED 89.4 at `e208943`; 4 medium and 3 low defects, no critical or
   high). The defect-to-section table is in **§15**. In short: E4 position announcement (DEF-01); conditional deferred
   focus and a declared AC3 exception (DEF-02); the tier DOM contract and the Stage B host on non-Easel pages (DEF-03); both
@@ -116,7 +125,9 @@ A photograph (or film poster or playing film) is **being viewed** from the frame
 asks for something else (a step, Close, a scroll that moves it, a link). While it is being viewed:
 1. **No element is ever painted above its box.** Viewer controls, captions, counters and announcements live in the ink
    chrome above and below the photo area (`viewer.md` §1). The film Play pill is the one approved overlay and only sits
-   on a poster that is *not yet playing* (`tokens.md` §2 rule; F1–F3).
+   on a poster that is *not yet playing* (`tokens.md` §2 rule; F1–F3). **In the viewer (v3, CR-1) it is not an overlay
+   at all:** it sits in the nav-row centre slot below the photo area (§2.1, V7), so nothing is painted over the poster
+   being viewed. The overlay case remains only for page-wall posters (`film.feature`, `story.media`).
 2. **No timed animation is applied to it.** Its `opacity` and `transform` do not change on any clock. The only changes
    are (a) **direct manipulation** that follows the visitor's fingers or keys 1:1 (pinch, pan, zoom button, V5), with
    no easing, fling or bounce, and (b) a change the visitor asked for (V3/V4, S2), which replaces it.
@@ -395,13 +406,36 @@ No animation in this file is ever *reversed*, and none ever restarts from 0 on t
   toolbar 0–56                            counter · Play/Pause · Zoom · Close        (chrome, never over the photo)
   <div class="photo-area">                flexible box; overflow: hidden (static clip, never animated)
     <div class="slide is-current">        position: absolute; inset: 0; background: component.viewer.bg (opaque ink)
-      <img> (object-fit: contain)  — or LQIP <img>, plate, film poster + pill, error text
+      <img> (object-fit: contain)  — or LQIP <img>, plate, film poster (no pill on it; v3), error text
     </div>
     <div class="slide is-incoming">       added only during a change; same box; OPAQUE ink background
   </div>
   caption · nav row 56                    (chrome)
+    Prev · centre slot · Next             centre slot: film Play pill on film items, else empty (v3, CR-1)
 </dialog>
 ```
+- **Viewer film Play pill position (v3, CR-1 / DEF-S2-014-06; position only).** On a film item the Play film pill sits
+  in the **nav-row centre slot**, never on the poster. Nothing is painted over the poster being viewed (§0.3 rule 1); the
+  photo area holds only the poster, then the playing film. In DOM and Tab order the slot lies between Prev and Next, so
+  the dialog's Tab order is **Play slideshow > Zoom > Close > More (when shown) > Prev > film pill > Next** (CR-7; while
+  the film plays, the S3-012 player controls take the pill's place in the same slot). The pill keeps a ≥ 44 px target
+  and ≥ 8 px clear of Prev and Next (`tokens.md` §6); the slot's width is the row minus Prev, Next and those gaps. Pixel
+  geometry is the UI owner's (page `viewer.md` §1, §3, §4; `player-states.md` §7); the placement per size is:
+
+  | Viewport | Nav row (y) | Where the slot is | Prev / Next |
+  |---|---|---|---|
+  | 320 × 568 | 512–568 | between Prev and Next, centred; the pill fits with 8 px each side at its widest ("Loading film") | in the row, 56 × 56 at the edges |
+  | 390 × 844 | 788–844 (+ safe-area inset) | between Prev and Next, centred in the thumb zone | in the row, 56 × 56 at the edges |
+  | 844 × 390 | 334–390, under the 66 px caption block | centred in the row under the photo | at the photo edges, vertically centred (≥ 768 rule); the slot keeps the row |
+  | 1440 × 900 | 844–900, under the photo column (caption column to the right) | centred under the photo | at the photo edges, vertically centred; the slot keeps the row |
+
+  Source of the y values: the S2-014 rework prototype (`design/prototypes/ui-portfolio/screenshots/viewer-film.json` for
+  320, 390 and 1440; the `compactMore` caption box for 844 × 390), read 2026-12-30 from the working copy, not reviewed
+  yet. The film item at 844 × 390 is not captured; S2-024 / S3-011 confirm it. These are layout facts, not motion values.
+- **Fallback (REV-S2-014-01 §6, PD-020).** If this v3 amendment is not approved, the viewer pill stays **centred on the
+  poster** as in v2 (`67ddcb4`), with F1–F6 exactly as written. What reverts: this bullet and the slot line of the
+  diagram above, V7's first two bullets and the slot clause of its third, §0.3's viewer sentence, the §4 "v3" viewer note
+  and §11 item 15. OQ-6 (§5 C2) is independent of CR-1 and stands or falls on its own review.
 - **Why the incoming slide has an opaque ink background:** the composite is α·incoming + (1 − α)·outgoing at every pixel,
   including letterbox areas where the two photographs have different aspect ratios. Every pixel therefore moves once,
   monotonically, from its old to its new value. A symmetric cross-fade (both layers fading) would dip toward ink in the
@@ -514,9 +548,17 @@ No animation in this file is ever *reversed*, and none ever restarts from 0 on t
 | Budget | ≈ 0.3 KB recogniser, shared with the Easel's logic where both are on a page |
 
 **V7 Film item inside the viewer**
-- The slide shows the poster with the Play film pill (`viewer.md` film item). Arriving at it uses V3/V4 like a photo.
-- Play film follows F1–F5 inside the photo area. Stepping away from a playing film: `video.pause()` in the request task,
-  then V3 (the paused frame is the outgoing slide).
+- The slide shows the poster, whole, like a photograph; the Play film pill sits in the **nav-row centre slot** below the
+  photo area, not on the poster (v3, CR-1; geometry and fallback in §2.1). Arriving at it uses V3/V4 like a photo.
+- **The slot is chrome, like the caption (v3, position consequence; no new value or token):** its content is written
+  **instantly** in the frame the incoming slide is attached (the moment V3/V4 apply the caption), and cleared the same
+  way on a step to a non-film item. The pill never fades with the slide and never moves; while VL defers a change, the
+  slot keeps the current item's content, as the caption does. A pill press while the incoming poster is still fading
+  `finish()`es that fade first (as Zoom does, §2.3), then F1/F2 run unchanged. The pill's area is far below 25 % of a
+  field, so this adds no flash event (§9.1 row "C1–C3, M1–M7").
+- Play film follows F1–F5 inside the photo area, with the pill and, while playing, the player controls in the nav-row
+  slot (F3 removes the poster facade and the slot pill in the same one frame; focus moves to Pause per F3). Stepping
+  away from a playing film: `video.pause()` in the request task, then V3 (the paused frame is the outgoing slide).
 - Reaching a film during a slideshow pauses the slideshow at settle (S, event E6).
 
 ### 2.3 Viewer interruption matrix (rows: running state; columns: incoming event)
@@ -665,7 +707,11 @@ autoplay with sound, ever**; the film's own picture is owner content, not motion
 | **F7** | Interplay with reveals and drift | F2 starts | `commitStyles()` + `cancel()` | A pending R2/R3 reveal on that section is finalised; if the print has `drift.depth`, its scroll-driven animation is frozen at its current offset (no snap to 0) for the rest of the page view, so the playing film never moves against its label | n/a (no drift at T4) | — | None | ≈ 0.1 KB |
 
 - **Desktop (≥ 1024):** identical; hover adds the pill's hover tint only (`button.md`), never a change on the poster.
-- **Viewer film item:** F1–F6 inside the viewer photo area; stepping away pauses the video (V7).
+- **Viewer film item:** F1–F6 inside the viewer photo area; stepping away pauses the video (V7). **v3 (CR-1), position
+  only:** in the viewer, "the pill" in F1–F6 is the pill in the nav-row centre slot (§2.1), and in F3 / F6 "remove the
+  poster facade (or thumbnail) and pill" removes the facade from the photo area and the pill from the slot in the same
+  one frame; "the pill over the YouTube thumbnail" (F6) reads "the slot pill" there. Every F1–F6 timing, easing, state,
+  focus move and announcement is unchanged. The table above still describes page-wall posters as written.
 
 ---
 
@@ -691,13 +737,15 @@ means an instant jump, and native fragment links without JS are instant (JS off 
 **C2 Active-chip update**
 | Row | Specification |
 |---|---|
-| Trigger | IntersectionObserver on the ≤ 12 chapter headings with root = viewport and an **activation line** at y = `layout.scrollPadding.chapters.base` (126) below 1024 and `.lg` (142) from 1024: `rootMargin: -<y>px 0px -(innerHeight − y − 1)px 0px`, rebuilt on resize and at the 1024 breakpoint. In the callback, read the ≤ 12 heading rects (reads only) |
-| Rule | Active chapter = the chapter of the **last heading whose top ≤ the line**; none above the first chapter. End case: when the story body's end sentinel is in the viewport and the last chapter's heading is visible (it can never reach the line on a short final chapter), the last chapter is active |
+| Trigger | **v3 (OQ-6, adopted): an activation band from the viewport top to the activation line.** IntersectionObserver on the ≤ 12 chapter headings with root = viewport; the **activation line** is at y = `layout.scrollPadding.chapters.base` (126) below 1024 and `.lg` (142) from 1024; `rootMargin: 0px 0px -(innerHeight − y − 1)px 0px`, so the band is the strip from the viewport top to the line (the bottom inset is v2's; only the top inset changes, from −y to 0). Rebuilt on resize and at the 1024 breakpoint. Plus the end sentinel (Rule, end case). In the callback, read the ≤ 12 heading rects (reads only) |
+| Backstop (v3, OQ-6) | **One-shot `scrollend` recompute:** one passive `scrollend` listener on `window`, registered only where `'onscrollend' in window`. Each `scrollend` (one event when a scroll settles, never per frame) reads the ≤ 12 heading rects once and applies the Rule. It shares one handler with C4 (c): if suppression is active it ends it, then C2 is computed **once**. **No per-frame scroll listener:** no `scroll` handler and no rAF loop. Where `scrollend` is missing (older WebKit; caniuse lists Safari support from 26.2), the band and the end sentinel still cover the End key, chip jumps and ordinary scrolling (see Why) |
+| Why (v3) | v2's band was 1 px tall at the line. A heading that crossed the line between two rendered frames (a fling, PageDown / End / Home, a scrollbar drag) never intersected it, so no callback fired and the chip stayed stale. With the band, a heading moving up past the line **enters** the band, and one moving down past it **leaves** the band: either way, a callback fires. A heading is missed only if it goes from below the line to fully above the viewport top within one frame (a travel of more than y plus its own height between two frames); the `scrollend` backstop corrects that case when the scroll settles. Without `scrollend`, the residual is a stale underline until the next band or sentinel callback. That is visual only: focus, scroll position and content are unaffected |
+| Rule | Active chapter = the chapter of the **last heading whose top ≤ the line**; none above the first chapter. End case: when the story body's end sentinel is in the viewport and the last chapter's heading is visible (it can never reach the line on a short final chapter), the last chapter is active. **Unchanged in v3** |
 | Token | `dur.ack`: `aria-current="true"` and the 2 px underline move **instantly**. No sliding indicator (that would be a new animation; not requested) |
 | Reduced motion / T4 | Identical (instant). JS off: no active chip (`chapter-bar.md` no-JS variant) |
 | Focus, announcement | No focus change, no live region |
 | Flash | Underline area is far below 25 % of a field |
-| Budget | In the chip-bar script; ≤ 12 rect reads per IO callback (< 0.1 ms) |
+| Budget | In the chip-bar script; ≤ 12 rect reads per IO callback and per `scrollend` (< 0.1 ms each; v3 adds one listener and no per-frame work) |
 
 **C3 Active chip scrolled into view inside the bar (never the page)**
 | Row | Specification |
@@ -716,7 +764,9 @@ means an instant jump, and native fragment links without JS are instant (JS off 
 scroll passes): after C1 marks its chip, C2 results are ignored until the first of (a) the target heading crosses the
 activation line, (b) visitor input (`pointerdown`, `wheel`, `keydown` other than the activating Enter, `touchstart`),
 (c) `scrollend` where supported (a one-shot completion event, not a per-frame scroll listener), (d) the end sentinel
-enters the viewport. Then C2 is recomputed once. No time-out constant is needed.
+enters the viewport. Then C2 is recomputed once. No time-out constant is needed. (v3: with the OQ-6 band, (a) is a band
+callback in which the target heading's rect top ≤ the line, whichever direction it came from; (c) is the same
+`scrollend` handler as the C2 backstop, so a settle recomputes once.)
 
 **C5 Load with `#chapter-…`:** the browser's native fragment scroll is instant; no smooth scroll is ever started on load.
 Reveals in or above the viewport are final (§1.1 A3); C2 computes the active chip on its first IO callback; focus is not
@@ -866,7 +916,8 @@ are **pixel-identical** (QA can diff them per section at 390 and 1440).
 5. Slideshow fake-clock cases: nothing changes for 15 s after open (S3-016); dwell = 5000 ms after settle; Pause stops
    within the same task; a manual step stops it and does not restart the interval.
 6. Chip bar: `window.scrollY` unchanged by C3; smooth versus instant by computed `behavior` under both media settings;
-   no `scroll` event listener registered by motion code (listener audit).
+   no `scroll` event listener registered by motion code (listener audit). v3: the audit also expects **exactly one**
+   passive `scrollend` listener where `'onscrollend' in window` (the C2 backstop, shared with C4), and none elsewhere.
 7. Reveals: no element in or above the viewport at arming ever has `opacity < 1`; no hidden state exists before
    `data-reveal="armed"`; finalisation on `focusin`.
 8. Film: no `transition` or animation on the poster. Focus lands on the player Pause control in the F3 frame **when it
@@ -896,6 +947,25 @@ are **pixel-identical** (QA can diff them per section at 390 and 1440).
     (spy count). A 1440 × 900 DPR 2 viewport with `data-tier="3"` runs the whole instance with instant cuts.
 14. **Caption reservation (§2.1):** stepping through items with 1-line and 7-line captions leaves the photo area's
     `getBoundingClientRect()` unchanged (± 0 px) at 390 and 1440.
+15. **Viewer film pill position (v3, CR-1):** on a film item at 320 × 568, 390 × 844, 844 × 390 and 1440 × 900:
+    - the pill's box lies inside the nav row and does **not** intersect the photo area's box (0 px² overlap); no element
+      other than the poster / video has a box intersecting the photo area while the film item is shown;
+    - the pill is ≥ 44 px tall and its horizontal gap to Prev and to Next is ≥ 8 px wherever they share the row;
+    - Tab from Close runs More (when shown) > Prev > film pill > Next, and Shift+Tab reverses it (CR-7);
+    - stepping onto the film item writes the slot in the frame the incoming slide is attached, with no animation on the
+      pill (`getAnimations()` on the pill is empty during the V3 fade); a pill press during the fade `finish()`es it;
+    - F2/F3/F6 cases of item 8 pass unchanged with the pill in the slot (focus to Pause from the pill; left elsewhere
+      if moved).
+16. **C2 band and backstop (v3, OQ-6)** at 390 × 844 and 1440 × 900, on a story with ≥ 6 chapters:
+    - **End key:** from chapter 1, press End; after the scroll settles, the last chapter's chip has
+      `aria-current="true"` (end case), with and without `scrollend` support (simulate its absence by deleting
+      `window.onscrollend` before the chip script loads);
+    - **Fling:** one programmatic instant scroll (`scrollTo({top, behavior: 'instant'})`) that moves a heading from below
+      the line to fully above the viewport top in one frame (the old miss case), and at 390 a touch fling (CDP synthesized
+      scroll gesture); after `scrollend` the active chip equals the Rule computed from the heading rects;
+    - **Band alone:** an instant scroll that carries a heading from below the line to inside the band (between the
+      viewport top and the line) updates the chip on the IO callback, with `scrollend` disabled;
+    - the listener audit of item 6 holds (no `scroll` listener, no rAF loop).
 
 ---
 
@@ -926,6 +996,13 @@ None of these files is edited by this task. Each row is the resulting edit for i
 | **CL-1** (confirmed and widened in REV-S2-015-01) | `design/ui/sections/collections.strip.md` §3, `featured.work.md` §3 and **`teaser.link.md`** (S2-019 lane, ui-home-v1.1) | They list motion `none`, `reveal.fade` (collections.strip); `none`, **`reveal.rise`**, `reveal.fade` (featured.work); and also `reveal.rise` (teaser.link). The ADR-0017 part F / `variants.md` §3 lists are `collections.strip`: `none`, `reveal.stagger`; `featured.work`: `none`, `reveal.stagger`, `reveal.exposure`; `teaser.link`: `none`, `reveal.fade`, `reveal.exposure`. `reveal.rise` does not exist, and an unknown value fails the closed enum. This spec follows the registry. The fix is a wording change for the S2-019 owner, not a registry change |
 | CL-2 | `chapter-bar.md` ds-v1.1 (bar 54 px) vs S2-014 / S3-015 AC "height ≤ 48 px at 390" | Not a motion issue; noted because C2's activation line reads `layout.scrollPadding.chapters.*`, so motion follows whichever value is resolved |
 
+### 12.4 v3 follow-through for other owners (none of these files is edited by S2-023)
+| ID | File (owner, task) | Resulting edit requested |
+|---|---|---|
+| DA-7 (CR-1) | `design/design-system/components/viewer.md` §2 film item and §5 Tab row (ui-ux-designer, **S2-024**, PD-019 / PD-020) | Replace "centred on the **poster**" and the scope note with "in the nav-row centre slot between Prev and Next, never on the poster (`portfolio.md` v3 §2.1, V7)"; Tab row as CR-7 |
+| DA-8 (CR-1) | page `design/ui/pages/project/viewer.md` §1 / §4 / §8 "pending CR-1; fallback poster centre" marker (S2-014 while open, then S2-024) | Remove the marker once this v3 is approved; keep the fallback sentence until then |
+| DA-9 | `design/design-system/tools/check-tokens.mjs` `MOTION_COMMIT` and the maxStarts `$description` (S2-024) | Move the baseline to S2-023's approved artifact_version; republish the motion-tokens v4.1 maxStarts description verbatim (value stays 2) |
+
 ---
 
 ## 13. Open questions
@@ -934,7 +1011,7 @@ None of these files is edited by this task. Each row is the resulting edit for i
 | Q1 | planner / S3-011 (**v2: now includes DEF-01**) | Add to the S3-011 controller AC: (a) `onBeforeChange({from, to, source: 'user' \| 'slideshow'})`, called synchronously before the counter and region are written, with `next()`/`goTo()` accepting `{source}`, **or at minimum** a guarantee that `onChange` fires synchronously in the acceptance task; and (b) `whenReady(index): Promise<void>` for decode readiness (§3.3) | (a) Without the hook, S3-016 uses the synchronous-`onChange` fallback (§3.2 E4), which still meets §11 item 10 if `onChange` is synchronous. (b) Without it, S3-016 cannot meet "waits for decode" without duplicating rendition selection |
 | Q2 | ui-ux-designer (S2-014) | **No longer an open choice:** the fixed caption reservation is adopted (§2.1, DA-6). What remains is coordinating the layout wording and the "More" behaviour | Until DA-6 lands, the §2.1 interim bound applies (one transition per field per change; an aesthetic edge only) |
 | Q3 | — | **Resolved by REV-S2-015-01:** the guard stays ON, evaluated once per viewer instance at open and again only on resize or orientation change; 16 MB before Stage B; S3-011 measures layer memory (§2.6) | — |
-| Q4 | orchestrator → S2-018 review | Observation, not a finding on this task: the Easel's Tier 4 rule (swaps ≥ 250 ms apart, `signature-spec.md` §5.2) allows 4 swaps per 1000 ms; part G rule 2 names a T4 swap as a concurrent opposite change, which the **literal** count scores as a pair, so P-burst at T4 could reach literal 4 (> 3). The reviewer found it plausible and routed it to REV-S2-018. This spec avoids the case in the viewer by using the 2-per-window limiter at T4 too | — |
+| Q4 | orchestrator → S2-018 review | Observation, not a finding on this task: the Easel's Tier 4 rule (swaps ≥ 250 ms apart, `signature-spec.md` §5.2) allows 4 swaps per 1000 ms; part G rule 2 names a T4 swap as a concurrent opposite change, which the **literal** count scores as a pair, so P-burst at T4 could reach literal 4 (> 3). The reviewer found it plausible and routed it to REV-S2-018. This spec avoids the case in the viewer by using the 2-per-window limiter at T4 too | **Resolved (historical note, v3):** signature-spec v4 at `a6ae2b2` (DEF-S2-018-03, REV-S2-018-02) spaces T4 swaps by `t4.swap.minSpacingMs`, so ≤ 3 swaps start per window |
 | Q5 | S3-011 builder | First open on a cold cache: the 0 ms focus rule assumes the lazy viewer chunk is loaded. Prefetch it when the first `gallery.grid` comes within one viewport, or on `pointerdown` intent at the latest; otherwise first-open focus waits on the network under Slow 4G | Prefetch on proximity (all tiers; the viewer is content access) |
 | Q6 | product-planner | PN-1 (§12.2): record the texture-memory reading for viewer transitions before S3-011 | Proposal M is used in this spec; flagged, not decided |
 
@@ -966,3 +1043,16 @@ None of these files is edited by this task. Each row is the resulting edit for i
 | Rulings | — | Q3: guard ON, evaluated once per instance plus on resize or orientation, 16 MB before Stage B, S3-011 measures. DA-1: `viewer.md` wins; DA-2: portfolio §0.4 wins; DA-3: 150 ms wins; DA-4: portfolio wins; each with its resulting edit request | §2.6; §12.2; §13 Q3 |
 | CL-1 widened | — | `teaser.link.md` added to the cross-lane finding | §12.3 |
 
+## 16. v3 change table (S2-023; REV-S2-014-01 CR-1 / DEF-S2-014-06, CR-7, OQ-6; position and text only)
+Base: portfolio-motion-v2, approved at `67ddcb4` (REV-S2-015-02) and unchanged at `a6ae2b2`. **No duration, easing,
+distance, token name, token value, flash limit or budget figure changed.** Every new figure below is either a layout
+position read from the UI owner's prototype or a reference to an existing value.
+
+| Item | Decision | What changed in v3 | Sections | Kind |
+|---|---|---|---|---|
+| **CR-1 / DEF-S2-014-06** (REV-S2-014-01 §5, §6), motion part | adopted (accepted on merit by the reviewer) | The viewer film Play pill moves from the poster centre to the **nav-row centre slot** between Prev and Next at 320, 390, 844 × 390 and 1440; nothing is painted over the poster being viewed. The slot is chrome: written instantly with the caption when the incoming slide is attached, never faded; a press during a fade `finish()`es it (as Zoom does). F1–F6 rows are verbatim; a §4 note maps "the pill" to the slot pill in the viewer | §0.3 rule 1; §2.1 diagram, position bullet and table; V7; §4 viewer note; §11 item 15; §12.4 DA-7, DA-8 | position only |
+| **CR-1 fallback** (REV-S2-014-01 §6, PD-020) | stated | If v3 is not approved, the pill stays centred on the poster as at `67ddcb4`; the reverting lines are listed | §2.1 fallback bullet; header | text only |
+| **CR-7** (REV-S2-014-01 §6) | applied | Tab order Play slideshow > Zoom > Close > More (when shown) > Prev > film pill > Next | §2.1; §11 item 15 | text only |
+| **OQ-6** (REV-S2-014-01 §6, amendment candidate) | **adopted** | C2 band from the viewport top to the activation line (top inset −y → 0; bottom inset as v2), one-shot `scrollend` backstop shared with C4 (c), Rule unchanged, no per-frame scroll listener. **Reason:** v2's 1 px band misses a heading that crosses the line between two frames (fling, End / PageDown, scrollbar drag), leaving a stale `aria-current`. The band turns every up or down crossing of the line into an IO callback; `scrollend` covers the one remaining case (a heading carried from below the line to above the viewport top in one frame). Cost: one passive listener and ≤ 12 rect reads per settle, no per-frame work and no new token. The reviewer had already judged it sound | §5 C2 (Trigger, Backstop, Why, Rule, Budget), C4 note; §11 items 6, 16 | text only (trigger mechanism; no value) |
+| Q4 (historical) | annotated | Marked resolved by signature-spec v4 (`a6ae2b2`) | §13 Q4 | text only |
+| Doc follow-through | listed | DA-7 (component viewer.md §2, S2-024), DA-8 (page viewer.md marker), DA-9 (check-tokens baseline, maxStarts republish) | §12.4 | text only |

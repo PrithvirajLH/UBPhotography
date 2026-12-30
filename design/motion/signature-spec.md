@@ -1,6 +1,6 @@
 # S1-005 / S2-018 — Signature specification: "The Easel" (Concept C)
 
-- **Task:** S2-018 (spec revision; created under S1-005) · **Owner:** motion-designer · **Version:** **motion-spec-v4** ·
+- **Task:** S2-018 (spec revision; created under S1-005) · **Owner:** motion-designer · **Version:** **motion-spec-v4.1** (v4.1 = S2-023, change note at the end) ·
   **Date:** 2026-12-18 · **Status:** ready for creative re-review (S2-018 gate, attempt 2 of 4), together with
   `design/prototypes/motion-signature/` at motion-proto-v3, `tiers.md` v4, `motion-tokens.md` v4 and `budgets.md` v4.
 - **Supersedes:** motion-spec-v3 (`0c3584f`, REV-S2-018-01, REJECTED 91.8 on high DEF-S2-018-03), which revised v2
@@ -630,7 +630,7 @@ gives ≤ 2 flashes per window by §5.3. §8.3 tests it.
 | Cross-shadow corners | ≤ 2 × 60 px² at 390 (12 × 5; v4: was 2 × 48) = 0.95 % of the field; ≤ 2 × 144 px² at 1440 = 0.17 % | no | — |
 | **Shadow overlap corner (v3, delta 2)** where aS rises from ≤ 0.20 to ≤ 0.36 | ≤ 11.5 × 5.1 = **59 px²** (bands at mid-travel, the largest o); the overlap adds more than 0.01 α over only 40 px². That is **0.47 % of the field, 1.9 % of the 25 % area condition** | no | Not a transition at any frequency. It also lies inside the moving-band area above, so the union is unchanged (13.7 %). Field-mean view (method C): even if the whole corner went from 0 to 0.36 on white in one frame, the field mean changes by 59 × 0.633 / 12,663 = **0.003**, under the 0.10 magnitude threshold |
 | Falloff | any area | — | Magnitude ≤ 0.087 < 0.10, so never a transition |
-| Tier 4 swap | whole stage | yes | Counted: ≤ 4 swaps per window (§5.2) |
+| Tier 4 swap | whole stage | yes | Counted: ≤ 3 swaps per window (§5.2) |
 
 - **Event threshold used throughout (§8.3):** a transition needs a relative-luminance change ≥ 0.10 with the darker state
   < 0.80 over ≥ 25 % of a 10° field. The overlap corner exceeds the magnitude but not the area, by a factor of 53 at 390
@@ -874,3 +874,9 @@ S2-017) and the prototype tools count this way ("method A"):
 | **v4: DA-1** | §8.2 |
 | **v4: DA-2, DA-4** | motion-tokens.md §7, §3 |
 | **v4: DA-5 + DEF-S2-015-09** | tiers.md §2.0 |
+
+## v4.1 change note (S2-023, 2026-12-30; REV-S2-022-01 O-5, OD-004; text only)
+- **What:** line 633, the "Tier 4 swap" row of the §6.3 area-proof table, read "Counted: ≤ 4 swaps per window", a v3
+  leftover. It now reads "Counted: ≤ 3 swaps per window (§5.2)", matching §5.2 as approved in v4 (REV-S2-018-02).
+- **Invariance:** no value, rule, token or criterion changed; every other line is v4 at `a6ae2b2`, at the same line
+  numbers (this note is appended at the end for that reason). This file is now **motion-spec-v4.1**.
