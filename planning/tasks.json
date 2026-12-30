@@ -3664,13 +3664,45 @@
         ],
         "notes": [
           "Merged at 98f8322. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1064/1064. Builder 5 consecutive runs 1064/1064, 0 timeouts",
-          "Deviations: refs.ts holds Id/slug/PageKind/sanitisation registry + InternalRef (cycle avoidance); rich-text strings tagged in types.ts; legal.document.body effective limits clamp to 100 blocks/20000 chars (planner may align literals); hrefs stored canonical"
-        ]
+          "Deviations: refs.ts holds Id/slug/PageKind/sanitisation registry + InternalRef (cycle avoidance); rich-text strings tagged in types.ts; legal.document.body effective limits clamp to 100 blocks/20000 chars (planner may align literals); hrefs stored canonical",
+          "QA attempt 1 PASS 13/13 at 98f8322; 13/14 mutants killed (1 equivalent); deviations 1-4 ruled acceptable"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-021-01.json"
+        ],
+        "artifacts": [
+          "src/lib/content/types.ts",
+          "src/lib/content/refs.ts",
+          "tests/unit/content/registry-sanitisation.test.ts",
+          "tests/unit/content/import-cycles.test.ts",
+          "evidence/tests/S2-021"
+        ],
+        "acceptance": {
+          "AC1 C-A-0010-3 on section content: a unit test walks a": "PASS - evidence/tests/QA-S2-021-01.md",
+          "AC2 C-A-0010-3 limits reach registry fields: for one r": "PASS - evidence/tests/QA-S2-021-01.md",
+          "AC3 Exactly one rich-text AST in src/: the block/inlin": "PASS - evidence/tests/QA-S2-021-01.md",
+          "AC4 URL parity: a table-driven test runs the same >= 3": "PASS - evidence/tests/QA-S2-021-01.md",
+          "AC5 Normaliser parity: for T1 and T2 registry fields, ": "PASS - evidence/tests/QA-S2-021-01.md",
+          "AC6 No regression: `npx vitest run tests/unit/sections": "PASS - evidence/tests/QA-S2-021-01.md",
+          "AC7 No import cycle among src/lib/content/, src/lib/ri": "PASS - evidence/tests/QA-S2-021-01.md",
+          "AC8 R-061 (flaky boundaries test): the full `npm test`": "PASS - evidence/tests/QA-S2-021-01.md",
+          "AC9 Lands (QA passed, merged) before S2-007 starts and": "PASS - evidence/tests/QA-S2-021-01.md"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [
-        "Ready when S2-005 is done (PD-017: the orchestrator moves S2-021 to ready at that point without a re-plan). The builder may prepare on a branch now; S2-004 code is already on main at ef99b25.",
-        "Serialise with any S2-004 rework: both touch src/lib/content/types.ts and tests/unit/sections/; never run them in parallel (PD-017)"
+        {
+          "text": "Ready when S2-005 is done (PD-017: the orchestrator moves S2-021 to ready at that point without a re-plan). The builder may prepare on a branch now; S2-004 code is already on main at ef99b25.",
+          "status": "resolved",
+          "resolved": true,
+          "resolved_by": "S2-005 done; no S2-004 rework ran in parallel"
+        },
+        {
+          "text": "Serialise with any S2-004 rework: both touch src/lib/content/types.ts and tests/unit/sections/; never run them in parallel (PD-017)",
+          "status": "resolved",
+          "resolved": true,
+          "resolved_by": "S2-005 done; no S2-004 rework ran in parallel"
+        }
       ],
       "attempt_count": 0,
       "mandatory": true,
@@ -10515,6 +10547,42 @@
       "report": "evidence/tests/QA-S2-004-01.json",
       "found_in": "ef99b25",
       "carried_to": "planner: S2-017 CI must run npm run check"
+    },
+    {
+      "id": "DEF-S2-021-02",
+      "task_id": "S2-021",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-021-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "validateUrl FORBIDDEN_RAW omits U+061C and U+180E (061C accepted percent-encoded in path; 180E silently dropped from host)",
+      "report": "evidence/tests/QA-S2-021-01.json",
+      "found_in": "98f8322",
+      "carried_to": "planner to route (S2-005 library hardening)"
+    },
+    {
+      "id": "DEF-S2-021-03",
+      "task_id": "S2-021",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-021-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Registry Email constructor does not delegate to validateEmail; accepts bidi/ZW/NUL/NEL chars, a@b..co, trailing dot, IP literal (7/7 rejected by validateEmail); site_settings.email feeds mailto",
+      "report": "evidence/tests/QA-S2-021-01.json",
+      "found_in": "98f8322",
+      "carried_to": "planner to route before S2-007/S2-011 contact binding"
+    },
+    {
+      "id": "DEF-S2-021-04",
+      "task_id": "S2-021",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-021-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Builder handoff counts off: 46 URL inputs (not 48), 80 code points (not 79); both exceed AC minimums (doc only)",
+      "report": "evidence/tests/QA-S2-021-01.json",
+      "found_in": "98f8322",
+      "carried_to": "none (informational)"
     }
   ]
 }
