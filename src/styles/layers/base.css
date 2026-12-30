@@ -1,0 +1,47 @@
+/* Base element styles. Components read the role variables (--bg, --text, --accent-fill ...) set by the surface blocks
+   in tokens.css, never palette primitives (tokens.md §1). */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--type-body-family);
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-lh);
+    font-weight: var(--type-body-weight);
+    scroll-padding-top: var(--layout-scrollPadding-base);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--type-display-m-family);
+    font-weight: var(--type-display-m-weight);
+    line-height: var(--type-display-m-lh);
+  }
+
+  a {
+    color: var(--accent-text);
+  }
+
+  ::placeholder {
+    color: var(--placeholder);
+  }
+
+  /* Focus ring (tokens.md §7): 3 px solid --focus, 2 px offset, :focus-visible only, never removed or animated. */
+  :focus-visible {
+    outline: var(--border-focus-width) solid var(--focus);
+    outline-offset: var(--border-focus-offset);
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: var(--layout-scrollPadding-lg);
+    }
+  }
+}
