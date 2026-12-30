@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-30T17:12:44.952Z",
+  "updated_at": "2026-12-30T17:57:39.633Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -1851,7 +1851,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2251,7 +2251,8 @@
         "UD-004: the seed build also validates PR-17 (chapters) and PR-18 (watermark renditions) from content-model §5.4; fixtures with a dangling chapter_id and with non-contiguous chapter sections fail; seed site settings have watermark.enabled=false",
         "catalogue_no (PD-007): the seed assigns each published demo project a unique `catalogue_no` in seed first-publish order starting at 1; a seed test fails on a duplicate, on a missing value for a published project, on a value for a never-published project, and on a seed change that reassigns an existing project's number",
         "PD-011 / featured.work.md §1.2: the seed homepage's featured.work lists projects whose cover media ids are not among the signature.experience source_media or the hero.cinematic media (the prototype's No. 06-08 pattern), so the no-repeat rule skips none on the seed and the section renders; a unit test on the seed asserts no media id appears twice across hero.cinematic, signature.experience and featured.work",
-        "PD-017: every seed rich-text and URL value parses through the S2-021-hardened registry fields (strictRichText limits, validateUrl, normaliseT1/T2); a seed fixture with a rich-text node count above RICH_TEXT_LIMITS and one with `JAVASCRIPT:` in a link each fail the seed build"
+        "PD-017: every seed rich-text and URL value parses through the S2-021-hardened registry fields (strictRichText limits, validateUrl, normaliseT1/T2); a seed fixture with a rich-text node count above RICH_TEXT_LIMITS and one with `JAVASCRIPT:` in a link each fail the seed build",
+        "PD-023 / DEF-S2-021-03: every seed email value passes the S2-005 `validateEmail` directly (unit test), so the S2-028 registry Email tightening cannot fail the seed build"
       ],
       "required_tests": [
         "Vitest seed validation suite",
@@ -2266,7 +2267,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2282,7 +2283,8 @@
         "UD-004 (user scope additions, 2026-12-17)",
         "PD-007 (catalogue_no)",
         "PD-011 (featured.work no-repeat seed content)",
-        "PD-017 (depends on S2-021)"
+        "PD-017 (depends on S2-021)",
+        "PD-023"
       ]
     },
     {
@@ -2442,7 +2444,7 @@
       "mandatory": true,
       "artifact_version": null,
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2485,7 +2487,8 @@
         "S2-003",
         "S2-007",
         "S1-008",
-        "S2-019"
+        "S2-019",
+        "S2-028"
       ],
       "scope": [
         "Shell per the approved S1-008 spec as patched by S2-019 (ui-home v1.1: footer DRAFT-tag rule, skip link over the demo banner)",
@@ -2551,7 +2554,8 @@
         "R-030 (Contact reachable by keyboard)",
         "S2-019 (DEF-S1-008-02, DEF-S1-008-05: shell parts of the design patch)",
         "PD-012 (v1.1 shell spec over ds-v1 skip-link text)",
-        "OD-001 (a) head slot"
+        "OD-001 (a) head slot",
+        "PD-023 (contact email parity)"
       ]
     },
     {
@@ -2572,7 +2576,9 @@
         "S2-020",
         "S2-021",
         "S2-022",
-        "S2-025"
+        "S2-025",
+        "S2-028",
+        "S2-030"
       ],
       "scope": [
         "Renderers and every layout variant specified in S1-008 for the 6 home types",
@@ -2663,7 +2669,8 @@
         "PD-017 (depends on S2-021)",
         "OD-001 (a) LCP preload in head",
         "PD-018 (binds to the S2-022 patched specs)",
-        "PD-019 (chamfer object $value, DEF-S2-022-03, S2-025)"
+        "PD-019 (chamfer object $value, DEF-S2-022-03, S2-025)",
+        "PD-023"
       ]
     },
     {
@@ -3135,12 +3142,16 @@
         "S2-012",
         "S2-013",
         "S2-020",
-        "S2-021"
+        "S2-021",
+        "S2-028",
+        "S2-030"
       ],
       "scope": [
         "Full G-01..G-12 matrix on the integrated commit",
         "C-0014-3 Lighthouse run",
-        "Demo script"
+        "Demo script",
+        "DEF-S2-013-H1: tests/qa/run-playwright.mjs creates test-results/ when missing (fix on the first QA touch of tests/qa/, at the latest here)",
+        "DEF-S2-004-01: `npm run check` is part of the integrated-commit regression and of the done-gate command set"
       ],
       "out_of_scope": [
         "Fixing defects (routed to the builder)"
@@ -3170,7 +3181,9 @@
         "PD-009: the `npm run build` log on the integrated commit contains no `SKIPPED` prebuild step (tokens, media:seed and headers all ran)",
         "PD-013 / R-057 (G-11): `npm audit` on the integrated commit reports 0 high and 0 critical; the moderate findings are listed with their advisory ids and match the R-057 disposition (css-what via css-select/svgo/astro), and any other finding is raised as a defect or a planner risk",
         "ADR-0018: the build log shows output under `.cloudflare/output/v1/`; the budget script, the built-_headers and secrets-guard tests and the S2-006 output scan each report a non-zero count of routes or files read from it",
-        "PD-012: `node design/design-system/tools/check-tokens.mjs` exits 0 on the integrated commit (S2-020 baseline)"
+        "PD-012: `node design/design-system/tools/check-tokens.mjs` exits 0 on the integrated commit (S2-020 baseline)",
+        "DEF-S2-004-01: `npm run check` (astro check) exits 0 on the integrated commit with 0 errors (output attached), and the recorded done-gate command list for S2 implementation tasks includes `npm run check` alongside build, lint and vitest",
+        "DEF-S2-013-H1: in a fresh clone with no test-results/ directory, `node tests/qa/run-playwright.mjs --server preview` starts and runs (no ENOENT; output attached)"
       ],
       "required_tests": [
         "Full QA suite on the integrated commit hash"
@@ -3201,7 +3214,8 @@
         "ADR-0018",
         "PD-012 (S2-020)",
         "PD-013 (R-057)",
-        "PD-017 (depends on S2-021)"
+        "PD-017 (depends on S2-021)",
+        "PD-023 (DEF-S2-004-01, DEF-S2-013-H1)"
       ]
     },
     {
@@ -4146,9 +4160,9 @@
       "sprint": "S2",
       "type": "design",
       "priority": "P1",
-      "title": "Viewer film playing state and S3 page low fixes (ui-portfolio-v1.1): DEF-S2-014-11 player-states §7 / viewer §4, DEF-S2-014-12..14, REV-S2-023-01 O-2 pill fit at 320, MOTION_COMMIT to S2-027",
+      "title": "Viewer film playing state and S3 page low fixes (ui-portfolio-v1.1): DEF-S2-014-11 player-states §7 / viewer §4, DEF-S2-014-12..14, REV-S2-023-01 O-2 pill fit at 320, MOTION_COMMIT to S2-027; REV-S2-024-01 DEF-S2-024-01, OQ-1..OQ-4",
       "business_objective": "S3-011 and S3-012 build the viewer film and films player from a complete, reviewed playing state (controls, captions, ended/error) that fits a 320 px phone, and S3-009/S3-010 build grids and narrowed prints without spec gaps.",
-      "complexity": "S",
+      "complexity": "M",
       "recommended_agent": "ui-ux-designer",
       "dependencies": [
         "S2-014",
@@ -4162,13 +4176,18 @@
         "DEF-S2-014-13 (low): films.html at 1024 x 768 keeps the Play pill top at or below the poster top (spec row in films.index.md or film.feature.md if needed)",
         "DEF-S2-014-14 (low): the collection 2/4-item grid at 1024 spans cols 2-11 (max-width relative to the container), or collection.projects.md is amended with the reason",
         "check-tokens.mjs MOTION_COMMIT and its header comment move to S2-027's approved artifact_version (PD-022); no edit if S2-024 already set it there",
-        "One change note per changed file (ui-portfolio-v1.1) naming the review and item id"
+        "One change note per changed file (ui-portfolio-v1.1) naming the review and item id",
+        "DEF-S2-024-01 (medium) + REV-S2-024-01 O-6: page viewer.md §4.1 or §1 states that the nav row stacks above R (or that Prev/Next use an inset ring); the specimen design/prototypes/ui-home/viewer-caption.html follows; Next's ring is whole, >= 3 px clear of More, and the viewport-bottom edge is handled",
+        "OQ-1 (REV-S2-024-01): component viewer.md §5 Tab row (CR-7)",
+        "OQ-2: player-states.md:45, ui-portfolio portfolio.js:273 \"pending CR-1\" and the ui-portfolio viewer More placement (bottom 0) match the approved §4.1",
+        "OQ-3: design-system focus-ring.md:35 scroll-margin-top wording agrees with CR-2 (chapter-bar.md ds-v1.4); before S3-015",
+        "OQ-4: one nav layout at 844 x 390 stated identically in component viewer.md §3 and page viewer.md §2 (including the compact cell), aligned to portfolio.md@5828b4a:429; S2-026 does not edit design/motion/ (a needed portfolio.md change goes to S2-029)"
       ],
       "out_of_scope": [
         "Any token $value or contrast-pair change",
-        "design/motion/** (S2-027)",
         "Page composition changes beyond the listed items; regenerating ui-portfolio css/tokens.css (S2-024)",
-        "Component viewer.md sections other than the §2 film-pill fit row and change note"
+        "Component viewer.md sections other than §2 film-pill fit row, §3 844x390 layout row, §5 Tab row and the change note",
+        "design/motion/** (S2-029 owns portfolio.md; PD-023)"
       ],
       "deliverables": [
         "Revised design/ui/pages/films/player-states.md (§7) and design/ui/pages/project/viewer.md (§4 and pill fit row)",
@@ -4184,7 +4203,12 @@
         "DEF-S2-014-12: at 1024 and 1440 the narrowed portrait print label left edge equals the print left edge +-1 px (or the stated rule), measured in s-story-media.html",
         "DEF-S2-014-13: films.html at 1024 x 768 measured pill top >= poster top",
         "DEF-S2-014-14: collection.html at 1024 measured 2-up and 4-up grids span cols 2-11 +-1 px, or the amended spec row is quoted and the reviewer accepts it",
-        "`node design/design-system/tools/check-tokens.mjs` exits 0 on this artifact_version with MOTION_COMMIT = S2-027's artifact_version (\"design/motion/ working copy equals\" passes; output attached)",
+        "`node design/design-system/tools/check-tokens.mjs` exits 0 on this artifact_version with MOTION_COMMIT = S2-027's artifact_version 5828b4a, or S2-029's approved artifact_version if S2-029 is approved before this artifact is cut (PD-023); output attached",
+        "DEF-S2-024-01: diff of the stacking or inset-ring rule attached; captures and a ring box table at 390 x 844 and 844 x 390 show all four edges of Next's focus ring visible and >= 3 px clear of More (elementFromPoint on each ring edge returns the ring owner, not .r); O-6 bottom edge not clipped by the viewport",
+        "OQ-1: component viewer.md §5 has a Tab row consistent with page viewer.md focus order (diff attached)",
+        "OQ-2: `git grep -n \"pending CR-1\" design/` returns no hit; player-states.md:45 and the ui-portfolio viewer More placement match page viewer.md §4.1 (capture at 390 x 844)",
+        "OQ-3: focus-ring.md scroll-margin-top text equals chapter-bar.md ds-v1.4 CR-2 values (diff attached)",
+        "OQ-4: component viewer.md §3, page viewer.md §2 and portfolio.md:429 describe the same 844 x 390 Prev/Next layout (quotes of the three rows attached); a capture at 844 x 390 matches it",
         "Diff limited to this task's owned_paths; one change note per changed file",
         "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-014-11..14 and REV-S2-023-01 O-2 verified by the reviewer"
       ],
@@ -4203,14 +4227,16 @@
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
-      "status": "backlog",
+      "status": "ready",
       "owned_paths": [
-        "design/ui/pages/films/player-states.md (§7 and change note)",
-        "design/ui/pages/project/viewer.md (§4 film rows, pill fit row, change note; after S2-024)",
+        "design/ui/pages/films/player-states.md (§7, line 45 and change note)",
+        "design/ui/pages/project/viewer.md (§1/§2 nav layout and stacking, §4 film rows, §4.1 More/ring, pill fit row, change note)",
         "design/ui/sections/story.media.md, films.index.md, film.feature.md, collection.projects.md (listed rows and change notes only)",
         "design/prototypes/ui-portfolio/ (html, js, css/portfolio.css, screenshots; not css/tokens.css)",
-        "design/design-system/components/viewer.md (§2 film-pill fit row and change note only; after S2-024)",
-        "design/design-system/tools/check-tokens.mjs (MOTION_COMMIT constant and header comment only; after S2-024)"
+        "design/prototypes/ui-home/viewer-caption.html (nav stacking / ring rule and its captures only)",
+        "design/design-system/components/viewer.md (§2 film-pill fit row, §3 844x390 layout, §5 Tab row, change note)",
+        "design/design-system/components/focus-ring.md (line 35 scroll-margin wording and change note only)",
+        "design/design-system/tools/check-tokens.mjs (MOTION_COMMIT constant and header comment only)"
       ],
       "traceability": [
         "REV-S2-014-02 DEF-S2-014-11..14",
@@ -4218,7 +4244,8 @@
         "PD-020",
         "PD-022",
         "R-062",
-        "R-063"
+        "R-063",
+        "PD-023 (REV-S2-024-01 routing)"
       ]
     },
     {
@@ -5307,7 +5334,9 @@
         "S2-007",
         "S2-023",
         "S2-024",
-        "S2-027"
+        "S2-027",
+        "S2-026",
+        "S2-029"
       ],
       "scope": [
         "Render chapter grouping from section `chapter_id` and project `chapters` (content-model §3.4, §3.7)",
@@ -5348,7 +5377,8 @@
         "The Contact button remains visible and tappable with the bar present (G-12 tap-count case at 390 px)",
         "Chapter labels are rendered as escaped text (T1); a label containing markup renders literally (test)",
         "A dangling chapter_id or non-contiguous chapter sections fail the seed build with PR-17 (fixtures)",
-        "CR-2 / CR-3 / OQ-7 (chapter-bar.md ds-v1.4) and C2 per portfolio.md §5 as amended by S2-023 (OQ-6 band and scrollend backstop if adopted): a chip jump lands the heading at 126 / 142 px with root scroll-padding 72 / 88; the ring is whole for 1- and 2-line chips; the bar stops sticking after the last chapter; a fling / End-key jump updates the active chip (e2e at 390 and 1440)"
+        "CR-2 / CR-3 / OQ-7 (chapter-bar.md ds-v1.4) and C2 per portfolio.md §5 as amended by S2-023 (OQ-6 band and scrollend backstop if adopted): a chip jump lands the heading at 126 / 142 px with root scroll-padding 72 / 88; the ring is whole for 1- and 2-line chips; the bar stops sticking after the last chapter; a fling / End-key jump updates the active chip (e2e at 390 and 1440)",
+        "S2-029 / REV-S2-027-01 OQ-A: with scrollend unregistered, Home and End key jumps at 390 and 1440 leave aria-current on the chip portfolio.md §11 item 16 (ii) states (gated e2e); the keydown listener is registered only where onscrollend is absent (unit test)"
       ],
       "required_tests": [
         "QA Playwright chapters suite (390 px touch emulation, keyboard, JS off)",
@@ -5375,7 +5405,8 @@
         "R-047",
         "PD-015 (CL-2)",
         "PD-019 (CR-2, CR-3, OQ-7), PD-020 (OQ-6)",
-        "PD-022"
+        "PD-022",
+        "PD-023"
       ]
     },
     {
@@ -8995,6 +9026,311 @@
         "R-032",
         "R-028"
       ]
+    },
+    {
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "ready",
+      "blockers": [],
+      "attempt_count": 0,
+      "id": "S2-028",
+      "epic": "E02-FOUNDATION",
+      "sprint": "S2",
+      "type": "implementation",
+      "priority": "P1",
+      "complexity": "XS",
+      "recommended_agent": "fullstack-builder",
+      "title": "Registry/sanitiser parity follow-ups: registry Email delegates to validateEmail (DEF-S2-021-03), validateUrl FORBIDDEN_RAW adds U+061C/U+180E (DEF-S2-021-02), legal.document.body literals aligned to 100/20000 (S2-021 deviation 3)",
+      "business_objective": "The contact email that feeds mailto links and every stored URL pass exactly the same validation as the S2-005 library, before S2-010/S2-011 bind contact channels.",
+      "dependencies": [
+        "S2-005",
+        "S2-021"
+      ],
+      "scope": [
+        "DEF-S2-021-03 (medium): the registry `Email` constructor in src/lib/content/types.ts delegates to the S2-005 `validateEmail` (no second email grammar)",
+        "DEF-S2-021-02 (low): `FORBIDDEN_RAW` in src/lib/security/sanitise/url.ts adds U+061C and U+180E",
+        "S2-021 deviation 3: legal.document.body in src/sections/definitions/pages.ts declares maxBlocks 100 / maxChars 20000 (the S2-005 ceilings it is already clamped to)"
+      ],
+      "out_of_scope": [
+        "Any other registry field or sanitiser rule",
+        "Lint bypass forms (DEF-S2-005-03, S2-031)",
+        "Seed content (S2-007)",
+        "src/lib/security/headers.ts and tests/integration/security/ (S2-008)"
+      ],
+      "deliverables": [
+        "src/lib/content/types.ts (Email constructor)",
+        "src/lib/security/sanitise/url.ts (FORBIDDEN_RAW)",
+        "src/sections/definitions/pages.ts (legal.document.body line)",
+        "Unit tests and build handoff"
+      ],
+      "acceptance_criteria": [
+        "DEF-S2-021-03: the 7 QA-S2-021-01 inputs that validateEmail rejects (bidi, ZW, NUL, NEL, a@b..co, trailing dot, IP literal) are each rejected by the registry Email field (unit test); a parity table of >= 20 inputs shows registry Email and validateEmail agree on accept/reject and on the normalised value for every row",
+        "DEF-S2-021-03: Email contains no email regex or grammar of its own (source contains a call to validateEmail; a mutant that bypasses the call is killed by the parity test)",
+        "DEF-S2-021-02: validateUrl rejects U+061C raw and percent-encoded in path, and U+180E in host and path (it is rejected, not silently dropped); unit cases for each",
+        "Deviation 3: `git grep -n \"maxBlocks: 120\\|maxChars: 30000\" src/` returns nothing; the existing 100-block / 20,000-char accept and 101-block / 20,001-char reject tests still pass",
+        "`npm run check`, `npm run lint` and the full vitest suite pass (output attached); no existing assertion removed",
+        "Diff limited to owned_paths"
+      ],
+      "required_tests": [
+        "Vitest registry Email parity table",
+        "Vitest validateUrl code-point cases",
+        "Full vitest, npm run check, npm run lint"
+      ],
+      "required_approvals": [
+        "qa"
+      ],
+      "security": "Closes a mailto injection surface (bidi/control characters in site_settings.email) and two URL code-point gaps; T-class parity with S2-005.",
+      "accessibility": "None directly.",
+      "performance": "No runtime cost change.",
+      "owned_paths": [
+        "src/lib/content/types.ts (Email constructor only)",
+        "src/lib/security/sanitise/url.ts (FORBIDDEN_RAW only)",
+        "src/sections/definitions/pages.ts (legal.document.body line only)",
+        "tests/unit/content/ (new email-parity test file only)",
+        "tests/unit/sanitise/url*.test.ts (code-point cases only)"
+      ],
+      "traceability": [
+        "DEF-S2-021-02",
+        "DEF-S2-021-03",
+        "QA-S2-021-01 deviation 3",
+        "PD-023",
+        "R-061"
+      ]
+    },
+    {
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "ready",
+      "blockers": [],
+      "attempt_count": 0,
+      "id": "S2-029",
+      "epic": "E04-PORTFOLIO",
+      "sprint": "S2",
+      "type": "design",
+      "priority": "P1",
+      "complexity": "XS",
+      "recommended_agent": "motion-designer",
+      "title": "Motion CR (portfolio-motion v3.2): C2 keydown recompute where onscrollend is missing (REV-S2-027-01 OQ-A, gates item 16(ii)) and C2 Why/§17 Home wording (DEF-S2-027-01)",
+      "business_objective": "Keyboard and screen-reader users get a correct aria-current chip after an instant key scroll in browsers without scrollend, and S3-015 builds from a spec with no untested residual.",
+      "dependencies": [
+        "S2-027"
+      ],
+      "scope": [
+        "OQ-A CR: portfolio.md §5 C2 adds one keydown listener (Home, End, PageUp, PageDown, Space), registered only where `onscrollend` is absent, that runs the C2 Rule once after 2 rAFs; no per-frame work, no new token or value",
+        "§11 item 6 listener audit gains the listener; §11 item 16 (ii) becomes a gated expectation (active chip stated) at 390 x 844 and 1440 x 900 with scrollend unregistered",
+        "DEF-S2-027-01 (low): §5 C2 Why Home example made conditional on chapter 1 heading position at page top (at/above the line: the IO callback gives chapter 1 without scrollend); qualifier widened; no-scrollend parenthesis limited; mirrored in §17",
+        "If OQ-4 (REV-S2-024-01) needs portfolio.md:429 changed, that one row is in scope here; otherwise S2-026 aligns the ui docs to portfolio.md",
+        "One change-table row naming REV-S2-027-01 OQ-A / DEF-S2-027-01"
+      ],
+      "out_of_scope": [
+        "design/motion/motion-tokens.md, signature-spec.md, budgets.md",
+        "Any timing, easing, budget or tier value change",
+        "design/design-system/** including check-tokens.mjs MOTION_COMMIT (S2-026 or S2-032)",
+        "design/ui/** and prototypes"
+      ],
+      "deliverables": [
+        "Revised design/motion/portfolio.md (§5 C2, §11 items 6 and 16, §17, change table)",
+        "Review evidence listed in the ACs"
+      ],
+      "acceptance_criteria": [
+        "OQ-A: §5 C2 specifies the keydown listener: exact key set (Home, End, PageUp, PageDown, Space), registration condition (`onscrollend` not in window), action (run the Rule once after 2 rAFs), behaviour when the key target is an editable field or a modifier is held, and removal on teardown",
+        "OQ-A: §11 item 6 listener audit lists the new listener with its registration condition; item 16 (ii) states the expected active chip at 390 x 844 and 1440 x 900 for Home and End with scrollend unregistered, and is marked gating for S3-015",
+        "DEF-S2-027-01: word diff of §5 C2 \"Why\" and §17 against 5828b4a attached; the Home example is conditional on the chapter 1 heading position as REV-S2-027-01 §5 requires",
+        "`git diff 5828b4a -- design/motion/motion-tokens.md design/motion/signature-spec.md design/motion/budgets.md` is empty; no number in design/motion/ changes except dates and version labels",
+        "`node design/design-system/tools/check-tokens.mjs` output attached: every check passes except the single expected \"design/motion/ differs from <MOTION_COMMIT>\" line (R-062/R-063 window rule)",
+        "Sequencing (PD-023): the orchestrator commits S2-026's artifact_version before committing S2-029's edits, or S2-026 points MOTION_COMMIT at S2-029 if S2-029 is approved first",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-027-01 verified"
+      ],
+      "required_tests": [
+        "check-tokens.mjs run",
+        "Reviewer diff check"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "None.",
+      "accessibility": "Correct aria-current after keyboard scroll without scrollend (WCAG 4.1.2 state accuracy for keyboard/AT users).",
+      "performance": "One keydown listener, conditional; no per-frame work.",
+      "owned_paths": [
+        "design/motion/portfolio.md (§5 C2, §11 items 6 and 16, §17, change table; row 429 only if OQ-4 requires)"
+      ],
+      "traceability": [
+        "REV-S2-027-01 OQ-A / O-1",
+        "DEF-S2-027-01",
+        "PD-023"
+      ]
+    },
+    {
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "ready",
+      "blockers": [],
+      "attempt_count": 0,
+      "id": "S2-030",
+      "epic": "E02-FOUNDATION",
+      "sprint": "S2",
+      "type": "implementation",
+      "priority": "P1",
+      "complexity": "XS",
+      "recommended_agent": "fullstack-builder",
+      "title": "Budget script CSS url() follow-ups: kill surviving url() mutants (DEF-S2-025-01); entity-decode style-attribute url() and exclude @import url() from images (DEF-S2-025-02)",
+      "business_objective": "The homepage budget gate neither misses images nor fails closed on a false missing image when S2-011 adds inline styles.",
+      "dependencies": [
+        "S2-025"
+      ],
+      "scope": [
+        "DEF-S2-025-01 (low): unit tests that kill the QA-S2-025-01 surviving mutants on external-image handling, the data: skip and the #fragment skip",
+        "DEF-S2-025-02 (low): style-attribute url() values are HTML-entity-decoded (&quot;, &#39;, &amp;) before resolution; `@import url()` is not counted as an image"
+      ],
+      "out_of_scope": [
+        "Budget thresholds (ADR-0014)",
+        "Motion classification patterns (S2-002/S2-009)",
+        "src/components/Picture.astro"
+      ],
+      "deliverables": [
+        "scripts/check-budgets.mjs",
+        "tests/unit/check-budgets/ cases",
+        "Build handoff with mutation output"
+      ],
+      "acceptance_criteria": [
+        "DEF-S2-025-01: re-running the three QA-S2-025-01 mutants (external-image, data: skip, #fragment skip) each makes at least one unit test fail (mutation output attached)",
+        "DEF-S2-025-02: a fixture `<div style=\"background-image:url(&quot;/img/a.avif&quot;)\">` resolves /img/a.avif and counts its bytes (no missing-image failure); a fixture with a genuinely missing entity-quoted file still fails closed",
+        "DEF-S2-025-02: a fixture CSS file with `@import url(\"x.css\")` counts no image for that url (unit test)",
+        "All existing check-budgets tests pass; `npm run budgets` on the current build output exits as before (output attached)",
+        "Diff limited to owned_paths"
+      ],
+      "required_tests": [
+        "Vitest check-budgets cases",
+        "Mutation reruns of the three mutants"
+      ],
+      "required_approvals": [
+        "qa"
+      ],
+      "security": "None.",
+      "accessibility": "None.",
+      "performance": "Keeps the ADR-0014 page-weight gate accurate.",
+      "owned_paths": [
+        "scripts/check-budgets.mjs (CSS url() handling only)",
+        "tests/unit/check-budgets/"
+      ],
+      "traceability": [
+        "DEF-S2-025-01",
+        "DEF-S2-025-02",
+        "QA-S2-025-01",
+        "PD-023"
+      ]
+    },
+    {
+      "mandatory": false,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "id": "S2-031",
+      "epic": "E02-FOUNDATION",
+      "sprint": "S3",
+      "type": "implementation",
+      "priority": "P3",
+      "complexity": "S",
+      "recommended_agent": "fullstack-builder",
+      "title": "Security lint hardening: flag the 12 remaining HTML-sink bypass forms (DEF-S2-005-03)",
+      "business_objective": "Defence in depth: the no-raw-HTML lint catches indirect sink forms, so a future change cannot route content around the sanitiser unnoticed.",
+      "dependencies": [
+        "S2-005"
+      ],
+      "scope": [
+        "Lint rule coverage for the 12 QA-S2-005-02 forms (template-literal/variable keys, Reflect.set, Object.defineProperty, setHTMLUnsafe, parseHTMLUnsafe, createContextualFragment, document[\"write\"], el[\"insertAdjacentHTML\"], Object.assign(el,var), destructuring target, Astro spread set:html), or a documented reason per form that cannot be detected statically"
+      ],
+      "out_of_scope": [
+        "Sanitiser behaviour",
+        "Runtime Trusted Types (separate decision)"
+      ],
+      "deliverables": [
+        "config/eslint/security.mjs",
+        "tests/unit/sanitise/lint.test.ts cases"
+      ],
+      "acceptance_criteria": [
+        "Each of the 12 forms has a fixture; >= 10 are flagged by `npm run lint`, and each unflagged form has a written reason and a compensating control named in the handoff",
+        "No existing lint fixture regresses; lint test runtime stays within its timeout over 3 cold full runs",
+        "No rule disabled; diff limited to owned_paths"
+      ],
+      "required_tests": [
+        "Vitest lint fixtures",
+        "3 cold full vitest runs"
+      ],
+      "required_approvals": [
+        "qa"
+      ],
+      "security": "Narrows XSS bypass paths around the T-class sanitiser.",
+      "accessibility": "None.",
+      "performance": "Lint-time only.",
+      "owned_paths": [
+        "config/eslint/security.mjs",
+        "tests/unit/sanitise/lint.test.ts"
+      ],
+      "traceability": [
+        "DEF-S2-005-03",
+        "QA-S2-005-02",
+        "PD-023"
+      ]
+    },
+    {
+      "mandatory": true,
+      "artifact_version": null,
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "id": "S2-032",
+      "epic": "E04-PORTFOLIO",
+      "sprint": "S2",
+      "type": "design",
+      "priority": "P2",
+      "complexity": "XS",
+      "recommended_agent": "ui-ux-designer",
+      "title": "check-tokens MOTION_COMMIT to S2-029's approved artifact_version (only if S2-026 did not already point it there)",
+      "business_objective": "Close the check-tokens motion-equality window before S2-017 requires check-tokens to exit 0.",
+      "dependencies": [
+        "S2-026",
+        "S2-029"
+      ],
+      "scope": [
+        "Move MOTION_COMMIT and its header comment in design/design-system/tools/check-tokens.mjs to S2-029's approved artifact_version",
+        "If S2-026 already set it there, the orchestrator marks this task deferred with that reason"
+      ],
+      "out_of_scope": [
+        "Any other check-tokens logic",
+        "design/motion/**"
+      ],
+      "deliverables": [
+        "design/design-system/tools/check-tokens.mjs (constant and comment)",
+        "check-tokens output"
+      ],
+      "acceptance_criteria": [
+        "`node design/design-system/tools/check-tokens.mjs` exits 0 with MOTION_COMMIT = S2-029's artifact_version (output attached)",
+        "`git diff` touches only the MOTION_COMMIT constant and its header comment",
+        "Creative reviewer confirms the baseline points at an approved motion artifact (lightweight check, G-09 binding)"
+      ],
+      "required_tests": [
+        "check-tokens.mjs run"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "None.",
+      "accessibility": "None.",
+      "performance": "None.",
+      "owned_paths": [
+        "design/design-system/tools/check-tokens.mjs (MOTION_COMMIT constant and header comment only)"
+      ],
+      "traceability": [
+        "PD-023",
+        "R-063"
+      ]
     }
   ],
   "defects": [
@@ -10498,7 +10834,7 @@
       "summary": "12 HTML-sink forms still not flagged by lint (template-literal/variable keys, Reflect.set, Object.defineProperty, setHTMLUnsafe, parseHTMLUnsafe, createContextualFragment, document[\"write\"], el[\"insertAdjacentHTML\"], Object.assign(el,var), destructuring target, Astro spread set:html); not in ACs",
       "report": "evidence/tests/QA-S2-005-02.json",
       "found_in": "679b747",
-      "carried_to": "planner to route (backlog hardening)"
+      "carried_to": "S2-031 (S3, P3; PD-023)"
     },
     {
       "id": "DEF-S2-027-01",
@@ -10510,7 +10846,7 @@
       "summary": "§5 C2 Why Home example should be conditional on chapter 1 heading position at page top (at/above line: IO callback gives chapter 1 without scrollend); widen qualifier, limit no-scrollend parenthesis, mirror in §17. Text only; next portfolio.md touch, not required before S3-015",
       "report": "evidence/reviews/REV-S2-027-01.json",
       "found_in": "5828b4a",
-      "carried_to": "planner to route (next motion touch)"
+      "carried_to": "S2-029 (PD-023)"
     },
     {
       "id": "DEF-S2-008-01",
@@ -10534,7 +10870,7 @@
       "summary": "tests/qa/run-playwright.mjs --server preview fails ENOENT when test-results/ is missing",
       "report": "evidence/tests/QA-S2-008-01.json",
       "found_in": "3a5165f",
-      "carried_to": "qa-performance harness fix (next QA touch)"
+      "carried_to": "S2-017 AC; qa-performance fixes on first tests/qa/ touch (PD-023)"
     },
     {
       "id": "DEF-S2-004-01",
@@ -10546,7 +10882,7 @@
       "summary": "Missing-renderer gate enforced by npm run check only (build exits 0 because no page imports registry); done-gate/CI must run npm run check",
       "report": "evidence/tests/QA-S2-004-01.json",
       "found_in": "ef99b25",
-      "carried_to": "planner: S2-017 CI must run npm run check"
+      "carried_to": "S2-017 AC (PD-023)"
     },
     {
       "id": "DEF-S2-021-02",
@@ -10558,7 +10894,7 @@
       "summary": "validateUrl FORBIDDEN_RAW omits U+061C and U+180E (061C accepted percent-encoded in path; 180E silently dropped from host)",
       "report": "evidence/tests/QA-S2-021-01.json",
       "found_in": "98f8322",
-      "carried_to": "planner to route (S2-005 library hardening)"
+      "carried_to": "S2-028 (PD-023)"
     },
     {
       "id": "DEF-S2-021-03",
@@ -10570,7 +10906,7 @@
       "summary": "Registry Email constructor does not delegate to validateEmail; accepts bidi/ZW/NUL/NEL chars, a@b..co, trailing dot, IP literal (7/7 rejected by validateEmail); site_settings.email feeds mailto",
       "report": "evidence/tests/QA-S2-021-01.json",
       "found_in": "98f8322",
-      "carried_to": "planner to route before S2-007/S2-011 contact binding"
+      "carried_to": "S2-028 (PD-023)"
     },
     {
       "id": "DEF-S2-021-04",

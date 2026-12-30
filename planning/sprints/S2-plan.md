@@ -291,3 +291,17 @@ This section changes no existing task status.
 - **Graph:** S3-009 += S2-026; S3-010 += S2-026; S3-011 += S2-026, S2-027; S3-012 += S2-026; S3-015 += S2-027.
 - **Lanes now:** Lane U is S2-024 (owns design/design-system/**, design/prototypes/ui-home/**, home README rows and the page viewer.md §2 / watermark.md / ui-portfolio tokens.css rows). Lane M is S2-027 (owns design/motion/portfolio.md, signature-spec.md and budgets.md only). They are disjoint. Lane B (fullstack) is unchanged.
 - **Order:** S2-024 ∥ S2-027 → creative reviews → commit S2-024 before S2-027 → S2-026 → creative review → S3-009/010/011/012/015. Between S2-027's commit and S2-026, check-tokens has one expected FAIL (motion equality); every other check must pass.
+
+## 18. Open-item routing and next lanes (2026-12-30; PD-023)
+
+- **New tasks:** S2-028 (registry Email → validateEmail, URL U+061C/U+180E, legal body literals; fullstack, XS, ready), S2-029 (motion CR: C2 keydown recompute OQ-A + DEF-S2-027-01; motion, XS, ready), S2-030 (check-budgets url() follow-ups DEF-S2-025-01/-02; fullstack, XS, ready once S2-025 is done), S2-031 (lint bypass hardening DEF-S2-005-03; S3, P3, optional), S2-032 (MOTION_COMMIT → S2-029, only if S2-026 did not already; backlog).
+- **S2-026** absorbs REV-S2-024-01 DEF-S2-024-01 (+O-6) and OQ-1..OQ-4 (now M) and is ready. **S2-017** gains `npm run check` (DEF-S2-004-01) and the run-playwright ENOENT fix (DEF-S2-013-H1). **S2-007** gains a seed `validateEmail` AC.
+- **Graph:** S2-010 += S2-028; S2-011 += S2-028, S2-030; S2-017 += S2-028, S2-030; S3-015 += S2-026, S2-029.
+- **Ready now:** S2-003, S2-007, S2-009, S2-028 (fullstack-builder); S2-030 (fullstack, after S2-025 done); S2-026 (ui-ux, after S2-024 done); S2-029 (motion).
+- **Lanes (disjoint owned_paths; worktrees):**
+  - B1 S2-003: scripts/build-tokens.mjs, src/styles/, src/assets/fonts/, public/fonts/, config/eslint/tokens.mjs, tests/unit/tokens/; the only lane that may edit package.json scripts / the prebuild chain. Object `$value` (elevation.easel.chamfer) emits one custom property per leaf (AC6).
+  - B2 S2-007: src/content/, src/lib/data/static/, src/lib/data/types.ts, tests/unit/seed/.
+  - B3 S2-028 then S2-030 (both XS, one builder): src/lib/content/types.ts (Email), src/lib/security/sanitise/url.ts, src/sections/definitions/pages.ts (one line), tests/unit/content/ (new file), tests/unit/sanitise/url*.test.ts; then scripts/check-budgets.mjs, tests/unit/check-budgets/.
+  - B4 S2-009: src/motion/*, src/scripts-client/tier-bootstrap.ts, tests/unit/motion/, docs/technical/motion-budget.md, docs/technical/S0-adr-concurrence.md (additions).
+  - U S2-026 (ui-ux) and M S2-029 (motion): disjoint; commit S2-026 before S2-029 (PD-023).
+- **S2-008 rework serialisation:** S2-008 owns tests/integration/security/ (the secrets guard lives there), src/lib/security/headers.ts, astro.config.mjs and cloudflare.config.ts. No new lane touches those files; B3 touches src/lib/security/sanitise/url.ts only, which is disjoint. B4's bootstrap script must not be hand-inlined outside the S2-008 hash pipeline; merge B4 after the S2-008 rework lands and rerun the built-_headers test on the merge. If capacity is limited, order B1, B2, B3, B4 (S2-003 and S2-007 gate S2-010 on the critical path).
