@@ -8,7 +8,8 @@
     "S2-008",
     "S2-025",
     "S2-024",
-    "S2-021"
+    "S2-021",
+    "S2-027"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
@@ -293,6 +294,10 @@
     "S2-021": {
       "qa": 1,
       "history": []
+    },
+    "S2-027": {
+      "creative": 1,
+      "history": []
     }
   },
   "last_checkpoint": "76439cf",
@@ -360,5 +365,5 @@
     "2026-12-18: three agents (QA S2-002/005/006, S2-014 review, S2-022 designer) idle >40 min on pending tool calls (likely permission prompts); not bypassed; awaiting owner.",
     "2026-12-30: session restarted; resumed QA S2-002/005/006, S2-014 review, S2-022 designer. S2-022 handoff 11/13 ACs met; OD-004 widens owned_paths for two stale 250 ms lines."
   ],
-  "updated_at": "2026-12-30T17:30:02.114Z"
+  "updated_at": "2026-12-30T17:35:00.066Z"
 }

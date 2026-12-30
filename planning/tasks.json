@@ -4200,11 +4200,19 @@
       "security": "n/a (design text only).",
       "accessibility": "Keeps the chip bar current-chip state correct for keyboard Home/PageUp users (focus order and state exposure at build, WCAG 2.4.3 / 4.1.2); no reduced-motion rule changes.",
       "performance": "n/a (text only; no budget value changes).",
-      "evidence": {},
+      "evidence": {
+        "commits": [
+          "5828b4a"
+        ],
+        "notes": [
+          "Committed after S2-024 (25ffa39) per PD-022. check-tokens: single expected FAIL design/motion/ differs from 1e56ddc (R-062/R-063 window until S2-026)",
+          "Designer OQ-A: optional keydown Home/PageUp recompute for Safari<26.2 not added (new listener) - reviewer to rule"
+        ]
+      },
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
-      "status": "ready",
+      "status": "in_review",
       "owned_paths": [
         "design/motion/portfolio.md (§2.3 Film pill press row, §5 C2 Why/Backstop, §11 item 16, change table)",
         "design/motion/signature-spec.md (header line 3 only)",
@@ -4217,7 +4225,8 @@
         "PD-022",
         "R-062",
         "R-063"
-      ]
+      ],
+      "artifact_version": "5828b4a"
     },
     {
       "id": "S3-001",
