@@ -2372,13 +2372,31 @@
           "Merged at 3a5165f. Orchestrator: lint 0, build 0 (RUN headers, budgets PASS), vitest 855/857 with 2 ESLint 5 s timeouts (DEF-S2-021-01, isolated rerun pass)",
           "Builder: CSP split into header policy (all non-script/style directives incl. frame-ancestors) + Astro hashed meta (script-src/style-src); style-src-attr unsafe-inline for Picture LQIP (OD-002); concurrence ADR-0018 d2 CONCUR, d4 CONCUR-WITH-CONDITIONS, PD-010 CONCUR",
           "QA attempt 1 PASS 12/12 at 3a5165f (QA-S2-008-01), but QA reports AC3 \"module reachable from src/studio or src/scripts-client\" only partly met (DEF-S2-008-01). Orchestrator does not tick AC3; rework attempt 2 to walk the import graph (OD-007)",
-          "Rework merged at dab3b84 (secrets guard walks import graph). Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1071/1071. QA attempt 2 dispatched"
+          "Rework merged at dab3b84 (secrets guard walks import graph). Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1071/1071. QA attempt 2 dispatched",
+          "QA attempt 2 PASS 8/8 at dab3b84; AC3 now fully met (OD-007 closed)"
         ],
         "tests": [
-          "evidence/tests/QA-S2-008-01.json"
-        ]
+          "evidence/tests/QA-S2-008-01.json",
+          "evidence/tests/QA-S2-008-02.json"
+        ],
+        "artifacts": [
+          "src/lib/security/headers.ts",
+          "scripts/build-headers.mjs",
+          "public/_headers",
+          "tests/integration/security/secrets-guard.ts",
+          "docs/technical/security-headers.md"
+        ],
+        "acceptance": {
+          "AC1 C-0015-2 (public static part): a test against the ": "PASS - evidence/tests/QA-S2-008-01.md",
+          "AC2 C-0015-3 (home): public CSP has no unsafe-inline/u": "PASS - evidence/tests/QA-S2-008-01.md",
+          "AC3 C-0015-6: a secrets guard test fails when a fixtur": "PASS - evidence/tests/QA-S2-008-01.md + QA-S2-008-02.md (AC3 import graph, DEF-S2-008-01 verified)",
+          "AC4 The header table is the single source for both `_h": "PASS - evidence/tests/QA-S2-008-01.md",
+          "AC5 Built `_headers` (ADR-0018): a test reads `.cloudf": "PASS - evidence/tests/QA-S2-008-01.md",
+          "AC6 ADR-0003 / ADR-0008 / ADR-0018 (sessions and image": "PASS - evidence/tests/QA-S2-008-01.md",
+          "AC7 PD-010: cloudflare.config.ts declares no bindings ": "PASS - evidence/tests/QA-S2-008-01.md"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -9110,9 +9128,18 @@
     },
     {
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "8084a3d",
+      "evidence": {
+        "commits": [
+          "f40252b",
+          "8084a3d"
+        ],
+        "notes": [
+          "Merged at 8084a3d. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1259/1259",
+          "Builder AC3 note: already percent-encoded %D8%9C accepted like encoded U+202E (inert); raw rejected"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "id": "S2-028",
@@ -10963,13 +10990,16 @@
       "id": "DEF-S2-008-01",
       "task_id": "S2-008",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-008-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "Secrets guard scans src/studio and src/scripts-client directory trees but does not follow imports; a secret in src/lib/server imported from src/studio passes (AC3 \"module reachable from\" partly met)",
       "report": "evidence/tests/QA-S2-008-01.json",
       "found_in": "3a5165f",
-      "carried_to": "S2-008 rework attempt 2 (OD-007)"
+      "carried_to": "S2-008 rework attempt 2 (OD-007)",
+      "fixed_in": "e369a29",
+      "verified_in": "dab3b84",
+      "verification_note": "Verified in QA-S2-008-02"
     },
     {
       "id": "DEF-S2-013-H1",
@@ -11078,6 +11108,18 @@
       "report": "planning/tasks.json S2-003 evidence notes",
       "found_in": "14b9f2a",
       "carried_to": "planner to route (before S2-010)"
+    },
+    {
+      "id": "DEF-S2-008-02",
+      "task_id": "S2-008",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-008-02)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Builder guard tests do not pin .js->.ts resolution, ~/ alias or require(); mutants survive (behaviour correct; QA probes P1b/P3/P7 cover)",
+      "report": "evidence/tests/QA-S2-008-02.json",
+      "found_in": "dab3b84",
+      "carried_to": "planner to route (low)"
     }
   ]
 }

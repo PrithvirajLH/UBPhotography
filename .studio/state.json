@@ -4,7 +4,6 @@
   "phase": "sprint_active",
   "current_sprint": "S2",
   "active_tasks": [
-    "S2-008",
     "S2-003",
     "S2-007",
     "S2-028",
@@ -270,6 +269,12 @@
           "artifact_version": "3a5165f",
           "verdict": "PASS (AC3 partial; rework)",
           "record": "evidence/tests/QA-S2-008-01.json"
+        },
+        {
+          "attempt": 2,
+          "artifact_version": "dab3b84",
+          "verdict": "PASS",
+          "record": "evidence/tests/QA-S2-008-02.json"
         }
       ]
     },
@@ -352,6 +357,7 @@
       "history": []
     },
     "S2-028": {
+      "qa": 1,
       "history": []
     },
     "S2-030": {
@@ -433,5 +439,5 @@
     "2026-12-18: three agents (QA S2-002/005/006, S2-014 review, S2-022 designer) idle >40 min on pending tool calls (likely permission prompts); not bypassed; awaiting owner.",
     "2026-12-30: session restarted; resumed QA S2-002/005/006, S2-014 review, S2-022 designer. S2-022 handoff 11/13 ACs met; OD-004 widens owned_paths for two stale 250 ms lines."
   ],
-  "updated_at": "2026-12-30T18:30:20.356Z"
+  "updated_at": "2026-12-30T18:32:01.291Z"
 }
