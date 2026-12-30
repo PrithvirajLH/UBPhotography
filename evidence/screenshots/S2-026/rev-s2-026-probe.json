@@ -1,0 +1,5851 @@
+{
+ "playwright": "1.66.0",
+ "base": "http://127.0.0.1:4291/ui-portfolio/",
+ "artifact_version": "8e5a88a",
+ "film": {
+  "320x568": {
+   "poster": {
+    "vw": 320,
+    "docW": 320,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 320,
+     "b": 410,
+     "w": 320,
+     "h": 354
+    },
+    "picture": {
+     "x": 0,
+     "r": 320,
+     "y": 126.6,
+     "b": 339.6
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 108,
+       "y": 6,
+       "r": 204,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 212,
+       "y": 6,
+       "r": 256,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 264,
+       "y": 6,
+       "r": 308,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "More",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 248,
+       "y": 460,
+       "r": 312,
+       "b": 504,
+       "w": 64,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 512,
+       "r": 68,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film 0:42",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 88,
+       "y": 518,
+       "r": 232,
+       "b": 562,
+       "w": 144,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 252,
+       "y": 512,
+       "r": 308,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 464.6,
+       "r": 304,
+       "b": 484.9,
+       "w": 288,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     },
+     {
+      "k": "captext",
+      "b": {
+       "x": 16,
+       "y": 420,
+       "r": 304,
+       "b": 460.6,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "A short clip from the evening. Never plays on its own."
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Play film 0:42",
+      "g": 20
+     },
+     {
+      "a": "Play film 0:42",
+      "z": "Next photograph",
+      "g": 20
+     }
+    ],
+    "minCtl": 44,
+    "active": "Close viewer",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-collapsed"
+   },
+   "loading": {
+    "vw": 320,
+    "docW": 320,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 320,
+     "b": 410,
+     "w": 320,
+     "h": 354
+    },
+    "picture": {
+     "x": 0,
+     "r": 320,
+     "y": 126.6,
+     "b": 339.6
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 108,
+       "y": 6,
+       "r": 204,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 212,
+       "y": 6,
+       "r": 256,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 264,
+       "y": 6,
+       "r": 308,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "More",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 248,
+       "y": 460,
+       "r": 312,
+       "b": 504,
+       "w": 64,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 512,
+       "r": 68,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Loading film",
+      "dis": "true",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 77.5,
+       "y": 518,
+       "r": 242.5,
+       "b": 562,
+       "w": 165,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 252,
+       "y": 512,
+       "r": 308,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 464.6,
+       "r": 304,
+       "b": 484.9,
+       "w": 288,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     },
+     {
+      "k": "captext",
+      "b": {
+       "x": 16,
+       "y": 420,
+       "r": 304,
+       "b": 460.6,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "A short clip from the evening. Never plays on its own."
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Loading film",
+      "g": 9.5
+     },
+     {
+      "a": "Loading film",
+      "z": "Next photograph",
+      "g": 9.5
+     }
+    ],
+    "minCtl": 44,
+    "active": "Loading film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-collapsed film-loading"
+   },
+   "playing": {
+    "vw": 320,
+    "docW": 320,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 320,
+     "b": 410,
+     "w": 320,
+     "h": 354
+    },
+    "picture": {
+     "x": 0,
+     "r": 320,
+     "y": 126.6,
+     "b": 339.6
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 108,
+       "y": 6,
+       "r": 204,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 212,
+       "y": 6,
+       "r": 256,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 264,
+       "y": 6,
+       "r": 308,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 512,
+       "r": 68,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Pause film",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 86,
+       "y": 518,
+       "r": 130,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 138,
+       "y": 518,
+       "r": 182,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 190,
+       "y": 518,
+       "r": 234,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 252,
+       "y": 512,
+       "r": 308,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 16,
+       "y": 420,
+       "r": 304,
+       "b": 460.6,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 464.6,
+       "r": 304,
+       "b": 484.9,
+       "w": 288,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Pause film",
+      "g": 18
+     },
+     {
+      "a": "Pause film",
+      "z": "Captions",
+      "g": 8
+     },
+     {
+      "a": "Captions",
+      "z": "Full screen",
+      "g": 8
+     },
+     {
+      "a": "Full screen",
+      "z": "Next photograph",
+      "g": 18
+     }
+    ],
+    "minCtl": 44,
+    "active": "Pause film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-collapsed film-playing"
+   },
+   "slideshowPress": {
+    "playing": true,
+    "name": "Play slideshow",
+    "note": "Unavailable while this film is open. Step to another item to use it."
+   },
+   "stepAway": {
+    "cls": "viewer",
+    "slideshowDis": null,
+    "midLen": 0
+   },
+   "paused": {
+    "vw": 320,
+    "docW": 320,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 320,
+     "b": 410,
+     "w": 320,
+     "h": 354
+    },
+    "picture": {
+     "x": 0,
+     "r": 320,
+     "y": 126.6,
+     "b": 339.6
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 108,
+       "y": 6,
+       "r": 204,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 212,
+       "y": 6,
+       "r": 256,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 264,
+       "y": 6,
+       "r": 308,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 512,
+       "r": 68,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 86,
+       "y": 518,
+       "r": 130,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 138,
+       "y": 518,
+       "r": 182,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 190,
+       "y": 518,
+       "r": 234,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 252,
+       "y": 512,
+       "r": 308,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 16,
+       "y": 420,
+       "r": 304,
+       "b": 460.6,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 464.6,
+       "r": 304,
+       "b": 484.9,
+       "w": 288,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Play film",
+      "g": 18
+     },
+     {
+      "a": "Play film",
+      "z": "Captions",
+      "g": 8
+     },
+     {
+      "a": "Captions",
+      "z": "Full screen",
+      "g": 8
+     },
+     {
+      "a": "Full screen",
+      "z": "Next photograph",
+      "g": 18
+     }
+    ],
+    "minCtl": 44,
+    "active": "Play film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-collapsed film-playing"
+   },
+   "ended": {
+    "vw": 320,
+    "docW": 320,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 320,
+     "b": 410,
+     "w": 320,
+     "h": 354
+    },
+    "picture": {
+     "x": 0,
+     "r": 320,
+     "y": 126.6,
+     "b": 339.6
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 108,
+       "y": 6,
+       "r": 204,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 212,
+       "y": 6,
+       "r": 256,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 264,
+       "y": 6,
+       "r": 308,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 512,
+       "r": 68,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film again",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 86,
+       "y": 518,
+       "r": 130,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 138,
+       "y": 518,
+       "r": 182,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 190,
+       "y": 518,
+       "r": 234,
+       "b": 562,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 252,
+       "y": 512,
+       "r": 308,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 16,
+       "y": 420,
+       "r": 304,
+       "b": 460.6,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": ""
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 464.6,
+       "r": 304,
+       "b": 484.9,
+       "w": 288,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Play film again",
+      "g": 18
+     },
+     {
+      "a": "Play film again",
+      "z": "Captions",
+      "g": 8
+     },
+     {
+      "a": "Captions",
+      "z": "Full screen",
+      "g": 8
+     },
+     {
+      "a": "Full screen",
+      "z": "Next photograph",
+      "g": 18
+     }
+    ],
+    "minCtl": 44,
+    "active": "Play film again",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-collapsed film-playing"
+   },
+   "error": {
+    "vw": 320,
+    "docW": 320,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 320,
+     "b": 410,
+     "w": 320,
+     "h": 354
+    },
+    "picture": {
+     "x": 0,
+     "r": 320,
+     "y": 126.6,
+     "b": 339.6
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 108,
+       "y": 6,
+       "r": 204,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 212,
+       "y": 6,
+       "r": 256,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 264,
+       "y": 6,
+       "r": 308,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 512,
+       "r": 68,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Try again",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 108.8,
+       "y": 518,
+       "r": 211.2,
+       "b": 562,
+       "w": 102.4,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 252,
+       "y": 512,
+       "r": 308,
+       "b": 568,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "ferr",
+      "b": {
+       "x": 16,
+       "y": 420,
+       "r": 304,
+       "b": 460.6,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "This film could not be played. Check your connection and try again."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 464.6,
+       "r": 304,
+       "b": 484.9,
+       "w": 288,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Try again",
+      "g": 40.8
+     },
+     {
+      "a": "Try again",
+      "z": "Next photograph",
+      "g": 40.8
+     }
+    ],
+    "minCtl": 44,
+    "active": "Try again",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     "This film could not be played."
+    ],
+    "cls": "viewer is-collapsed film-error"
+   }
+  },
+  "390x844": {
+   "poster": {
+    "vw": 390,
+    "docW": 390,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 390,
+     "b": 686,
+     "w": 390,
+     "h": 630
+    },
+    "picture": {
+     "x": 0,
+     "r": 390,
+     "y": 241,
+     "b": 501
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 178,
+       "y": 6,
+       "r": 274,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 282,
+       "y": 6,
+       "r": 326,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 334,
+       "y": 6,
+       "r": 378,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 788,
+       "r": 68,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film 0:42",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 104.9,
+       "y": 794,
+       "r": 285.1,
+       "b": 838,
+       "w": 180.2,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 322,
+       "y": 788,
+       "r": 378,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 720.3,
+       "r": 374,
+       "b": 760.9,
+       "w": 358,
+       "h": 40.6
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     },
+     {
+      "k": "captext",
+      "b": {
+       "x": 16,
+       "y": 696,
+       "r": 374,
+       "b": 716.3,
+       "w": 358,
+       "h": 20.3
+      },
+      "t": "A short clip from the evening. Never plays on its own."
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Play film 0:42",
+      "g": 36.9
+     },
+     {
+      "a": "Play film 0:42",
+      "z": "Next photograph",
+      "g": 36.9
+     }
+    ],
+    "minCtl": 44,
+    "active": "Close viewer",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer"
+   },
+   "loading": {
+    "vw": 390,
+    "docW": 390,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 390,
+     "b": 686,
+     "w": 390,
+     "h": 630
+    },
+    "picture": {
+     "x": 0,
+     "r": 390,
+     "y": 241,
+     "b": 501
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 178,
+       "y": 6,
+       "r": 274,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 282,
+       "y": 6,
+       "r": 326,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 334,
+       "y": 6,
+       "r": 378,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 788,
+       "r": 68,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Loading film",
+      "dis": "true",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 108.5,
+       "y": 794,
+       "r": 281.5,
+       "b": 838,
+       "w": 173,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 322,
+       "y": 788,
+       "r": 378,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 720.3,
+       "r": 374,
+       "b": 760.9,
+       "w": 358,
+       "h": 40.6
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     },
+     {
+      "k": "captext",
+      "b": {
+       "x": 16,
+       "y": 696,
+       "r": 374,
+       "b": 716.3,
+       "w": 358,
+       "h": 20.3
+      },
+      "t": "A short clip from the evening. Never plays on its own."
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Loading film",
+      "g": 40.5
+     },
+     {
+      "a": "Loading film",
+      "z": "Next photograph",
+      "g": 40.5
+     }
+    ],
+    "minCtl": 44,
+    "active": "Loading film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer film-loading"
+   },
+   "playing": {
+    "vw": 390,
+    "docW": 390,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 390,
+     "b": 686,
+     "w": 390,
+     "h": 630
+    },
+    "picture": {
+     "x": 0,
+     "r": 390,
+     "y": 241,
+     "b": 501
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 178,
+       "y": 6,
+       "r": 274,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 282,
+       "y": 6,
+       "r": 326,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 334,
+       "y": 6,
+       "r": 378,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 788,
+       "r": 68,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Pause film",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 95,
+       "y": 794,
+       "r": 139,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 147,
+       "y": 794,
+       "r": 191,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 199,
+       "y": 794,
+       "r": 243,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 251,
+       "y": 794,
+       "r": 295,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 322,
+       "y": 788,
+       "r": 378,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 16,
+       "y": 696,
+       "r": 374,
+       "b": 736.6,
+       "w": 358,
+       "h": 40.6
+      },
+      "t": "Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 740.6,
+       "r": 374,
+       "b": 760.9,
+       "w": 358,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Pause film",
+      "g": 27
+     },
+     {
+      "a": "Pause film",
+      "z": "Captions",
+      "g": 8
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     },
+     {
+      "a": "Full screen",
+      "z": "Next photograph",
+      "g": 27
+     }
+    ],
+    "minCtl": 44,
+    "active": "Pause film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer film-playing"
+   },
+   "slideshowPress": {
+    "playing": true,
+    "name": "Play slideshow",
+    "note": "Unavailable while this film is open. Step to another item to use it."
+   },
+   "stepAway": {
+    "cls": "viewer",
+    "slideshowDis": null,
+    "midLen": 0
+   },
+   "paused": {
+    "vw": 390,
+    "docW": 390,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 390,
+     "b": 686,
+     "w": 390,
+     "h": 630
+    },
+    "picture": {
+     "x": 0,
+     "r": 390,
+     "y": 241,
+     "b": 501
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 178,
+       "y": 6,
+       "r": 274,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 282,
+       "y": 6,
+       "r": 326,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 334,
+       "y": 6,
+       "r": 378,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 788,
+       "r": 68,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 95,
+       "y": 794,
+       "r": 139,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 147,
+       "y": 794,
+       "r": 191,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 199,
+       "y": 794,
+       "r": 243,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 251,
+       "y": 794,
+       "r": 295,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 322,
+       "y": 788,
+       "r": 378,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 16,
+       "y": 696,
+       "r": 374,
+       "b": 736.6,
+       "w": 358,
+       "h": 40.6
+      },
+      "t": "Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 740.6,
+       "r": 374,
+       "b": 760.9,
+       "w": 358,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Play film",
+      "g": 27
+     },
+     {
+      "a": "Play film",
+      "z": "Captions",
+      "g": 8
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     },
+     {
+      "a": "Full screen",
+      "z": "Next photograph",
+      "g": 27
+     }
+    ],
+    "minCtl": 44,
+    "active": "Play film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer film-playing"
+   },
+   "ended": {
+    "vw": 390,
+    "docW": 390,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 390,
+     "b": 686,
+     "w": 390,
+     "h": 630
+    },
+    "picture": {
+     "x": 0,
+     "r": 390,
+     "y": 241,
+     "b": 501
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 178,
+       "y": 6,
+       "r": 274,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 282,
+       "y": 6,
+       "r": 326,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 334,
+       "y": 6,
+       "r": 378,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 788,
+       "r": 68,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film again",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 95,
+       "y": 794,
+       "r": 139,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 147,
+       "y": 794,
+       "r": 191,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 199,
+       "y": 794,
+       "r": 243,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 251,
+       "y": 794,
+       "r": 295,
+       "b": 838,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 322,
+       "y": 788,
+       "r": 378,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 16,
+       "y": 696,
+       "r": 374,
+       "b": 736.6,
+       "w": 358,
+       "h": 40.6
+      },
+      "t": ""
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 740.6,
+       "r": 374,
+       "b": 760.9,
+       "w": 358,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Play film again",
+      "g": 27
+     },
+     {
+      "a": "Play film again",
+      "z": "Captions",
+      "g": 8
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     },
+     {
+      "a": "Full screen",
+      "z": "Next photograph",
+      "g": 27
+     }
+    ],
+    "minCtl": 44,
+    "active": "Play film again",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer film-playing"
+   },
+   "error": {
+    "vw": 390,
+    "docW": 390,
+    "R": "102",
+    "photo": {
+     "x": 0,
+     "y": 56,
+     "r": 390,
+     "b": 686,
+     "w": 390,
+     "h": 630
+    },
+    "picture": {
+     "x": 0,
+     "r": 390,
+     "y": 241,
+     "b": 501
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 178,
+       "y": 6,
+       "r": 274,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 282,
+       "y": 6,
+       "r": 326,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 334,
+       "y": 6,
+       "r": 378,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 12,
+       "y": 788,
+       "r": 68,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Try again",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 143.8,
+       "y": 794,
+       "r": 246.2,
+       "b": 838,
+       "w": 102.4,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 322,
+       "y": 788,
+       "r": 378,
+       "b": 844,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "ferr",
+      "b": {
+       "x": 16,
+       "y": 696,
+       "r": 374,
+       "b": 736.6,
+       "w": 358,
+       "h": 40.6
+      },
+      "t": "This film could not be played. Check your connection and try again."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 16,
+       "y": 740.6,
+       "r": 374,
+       "b": 760.9,
+       "w": 358,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Previous photograph",
+      "z": "Try again",
+      "g": 75.8
+     },
+     {
+      "a": "Try again",
+      "z": "Next photograph",
+      "g": 75.8
+     }
+    ],
+    "minCtl": 44,
+    "active": "Try again",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     "This film could not be played."
+    ],
+    "cls": "viewer film-error"
+   }
+  },
+  "844x390": {
+   "poster": {
+    "vw": 844,
+    "docW": 844,
+    "R": "66",
+    "photo": {
+     "x": 56,
+     "y": 56,
+     "r": 788,
+     "b": 268,
+     "w": 732,
+     "h": 212
+    },
+    "picture": {
+     "y": 56,
+     "b": 268,
+     "x": 263,
+     "r": 581
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 632,
+       "y": 6,
+       "r": 728,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 736,
+       "y": 6,
+       "r": 780,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 6,
+       "r": 832,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 0,
+       "y": 134,
+       "r": 56,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film 0:42",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 331.9,
+       "y": 340,
+       "r": 512.1,
+       "b": 384,
+       "w": 180.2,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 134,
+       "r": 844,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "credit",
+      "b": {
+       "x": 56,
+       "y": 302.3,
+       "r": 788,
+       "b": 322.6,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     },
+     {
+      "k": "captext",
+      "b": {
+       "x": 56,
+       "y": 278,
+       "r": 788,
+       "b": 298.3,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "A short clip from the evening. Never plays on its own."
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [],
+    "minCtl": 44,
+    "active": "Close viewer",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-compact"
+   },
+   "loading": {
+    "vw": 844,
+    "docW": 844,
+    "R": "66",
+    "photo": {
+     "x": 56,
+     "y": 56,
+     "r": 788,
+     "b": 268,
+     "w": 732,
+     "h": 212
+    },
+    "picture": {
+     "y": 56,
+     "b": 268,
+     "x": 263,
+     "r": 581
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 632,
+       "y": 6,
+       "r": 728,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 736,
+       "y": 6,
+       "r": 780,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 6,
+       "r": 832,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 0,
+       "y": 134,
+       "r": 56,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Loading film",
+      "dis": "true",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 335.5,
+       "y": 340,
+       "r": 508.5,
+       "b": 384,
+       "w": 173,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 134,
+       "r": 844,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "credit",
+      "b": {
+       "x": 56,
+       "y": 302.3,
+       "r": 788,
+       "b": 322.6,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     },
+     {
+      "k": "captext",
+      "b": {
+       "x": 56,
+       "y": 278,
+       "r": 788,
+       "b": 298.3,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "A short clip from the evening. Never plays on its own."
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [],
+    "minCtl": 44,
+    "active": "Loading film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-compact film-loading"
+   },
+   "playing": {
+    "vw": 844,
+    "docW": 844,
+    "R": "66",
+    "photo": {
+     "x": 56,
+     "y": 56,
+     "r": 788,
+     "b": 268,
+     "w": 732,
+     "h": 212
+    },
+    "picture": {
+     "y": 56,
+     "b": 268,
+     "x": 263,
+     "r": 581
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 632,
+       "y": 6,
+       "r": 728,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 736,
+       "y": 6,
+       "r": 780,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 6,
+       "r": 832,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 0,
+       "y": 134,
+       "r": 56,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Pause film",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 102,
+       "y": 340,
+       "r": 146,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Seek",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": "0:12 of 0:42",
+      "b": {
+       "x": 198,
+       "y": 340,
+       "r": 542,
+       "b": 384,
+       "w": 344,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 594,
+       "y": 340,
+       "r": 638,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 646,
+       "y": 340,
+       "r": 690,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 698,
+       "y": 340,
+       "r": 742,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 134,
+       "r": 844,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 56,
+       "y": 278,
+       "r": 788,
+       "b": 298.3,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 56,
+       "y": 302.3,
+       "r": 788,
+       "b": 322.6,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Pause film",
+      "z": "Seek",
+      "g": 52
+     },
+     {
+      "a": "Seek",
+      "z": "Captions",
+      "g": 52
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     }
+    ],
+    "minCtl": 44,
+    "active": "Pause film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-compact film-playing"
+   },
+   "seekArrow": {
+    "vt": "0:13 of 0:42",
+    "counter": "9",
+    "stillFilm": true
+   },
+   "slideshowPress": {
+    "playing": true,
+    "name": "Play slideshow",
+    "note": "Unavailable while this film is open. Step to another item to use it."
+   },
+   "stepAway": {
+    "cls": "viewer is-compact",
+    "slideshowDis": null,
+    "midLen": 0
+   },
+   "paused": {
+    "vw": 844,
+    "docW": 844,
+    "R": "66",
+    "photo": {
+     "x": 56,
+     "y": 56,
+     "r": 788,
+     "b": 268,
+     "w": 732,
+     "h": 212
+    },
+    "picture": {
+     "y": 56,
+     "b": 268,
+     "x": 263,
+     "r": 581
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 632,
+       "y": 6,
+       "r": 728,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 736,
+       "y": 6,
+       "r": 780,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 6,
+       "r": 832,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 0,
+       "y": 134,
+       "r": 56,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 102,
+       "y": 340,
+       "r": 146,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Seek",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": "0:12 of 0:42",
+      "b": {
+       "x": 198,
+       "y": 340,
+       "r": 542,
+       "b": 384,
+       "w": 344,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 594,
+       "y": 340,
+       "r": 638,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 646,
+       "y": 340,
+       "r": 690,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 698,
+       "y": 340,
+       "r": 742,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 134,
+       "r": 844,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 56,
+       "y": 278,
+       "r": 788,
+       "b": 298.3,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 56,
+       "y": 302.3,
+       "r": 788,
+       "b": 322.6,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Play film",
+      "z": "Seek",
+      "g": 52
+     },
+     {
+      "a": "Seek",
+      "z": "Captions",
+      "g": 52
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     }
+    ],
+    "minCtl": 44,
+    "active": "Play film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-compact film-playing"
+   },
+   "ended": {
+    "vw": 844,
+    "docW": 844,
+    "R": "66",
+    "photo": {
+     "x": 56,
+     "y": 56,
+     "r": 788,
+     "b": 268,
+     "w": 732,
+     "h": 212
+    },
+    "picture": {
+     "y": 56,
+     "b": 268,
+     "x": 263,
+     "r": 581
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 632,
+       "y": 6,
+       "r": 728,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 736,
+       "y": 6,
+       "r": 780,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 6,
+       "r": 832,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 0,
+       "y": 134,
+       "r": 56,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film again",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 102,
+       "y": 340,
+       "r": 146,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Seek",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": "0:42 of 0:42",
+      "b": {
+       "x": 198,
+       "y": 340,
+       "r": 542,
+       "b": 384,
+       "w": 344,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 594,
+       "y": 340,
+       "r": 638,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 646,
+       "y": 340,
+       "r": 690,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 698,
+       "y": 340,
+       "r": 742,
+       "b": 384,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 134,
+       "r": 844,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 56,
+       "y": 278,
+       "r": 788,
+       "b": 298.3,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": ""
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 56,
+       "y": 302.3,
+       "r": 788,
+       "b": 322.6,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Play film again",
+      "z": "Seek",
+      "g": 52
+     },
+     {
+      "a": "Seek",
+      "z": "Captions",
+      "g": 52
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     }
+    ],
+    "minCtl": 44,
+    "active": "Play film again",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer is-compact film-playing"
+   },
+   "error": {
+    "vw": 844,
+    "docW": 844,
+    "R": "66",
+    "photo": {
+     "x": 56,
+     "y": 56,
+     "r": 788,
+     "b": 268,
+     "w": 732,
+     "h": 212
+    },
+    "picture": {
+     "y": 56,
+     "b": 268,
+     "x": 263,
+     "r": 581
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 632,
+       "y": 6,
+       "r": 728,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 736,
+       "y": 6,
+       "r": 780,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 6,
+       "r": 832,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 0,
+       "y": 134,
+       "r": 56,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Try again",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 370.8,
+       "y": 340,
+       "r": 473.2,
+       "b": 384,
+       "w": 102.4,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 788,
+       "y": 134,
+       "r": 844,
+       "b": 190,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "ferr",
+      "b": {
+       "x": 56,
+       "y": 278,
+       "r": 788,
+       "b": 298.3,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "This film could not be played. Check your connection and try again."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 56,
+       "y": 302.3,
+       "r": 788,
+       "b": 322.6,
+       "w": 732,
+       "h": 20.3
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [],
+    "minCtl": 44,
+    "active": "Try again",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     "This film could not be played."
+    ],
+    "cls": "viewer is-compact film-error"
+   }
+  },
+  "1440x900": {
+   "poster": {
+    "vw": 1440,
+    "docW": 1440,
+    "photo": {
+     "x": 72,
+     "y": 56,
+     "r": 1048,
+     "b": 844,
+     "w": 976,
+     "h": 788
+    },
+    "picture": {
+     "x": 72,
+     "r": 1048,
+     "y": 125,
+     "b": 775
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1228,
+       "y": 6,
+       "r": 1324,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1332,
+       "y": 6,
+       "r": 1376,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1384,
+       "y": 6,
+       "r": 1428,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 8,
+       "y": 422,
+       "r": 64,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film 0:42",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 469.9,
+       "y": 850,
+       "r": 650.1,
+       "b": 894,
+       "w": 180.2,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1056,
+       "y": 422,
+       "r": 1112,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "credit",
+      "b": {
+       "x": 1128,
+       "y": 131.8,
+       "r": 1416,
+       "b": 172.4,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     },
+     {
+      "k": "captext",
+      "b": {
+       "x": 1128,
+       "y": 72,
+       "r": 1416,
+       "b": 127.8,
+       "w": 288,
+       "h": 55.8
+      },
+      "t": "A short clip from the evening. Never plays on its own."
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [],
+    "minCtl": 44,
+    "active": "Close viewer",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer"
+   },
+   "loading": {
+    "vw": 1440,
+    "docW": 1440,
+    "photo": {
+     "x": 72,
+     "y": 56,
+     "r": 1048,
+     "b": 844,
+     "w": 976,
+     "h": 788
+    },
+    "picture": {
+     "x": 72,
+     "r": 1048,
+     "y": 125,
+     "b": 775
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1228,
+       "y": 6,
+       "r": 1324,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1332,
+       "y": 6,
+       "r": 1376,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1384,
+       "y": 6,
+       "r": 1428,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 8,
+       "y": 422,
+       "r": 64,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Loading film",
+      "dis": "true",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 473.5,
+       "y": 850,
+       "r": 646.5,
+       "b": 894,
+       "w": 173,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1056,
+       "y": 422,
+       "r": 1112,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "credit",
+      "b": {
+       "x": 1128,
+       "y": 131.8,
+       "r": 1416,
+       "b": 172.4,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     },
+     {
+      "k": "captext",
+      "b": {
+       "x": 1128,
+       "y": 72,
+       "r": 1416,
+       "b": 127.8,
+       "w": 288,
+       "h": 55.8
+      },
+      "t": "A short clip from the evening. Never plays on its own."
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [],
+    "minCtl": 44,
+    "active": "Loading film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer film-loading"
+   },
+   "playing": {
+    "vw": 1440,
+    "docW": 1440,
+    "photo": {
+     "x": 72,
+     "y": 56,
+     "r": 1048,
+     "b": 844,
+     "w": 976,
+     "h": 788
+    },
+    "picture": {
+     "x": 72,
+     "r": 1048,
+     "y": 125,
+     "b": 775
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1228,
+       "y": 6,
+       "r": 1324,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1332,
+       "y": 6,
+       "r": 1376,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1384,
+       "y": 6,
+       "r": 1428,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 8,
+       "y": 422,
+       "r": 64,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Pause film",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 240,
+       "y": 850,
+       "r": 284,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Seek",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": "0:12 of 0:42",
+      "b": {
+       "x": 336,
+       "y": 850,
+       "r": 680,
+       "b": 894,
+       "w": 344,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 732,
+       "y": 850,
+       "r": 776,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 784,
+       "y": 850,
+       "r": 828,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 836,
+       "y": 850,
+       "r": 880,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1056,
+       "y": 422,
+       "r": 1112,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 1128,
+       "y": 72,
+       "r": 1416,
+       "b": 155.7,
+       "w": 288,
+       "h": 83.7
+      },
+      "t": "Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 1128,
+       "y": 159.7,
+       "r": 1416,
+       "b": 200.3,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Pause film",
+      "z": "Seek",
+      "g": 52
+     },
+     {
+      "a": "Seek",
+      "z": "Captions",
+      "g": 52
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     }
+    ],
+    "minCtl": 44,
+    "active": "Pause film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer film-playing"
+   },
+   "seekArrow": {
+    "vt": "0:13 of 0:42",
+    "counter": "9",
+    "stillFilm": true
+   },
+   "slideshowPress": {
+    "playing": true,
+    "name": "Play slideshow",
+    "note": "Unavailable while this film is open. Step to another item to use it."
+   },
+   "stepAway": {
+    "cls": "viewer",
+    "slideshowDis": null,
+    "midLen": 0
+   },
+   "paused": {
+    "vw": 1440,
+    "docW": 1440,
+    "photo": {
+     "x": 72,
+     "y": 56,
+     "r": 1048,
+     "b": 844,
+     "w": 976,
+     "h": 788
+    },
+    "picture": {
+     "x": 72,
+     "r": 1048,
+     "y": 125,
+     "b": 775
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1228,
+       "y": 6,
+       "r": 1324,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1332,
+       "y": 6,
+       "r": 1376,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1384,
+       "y": 6,
+       "r": 1428,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 8,
+       "y": 422,
+       "r": 64,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 240,
+       "y": 850,
+       "r": 284,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Seek",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": "0:12 of 0:42",
+      "b": {
+       "x": 336,
+       "y": 850,
+       "r": 680,
+       "b": 894,
+       "w": 344,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 732,
+       "y": 850,
+       "r": 776,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 784,
+       "y": 850,
+       "r": 828,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 836,
+       "y": 850,
+       "r": 880,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1056,
+       "y": 422,
+       "r": 1112,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 1128,
+       "y": 72,
+       "r": 1416,
+       "b": 155.7,
+       "w": 288,
+       "h": 83.7
+      },
+      "t": "Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 1128,
+       "y": 159.7,
+       "r": 1416,
+       "b": 200.3,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Play film",
+      "z": "Seek",
+      "g": 52
+     },
+     {
+      "a": "Seek",
+      "z": "Captions",
+      "g": 52
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     }
+    ],
+    "minCtl": 44,
+    "active": "Play film",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer film-playing"
+   },
+   "ended": {
+    "vw": 1440,
+    "docW": 1440,
+    "photo": {
+     "x": 72,
+     "y": 56,
+     "r": 1048,
+     "b": 844,
+     "w": 976,
+     "h": 788
+    },
+    "picture": {
+     "x": 72,
+     "r": 1048,
+     "y": 125,
+     "b": 775
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1228,
+       "y": 6,
+       "r": 1324,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": "true",
+      "desc": "v-film-note",
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1332,
+       "y": 6,
+       "r": 1376,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1384,
+       "y": 6,
+       "r": 1428,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 8,
+       "y": 422,
+       "r": 64,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Play film again",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 240,
+       "y": 850,
+       "r": 284,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Seek",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": "0:42 of 0:42",
+      "b": {
+       "x": 336,
+       "y": 850,
+       "r": 680,
+       "b": 894,
+       "w": 344,
+       "h": 44
+      }
+     },
+     {
+      "n": "Captions",
+      "dis": null,
+      "desc": null,
+      "pressed": "true",
+      "vt": null,
+      "b": {
+       "x": 732,
+       "y": 850,
+       "r": 776,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Mute",
+      "dis": null,
+      "desc": null,
+      "pressed": "false",
+      "vt": null,
+      "b": {
+       "x": 784,
+       "y": 850,
+       "r": 828,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Full screen",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 836,
+       "y": 850,
+       "r": 880,
+       "b": 894,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1056,
+       "y": 422,
+       "r": 1112,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "cues",
+      "b": {
+       "x": 1128,
+       "y": 72,
+       "r": 1416,
+       "b": 155.7,
+       "w": 288,
+       "h": 83.7
+      },
+      "t": ""
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 1128,
+       "y": 159.7,
+       "r": 1416,
+       "b": 200.3,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [
+     {
+      "a": "Play film again",
+      "z": "Seek",
+      "g": 52
+     },
+     {
+      "a": "Seek",
+      "z": "Captions",
+      "g": 52
+     },
+     {
+      "a": "Captions",
+      "z": "Mute",
+      "g": 8
+     },
+     {
+      "a": "Mute",
+      "z": "Full screen",
+      "g": 8
+     }
+    ],
+    "minCtl": 44,
+    "active": "Play film again",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     ""
+    ],
+    "cls": "viewer film-playing"
+   },
+   "error": {
+    "vw": 1440,
+    "docW": 1440,
+    "photo": {
+     "x": 72,
+     "y": 56,
+     "r": 1048,
+     "b": 844,
+     "w": 976,
+     "h": 788
+    },
+    "picture": {
+     "x": 72,
+     "r": 1048,
+     "y": 125,
+     "b": 775
+    },
+    "ctl": [
+     {
+      "n": "Play slideshow",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1228,
+       "y": 6,
+       "r": 1324,
+       "b": 50,
+       "w": 96,
+       "h": 44
+      }
+     },
+     {
+      "n": "Zoom in",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1332,
+       "y": 6,
+       "r": 1376,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Close viewer",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1384,
+       "y": 6,
+       "r": 1428,
+       "b": 50,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "n": "Previous photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 8,
+       "y": 422,
+       "r": 64,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     },
+     {
+      "n": "Try again",
+      "dis": null,
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 508.8,
+       "y": 850,
+       "r": 611.2,
+       "b": 894,
+       "w": 102.4,
+       "h": 44
+      }
+     },
+     {
+      "n": "Next photograph",
+      "dis": "false",
+      "desc": null,
+      "pressed": null,
+      "vt": null,
+      "b": {
+       "x": 1056,
+       "y": 422,
+       "r": 1112,
+       "b": 478,
+       "w": 56,
+       "h": 56
+      }
+     }
+    ],
+    "extra": [
+     {
+      "k": "ferr",
+      "b": {
+       "x": 1128,
+       "y": 72,
+       "r": 1416,
+       "b": 155.7,
+       "w": 288,
+       "h": 83.7
+      },
+      "t": "This film could not be played. Check your connection and try again."
+     },
+     {
+      "k": "credit",
+      "b": {
+       "x": 1128,
+       "y": 159.7,
+       "r": 1416,
+       "b": 200.3,
+       "w": 288,
+       "h": 40.6
+      },
+      "t": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image"
+     }
+    ],
+    "overPhoto": [],
+    "overPic": [],
+    "gaps": [],
+    "minCtl": 44,
+    "active": "Try again",
+    "status": [
+     "Film 9 of 15: The evening, in motion",
+     "This film could not be played."
+    ],
+    "cls": "viewer film-error"
+   }
+  }
+ },
+ "pill": {
+  "320x568": {
+   "name": "Play film 0:42",
+   "visible": "Play film",
+   "w": 144,
+   "h": 44,
+   "padR": 21,
+   "labelL_minus_pillL": 59,
+   "disc_to_label": 10,
+   "disc_to_border": 9,
+   "toPrev": 20,
+   "toNext": 20,
+   "truncated": false,
+   "loading": {
+    "name": "Loading film",
+    "visible": "Loading film",
+    "w": 165,
+    "h": 44,
+    "padR": 13,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 9.5,
+    "toNext": 9.5,
+    "truncated": false,
+    "active": "Loading film",
+    "lock": [
+     "true",
+     "true"
+    ]
+   },
+   "afterLoad": {
+    "active": "Pause film",
+    "set": "3"
+   }
+  },
+  "390x844": {
+   "name": "Play film 0:42",
+   "visible": "Play film 0:42",
+   "w": 180.2,
+   "h": 44,
+   "padR": 21,
+   "labelL_minus_pillL": 59,
+   "disc_to_label": 10,
+   "disc_to_border": 9,
+   "toPrev": 36.9,
+   "toNext": 36.9,
+   "truncated": false,
+   "loading": {
+    "name": "Loading film",
+    "visible": "Loading film",
+    "w": 173,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 40.5,
+    "toNext": 40.5,
+    "truncated": false,
+    "active": "Loading film",
+    "lock": [
+     "true",
+     "true"
+    ]
+   },
+   "afterLoad": {
+    "active": "Pause film",
+    "set": "4"
+   }
+  },
+  "844x390": {
+   "name": "Play film 0:42",
+   "visible": "Play film 0:42",
+   "w": 180.2,
+   "h": 44,
+   "padR": 21,
+   "labelL_minus_pillL": 59,
+   "disc_to_label": 10,
+   "disc_to_border": 9,
+   "toPrev": "edge",
+   "toNext": "edge",
+   "truncated": false,
+   "loading": {
+    "name": "Loading film",
+    "visible": "Loading film",
+    "w": 173,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": "edge",
+    "toNext": "edge",
+    "truncated": false,
+    "active": "Loading film",
+    "lock": [
+     "true",
+     "true"
+    ]
+   },
+   "afterLoad": {
+    "active": "Pause film",
+    "set": "bar"
+   }
+  },
+  "1440x900": {
+   "name": "Play film 0:42",
+   "visible": "Play film 0:42",
+   "w": 180.2,
+   "h": 44,
+   "padR": 21,
+   "labelL_minus_pillL": 59,
+   "disc_to_label": 10,
+   "disc_to_border": 9,
+   "toPrev": "edge",
+   "toNext": "edge",
+   "truncated": false,
+   "loading": {
+    "name": "Loading film",
+    "visible": "Loading film",
+    "w": 173,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": "edge",
+    "toNext": "edge",
+    "truncated": false,
+    "active": "Loading film",
+    "lock": [
+     "true",
+     "true"
+    ]
+   },
+   "afterLoad": {
+    "active": "Pause film",
+    "set": "bar"
+   }
+  }
+ },
+ "ring": {
+  "390x844": {
+   "portfolio": {
+    "outline": "solid 3px offset -5",
+    "next": [
+     322,
+     788,
+     378,
+     844
+    ],
+    "ringOuter": [
+     324,
+     790,
+     376,
+     842
+    ],
+    "more": [
+     318,
+     736,
+     382,
+     780
+    ],
+    "clearToMore": 10,
+    "vpBottomGap": 2,
+    "vpRightGap": 14,
+    "efp": {
+     "top": "Next",
+     "bottom": "Next",
+     "left": "Next",
+     "right": "Next"
+    },
+    "pts": {
+     "top": [
+      350,
+      791.5
+     ],
+     "bottom": [
+      350,
+      840.5
+     ],
+     "left": [
+      325.5,
+      816
+     ],
+     "right": [
+      374.5,
+      816
+     ]
+    },
+    "fv": true,
+    "px": {
+     "top": [
+      242,
+      238,
+      230
+     ],
+     "bottom": [
+      242,
+      238,
+      230
+     ],
+     "left": [
+      242,
+      238,
+      230
+     ],
+     "right": [
+      242,
+      238,
+      230
+     ]
+    }
+   },
+   "specimen": {
+    "outline": "solid 3px offset -5",
+    "next": [
+     322,
+     788,
+     378,
+     844
+    ],
+    "ringOuter": [
+     324,
+     790,
+     376,
+     842
+    ],
+    "more": [
+     318,
+     736,
+     382,
+     780
+    ],
+    "clearToMore": 10,
+    "vpBottomGap": 2,
+    "vpRightGap": 14,
+    "efp": {
+     "top": "Next",
+     "bottom": "Next",
+     "left": "Next",
+     "right": "Next"
+    },
+    "pts": {
+     "top": [
+      350,
+      791.5
+     ],
+     "bottom": [
+      350,
+      840.5
+     ],
+     "left": [
+      325.5,
+      816
+     ],
+     "right": [
+      374.5,
+      816
+     ]
+    },
+    "fv": true,
+    "px": {
+     "top": [
+      242,
+      238,
+      230
+     ],
+     "bottom": [
+      242,
+      238,
+      230
+     ],
+     "left": [
+      242,
+      238,
+      230
+     ],
+     "right": [
+      242,
+      238,
+      230
+     ]
+    }
+   },
+   "layout": {
+    "photo": [
+     0,
+     56,
+     390,
+     686
+    ],
+    "cap": [
+     0,
+     686,
+     390,
+     788
+    ],
+    "more": [
+     318,
+     736,
+     382,
+     780
+    ],
+    "prev": [
+     12,
+     788,
+     68,
+     844
+    ],
+    "next": [
+     322,
+     788,
+     378,
+     844
+    ],
+    "mid": [
+     195,
+     816,
+     195,
+     816
+    ]
+   }
+  },
+  "844x390": {
+   "portfolio": {
+    "outline": "solid 3px offset -5",
+    "next": [
+     788,
+     134,
+     844,
+     190
+    ],
+    "ringOuter": [
+     790,
+     136,
+     842,
+     188
+    ],
+    "more": [
+     772,
+     282,
+     836,
+     326
+    ],
+    "clearToMore": 94,
+    "vpBottomGap": 202,
+    "vpRightGap": 2,
+    "efp": {
+     "top": "Next",
+     "bottom": "Next",
+     "left": "Next",
+     "right": "Next"
+    },
+    "pts": {
+     "top": [
+      816,
+      137.5
+     ],
+     "bottom": [
+      816,
+      186.5
+     ],
+     "left": [
+      791.5,
+      162
+     ],
+     "right": [
+      840.5,
+      162
+     ]
+    },
+    "fv": true,
+    "px": {
+     "top": [
+      242,
+      238,
+      230
+     ],
+     "bottom": [
+      242,
+      238,
+      230
+     ],
+     "left": [
+      242,
+      238,
+      230
+     ],
+     "right": [
+      242,
+      238,
+      230
+     ]
+    }
+   },
+   "specimen": {
+    "outline": "solid 3px offset -5",
+    "next": [
+     776,
+     334,
+     832,
+     390
+    ],
+    "ringOuter": [
+     778,
+     336,
+     830,
+     388
+    ],
+    "more": [
+     772,
+     282,
+     836,
+     326
+    ],
+    "clearToMore": 10,
+    "vpBottomGap": 2,
+    "vpRightGap": 14,
+    "efp": {
+     "top": "Next",
+     "bottom": "Next",
+     "left": "Next",
+     "right": "Next"
+    },
+    "pts": {
+     "top": [
+      804,
+      337.5
+     ],
+     "bottom": [
+      804,
+      386.5
+     ],
+     "left": [
+      779.5,
+      362
+     ],
+     "right": [
+      828.5,
+      362
+     ]
+    },
+    "fv": true,
+    "px": {
+     "top": [
+      242,
+      238,
+      230
+     ],
+     "bottom": [
+      242,
+      238,
+      230
+     ],
+     "left": [
+      242,
+      238,
+      230
+     ],
+     "right": [
+      242,
+      238,
+      230
+     ]
+    }
+   },
+   "layout": {
+    "photo": [
+     56,
+     56,
+     788,
+     268
+    ],
+    "cap": [
+     0,
+     268,
+     844,
+     334
+    ],
+    "more": [
+     772,
+     282,
+     836,
+     326
+    ],
+    "prev": [
+     0,
+     134,
+     56,
+     190
+    ],
+    "next": [
+     788,
+     134,
+     844,
+     190
+    ],
+    "mid": [
+     0,
+     334,
+     844,
+     390
+    ]
+   }
+  },
+  "320x568": {
+   "portfolio": {
+    "outline": "solid 3px offset -5",
+    "next": [
+     252,
+     512,
+     308,
+     568
+    ],
+    "ringOuter": [
+     254,
+     514,
+     306,
+     566
+    ],
+    "more": [
+     248,
+     460,
+     312,
+     504
+    ],
+    "clearToMore": 10,
+    "vpBottomGap": 2,
+    "vpRightGap": 14,
+    "efp": {
+     "top": "Next",
+     "bottom": "Next",
+     "left": "Next",
+     "right": "Next"
+    },
+    "pts": {
+     "top": [
+      280,
+      515.5
+     ],
+     "bottom": [
+      280,
+      564.5
+     ],
+     "left": [
+      255.5,
+      540
+     ],
+     "right": [
+      304.5,
+      540
+     ]
+    },
+    "fv": true,
+    "px": {
+     "top": [
+      242,
+      238,
+      230
+     ],
+     "bottom": [
+      242,
+      238,
+      230
+     ],
+     "left": [
+      242,
+      238,
+      230
+     ],
+     "right": [
+      242,
+      238,
+      230
+     ]
+    }
+   },
+   "layout": {
+    "photo": [
+     0,
+     56,
+     320,
+     410
+    ],
+    "cap": [
+     0,
+     410,
+     320,
+     512
+    ],
+    "more": [
+     248,
+     460,
+     312,
+     504
+    ],
+    "prev": [
+     12,
+     512,
+     68,
+     568
+    ],
+    "next": [
+     252,
+     512,
+     308,
+     568
+    ],
+    "mid": [
+     160,
+     540,
+     160,
+     540
+    ]
+   }
+  }
+ },
+ "tab": {
+  "320x568": [
+   "Previous photograph",
+   "Pause film",
+   "Captions",
+   "Full screen",
+   "Next photograph",
+   "PLACEHOLDER · Demo site · brand facts and demo photographs are not UB Photography’s\nSkip to content\n\n  UBPhotography\n  WorkFilmsServicesAbout\n  Contact\n  Menu\n\n\n\n  \n  No. 01 · WeddingsPhoto: Saad · CC0 1.0 via Wikimedia Commons Demo image\n  Weddings · 2026 · location PLACEHOLDERHands, henna and goldA wedding told in six chapters, from the first spices to the last bouquet. Placeholder subhead\n\n\nHaldiMehendiSangeetBaraatPherasReception\n\n  \n  About this storyThe morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story textThis paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.\n\n\n  Chapter 1 of 6Haldi\n  Whole spices laid out before the morning began. Placeholder captionPhoto: Kirsty Hughes · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story text\n\n\n  Chapter 2 of 6Mehendi\n  Left: Mehndi drying over the ritual plate. Placeholder captionRight: A wreath hung at the gate. Placeholder captionPhoto: Pablo Heimplatz · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Annie Spratt · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  Chapter 3 of 6Sangeet\n  Lanterns under the canopy, just before dusk. Placeholder captionPhoto: Alphacolor 13 · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The evening5 items Demo images\n  \n  Tap a photograph to view it full screen.\n  [{\"kind\":\"photo\",\"name\":\"event-sparkler-sparks-dark\",\"alt\":\"Close-up of a burning sparkler throwing golden sparks into darkness.\",\"caption\":\"\",\"credit\":\"Photo: Jenu Prasad · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#352B22\",\"src\":\"assets/img/event-sparkler-sparks-dark-828.jpg\",\"srcset\":\"assets/img/event-sparkler-sparks-dark-640.jpg 640w, assets/img/event-sparkler-sparks-dark-828.jpg 828w, assets/img/event-sparkler-sparks-dark-1280.jpg 1280w\",\"w\":1280,\"h\":719},{\"kind\":\"photo\",\"name\":\"event-lamp-flame-dark\",\"alt\":\"A single small flame burning on top of a carved ceramic lamp against a dark teal background.\",\"caption\":\"\",\"credit\":\"Photo: Hans Vivek · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#192125\",\"src\":\"assets/img/event-lamp-flame-dark-828.jpg\",\"srcset\":\"assets/img/event-lamp-flame-dark-640.jpg 640w, assets/img/event-lamp-flame-dark-828.jpg 828w, assets/img/event-lamp-flame-dark-1280.jpg 1280w\",\"w\":1280,\"h\":851},{\"kind\":\"photo\",\"name\":\"texture-dark-leaves\",\"alt\":\"Dense dark-green leaves overlapping in low light, faint highlights on their veins.\",\"caption\":\"\",\"credit\":\"Photo: Pratiksha Chauhan · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#0A2107\",\"src\":\"assets/img/texture-dark-leaves-828.jpg\",\"srcset\":\"assets/img/texture-dark-leaves-640.jpg 640w, assets/img/texture-dark-leaves-828.jpg 828w, assets/img/texture-dark-leaves-1280.jpg 1280w\",\"w\":1280,\"h\":848},{\"kind\":\"photo\",\"name\":\"product-wire-wrapped-pendant\",\"alt\":\"A polished green stone pendant wrapped in fine gold wire, glinting against a deep dark background.\",\"caption\":\"\",\"credit\":\"Photo: Michael Kelly · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#0D0707\",\"src\":\"assets/img/product-wire-wrapped-pendant-828.jpg\",\"srcset\":\"assets/img/product-wire-wrapped-pendant-640.jpg 640w, assets/img/product-wire-wrapped-pendant-828.jpg 828w, assets/img/product-wire-wrapped-pendant-1280.jpg 1280w\",\"w\":1280,\"h\":851},{\"kind\":\"photo\",\"name\":\"texture-submerged-wood\",\"alt\":\"Close-up of weathered wood beneath rippling clear water, its grain broken into streaks of light by the surface.\",\"caption\":\"\",\"credit\":\"Photo: Zugr · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#6A6A6E\",\"src\":\"assets/img/texture-submerged-wood-828.jpg\",\"srcset\":\"assets/img/texture-submerged-wood-640.jpg 640w, assets/img/texture-submerged-wood-828.jpg 828w, assets/img/texture-submerged-wood-1280.jpg 1280w\",\"w\":1280,\"h\":752}]\n\n\n  Chapter 4 of 6Baraat\n  \n    \n    \n      \n        \n      \n      \n        \n        \n        0:42 / 2:40\n        \n        \n        \n        \n      \n      Captions are off[Placeholder caption cue: no demo video or caption track is licensed]\n    \n    \n      Play film 2:40\n      \n      \n      This film could not be played. Check your connection and try again. Try again\n    \n  \n    Film · 2:40A night of small flamesA short film from the story: the light, the people arriving and the evening closing in. Placeholder synopsisPoster: Photo: Adam Whitlock · CC0 1.0 via Wikimedia Commons Demo image · Film: no demo video is licensed PLACEHOLDERFilm credits Transcript \n  \n\n\n  Chapter 5 of 6Pheras\n  First: The rings, set aside. Placeholder captionSecond: Blush and white roses. Placeholder captionThird: The bouquet, held low. Placeholder captionPhoto: Artsy Vibes · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Orio Nguyen · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Tamara Menzi · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The vowsThe morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story textThis paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.\n\n\n  Chapter 6 of 6Reception\n  All photographs from the evening15 items, including a film Demo images\n  Film · 0:42+4\n  Tap a photograph to view it full screen.\n  [{\"kind\":\"photo\",\"name\":\"architecture-jal-mahal-jaipur\",\"alt\":\"A sandstone palace standing in a calm lake, its arches and domes reflected in the water, with hazy hills behind.\",\"caption\":\"\",\"credit\":\"Photo: Bhushan Sadani · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#AA9D93\",\"src\":\"assets/img/architecture-jal-mahal-jaipur-828.jpg\",\"srcset\":\"assets/img/architecture-jal-mahal-jaipur-640.jpg 640w, assets/img/architecture-jal-mahal-jaipur-828.jpg 828w, assets/img/architecture-jal-mahal-jaipur-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"architecture-ranakpur-carved-dome\",\"alt\":\"Looking straight up into an intricately carved white marble temple dome, its concentric rings of sculpted detail framed by an octagon of beams.\",\"caption\":\"\",\"credit\":\"Photo: Amisha N · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#767475\",\"src\":\"assets/img/architecture-ranakpur-carved-dome-828.jpg\",\"srcset\":\"assets/img/architecture-ranakpur-carved-dome-640.jpg 640w, assets/img/architecture-ranakpur-carved-dome-828.jpg 828w, assets/img/architecture-ranakpur-carved-dome-1280.jpg 1280w\",\"w\":1280,\"h\":960},{\"kind\":\"photo\",\"name\":\"architecture-weathered-pots-window\",\"alt\":\"Terracotta pots with leafy plants lined along a weathered ledge in front of an ornate white window grille set in a red wall.\",\"caption\":\"\",\"credit\":\"Photo: Igor Ovsyannykov · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#6F5953\",\"src\":\"assets/img/architecture-weathered-pots-window-828.jpg\",\"srcset\":\"assets/img/architecture-weathered-pots-window-640.jpg 640w, assets/img/architecture-weathered-pots-window-828.jpg 828w, assets/img/architecture-weathered-pots-window-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"architecture-brick-arcade-dehradun\",\"alt\":\"A long red-brick corridor of repeating arches receding to a bright doorway, sunlight falling across the floor.\",\"caption\":\"\",\"credit\":\"Photo: Aman · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#714530\",\"src\":\"assets/img/architecture-brick-arcade-dehradun-828.jpg\",\"srcset\":\"assets/img/architecture-brick-arcade-dehradun-640.jpg 640w, assets/img/architecture-brick-arcade-dehradun-828.jpg 828w, assets/img/architecture-brick-arcade-dehradun-1280.jpg 1280w\",\"w\":1280,\"h\":1024},{\"kind\":\"photo\",\"name\":\"landscape-tea-hill-munnar\",\"alt\":\"A rounded hill covered in neat rows of tea bushes, a lone tree on the crest beneath a pale blue sky.\",\"caption\":\"\",\"credit\":\"Photo: Bhupesh Talwar · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#919D80\",\"src\":\"assets/img/landscape-tea-hill-munnar-828.jpg\",\"srcset\":\"assets/img/landscape-tea-hill-munnar-640.jpg 640w, assets/img/landscape-tea-hill-munnar-828.jpg 828w, assets/img/landscape-tea-hill-munnar-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-clouds-over-forest-hills\",\"alt\":\"Low white cloud rolling over densely forested green hills.\",\"caption\":\"\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#959C9C\",\"src\":\"assets/img/landscape-clouds-over-forest-hills-828.jpg\",\"srcset\":\"assets/img/landscape-clouds-over-forest-hills-640.jpg 640w, assets/img/landscape-clouds-over-forest-hills-828.jpg 828w, assets/img/landscape-clouds-over-forest-hills-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-gurudongmar-lake-peaks\",\"alt\":\"Snow-capped Himalayan peaks reflected in the still blue water of a high-altitude lake under scattered white cloud.\",\"caption\":\"\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#728BA7\",\"src\":\"assets/img/landscape-gurudongmar-lake-peaks-828.jpg\",\"srcset\":\"assets/img/landscape-gurudongmar-lake-peaks-640.jpg 640w, assets/img/landscape-gurudongmar-lake-peaks-828.jpg 828w, assets/img/landscape-gurudongmar-lake-peaks-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-manali-forested-peaks\",\"alt\":\"Pine-forested slopes rising to snow-dusted granite peaks under a blue sky with drifting cloud.\",\"caption\":\"A long placeholder caption at the 300-character limit, written to test the viewer caption reservation: it describes the light, the hands and the small bowls around the plate, and it keeps going so that it wraps to six or seven lines at 390 px and needs the More control, which expands it in place and never covers the photograph.\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#879AA5\",\"src\":\"assets/img/landscape-manali-forested-peaks-828.jpg\",\"srcset\":\"assets/img/landscape-manali-forested-peaks-640.jpg 640w, assets/img/landscape-manali-forested-peaks-828.jpg 828w, assets/img/landscape-manali-forested-peaks-1280.jpg 1280w\",\"w\":1280,\"h\":720},{\"kind\":\"film\",\"poster\":\"texture-rippled-dunes-monochrome\",\"title\":\"The evening, in motion\",\"dur\":\"0:42\",\"alt\":\"Poster for the film The evening, in motion: Monochrome close view of finely rippled pale sand rising to a dune crest with tufts of dry grass against a dark sky.\",\"caption\":\"A short clip from the evening. Never plays on its own.\",\"credit\":\"Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#444140\",\"src\":\"assets/img/texture-rippled-dunes-monochrome-828.jpg\",\"srcset\":\"assets/img/texture-rippled-dunes-monochrome-640.jpg 640w, assets/img/texture-rippled-dunes-monochrome-828.jpg 828w, assets/img/texture-rippled-dunes-monochrome-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-chandrashila-stone-hut\",\"alt\":\"A stone hut on a rocky ridge above layered blue mountain ranges under streaks of cloud.\",\"caption\":\"\",\"credit\":\"Photo: Aditya Siva · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#576C6C\",\"src\":\"assets/img/landscape-chandrashila-stone-hut-828.jpg\",\"srcset\":\"assets/img/landscape-chandrashila-stone-hut-640.jpg 640w, assets/img/landscape-chandrashila-stone-hut-828.jpg 828w, assets/img/landscape-chandrashila-stone-hut-1280.jpg 1280w\",\"w\":1280,\"h\":815},{\"kind\":\"photo\",\"name\":\"landscape-desert-dunes-blue-sky\",\"alt\":\"Rippled orange sand dunes marked with faint footprints, beneath a bright blue sky with white clouds.\",\"caption\":\"\",\"credit\":\"Photo: Diego Jimenez · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#AF9170\",\"src\":\"assets/img/landscape-desert-dunes-blue-sky-828.jpg\",\"srcset\":\"assets/img/landscape-desert-dunes-blue-sky-640.jpg 640w, assets/img/landscape-desert-dunes-blue-sky-828.jpg 828w, assets/img/landscape-desert-dunes-blue-sky-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-coastal-town-sepia-sky\",\"alt\":\"Sepia-toned view of a low town and a church spire beneath towering clouds, with a ridge of mountains behind.\",\"caption\":\"\",\"credit\":\"Photo: Brent Olson · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#B5ADA4\",\"src\":\"assets/img/landscape-coastal-town-sepia-sky-828.jpg\",\"srcset\":\"assets/img/landscape-coastal-town-sepia-sky-640.jpg 640w, assets/img/landscape-coastal-town-sepia-sky-828.jpg 828w, assets/img/landscape-coastal-town-sepia-sky-1280.jpg 1280w\",\"w\":1280,\"h\":878},{\"kind\":\"photo\",\"name\":\"product-leather-duffel-bag\",\"alt\":\"A brown leather duffel bag resting on the ground in a sun-dappled woodland.\",\"caption\":\"\",\"credit\":\"Photo: Harsh Jadav · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#74574D\",\"src\":\"assets/img/product-leather-duffel-bag-828.jpg\",\"srcset\":\"assets/img/product-leather-duffel-bag-640.jpg 640w, assets/img/product-leather-duffel-bag-828.jpg 828w, assets/img/product-leather-duffel-bag-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"product-skillet-flatlay-wood\",\"alt\":\"Overhead view of a baked dish in a cast-iron skillet on a wooden table, flanked by a fork, a spoon and two pepper shakers.\",\"caption\":\"\",\"credit\":\"Photo: Atharva Lele · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#72635C\",\"src\":\"assets/img/product-skillet-flatlay-wood-828.jpg\",\"srcset\":\"assets/img/product-skillet-flatlay-wood-640.jpg 640w, assets/img/product-skillet-flatlay-wood-828.jpg 828w, assets/img/product-skillet-flatlay-wood-1280.jpg 1280w\",\"w\":1280,\"h\":887},{\"kind\":\"photo\",\"name\":\"product-charred-tomato-skillet\",\"alt\":\"A charred, blistered tomato in a dark cast-iron pan beside a slice of rustic bread, in warm low light.\",\"caption\":\"\",\"credit\":\"Photo: Hans Vivek · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#46423C\",\"src\":\"assets/img/product-charred-tomato-skillet-828.jpg\",\"srcset\":\"assets/img/product-charred-tomato-skillet-640.jpg 640w, assets/img/product-charred-tomato-skillet-828.jpg 828w, assets/img/product-charred-tomato-skillet-1280.jpg 1280w\",\"w\":1280,\"h\":720}]\n\n\n\n  Credits\n  Photographyowner name PLACEHOLDERFilmowner name PLACEHOLDERSecond cameraname to be supplied PLACEHOLDEREdit and gradename to be supplied PLACEHOLDERDateFebruary 2026 PLACEHOLDERLocationcity, India PLACEHOLDER\n\n\n  \n    Visitors’ deskPlanning a wedding like this?WhatsApp is usually quickest. Every channel reaches the photographer directly. Placeholder copy\n    WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHOLDERCall+91 XXXXX XXXXX · call hours PLACEHOLDERSend an inquiryA short form, about a minuteEmailowner email address PLACEHOLDER\n  \n\n\n  Next story\n  \n    \n    Next · No. 02 · Events and festivalsA night of small flames2026 Placeholder projectView the next story \n  \n  Photo: Igor Ovsyannykov · CC0 1.0 via Wikimedia Commons Demo image\n\n\n\n  \n    \n      UBPhotography\n      Typographic wordmark PLACEHOLDER until the owner supplies a logo. Photography and films · serving city and region PLACEHOLDER\n    \n    WorkFilmsServicesAboutContactPrivacyDraftImage copyrightDraft\n    \n      WhatsApp, Call and Email: +91 XXXXX XXXXX · owner email PLACEHOLDER\n      Instagram · YouTube Placeholder handles\n      Reduce motionOffTurns off moving effects on this site.\n    \n    \n      Demo photographs: CC0 1.0 via Wikimedia Commons (originally Unsplash); photographers are credited on each image. They are not UB Photography’s work PLACEHOLDER.\n      © 2026 copyright holder PLACEHOLDER\n    \n  \n\n\n  \n  Start a conversationClose\n  WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHOLDERCall+91 XXXXX XXXXX · call hours PLACEHOLDERSend an inquiryA short form, about a minuteEmailowner email address PLACEHOLDER\n  \n  Serving city and region PLACEHOLDER · typical reply time PLACEHOLDER\n\n\n  UBPhotographyClose menu\n  WorkFilmsServicesAboutContact\n  WhatsAppCallEmail\n  \n  Instagram · YouTube Placeholder handles\n  Reduce motionOffTurns off moving effects on this site.\n\n\n  \n    9 of 15\n    Play slideshow\n    \n    \n  \n  \n  A short clip from the evening. Never plays on its own.Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard.Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frameMore\n  \n    \n    \n    \n  \n  Film 9 of 15: The evening, in motion\n  \n  Unavailable while this film is open. Step to another item to use it.\n  A short clip from the evening. Never plays on its own.Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+   "Play slideshow",
+   "Zoom in",
+   "Close viewer",
+   "Previous photograph",
+   "Pause film",
+   "Captions"
+  ],
+  "390x844": [
+   "Previous photograph",
+   "Pause film",
+   "Captions",
+   "Mute",
+   "Full screen",
+   "Next photograph",
+   "PLACEHOLDER · Demo site · brand facts and demo photographs are not UB Photography’s\nSkip to content\n\n  UBPhotography\n  WorkFilmsServicesAbout\n  Contact\n  Menu\n\n\n\n  \n  No. 01 · WeddingsPhoto: Saad · CC0 1.0 via Wikimedia Commons Demo image\n  Weddings · 2026 · location PLACEHOLDERHands, henna and goldA wedding told in six chapters, from the first spices to the last bouquet. Placeholder subhead\n\n\nHaldiMehendiSangeetBaraatPherasReception\n\n  \n  About this storyThe morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story textThis paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.\n\n\n  Chapter 1 of 6Haldi\n  Whole spices laid out before the morning began. Placeholder captionPhoto: Kirsty Hughes · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story text\n\n\n  Chapter 2 of 6Mehendi\n  Left: Mehndi drying over the ritual plate. Placeholder captionRight: A wreath hung at the gate. Placeholder captionPhoto: Pablo Heimplatz · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Annie Spratt · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  Chapter 3 of 6Sangeet\n  Lanterns under the canopy, just before dusk. Placeholder captionPhoto: Alphacolor 13 · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The evening5 items Demo images\n  \n  Tap a photograph to view it full screen.\n  [{\"kind\":\"photo\",\"name\":\"event-sparkler-sparks-dark\",\"alt\":\"Close-up of a burning sparkler throwing golden sparks into darkness.\",\"caption\":\"\",\"credit\":\"Photo: Jenu Prasad · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#352B22\",\"src\":\"assets/img/event-sparkler-sparks-dark-828.jpg\",\"srcset\":\"assets/img/event-sparkler-sparks-dark-640.jpg 640w, assets/img/event-sparkler-sparks-dark-828.jpg 828w, assets/img/event-sparkler-sparks-dark-1280.jpg 1280w\",\"w\":1280,\"h\":719},{\"kind\":\"photo\",\"name\":\"event-lamp-flame-dark\",\"alt\":\"A single small flame burning on top of a carved ceramic lamp against a dark teal background.\",\"caption\":\"\",\"credit\":\"Photo: Hans Vivek · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#192125\",\"src\":\"assets/img/event-lamp-flame-dark-828.jpg\",\"srcset\":\"assets/img/event-lamp-flame-dark-640.jpg 640w, assets/img/event-lamp-flame-dark-828.jpg 828w, assets/img/event-lamp-flame-dark-1280.jpg 1280w\",\"w\":1280,\"h\":851},{\"kind\":\"photo\",\"name\":\"texture-dark-leaves\",\"alt\":\"Dense dark-green leaves overlapping in low light, faint highlights on their veins.\",\"caption\":\"\",\"credit\":\"Photo: Pratiksha Chauhan · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#0A2107\",\"src\":\"assets/img/texture-dark-leaves-828.jpg\",\"srcset\":\"assets/img/texture-dark-leaves-640.jpg 640w, assets/img/texture-dark-leaves-828.jpg 828w, assets/img/texture-dark-leaves-1280.jpg 1280w\",\"w\":1280,\"h\":848},{\"kind\":\"photo\",\"name\":\"product-wire-wrapped-pendant\",\"alt\":\"A polished green stone pendant wrapped in fine gold wire, glinting against a deep dark background.\",\"caption\":\"\",\"credit\":\"Photo: Michael Kelly · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#0D0707\",\"src\":\"assets/img/product-wire-wrapped-pendant-828.jpg\",\"srcset\":\"assets/img/product-wire-wrapped-pendant-640.jpg 640w, assets/img/product-wire-wrapped-pendant-828.jpg 828w, assets/img/product-wire-wrapped-pendant-1280.jpg 1280w\",\"w\":1280,\"h\":851},{\"kind\":\"photo\",\"name\":\"texture-submerged-wood\",\"alt\":\"Close-up of weathered wood beneath rippling clear water, its grain broken into streaks of light by the surface.\",\"caption\":\"\",\"credit\":\"Photo: Zugr · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#6A6A6E\",\"src\":\"assets/img/texture-submerged-wood-828.jpg\",\"srcset\":\"assets/img/texture-submerged-wood-640.jpg 640w, assets/img/texture-submerged-wood-828.jpg 828w, assets/img/texture-submerged-wood-1280.jpg 1280w\",\"w\":1280,\"h\":752}]\n\n\n  Chapter 4 of 6Baraat\n  \n    \n    \n      \n        \n      \n      \n        \n        \n        0:42 / 2:40\n        \n        \n        \n        \n      \n      Captions are off[Placeholder caption cue: no demo video or caption track is licensed]\n    \n    \n      Play film 2:40\n      \n      \n      This film could not be played. Check your connection and try again. Try again\n    \n  \n    Film · 2:40A night of small flamesA short film from the story: the light, the people arriving and the evening closing in. Placeholder synopsisPoster: Photo: Adam Whitlock · CC0 1.0 via Wikimedia Commons Demo image · Film: no demo video is licensed PLACEHOLDERFilm credits Transcript \n  \n\n\n  Chapter 5 of 6Pheras\n  First: The rings, set aside. Placeholder captionSecond: Blush and white roses. Placeholder captionThird: The bouquet, held low. Placeholder captionPhoto: Artsy Vibes · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Orio Nguyen · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Tamara Menzi · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The vowsThe morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story textThis paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.\n\n\n  Chapter 6 of 6Reception\n  All photographs from the evening15 items, including a film Demo images\n  Film · 0:42+4\n  Tap a photograph to view it full screen.\n  [{\"kind\":\"photo\",\"name\":\"architecture-jal-mahal-jaipur\",\"alt\":\"A sandstone palace standing in a calm lake, its arches and domes reflected in the water, with hazy hills behind.\",\"caption\":\"\",\"credit\":\"Photo: Bhushan Sadani · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#AA9D93\",\"src\":\"assets/img/architecture-jal-mahal-jaipur-828.jpg\",\"srcset\":\"assets/img/architecture-jal-mahal-jaipur-640.jpg 640w, assets/img/architecture-jal-mahal-jaipur-828.jpg 828w, assets/img/architecture-jal-mahal-jaipur-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"architecture-ranakpur-carved-dome\",\"alt\":\"Looking straight up into an intricately carved white marble temple dome, its concentric rings of sculpted detail framed by an octagon of beams.\",\"caption\":\"\",\"credit\":\"Photo: Amisha N · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#767475\",\"src\":\"assets/img/architecture-ranakpur-carved-dome-828.jpg\",\"srcset\":\"assets/img/architecture-ranakpur-carved-dome-640.jpg 640w, assets/img/architecture-ranakpur-carved-dome-828.jpg 828w, assets/img/architecture-ranakpur-carved-dome-1280.jpg 1280w\",\"w\":1280,\"h\":960},{\"kind\":\"photo\",\"name\":\"architecture-weathered-pots-window\",\"alt\":\"Terracotta pots with leafy plants lined along a weathered ledge in front of an ornate white window grille set in a red wall.\",\"caption\":\"\",\"credit\":\"Photo: Igor Ovsyannykov · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#6F5953\",\"src\":\"assets/img/architecture-weathered-pots-window-828.jpg\",\"srcset\":\"assets/img/architecture-weathered-pots-window-640.jpg 640w, assets/img/architecture-weathered-pots-window-828.jpg 828w, assets/img/architecture-weathered-pots-window-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"architecture-brick-arcade-dehradun\",\"alt\":\"A long red-brick corridor of repeating arches receding to a bright doorway, sunlight falling across the floor.\",\"caption\":\"\",\"credit\":\"Photo: Aman · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#714530\",\"src\":\"assets/img/architecture-brick-arcade-dehradun-828.jpg\",\"srcset\":\"assets/img/architecture-brick-arcade-dehradun-640.jpg 640w, assets/img/architecture-brick-arcade-dehradun-828.jpg 828w, assets/img/architecture-brick-arcade-dehradun-1280.jpg 1280w\",\"w\":1280,\"h\":1024},{\"kind\":\"photo\",\"name\":\"landscape-tea-hill-munnar\",\"alt\":\"A rounded hill covered in neat rows of tea bushes, a lone tree on the crest beneath a pale blue sky.\",\"caption\":\"\",\"credit\":\"Photo: Bhupesh Talwar · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#919D80\",\"src\":\"assets/img/landscape-tea-hill-munnar-828.jpg\",\"srcset\":\"assets/img/landscape-tea-hill-munnar-640.jpg 640w, assets/img/landscape-tea-hill-munnar-828.jpg 828w, assets/img/landscape-tea-hill-munnar-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-clouds-over-forest-hills\",\"alt\":\"Low white cloud rolling over densely forested green hills.\",\"caption\":\"\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#959C9C\",\"src\":\"assets/img/landscape-clouds-over-forest-hills-828.jpg\",\"srcset\":\"assets/img/landscape-clouds-over-forest-hills-640.jpg 640w, assets/img/landscape-clouds-over-forest-hills-828.jpg 828w, assets/img/landscape-clouds-over-forest-hills-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-gurudongmar-lake-peaks\",\"alt\":\"Snow-capped Himalayan peaks reflected in the still blue water of a high-altitude lake under scattered white cloud.\",\"caption\":\"\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#728BA7\",\"src\":\"assets/img/landscape-gurudongmar-lake-peaks-828.jpg\",\"srcset\":\"assets/img/landscape-gurudongmar-lake-peaks-640.jpg 640w, assets/img/landscape-gurudongmar-lake-peaks-828.jpg 828w, assets/img/landscape-gurudongmar-lake-peaks-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-manali-forested-peaks\",\"alt\":\"Pine-forested slopes rising to snow-dusted granite peaks under a blue sky with drifting cloud.\",\"caption\":\"A long placeholder caption at the 300-character limit, written to test the viewer caption reservation: it describes the light, the hands and the small bowls around the plate, and it keeps going so that it wraps to six or seven lines at 390 px and needs the More control, which expands it in place and never covers the photograph.\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#879AA5\",\"src\":\"assets/img/landscape-manali-forested-peaks-828.jpg\",\"srcset\":\"assets/img/landscape-manali-forested-peaks-640.jpg 640w, assets/img/landscape-manali-forested-peaks-828.jpg 828w, assets/img/landscape-manali-forested-peaks-1280.jpg 1280w\",\"w\":1280,\"h\":720},{\"kind\":\"film\",\"poster\":\"texture-rippled-dunes-monochrome\",\"title\":\"The evening, in motion\",\"dur\":\"0:42\",\"alt\":\"Poster for the film The evening, in motion: Monochrome close view of finely rippled pale sand rising to a dune crest with tufts of dry grass against a dark sky.\",\"caption\":\"A short clip from the evening. Never plays on its own.\",\"credit\":\"Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#444140\",\"src\":\"assets/img/texture-rippled-dunes-monochrome-828.jpg\",\"srcset\":\"assets/img/texture-rippled-dunes-monochrome-640.jpg 640w, assets/img/texture-rippled-dunes-monochrome-828.jpg 828w, assets/img/texture-rippled-dunes-monochrome-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-chandrashila-stone-hut\",\"alt\":\"A stone hut on a rocky ridge above layered blue mountain ranges under streaks of cloud.\",\"caption\":\"\",\"credit\":\"Photo: Aditya Siva · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#576C6C\",\"src\":\"assets/img/landscape-chandrashila-stone-hut-828.jpg\",\"srcset\":\"assets/img/landscape-chandrashila-stone-hut-640.jpg 640w, assets/img/landscape-chandrashila-stone-hut-828.jpg 828w, assets/img/landscape-chandrashila-stone-hut-1280.jpg 1280w\",\"w\":1280,\"h\":815},{\"kind\":\"photo\",\"name\":\"landscape-desert-dunes-blue-sky\",\"alt\":\"Rippled orange sand dunes marked with faint footprints, beneath a bright blue sky with white clouds.\",\"caption\":\"\",\"credit\":\"Photo: Diego Jimenez · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#AF9170\",\"src\":\"assets/img/landscape-desert-dunes-blue-sky-828.jpg\",\"srcset\":\"assets/img/landscape-desert-dunes-blue-sky-640.jpg 640w, assets/img/landscape-desert-dunes-blue-sky-828.jpg 828w, assets/img/landscape-desert-dunes-blue-sky-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-coastal-town-sepia-sky\",\"alt\":\"Sepia-toned view of a low town and a church spire beneath towering clouds, with a ridge of mountains behind.\",\"caption\":\"\",\"credit\":\"Photo: Brent Olson · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#B5ADA4\",\"src\":\"assets/img/landscape-coastal-town-sepia-sky-828.jpg\",\"srcset\":\"assets/img/landscape-coastal-town-sepia-sky-640.jpg 640w, assets/img/landscape-coastal-town-sepia-sky-828.jpg 828w, assets/img/landscape-coastal-town-sepia-sky-1280.jpg 1280w\",\"w\":1280,\"h\":878},{\"kind\":\"photo\",\"name\":\"product-leather-duffel-bag\",\"alt\":\"A brown leather duffel bag resting on the ground in a sun-dappled woodland.\",\"caption\":\"\",\"credit\":\"Photo: Harsh Jadav · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#74574D\",\"src\":\"assets/img/product-leather-duffel-bag-828.jpg\",\"srcset\":\"assets/img/product-leather-duffel-bag-640.jpg 640w, assets/img/product-leather-duffel-bag-828.jpg 828w, assets/img/product-leather-duffel-bag-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"product-skillet-flatlay-wood\",\"alt\":\"Overhead view of a baked dish in a cast-iron skillet on a wooden table, flanked by a fork, a spoon and two pepper shakers.\",\"caption\":\"\",\"credit\":\"Photo: Atharva Lele · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#72635C\",\"src\":\"assets/img/product-skillet-flatlay-wood-828.jpg\",\"srcset\":\"assets/img/product-skillet-flatlay-wood-640.jpg 640w, assets/img/product-skillet-flatlay-wood-828.jpg 828w, assets/img/product-skillet-flatlay-wood-1280.jpg 1280w\",\"w\":1280,\"h\":887},{\"kind\":\"photo\",\"name\":\"product-charred-tomato-skillet\",\"alt\":\"A charred, blistered tomato in a dark cast-iron pan beside a slice of rustic bread, in warm low light.\",\"caption\":\"\",\"credit\":\"Photo: Hans Vivek · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#46423C\",\"src\":\"assets/img/product-charred-tomato-skillet-828.jpg\",\"srcset\":\"assets/img/product-charred-tomato-skillet-640.jpg 640w, assets/img/product-charred-tomato-skillet-828.jpg 828w, assets/img/product-charred-tomato-skillet-1280.jpg 1280w\",\"w\":1280,\"h\":720}]\n\n\n\n  Credits\n  Photographyowner name PLACEHOLDERFilmowner name PLACEHOLDERSecond cameraname to be supplied PLACEHOLDEREdit and gradename to be supplied PLACEHOLDERDateFebruary 2026 PLACEHOLDERLocationcity, India PLACEHOLDER\n\n\n  \n    Visitors’ deskPlanning a wedding like this?WhatsApp is usually quickest. Every channel reaches the photographer directly. Placeholder copy\n    WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHOLDERCall+91 XXXXX XXXXX · call hours PLACEHOLDERSend an inquiryA short form, about a minuteEmailowner email address PLACEHOLDER\n  \n\n\n  Next story\n  \n    \n    Next · No. 02 · Events and festivalsA night of small flames2026 Placeholder projectView the next story \n  \n  Photo: Igor Ovsyannykov · CC0 1.0 via Wikimedia Commons Demo image\n\n\n\n  \n    \n      UBPhotography\n      Typographic wordmark PLACEHOLDER until the owner supplies a logo. Photography and films · serving city and region PLACEHOLDER\n    \n    WorkFilmsServicesAboutContactPrivacyDraftImage copyrightDraft\n    \n      WhatsApp, Call and Email: +91 XXXXX XXXXX · owner email PLACEHOLDER\n      Instagram · YouTube Placeholder handles\n      Reduce motionOffTurns off moving effects on this site.\n    \n    \n      Demo photographs: CC0 1.0 via Wikimedia Commons (originally Unsplash); photographers are credited on each image. They are not UB Photography’s work PLACEHOLDER.\n      © 2026 copyright holder PLACEHOLDER\n    \n  \n\n\n  \n  Start a conversationClose\n  WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHOLDERCall+91 XXXXX XXXXX · call hours PLACEHOLDERSend an inquiryA short form, about a minuteEmailowner email address PLACEHOLDER\n  \n  Serving city and region PLACEHOLDER · typical reply time PLACEHOLDER\n\n\n  UBPhotographyClose menu\n  WorkFilmsServicesAboutContact\n  WhatsAppCallEmail\n  \n  Instagram · YouTube Placeholder handles\n  Reduce motionOffTurns off moving effects on this site.\n\n\n  \n    9 of 15\n    Play slideshow\n    \n    \n  \n  \n  A short clip from the evening. Never plays on its own.Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard.Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frameMore\n  \n    \n    \n    \n  \n  Film 9 of 15: The evening, in motion\n  \n  Unavailable while this film is open. Step to another item to use it.\n  A short clip from the evening. Never plays on its own.Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+   "Play slideshow",
+   "Zoom in",
+   "Close viewer",
+   "Previous photograph",
+   "Pause film"
+  ],
+  "844x390": [
+   "Previous photograph",
+   "Pause film",
+   "Seek",
+   "Captions",
+   "Mute",
+   "Full screen",
+   "Next photograph",
+   "PLACEHOLDER · Demo site · brand facts and demo photographs are not UB Photography’s\nSkip to content\n\n  UBPhotography\n  WorkFilmsServicesAbout\n  Contact\n  Menu\n\n\n\n  \n  No. 01 · WeddingsPhoto: Saad · CC0 1.0 via Wikimedia Commons Demo image\n  Weddings · 2026 · location PLACEHOLDERHands, henna and goldA wedding told in six chapters, from the first spices to the last bouquet. Placeholder subhead\n\n\nHaldiMehendiSangeetBaraatPherasReception\n\n  \n  About this storyThe morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story textThis paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.\n\n\n  Chapter 1 of 6Haldi\n  Whole spices laid out before the morning began. Placeholder captionPhoto: Kirsty Hughes · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story text\n\n\n  Chapter 2 of 6Mehendi\n  Left: Mehndi drying over the ritual plate. Placeholder captionRight: A wreath hung at the gate. Placeholder captionPhoto: Pablo Heimplatz · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Annie Spratt · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  Chapter 3 of 6Sangeet\n  Lanterns under the canopy, just before dusk. Placeholder captionPhoto: Alphacolor 13 · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The evening5 items Demo images\n  \n  Tap a photograph to view it full screen.\n  [{\"kind\":\"photo\",\"name\":\"event-sparkler-sparks-dark\",\"alt\":\"Close-up of a burning sparkler throwing golden sparks into darkness.\",\"caption\":\"\",\"credit\":\"Photo: Jenu Prasad · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#352B22\",\"src\":\"assets/img/event-sparkler-sparks-dark-828.jpg\",\"srcset\":\"assets/img/event-sparkler-sparks-dark-640.jpg 640w, assets/img/event-sparkler-sparks-dark-828.jpg 828w, assets/img/event-sparkler-sparks-dark-1280.jpg 1280w\",\"w\":1280,\"h\":719},{\"kind\":\"photo\",\"name\":\"event-lamp-flame-dark\",\"alt\":\"A single small flame burning on top of a carved ceramic lamp against a dark teal background.\",\"caption\":\"\",\"credit\":\"Photo: Hans Vivek · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#192125\",\"src\":\"assets/img/event-lamp-flame-dark-828.jpg\",\"srcset\":\"assets/img/event-lamp-flame-dark-640.jpg 640w, assets/img/event-lamp-flame-dark-828.jpg 828w, assets/img/event-lamp-flame-dark-1280.jpg 1280w\",\"w\":1280,\"h\":851},{\"kind\":\"photo\",\"name\":\"texture-dark-leaves\",\"alt\":\"Dense dark-green leaves overlapping in low light, faint highlights on their veins.\",\"caption\":\"\",\"credit\":\"Photo: Pratiksha Chauhan · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#0A2107\",\"src\":\"assets/img/texture-dark-leaves-828.jpg\",\"srcset\":\"assets/img/texture-dark-leaves-640.jpg 640w, assets/img/texture-dark-leaves-828.jpg 828w, assets/img/texture-dark-leaves-1280.jpg 1280w\",\"w\":1280,\"h\":848},{\"kind\":\"photo\",\"name\":\"product-wire-wrapped-pendant\",\"alt\":\"A polished green stone pendant wrapped in fine gold wire, glinting against a deep dark background.\",\"caption\":\"\",\"credit\":\"Photo: Michael Kelly · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#0D0707\",\"src\":\"assets/img/product-wire-wrapped-pendant-828.jpg\",\"srcset\":\"assets/img/product-wire-wrapped-pendant-640.jpg 640w, assets/img/product-wire-wrapped-pendant-828.jpg 828w, assets/img/product-wire-wrapped-pendant-1280.jpg 1280w\",\"w\":1280,\"h\":851},{\"kind\":\"photo\",\"name\":\"texture-submerged-wood\",\"alt\":\"Close-up of weathered wood beneath rippling clear water, its grain broken into streaks of light by the surface.\",\"caption\":\"\",\"credit\":\"Photo: Zugr · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#6A6A6E\",\"src\":\"assets/img/texture-submerged-wood-828.jpg\",\"srcset\":\"assets/img/texture-submerged-wood-640.jpg 640w, assets/img/texture-submerged-wood-828.jpg 828w, assets/img/texture-submerged-wood-1280.jpg 1280w\",\"w\":1280,\"h\":752}]\n\n\n  Chapter 4 of 6Baraat\n  \n    \n    \n      \n        \n      \n      \n        \n        \n        0:42 / 2:40\n        \n        \n        \n        \n      \n      Captions are off[Placeholder caption cue: no demo video or caption track is licensed]\n    \n    \n      Play film 2:40\n      \n      \n      This film could not be played. Check your connection and try again. Try again\n    \n  \n    Film · 2:40A night of small flamesA short film from the story: the light, the people arriving and the evening closing in. Placeholder synopsisPoster: Photo: Adam Whitlock · CC0 1.0 via Wikimedia Commons Demo image · Film: no demo video is licensed PLACEHOLDERFilm credits Transcript \n  \n\n\n  Chapter 5 of 6Pheras\n  First: The rings, set aside. Placeholder captionSecond: Blush and white roses. Placeholder captionThird: The bouquet, held low. Placeholder captionPhoto: Artsy Vibes · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Orio Nguyen · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Tamara Menzi · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The vowsThe morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story textThis paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.\n\n\n  Chapter 6 of 6Reception\n  All photographs from the evening15 items, including a film Demo images\n  Film · 0:42+4\n  Tap a photograph to view it full screen.\n  [{\"kind\":\"photo\",\"name\":\"architecture-jal-mahal-jaipur\",\"alt\":\"A sandstone palace standing in a calm lake, its arches and domes reflected in the water, with hazy hills behind.\",\"caption\":\"\",\"credit\":\"Photo: Bhushan Sadani · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#AA9D93\",\"src\":\"assets/img/architecture-jal-mahal-jaipur-828.jpg\",\"srcset\":\"assets/img/architecture-jal-mahal-jaipur-640.jpg 640w, assets/img/architecture-jal-mahal-jaipur-828.jpg 828w, assets/img/architecture-jal-mahal-jaipur-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"architecture-ranakpur-carved-dome\",\"alt\":\"Looking straight up into an intricately carved white marble temple dome, its concentric rings of sculpted detail framed by an octagon of beams.\",\"caption\":\"\",\"credit\":\"Photo: Amisha N · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#767475\",\"src\":\"assets/img/architecture-ranakpur-carved-dome-828.jpg\",\"srcset\":\"assets/img/architecture-ranakpur-carved-dome-640.jpg 640w, assets/img/architecture-ranakpur-carved-dome-828.jpg 828w, assets/img/architecture-ranakpur-carved-dome-1280.jpg 1280w\",\"w\":1280,\"h\":960},{\"kind\":\"photo\",\"name\":\"architecture-weathered-pots-window\",\"alt\":\"Terracotta pots with leafy plants lined along a weathered ledge in front of an ornate white window grille set in a red wall.\",\"caption\":\"\",\"credit\":\"Photo: Igor Ovsyannykov · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#6F5953\",\"src\":\"assets/img/architecture-weathered-pots-window-828.jpg\",\"srcset\":\"assets/img/architecture-weathered-pots-window-640.jpg 640w, assets/img/architecture-weathered-pots-window-828.jpg 828w, assets/img/architecture-weathered-pots-window-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"architecture-brick-arcade-dehradun\",\"alt\":\"A long red-brick corridor of repeating arches receding to a bright doorway, sunlight falling across the floor.\",\"caption\":\"\",\"credit\":\"Photo: Aman · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#714530\",\"src\":\"assets/img/architecture-brick-arcade-dehradun-828.jpg\",\"srcset\":\"assets/img/architecture-brick-arcade-dehradun-640.jpg 640w, assets/img/architecture-brick-arcade-dehradun-828.jpg 828w, assets/img/architecture-brick-arcade-dehradun-1280.jpg 1280w\",\"w\":1280,\"h\":1024},{\"kind\":\"photo\",\"name\":\"landscape-tea-hill-munnar\",\"alt\":\"A rounded hill covered in neat rows of tea bushes, a lone tree on the crest beneath a pale blue sky.\",\"caption\":\"\",\"credit\":\"Photo: Bhupesh Talwar · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#919D80\",\"src\":\"assets/img/landscape-tea-hill-munnar-828.jpg\",\"srcset\":\"assets/img/landscape-tea-hill-munnar-640.jpg 640w, assets/img/landscape-tea-hill-munnar-828.jpg 828w, assets/img/landscape-tea-hill-munnar-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-clouds-over-forest-hills\",\"alt\":\"Low white cloud rolling over densely forested green hills.\",\"caption\":\"\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#959C9C\",\"src\":\"assets/img/landscape-clouds-over-forest-hills-828.jpg\",\"srcset\":\"assets/img/landscape-clouds-over-forest-hills-640.jpg 640w, assets/img/landscape-clouds-over-forest-hills-828.jpg 828w, assets/img/landscape-clouds-over-forest-hills-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-gurudongmar-lake-peaks\",\"alt\":\"Snow-capped Himalayan peaks reflected in the still blue water of a high-altitude lake under scattered white cloud.\",\"caption\":\"\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#728BA7\",\"src\":\"assets/img/landscape-gurudongmar-lake-peaks-828.jpg\",\"srcset\":\"assets/img/landscape-gurudongmar-lake-peaks-640.jpg 640w, assets/img/landscape-gurudongmar-lake-peaks-828.jpg 828w, assets/img/landscape-gurudongmar-lake-peaks-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-manali-forested-peaks\",\"alt\":\"Pine-forested slopes rising to snow-dusted granite peaks under a blue sky with drifting cloud.\",\"caption\":\"A long placeholder caption at the 300-character limit, written to test the viewer caption reservation: it describes the light, the hands and the small bowls around the plate, and it keeps going so that it wraps to six or seven lines at 390 px and needs the More control, which expands it in place and never covers the photograph.\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#879AA5\",\"src\":\"assets/img/landscape-manali-forested-peaks-828.jpg\",\"srcset\":\"assets/img/landscape-manali-forested-peaks-640.jpg 640w, assets/img/landscape-manali-forested-peaks-828.jpg 828w, assets/img/landscape-manali-forested-peaks-1280.jpg 1280w\",\"w\":1280,\"h\":720},{\"kind\":\"film\",\"poster\":\"texture-rippled-dunes-monochrome\",\"title\":\"The evening, in motion\",\"dur\":\"0:42\",\"alt\":\"Poster for the film The evening, in motion: Monochrome close view of finely rippled pale sand rising to a dune crest with tufts of dry grass against a dark sky.\",\"caption\":\"A short clip from the evening. Never plays on its own.\",\"credit\":\"Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#444140\",\"src\":\"assets/img/texture-rippled-dunes-monochrome-828.jpg\",\"srcset\":\"assets/img/texture-rippled-dunes-monochrome-640.jpg 640w, assets/img/texture-rippled-dunes-monochrome-828.jpg 828w, assets/img/texture-rippled-dunes-monochrome-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-chandrashila-stone-hut\",\"alt\":\"A stone hut on a rocky ridge above layered blue mountain ranges under streaks of cloud.\",\"caption\":\"\",\"credit\":\"Photo: Aditya Siva · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#576C6C\",\"src\":\"assets/img/landscape-chandrashila-stone-hut-828.jpg\",\"srcset\":\"assets/img/landscape-chandrashila-stone-hut-640.jpg 640w, assets/img/landscape-chandrashila-stone-hut-828.jpg 828w, assets/img/landscape-chandrashila-stone-hut-1280.jpg 1280w\",\"w\":1280,\"h\":815},{\"kind\":\"photo\",\"name\":\"landscape-desert-dunes-blue-sky\",\"alt\":\"Rippled orange sand dunes marked with faint footprints, beneath a bright blue sky with white clouds.\",\"caption\":\"\",\"credit\":\"Photo: Diego Jimenez · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#AF9170\",\"src\":\"assets/img/landscape-desert-dunes-blue-sky-828.jpg\",\"srcset\":\"assets/img/landscape-desert-dunes-blue-sky-640.jpg 640w, assets/img/landscape-desert-dunes-blue-sky-828.jpg 828w, assets/img/landscape-desert-dunes-blue-sky-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-coastal-town-sepia-sky\",\"alt\":\"Sepia-toned view of a low town and a church spire beneath towering clouds, with a ridge of mountains behind.\",\"caption\":\"\",\"credit\":\"Photo: Brent Olson · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#B5ADA4\",\"src\":\"assets/img/landscape-coastal-town-sepia-sky-828.jpg\",\"srcset\":\"assets/img/landscape-coastal-town-sepia-sky-640.jpg 640w, assets/img/landscape-coastal-town-sepia-sky-828.jpg 828w, assets/img/landscape-coastal-town-sepia-sky-1280.jpg 1280w\",\"w\":1280,\"h\":878},{\"kind\":\"photo\",\"name\":\"product-leather-duffel-bag\",\"alt\":\"A brown leather duffel bag resting on the ground in a sun-dappled woodland.\",\"caption\":\"\",\"credit\":\"Photo: Harsh Jadav · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#74574D\",\"src\":\"assets/img/product-leather-duffel-bag-828.jpg\",\"srcset\":\"assets/img/product-leather-duffel-bag-640.jpg 640w, assets/img/product-leather-duffel-bag-828.jpg 828w, assets/img/product-leather-duffel-bag-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"product-skillet-flatlay-wood\",\"alt\":\"Overhead view of a baked dish in a cast-iron skillet on a wooden table, flanked by a fork, a spoon and two pepper shakers.\",\"caption\":\"\",\"credit\":\"Photo: Atharva Lele · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#72635C\",\"src\":\"assets/img/product-skillet-flatlay-wood-828.jpg\",\"srcset\":\"assets/img/product-skillet-flatlay-wood-640.jpg 640w, assets/img/product-skillet-flatlay-wood-828.jpg 828w, assets/img/product-skillet-flatlay-wood-1280.jpg 1280w\",\"w\":1280,\"h\":887},{\"kind\":\"photo\",\"name\":\"product-charred-tomato-skillet\",\"alt\":\"A charred, blistered tomato in a dark cast-iron pan beside a slice of rustic bread, in warm low light.\",\"caption\":\"\",\"credit\":\"Photo: Hans Vivek · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#46423C\",\"src\":\"assets/img/product-charred-tomato-skillet-828.jpg\",\"srcset\":\"assets/img/product-charred-tomato-skillet-640.jpg 640w, assets/img/product-charred-tomato-skillet-828.jpg 828w, assets/img/product-charred-tomato-skillet-1280.jpg 1280w\",\"w\":1280,\"h\":720}]\n\n\n\n  Credits\n  Photographyowner name PLACEHOLDERFilmowner name PLACEHOLDERSecond cameraname to be supplied PLACEHOLDEREdit and gradename to be supplied PLACEHOLDERDateFebruary 2026 PLACEHOLDERLocationcity, India PLACEHOLDER\n\n\n  \n    Visitors’ deskPlanning a wedding like this?WhatsApp is usually quickest. Every channel reaches the photographer directly. Placeholder copy\n    WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHOLDERCall+91 XXXXX XXXXX · call hours PLACEHOLDERSend an inquiryA short form, about a minuteEmailowner email address PLACEHOLDER\n  \n\n\n  Next story\n  \n    \n    Next · No. 02 · Events and festivalsA night of small flames2026 Placeholder projectView the next story \n  \n  Photo: Igor Ovsyannykov · CC0 1.0 via Wikimedia Commons Demo image\n\n\n\n  \n    \n      UBPhotography\n      Typographic wordmark PLACEHOLDER until the owner supplies a logo. Photography and films · serving city and region PLACEHOLDER\n    \n    WorkFilmsServicesAboutContactPrivacyDraftImage copyrightDraft\n    \n      WhatsApp, Call and Email: +91 XXXXX XXXXX · owner email PLACEHOLDER\n      Instagram · YouTube Placeholder handles\n      Reduce motionOffTurns off moving effects on this site.\n    \n    \n      Demo photographs: CC0 1.0 via Wikimedia Commons (originally Unsplash); photographers are credited on each image. They are not UB Photography’s work PLACEHOLDER.\n      © 2026 copyright holder PLACEHOLDER\n    \n  \n\n\n  \n  Start a conversationClose\n  WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHOLDERCall+91 XXXXX XXXXX · call hours PLACEHOLDERSend an inquiryA short form, about a minuteEmailowner email address PLACEHOLDER\n  \n  Serving city and region PLACEHOLDER · typical reply time PLACEHOLDER\n\n\n  UBPhotographyClose menu\n  WorkFilmsServicesAboutContact\n  WhatsAppCallEmail\n  \n  Instagram · YouTube Placeholder handles\n  Reduce motionOffTurns off moving effects on this site.\n\n\n  \n    9 of 15\n    Play slideshow\n    \n    \n  \n  \n  A short clip from the evening. Never plays on its own.Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard.Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frameMore\n  \n    \n    0:120:42\n    \n  \n  Film 9 of 15: The evening, in motion\n  \n  Unavailable while this film is open. Step to another item to use it.\n  A short clip from the evening. Never plays on its own.Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+   "Play slideshow",
+   "Zoom in",
+   "Close viewer",
+   "Previous photograph"
+  ],
+  "1440x900": [
+   "Previous photograph",
+   "Pause film",
+   "Seek",
+   "Captions",
+   "Mute",
+   "Full screen",
+   "Next photograph",
+   "PLACEHOLDER · Demo site · brand facts and demo photographs are not UB Photography’s\nSkip to content\n\n  UBPhotography\n  WorkFilmsServicesAbout\n  Contact\n  Menu\n\n\n\n  \n  No. 01 · WeddingsPhoto: Saad · CC0 1.0 via Wikimedia Commons Demo image\n  Weddings · 2026 · location PLACEHOLDERHands, henna and goldA wedding told in six chapters, from the first spices to the last bouquet. Placeholder subhead\n\n\nHaldiMehendiSangeetBaraatPherasReception\n\n  \n  About this storyThe morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story textThis paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.\n\n\n  Chapter 1 of 6Haldi\n  Whole spices laid out before the morning began. Placeholder captionPhoto: Kirsty Hughes · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story text\n\n\n  Chapter 2 of 6Mehendi\n  Left: Mehndi drying over the ritual plate. Placeholder captionRight: A wreath hung at the gate. Placeholder captionPhoto: Pablo Heimplatz · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Annie Spratt · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  Chapter 3 of 6Sangeet\n  Lanterns under the canopy, just before dusk. Placeholder captionPhoto: Alphacolor 13 · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The evening5 items Demo images\n  \n  Tap a photograph to view it full screen.\n  [{\"kind\":\"photo\",\"name\":\"event-sparkler-sparks-dark\",\"alt\":\"Close-up of a burning sparkler throwing golden sparks into darkness.\",\"caption\":\"\",\"credit\":\"Photo: Jenu Prasad · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#352B22\",\"src\":\"assets/img/event-sparkler-sparks-dark-828.jpg\",\"srcset\":\"assets/img/event-sparkler-sparks-dark-640.jpg 640w, assets/img/event-sparkler-sparks-dark-828.jpg 828w, assets/img/event-sparkler-sparks-dark-1280.jpg 1280w\",\"w\":1280,\"h\":719},{\"kind\":\"photo\",\"name\":\"event-lamp-flame-dark\",\"alt\":\"A single small flame burning on top of a carved ceramic lamp against a dark teal background.\",\"caption\":\"\",\"credit\":\"Photo: Hans Vivek · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#192125\",\"src\":\"assets/img/event-lamp-flame-dark-828.jpg\",\"srcset\":\"assets/img/event-lamp-flame-dark-640.jpg 640w, assets/img/event-lamp-flame-dark-828.jpg 828w, assets/img/event-lamp-flame-dark-1280.jpg 1280w\",\"w\":1280,\"h\":851},{\"kind\":\"photo\",\"name\":\"texture-dark-leaves\",\"alt\":\"Dense dark-green leaves overlapping in low light, faint highlights on their veins.\",\"caption\":\"\",\"credit\":\"Photo: Pratiksha Chauhan · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#0A2107\",\"src\":\"assets/img/texture-dark-leaves-828.jpg\",\"srcset\":\"assets/img/texture-dark-leaves-640.jpg 640w, assets/img/texture-dark-leaves-828.jpg 828w, assets/img/texture-dark-leaves-1280.jpg 1280w\",\"w\":1280,\"h\":848},{\"kind\":\"photo\",\"name\":\"product-wire-wrapped-pendant\",\"alt\":\"A polished green stone pendant wrapped in fine gold wire, glinting against a deep dark background.\",\"caption\":\"\",\"credit\":\"Photo: Michael Kelly · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#0D0707\",\"src\":\"assets/img/product-wire-wrapped-pendant-828.jpg\",\"srcset\":\"assets/img/product-wire-wrapped-pendant-640.jpg 640w, assets/img/product-wire-wrapped-pendant-828.jpg 828w, assets/img/product-wire-wrapped-pendant-1280.jpg 1280w\",\"w\":1280,\"h\":851},{\"kind\":\"photo\",\"name\":\"texture-submerged-wood\",\"alt\":\"Close-up of weathered wood beneath rippling clear water, its grain broken into streaks of light by the surface.\",\"caption\":\"\",\"credit\":\"Photo: Zugr · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#6A6A6E\",\"src\":\"assets/img/texture-submerged-wood-828.jpg\",\"srcset\":\"assets/img/texture-submerged-wood-640.jpg 640w, assets/img/texture-submerged-wood-828.jpg 828w, assets/img/texture-submerged-wood-1280.jpg 1280w\",\"w\":1280,\"h\":752}]\n\n\n  Chapter 4 of 6Baraat\n  \n    \n    \n      \n        \n      \n      \n        \n        \n        0:42 / 2:40\n        \n        \n        \n        \n      \n      Captions are off[Placeholder caption cue: no demo video or caption track is licensed]\n    \n    \n      Play film 2:40\n      \n      \n      This film could not be played. Check your connection and try again. Try again\n    \n  \n    Film · 2:40A night of small flamesA short film from the story: the light, the people arriving and the evening closing in. Placeholder synopsisPoster: Photo: Adam Whitlock · CC0 1.0 via Wikimedia Commons Demo image · Film: no demo video is licensed PLACEHOLDERFilm credits Transcript \n  \n\n\n  Chapter 5 of 6Pheras\n  First: The rings, set aside. Placeholder captionSecond: Blush and white roses. Placeholder captionThird: The bouquet, held low. Placeholder captionPhoto: Artsy Vibes · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Orio Nguyen · CC0 1.0 via Wikimedia Commons Demo imagePhoto: Tamara Menzi · CC0 1.0 via Wikimedia Commons Demo image\n\n\n  \n  The vowsThe morning began quietly, with spices laid out and the family arriving in twos and threes. Placeholder story textThis paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.\n\n\n  Chapter 6 of 6Reception\n  All photographs from the evening15 items, including a film Demo images\n  Film · 0:42+4\n  Tap a photograph to view it full screen.\n  [{\"kind\":\"photo\",\"name\":\"architecture-jal-mahal-jaipur\",\"alt\":\"A sandstone palace standing in a calm lake, its arches and domes reflected in the water, with hazy hills behind.\",\"caption\":\"\",\"credit\":\"Photo: Bhushan Sadani · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#AA9D93\",\"src\":\"assets/img/architecture-jal-mahal-jaipur-828.jpg\",\"srcset\":\"assets/img/architecture-jal-mahal-jaipur-640.jpg 640w, assets/img/architecture-jal-mahal-jaipur-828.jpg 828w, assets/img/architecture-jal-mahal-jaipur-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"architecture-ranakpur-carved-dome\",\"alt\":\"Looking straight up into an intricately carved white marble temple dome, its concentric rings of sculpted detail framed by an octagon of beams.\",\"caption\":\"\",\"credit\":\"Photo: Amisha N · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#767475\",\"src\":\"assets/img/architecture-ranakpur-carved-dome-828.jpg\",\"srcset\":\"assets/img/architecture-ranakpur-carved-dome-640.jpg 640w, assets/img/architecture-ranakpur-carved-dome-828.jpg 828w, assets/img/architecture-ranakpur-carved-dome-1280.jpg 1280w\",\"w\":1280,\"h\":960},{\"kind\":\"photo\",\"name\":\"architecture-weathered-pots-window\",\"alt\":\"Terracotta pots with leafy plants lined along a weathered ledge in front of an ornate white window grille set in a red wall.\",\"caption\":\"\",\"credit\":\"Photo: Igor Ovsyannykov · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#6F5953\",\"src\":\"assets/img/architecture-weathered-pots-window-828.jpg\",\"srcset\":\"assets/img/architecture-weathered-pots-window-640.jpg 640w, assets/img/architecture-weathered-pots-window-828.jpg 828w, assets/img/architecture-weathered-pots-window-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"architecture-brick-arcade-dehradun\",\"alt\":\"A long red-brick corridor of repeating arches receding to a bright doorway, sunlight falling across the floor.\",\"caption\":\"\",\"credit\":\"Photo: Aman · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#714530\",\"src\":\"assets/img/architecture-brick-arcade-dehradun-828.jpg\",\"srcset\":\"assets/img/architecture-brick-arcade-dehradun-640.jpg 640w, assets/img/architecture-brick-arcade-dehradun-828.jpg 828w, assets/img/architecture-brick-arcade-dehradun-1280.jpg 1280w\",\"w\":1280,\"h\":1024},{\"kind\":\"photo\",\"name\":\"landscape-tea-hill-munnar\",\"alt\":\"A rounded hill covered in neat rows of tea bushes, a lone tree on the crest beneath a pale blue sky.\",\"caption\":\"\",\"credit\":\"Photo: Bhupesh Talwar · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#919D80\",\"src\":\"assets/img/landscape-tea-hill-munnar-828.jpg\",\"srcset\":\"assets/img/landscape-tea-hill-munnar-640.jpg 640w, assets/img/landscape-tea-hill-munnar-828.jpg 828w, assets/img/landscape-tea-hill-munnar-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-clouds-over-forest-hills\",\"alt\":\"Low white cloud rolling over densely forested green hills.\",\"caption\":\"\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#959C9C\",\"src\":\"assets/img/landscape-clouds-over-forest-hills-828.jpg\",\"srcset\":\"assets/img/landscape-clouds-over-forest-hills-640.jpg 640w, assets/img/landscape-clouds-over-forest-hills-828.jpg 828w, assets/img/landscape-clouds-over-forest-hills-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-gurudongmar-lake-peaks\",\"alt\":\"Snow-capped Himalayan peaks reflected in the still blue water of a high-altitude lake under scattered white cloud.\",\"caption\":\"\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#728BA7\",\"src\":\"assets/img/landscape-gurudongmar-lake-peaks-828.jpg\",\"srcset\":\"assets/img/landscape-gurudongmar-lake-peaks-640.jpg 640w, assets/img/landscape-gurudongmar-lake-peaks-828.jpg 828w, assets/img/landscape-gurudongmar-lake-peaks-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-manali-forested-peaks\",\"alt\":\"Pine-forested slopes rising to snow-dusted granite peaks under a blue sky with drifting cloud.\",\"caption\":\"A long placeholder caption at the 300-character limit, written to test the viewer caption reservation: it describes the light, the hands and the small bowls around the plate, and it keeps going so that it wraps to six or seven lines at 390 px and needs the More control, which expands it in place and never covers the photograph.\",\"credit\":\"Photo: Sudarshan Bhat · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#879AA5\",\"src\":\"assets/img/landscape-manali-forested-peaks-828.jpg\",\"srcset\":\"assets/img/landscape-manali-forested-peaks-640.jpg 640w, assets/img/landscape-manali-forested-peaks-828.jpg 828w, assets/img/landscape-manali-forested-peaks-1280.jpg 1280w\",\"w\":1280,\"h\":720},{\"kind\":\"film\",\"poster\":\"texture-rippled-dunes-monochrome\",\"title\":\"The evening, in motion\",\"dur\":\"0:42\",\"alt\":\"Poster for the film The evening, in motion: Monochrome close view of finely rippled pale sand rising to a dune crest with tufts of dry grass against a dark sky.\",\"caption\":\"A short clip from the evening. Never plays on its own.\",\"credit\":\"Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#444140\",\"src\":\"assets/img/texture-rippled-dunes-monochrome-828.jpg\",\"srcset\":\"assets/img/texture-rippled-dunes-monochrome-640.jpg 640w, assets/img/texture-rippled-dunes-monochrome-828.jpg 828w, assets/img/texture-rippled-dunes-monochrome-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-chandrashila-stone-hut\",\"alt\":\"A stone hut on a rocky ridge above layered blue mountain ranges under streaks of cloud.\",\"caption\":\"\",\"credit\":\"Photo: Aditya Siva · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#576C6C\",\"src\":\"assets/img/landscape-chandrashila-stone-hut-828.jpg\",\"srcset\":\"assets/img/landscape-chandrashila-stone-hut-640.jpg 640w, assets/img/landscape-chandrashila-stone-hut-828.jpg 828w, assets/img/landscape-chandrashila-stone-hut-1280.jpg 1280w\",\"w\":1280,\"h\":815},{\"kind\":\"photo\",\"name\":\"landscape-desert-dunes-blue-sky\",\"alt\":\"Rippled orange sand dunes marked with faint footprints, beneath a bright blue sky with white clouds.\",\"caption\":\"\",\"credit\":\"Photo: Diego Jimenez · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#AF9170\",\"src\":\"assets/img/landscape-desert-dunes-blue-sky-828.jpg\",\"srcset\":\"assets/img/landscape-desert-dunes-blue-sky-640.jpg 640w, assets/img/landscape-desert-dunes-blue-sky-828.jpg 828w, assets/img/landscape-desert-dunes-blue-sky-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"landscape-coastal-town-sepia-sky\",\"alt\":\"Sepia-toned view of a low town and a church spire beneath towering clouds, with a ridge of mountains behind.\",\"caption\":\"\",\"credit\":\"Photo: Brent Olson · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#B5ADA4\",\"src\":\"assets/img/landscape-coastal-town-sepia-sky-828.jpg\",\"srcset\":\"assets/img/landscape-coastal-town-sepia-sky-640.jpg 640w, assets/img/landscape-coastal-town-sepia-sky-828.jpg 828w, assets/img/landscape-coastal-town-sepia-sky-1280.jpg 1280w\",\"w\":1280,\"h\":878},{\"kind\":\"photo\",\"name\":\"product-leather-duffel-bag\",\"alt\":\"A brown leather duffel bag resting on the ground in a sun-dappled woodland.\",\"caption\":\"\",\"credit\":\"Photo: Harsh Jadav · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#74574D\",\"src\":\"assets/img/product-leather-duffel-bag-828.jpg\",\"srcset\":\"assets/img/product-leather-duffel-bag-640.jpg 640w, assets/img/product-leather-duffel-bag-828.jpg 828w, assets/img/product-leather-duffel-bag-1280.jpg 1280w\",\"w\":1280,\"h\":853},{\"kind\":\"photo\",\"name\":\"product-skillet-flatlay-wood\",\"alt\":\"Overhead view of a baked dish in a cast-iron skillet on a wooden table, flanked by a fork, a spoon and two pepper shakers.\",\"caption\":\"\",\"credit\":\"Photo: Atharva Lele · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#72635C\",\"src\":\"assets/img/product-skillet-flatlay-wood-828.jpg\",\"srcset\":\"assets/img/product-skillet-flatlay-wood-640.jpg 640w, assets/img/product-skillet-flatlay-wood-828.jpg 828w, assets/img/product-skillet-flatlay-wood-1280.jpg 1280w\",\"w\":1280,\"h\":887},{\"kind\":\"photo\",\"name\":\"product-charred-tomato-skillet\",\"alt\":\"A charred, blistered tomato in a dark cast-iron pan beside a slice of rustic bread, in warm low light.\",\"caption\":\"\",\"credit\":\"Photo: Hans Vivek · CC0 1.0 via Wikimedia Commons\",\"dom\":\"#46423C\",\"src\":\"assets/img/product-charred-tomato-skillet-828.jpg\",\"srcset\":\"assets/img/product-charred-tomato-skillet-640.jpg 640w, assets/img/product-charred-tomato-skillet-828.jpg 828w, assets/img/product-charred-tomato-skillet-1280.jpg 1280w\",\"w\":1280,\"h\":720}]\n\n\n\n  Credits\n  Photographyowner name PLACEHOLDERFilmowner name PLACEHOLDERSecond cameraname to be supplied PLACEHOLDEREdit and gradename to be supplied PLACEHOLDERDateFebruary 2026 PLACEHOLDERLocationcity, India PLACEHOLDER\n\n\n  \n    Visitors’ deskPlanning a wedding like this?WhatsApp is usually quickest. Every channel reaches the photographer directly. Placeholder copy\n    WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHOLDERCall+91 XXXXX XXXXX · call hours PLACEHOLDERSend an inquiryA short form, about a minuteEmailowner email address PLACEHOLDER\n  \n\n\n  Next story\n  \n    \n    Next · No. 02 · Events and festivalsA night of small flames2026 Placeholder projectView the next story \n  \n  Photo: Igor Ovsyannykov · CC0 1.0 via Wikimedia Commons Demo image\n\n\n\n  \n    \n      UBPhotography\n      Typographic wordmark PLACEHOLDER until the owner supplies a logo. Photography and films · serving city and region PLACEHOLDER\n    \n    WorkFilmsServicesAboutContactPrivacyDraftImage copyrightDraft\n    \n      WhatsApp, Call and Email: +91 XXXXX XXXXX · owner email PLACEHOLDER\n      Instagram · YouTube Placeholder handles\n      Reduce motionOffTurns off moving effects on this site.\n    \n    \n      Demo photographs: CC0 1.0 via Wikimedia Commons (originally Unsplash); photographers are credited on each image. They are not UB Photography’s work PLACEHOLDER.\n      © 2026 copyright holder PLACEHOLDER\n    \n  \n\n\n  \n  Start a conversationClose\n  WhatsAppUsually the quickest reply · +91 XXXXX XXXXX PLACEHOLDERCall+91 XXXXX XXXXX · call hours PLACEHOLDERSend an inquiryA short form, about a minuteEmailowner email address PLACEHOLDER\n  \n  Serving city and region PLACEHOLDER · typical reply time PLACEHOLDER\n\n\n  UBPhotographyClose menu\n  WorkFilmsServicesAboutContact\n  WhatsAppCallEmail\n  \n  Instagram · YouTube Placeholder handles\n  Reduce motionOffTurns off moving effects on this site.\n\n\n  \n    9 of 15\n    Play slideshow\n    \n    \n  \n  \n  A short clip from the evening. Never plays on its own.Placeholder cue [soft shehnai] The lamps are lit one by one along the courtyard.Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frameMore\n  \n    \n    0:120:42\n    \n  \n  Film 9 of 15: The evening, in motion\n  \n  Unavailable while this film is open. Step to another item to use it.",
+   "Play slideshow",
+   "Zoom in",
+   "Close viewer",
+   "Previous photograph"
+  ]
+ },
+ "sets": {
+  "351x700": {
+   "set": "3",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 33.5
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 33.5
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 351,
+   "min": 44,
+   "R": "102",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 17.4,
+    "toNext": 17.4,
+    "truncated": false
+   }
+  },
+  "352x700": {
+   "set": "4",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 8
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Mute",
+     "g": 8
+    },
+    {
+     "a": "Mute",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 8
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 352,
+   "min": 44,
+   "R": "102",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 17.9,
+    "toNext": 17.9,
+    "truncated": false
+   }
+  },
+  "360x740": {
+   "set": "4",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 12
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Mute",
+     "g": 8
+    },
+    {
+     "a": "Mute",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 12
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 360,
+   "min": 44,
+   "R": "102",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 21.9,
+    "toNext": 21.9,
+    "truncated": false
+   }
+  },
+  "414x896": {
+   "set": "4",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 39
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Mute",
+     "g": 8
+    },
+    {
+     "a": "Mute",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 39
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 414,
+   "min": 44,
+   "R": "102",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 48.9,
+    "toNext": 48.9,
+    "truncated": false
+   }
+  },
+  "567x320": {
+   "set": "4",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 115.5
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Mute",
+     "g": 8
+    },
+    {
+     "a": "Mute",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 115.5
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 567,
+   "min": 44,
+   "R": "66",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 125.4,
+    "toNext": 125.4,
+    "truncated": false
+   }
+  },
+  "568x320": {
+   "set": "bar",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 8
+    },
+    {
+     "a": "Pause film",
+     "z": "Seek",
+     "g": 52
+    },
+    {
+     "a": "Seek",
+     "z": "Captions",
+     "g": 52
+    },
+    {
+     "a": "Captions",
+     "z": "Mute",
+     "g": 8
+    },
+    {
+     "a": "Mute",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 8
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 568,
+   "min": 44,
+   "R": "66",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 125.9,
+    "toNext": 125.9,
+    "truncated": false
+   }
+  },
+  "667x375": {
+   "set": "bar",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 53
+    },
+    {
+     "a": "Pause film",
+     "z": "Seek",
+     "g": 52
+    },
+    {
+     "a": "Seek",
+     "z": "Captions",
+     "g": 52
+    },
+    {
+     "a": "Captions",
+     "z": "Mute",
+     "g": 8
+    },
+    {
+     "a": "Mute",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 53
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 667,
+   "min": 44,
+   "R": "66",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 175.4,
+    "toNext": 175.4,
+    "truncated": false
+   }
+  },
+  "325x600": {
+   "set": "3",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 20.5
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 20.5
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 325,
+   "min": 44,
+   "R": "102",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 172.2,
+    "h": 44,
+    "padR": 13,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 8.4,
+    "toNext": 8.4,
+    "truncated": false
+   }
+  },
+  "326x600": {
+   "set": "3",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 21
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 21
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 326,
+   "min": 44,
+   "R": "102",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 172.2,
+    "h": 44,
+    "padR": 13,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 8.9,
+    "toNext": 8.9,
+    "truncated": false
+   }
+  },
+  "333x600": {
+   "set": "3",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 24.5
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 24.5
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 333,
+   "min": 44,
+   "R": "102",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 8.4,
+    "toNext": 8.4,
+    "truncated": false
+   }
+  },
+  "334x600": {
+   "set": "3",
+   "gaps": [
+    {
+     "a": "Previous photograph",
+     "z": "Pause film",
+     "g": 25
+    },
+    {
+     "a": "Pause film",
+     "z": "Captions",
+     "g": 8
+    },
+    {
+     "a": "Captions",
+     "z": "Full screen",
+     "g": 8
+    },
+    {
+     "a": "Full screen",
+     "z": "Next photograph",
+     "g": 25
+    }
+   ],
+   "overPic": [],
+   "overPhoto": [],
+   "docW": 334,
+   "min": 44,
+   "R": "102",
+   "pill": {
+    "name": "Play film 0:42",
+    "visible": "Play film 0:42",
+    "w": 180.2,
+    "h": 44,
+    "padR": 21,
+    "labelL_minus_pillL": 59,
+    "disc_to_label": 10,
+    "disc_to_border": 9,
+    "toPrev": 8.9,
+    "toNext": 8.9,
+    "truncated": false
+   }
+  }
+ },
+ "pages": {
+  "story-1024": [
+   {
+    "id": "m1",
+    "matL": 67.828125,
+    "matR": 956.15625,
+    "labL": 286,
+    "labR": 738,
+    "dL": 218.2,
+    "dR": -218.2
+   },
+   {
+    "id": "m1p",
+    "matL": 304.671875,
+    "matR": 719.328125,
+    "labL": 304.671875,
+    "labR": 719.328125,
+    "dL": 0,
+    "dR": 0
+   }
+  ],
+  "story-1440": [
+   {
+    "id": "m1",
+    "matL": 176.796875,
+    "matR": 1263.203125,
+    "labL": 390,
+    "labR": 1050,
+    "dL": 213.2,
+    "dR": -213.2
+   },
+   {
+    "id": "m1p",
+    "matL": 468.671875,
+    "matR": 971.328125,
+    "labL": 468.671875,
+    "labR": 971.328125,
+    "dL": 0,
+    "dR": 0
+   }
+  ],
+  "films1024": {
+   "pillTop": 397.875,
+   "pillBottom": 453.875,
+   "matTop": 863.734375,
+   "posterTop": 881.734375,
+   "posterBottom": 1026.46875
+  },
+  "films1440": {
+   "x": 960,
+   "y": 525.03125,
+   "width": 192.765625,
+   "height": 56,
+   "top": 525.03125,
+   "right": 1152.765625,
+   "bottom": 581.03125,
+   "left": 960
+  },
+  "coll-4-1024": {
+   "count": 4,
+   "gridL": 0,
+   "gridR": 1024,
+   "cardL": 127.328125,
+   "cardR": 896.671875,
+   "vw": 1024
+  },
+  "coll-4-1440": {
+   "count": 4,
+   "gridL": 0,
+   "gridR": 1440,
+   "cardL": 162,
+   "cardR": 1278,
+   "vw": 1440
+  },
+  "coll-2-1024": {
+   "count": 2,
+   "gridL": 0,
+   "gridR": 1024,
+   "cardL": 127.328125,
+   "cardR": 896.671875,
+   "vw": 1024
+  },
+  "coll-2-1440": {
+   "count": 2,
+   "gridL": 0,
+   "gridR": 1440,
+   "cardL": 162,
+   "cardR": 1278,
+   "vw": 1440
+  }
+ },
+ "reduced": {
+  "gaps": [
+   {
+    "a": "Previous photograph",
+    "z": "Pause film",
+    "g": 27
+   },
+   {
+    "a": "Pause film",
+    "z": "Captions",
+    "g": 8
+   },
+   {
+    "a": "Captions",
+    "z": "Mute",
+    "g": 8
+   },
+   {
+    "a": "Mute",
+    "z": "Full screen",
+    "g": 8
+   },
+   {
+    "a": "Full screen",
+    "z": "Next photograph",
+    "g": 27
+   }
+  ],
+  "overPic": [],
+  "R": "102",
+  "reduce": true,
+  "dataMotion": "reduce"
+ }
+}

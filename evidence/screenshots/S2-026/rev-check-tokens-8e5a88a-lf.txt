@@ -1,0 +1,19 @@
+ok   tokens.json parses as JSON
+ok   360 tokens; every {reference} resolves; every token has a $description
+ok   tokens.md inventory block is up to date
+ok   tokens.md contrast block is up to date
+ok   all 360 token paths documented in tokens.md
+ok   motion: 45 table rows of motion-tokens.md@5828b4a carried verbatim by 51 tokens; 16 rule values quoted from the 5828b4a files
+ok   design/motion/ working copy equals 5828b4a
+ok   breakpoints cover 320, 360, 375, 390, 414, 768, 1024, 1440, 1920
+ok   font families: 2 (<= 2)
+ok   woff2 total 73252 B (71.5 KiB) <= 80,000 B
+ok   one preload, 21032 B <= 30,000 B
+ok   palettes salon, salon.stone (<= 3) defined
+ok   accents sindoor, neel defined
+ok   surface upcast covers every provisional value and targets final values
+ok   every palette defines every final surface
+ok   contrast: 238 pairs, 215 with a requirement, 0 failures
+
+all checks passed
+exit=0
