@@ -2866,13 +2866,37 @@
         "notes": [
           "Designer handoff ui-portfolio-v1: AC1-5,7-10 claimed met, AC6 pending creative; CR-1..7, OQ-1..8 raised",
           "Creative attempt 1 REJECTED 85.3 at 4625b7b (high DEF-S2-014-01); rework attempt 2",
-          "Rework attempt 2 at ee1437d: designer reports all owned defects fixed; overflow 0/171; weights <=879,279 B"
+          "Rework attempt 2 at ee1437d: designer reports all owned defects fixed; overflow 0/171; weights <=879,279 B",
+          "Creative attempt 2 APPROVED 94.7 (90/95) at ee1437d; open: DEF-06 (S2-024), DEF-11 medium, DEF-12..14 low"
         ],
         "reviews": [
-          "evidence/reviews/REV-S2-014-01.json"
-        ]
+          "evidence/reviews/REV-S2-014-01.json",
+          "evidence/reviews/REV-S2-014-02.json"
+        ],
+        "artifacts": [
+          "design/ui/pages/project/README.md",
+          "design/ui/pages/project/viewer.md",
+          "design/ui/pages/films/player-states.md",
+          "design/ui/sections/README.md",
+          "design/prototypes/ui-portfolio/README.md",
+          "design/prototypes/ui-portfolio/screenshots/measure.json",
+          "evidence/screenshots/S2-014/attempt2"
+        ],
+        "acceptance": {
+          "AC1 Every layout variant of the 9 section types is spe": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC2 Gallery viewer: swipe on touch, arrow keys/Escape ": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC3 Film states: poster (may be LCP), tap-to-play faca": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC4 Each page shows the Contact path <= 2 taps at 390 ": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC5 Page weight estimate per template <= 900 KB at loa": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC6 Creative review APPROVED >= 90 (G-09)": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC7 UD-004 F1: the chip bar is specified at 320, 390, ": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC8 UD-004 F4: the Play/Pause control is a single visi": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC9 UD-004 F5: the watermark mark spec gives exact siz": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC10 DA-6 coordination: the gallery viewer page spec st": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)",
+          "AC11 REV-S2-020-01 ruling 4: design/ui/pages/project/vi": "PASS - evidence/reviews/REV-S2-014-02.md per-AC table (met)"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
@@ -3899,7 +3923,7 @@
       "accessibility": "Adjacent targets >= 8 px apart in the viewer nav zone (tokens.md §6; WCAG 2.2 SC 2.5.8, aim 44 px); focus not obscured by the chip bar (SC 2.4.11, landing 126 / 142); focus ring whole in the bar; PLACEHOLDER tag never truncated; no contrast change.",
       "performance": "n/a (no shipped asset change; the watermark master is a design source, not a shipped asset).",
       "evidence": {},
-      "status": "backlog",
+      "status": "ready",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -9827,56 +9851,71 @@
       "id": "DEF-S2-014-01",
       "task_id": "S2-014",
       "severity": "high",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Full-bleed story print crops landscapes to 4:5 at every width (.sm-prints .mat img 4/5 cover beats .sm-wide img); spec promises whole frame",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-014-02",
       "task_id": "S2-014",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "After film error focus falls to body not Try again; wording loaded vs played",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-014-03",
       "task_id": "S2-014",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Viewer film pill on press grows to 430 px at x -20 (390), covers Prev/Next; no viewer loading/playing state",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-014-04",
       "task_id": "S2-014",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "AC11: sections/README §4 still says chips truncate; collapsed viewer caption not listed as ellipsis exception",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-014-05",
       "task_id": "S2-014",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "player-states.md §3 live-region politeness conflicts with approved portfolio.md F2/F4",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-014-06",
@@ -9894,45 +9933,57 @@
       "id": "DEF-S2-014-07",
       "task_id": "S2-014",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Compact cap 844x390: More box covers end of 1-line caption; lines sharing More band must end >=72 px before inner edge",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-014-08",
       "task_id": "S2-014",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Films 1440x900: feature Play pill at y~890, at the fold",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-014-09",
       "task_id": "S2-014",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Collection page: wedding placeholder text on Landscapes; 4-card grid orphan at >=1024",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-014-10",
       "task_id": "S2-014",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "watermark.md §3 claims bottom-left shown for every photo; only the dark one",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "fixed_in": "ee1437d",
+      "verified_in": "ee1437d",
+      "verification_note": "Verified by creative-reviewer in REV-S2-014-02"
     },
     {
       "id": "DEF-S2-022-01",
@@ -10063,6 +10114,54 @@
       "report": "evidence/reviews/REV-S2-023-01.json",
       "found_in": "1e56ddc",
       "carried_to": "with DEF-S2-023-01"
+    },
+    {
+      "id": "DEF-S2-014-11",
+      "task_id": "S2-014",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-02)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Viewer film playing state incomplete (player-states §7, viewer.md §4): Seek/time/Mute or justified reduced set fitting 320; caption cue placement never over picture; ended/error rows (F4); slideshow toggle during film; layout if CR-1 fails; captures 320/390/1440",
+      "report": "evidence/reviews/REV-S2-014-02.json",
+      "found_in": "ee1437d",
+      "carried_to": "planner to route (before S3-011/S3-012)"
+    },
+    {
+      "id": "DEF-S2-014-12",
+      "task_id": "S2-014",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-02)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "At >=1024 portrait full-bleed print centred but label stays on cols 4-10 (79 px left of print at 1440); specify label alignment for narrowed prints",
+      "report": "evidence/reviews/REV-S2-014-02.json",
+      "found_in": "ee1437d",
+      "carried_to": "planner to route (before S3-011/S3-012)"
+    },
+    {
+      "id": "DEF-S2-014-13",
+      "task_id": "S2-014",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-02)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "films.html 1024x768: Play pill top y 380 sits 11 px above poster top y 391",
+      "report": "evidence/reviews/REV-S2-014-02.json",
+      "found_in": "ee1437d",
+      "carried_to": "planner to route (before S3-011/S3-012)"
+    },
+    {
+      "id": "DEF-S2-014-14",
+      "task_id": "S2-014",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-02)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Collection 2/4-item grid spans cols 1-12 at 1024 vs spec cols 2-11; make relative to container or amend spec",
+      "report": "evidence/reviews/REV-S2-014-02.json",
+      "found_in": "ee1437d",
+      "carried_to": "planner to route (before S3-011/S3-012)"
     }
   ]
 }
