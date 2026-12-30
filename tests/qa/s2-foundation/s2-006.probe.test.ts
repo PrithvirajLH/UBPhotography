@@ -14,6 +14,16 @@ const root = join(__dirname, '../../..');
 const manifest = JSON.parse(readFileSync(join(root, 'src/lib/media/seed-manifest.json'), 'utf8')) as { images: Record<string, SeedImage>; qualityOverrides: unknown };
 const diskPath = (p: string) => join(root, 'public', p);
 const KB = 1000;
+function seedImage(id: string): SeedImage {
+  const img = manifest.images[id];
+  if (!img) throw new Error(`manifest has no image ${id}`);
+  return img;
+}
+function avifAt(id: string, width: number): Rendition {
+  const r = seedImage(id).renditions.avif.find((x) => x.width === width);
+  if (!r) throw new Error(`no ${width}w AVIF for ${id}`);
+  return r;
+}
 interface Rendition { width: number; bytes: number; path: string }
 interface SeedImage { id: string; width: number; height: number; dominantColor: string; placeholder: string; alt: string; provenance: { is_placeholder: boolean; licence: string }; renditions: { avif: Rendition[]; webp: Rendition[] }; og: Rendition }
 
@@ -45,7 +55,7 @@ describe('QA shipped renditions on disk', () => {
         expect(statSync(diskPath(img.og.path)).size).toBe(img.og.bytes);
       });
       it('budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB', () => {
-        const by = (w: number) => img.renditions.avif.find((r) => r.width === w)!.bytes;
+        const by = (w: number) => avifAt(img.id, w).bytes;
         expect(by(828)).toBeLessThanOrEqual(100 * KB); expect(by(640)).toBeLessThanOrEqual(40 * KB); expect(by(1080)).toBeLessThanOrEqual(180 * KB);
       });
       it('files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG', async () => {
@@ -64,12 +74,12 @@ describe('QA shipped renditions on disk', () => {
     });
   }
   it('hero 828 AVIF sizes recorded in the doc match disk (pots 61,352; dunes 15,879; wood 37,759)', () => {
-    const by = (id: string) => manifest.images[id].renditions.avif.find((r) => r.width === 828)!.bytes;
+    const by = (id: string) => avifAt(id, 828).bytes;
     expect([by('seed-weathered-pots'), by('seed-rippled-dunes'), by('seed-submerged-wood')]).toEqual([61352, 15879, 37759]);
   });
   it('pots 640 AVIF is the q59 override (38,961 B); no other overrides; floor q58', () => {
     expect(manifest.qualityOverrides).toEqual({ 'seed-weathered-pots': { '640': 59 } });
-    expect(manifest.images['seed-weathered-pots'].renditions.avif.find((r) => r.width === 640)!.bytes).toBe(38961);
+    expect(avifAt('seed-weathered-pots', 640).bytes).toBe(38961);
   });
   it('public/media-seed total size', () => {
     let total = 0; const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) walk(p);
@@ -103,7 +113,7 @@ describe('QA <Picture> render', () => {
   it('default: avif before webp, ascending srcset, sizes on both sources, w/h, lazy, decoding async, no fetchpriority/preload', async () => {
     const h = await render({ id: 'seed-weathered-pots', alt: 'a', sizes: '(min-width: 768px) 50vw, 100vw' });
     expect(h.indexOf('image/avif')).toBeLessThan(h.indexOf('image/webp'));
-    const ws = [...h.matchAll(/srcset="([^"]+)"/g)].map((m) => m[1].split(', ').map((x) => parseInt(x.split(' ')[1], 10)));
+    const ws = [...h.matchAll(/srcset="([^"]+)"/g)].map((m) => (m[1] ?? '').split(', ').map((x) => Number.parseInt(x.split(' ')[1] ?? '', 10)));
     expect(ws).toHaveLength(2); for (const w of ws) expect(w).toEqual([320, 640, 828, 1080, 1440, 1920]);
     expect(h.match(/sizes="\(min-width: 768px\) 50vw, 100vw"/g)).toHaveLength(2);
     expect(h).toMatch(/width="3840"/); expect(h).toMatch(/height="2560"/);

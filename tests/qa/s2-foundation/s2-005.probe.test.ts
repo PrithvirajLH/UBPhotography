@@ -80,7 +80,7 @@ describe('QA limits at / over', () => {
     const n: number[] = [];
     for (let i = 0; i < 200; i++) { const s = performance.now(); parseRichText(doc); n.push(performance.now() - s); }
     n.sort((a, b) => a - b);
-    console.log('QA_BENCH median ms', n[100].toFixed(3), 'p95', n[190].toFixed(3), 'ok=', parseRichText(doc).ok);
+    console.log('QA_BENCH median ms', (n[100] ?? Number.NaN).toFixed(3), 'p95', (n[190] ?? Number.NaN).toFixed(3), 'ok=', parseRichText(doc).ok);
   });
 });
 
