@@ -11,12 +11,14 @@ import { scanBuildOutput, BUILD_ROOT } from '../../../src/lib/media/scan-build-o
 import { encodeWidth } from '../../../src/lib/media/process.mjs';
 
 const root = join(__dirname, '../../..');
-const manifest = JSON.parse(readFileSync(join(root, 'src/lib/media/seed-manifest.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(join(root, 'src/lib/media/seed-manifest.json'), 'utf8')) as { images: Record<string, SeedImage>; qualityOverrides: unknown };
 const diskPath = (p: string) => join(root, 'public', p);
 const KB = 1000;
+interface Rendition { width: number; bytes: number; path: string }
+interface SeedImage { id: string; width: number; height: number; dominantColor: string; placeholder: string; alt: string; provenance: { is_placeholder: boolean; licence: string }; renditions: { avif: Rendition[]; webp: Rendition[] }; og: Rendition }
 
 describe('QA shipped renditions on disk', () => {
-  const imgs = Object.values(manifest.images) as any[];
+  const imgs = Object.values(manifest.images) as SeedImage[];
   it('exactly the OD-001 shipped set (dome not shipped)', () => {
     expect(Object.keys(manifest.images).sort()).toEqual(['seed-rippled-dunes', 'seed-submerged-wood', 'seed-weathered-pots']);
     expect(existsSync(join(root, 'public/media-seed/seed-ranakpur-carved-dome'))).toBe(false);
@@ -36,14 +38,14 @@ describe('QA shipped renditions on disk', () => {
       it('every file exists, byte count matches manifest, ascending, within the ladder, no upscaling', () => {
         for (const fmt of ['avif', 'webp'] as const) {
           const list = img.renditions[fmt];
-          expect(list.map((r: any) => r.width)).toEqual([...list.map((r: any) => r.width)].sort((a: number, b: number) => a - b));
-          expect(list.map((r: any) => r.width)).toEqual([320, 640, 828, 1080, 1440, 1920]);
+          expect(list.map((r: Rendition) => r.width)).toEqual([...list.map((r: Rendition) => r.width)].sort((a: number, b: number) => a - b));
+          expect(list.map((r: Rendition) => r.width)).toEqual([320, 640, 828, 1080, 1440, 1920]);
           for (const r of list) { expect(statSync(diskPath(r.path)).size).toBe(r.bytes); expect(r.width).toBeLessThanOrEqual(img.width); }
         }
         expect(statSync(diskPath(img.og.path)).size).toBe(img.og.bytes);
       });
       it('budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB', () => {
-        const by = (w: number) => img.renditions.avif.find((r: any) => r.width === w).bytes;
+        const by = (w: number) => img.renditions.avif.find((r) => r.width === w)!.bytes;
         expect(by(828)).toBeLessThanOrEqual(100 * KB); expect(by(640)).toBeLessThanOrEqual(40 * KB); expect(by(1080)).toBeLessThanOrEqual(180 * KB);
       });
       it('files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG', async () => {
@@ -62,15 +64,16 @@ describe('QA shipped renditions on disk', () => {
     });
   }
   it('hero 828 AVIF sizes recorded in the doc match disk (pots 61,352; dunes 15,879; wood 37,759)', () => {
-    const by = (id: string) => manifest.images[id].renditions.avif.find((r: any) => r.width === 828).bytes;
+    const by = (id: string) => manifest.images[id].renditions.avif.find((r) => r.width === 828)!.bytes;
     expect([by('seed-weathered-pots'), by('seed-rippled-dunes'), by('seed-submerged-wood')]).toEqual([61352, 15879, 37759]);
   });
   it('pots 640 AVIF is the q59 override (38,961 B); no other overrides; floor q58', () => {
     expect(manifest.qualityOverrides).toEqual({ 'seed-weathered-pots': { '640': 59 } });
-    expect(manifest.images['seed-weathered-pots'].renditions.avif.find((r: any) => r.width === 640).bytes).toBe(38961);
+    expect(manifest.images['seed-weathered-pots'].renditions.avif.find((r) => r.width === 640)!.bytes).toBe(38961);
   });
   it('public/media-seed total size', () => {
-    let total = 0; const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p) : (total += statSync(p).size); } };
+    let total = 0; const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) walk(p);
+        else total += statSync(p).size; } };
     walk(join(root, 'public/media-seed'));
     console.log('QA_MEDIA_SEED_BYTES', total); expect(total).toBeLessThan(3_000_000);
   });

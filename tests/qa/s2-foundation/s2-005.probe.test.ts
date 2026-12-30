@@ -8,7 +8,10 @@ const DEAD = '22222222-2222-4222-8222-222222222222';
 const c = (...codes: number[]) => String.fromCharCode(...codes);
 const t = (v: string, marks?: string[]) => ({ t: 'text', v, ...(marks ? { marks } : {}) });
 const p = (...cc: unknown[]) => ({ t: 'p', c: cc });
-const ctx = () => ({ live: { projects: new Set([UID]), collections: new Set<string>() }, resolve: (r: any) => (r.kind === 'project' ? `/work/${r.id}` : '/x') });
+type Doc = Parameters<typeof renderRichTextToHtml>[0];
+type Ctx = Parameters<typeof renderRichTextToHtml>[1];
+const asDoc = (d: unknown) => d as Doc;
+const ctx = (): Ctx => ({ live: { projects: new Set([UID]), collections: new Set<string>() }, resolve: (r) => (r.kind === 'project' ? `/work/${r.id}` : '/x') });
 
 describe('QA URL', () => {
   const bad: unknown[] = ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'java\nscript:alert(1)', 'java\tscript:alert(1)', ' javascript:alert(1)', c(1) + 'javascript:alert(1)',
@@ -54,7 +57,7 @@ describe('QA richtext schema', () => {
     ['not array', { t: 'p' }], ['string', '<p>x</p>'], ['null', null],
   ];
   for (const [n, d] of rejects) it(`rejects ${n}`, () => expect(ok(d)).toBe(false));
-  it('hostile deep JSON does not overflow the stack', () => { let d: any = { t: 'text', v: 'x' }; for (let i = 0; i < 200000; i++) d = { t: 'p', c: [d] }; expect(parseRichText([d]).ok).toBe(false); });
+  it('hostile deep JSON does not overflow the stack', () => { let d: unknown = { t: 'text', v: 'x' }; for (let i = 0; i < 200000; i++) d = { t: 'p', c: [d] }; expect(parseRichText([d]).ok).toBe(false); });
 });
 
 describe('QA limits at / over', () => {
@@ -82,11 +85,11 @@ describe('QA limits at / over', () => {
 });
 
 describe('QA render', () => {
-  it('dead ilink becomes span without href', () => { expect(renderRichTextToHtml([p({ t: 'ilink', ref: { kind: 'project', id: DEAD }, c: [t('Dead')] })] as any, ctx())).toBe('<p><span>Dead</span></p>'); });
-  it('live ilink becomes a with resolved path', () => { expect(renderRichTextToHtml([p({ t: 'ilink', ref: { kind: 'project', id: UID }, c: [t('Live')] })] as any, ctx())).toBe(`<p><a href="/work/${UID}">Live</a></p>`); });
-  it('hostile resolver output becomes span', () => { for (const bad of ['//evil.com', 'javascript:alert(1)', '/a"onmouseover="x', 'https://evil.com']) { const cx = { ...ctx(), resolve: () => bad }; expect(renderRichTextToHtml([p({ t: 'ilink', ref: { kind: 'project', id: UID }, c: [t('L')] })] as any, cx)).toBe('<p><span>L</span></p>'); } });
-  it('escapes text, external rel, no target', () => { const h = renderRichTextToHtml([p(t('<script>alert(1)</script>&"\''), { t: 'link', href: 'https://example.com/?a=1&b="2"', c: [t('x')] })] as any, ctx()); expect(h).not.toContain('<script>'); expect(h).toContain('rel="noopener noreferrer"'); expect(h).not.toContain('target'); });
-  it('tel link no target', () => { expect(renderRichTextToHtml([p({ t: 'link', href: 'tel:+919876543210', c: [t('c')] })] as any, ctx())).toBe('<p><a href="tel:+919876543210">c</a></p>'); });
+  it('dead ilink becomes span without href', () => { expect(renderRichTextToHtml(asDoc([p({ t: 'ilink', ref: { kind: 'project', id: DEAD }, c: [t('Dead')] })]), ctx())).toBe('<p><span>Dead</span></p>'); });
+  it('live ilink becomes a with resolved path', () => { expect(renderRichTextToHtml(asDoc([p({ t: 'ilink', ref: { kind: 'project', id: UID }, c: [t('Live')] })]), ctx())).toBe(`<p><a href="/work/${UID}">Live</a></p>`); });
+  it('hostile resolver output becomes span', () => { for (const bad of ['//evil.com', 'javascript:alert(1)', '/a"onmouseover="x', 'https://evil.com']) { const cx = { ...ctx(), resolve: () => bad }; expect(renderRichTextToHtml(asDoc([p({ t: 'ilink', ref: { kind: 'project', id: UID }, c: [t('L')] })]), cx)).toBe('<p><span>L</span></p>'); } });
+  it('escapes text, external rel, no target', () => { const h = renderRichTextToHtml(asDoc([p(t('<script>alert(1)</script>&"\''), { t: 'link', href: 'https://example.com/?a=1&b="2"', c: [t('x')] })]), ctx()); expect(h).not.toContain('<script>'); expect(h).toContain('rel="noopener noreferrer"'); expect(h).not.toContain('target'); });
+  it('tel link no target', () => { expect(renderRichTextToHtml(asDoc([p({ t: 'link', href: 'tel:+919876543210', c: [t('c')] })]), ctx())).toBe('<p><a href="tel:+919876543210">c</a></p>'); });
 });
 
 describe('QA jsonld', () => {
