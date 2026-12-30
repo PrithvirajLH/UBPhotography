@@ -3,9 +3,15 @@
    With no JS the attribute is absent, which is tier 4 by construction, so CSS motion is off until it reads "auto".
    The media queries repeat the same rules so the defaults hold before, or without, the bootstrap. */
 @layer motion {
+  html[data-motion='reduce'],
+  html[data-motion='reduce']::before,
+  html[data-motion='reduce']::after,
   html[data-motion='reduce'] *,
   html[data-motion='reduce'] *::before,
   html[data-motion='reduce'] *::after,
+  html:not([data-motion='auto']),
+  html:not([data-motion='auto'])::before,
+  html:not([data-motion='auto'])::after,
   html:not([data-motion='auto']) *,
   html:not([data-motion='auto']) *::before,
   html:not([data-motion='auto']) *::after {
