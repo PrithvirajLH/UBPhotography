@@ -3617,7 +3617,9 @@
         "design/ui/sections/teaser.link.md (§2.2 and change note)",
         "design/ui/sections/signature.experience.md (title-block line-count record, §4 note, change note)",
         "design/prototypes/ui-home/",
-        "design/ui/pages/project/viewer.md (§2 cap table only; only after S2-014 is done and only if the §4.1 fix changes the caps or the More placement)"
+        "design/ui/pages/project/viewer.md (§2 cap table only; only after S2-014 is done and only if the §4.1 fix changes the caps or the More placement)",
+        "design/ui/pages/home/README.md (Tier 4 swap-rule line only)",
+        "design/ui/shell/a11y-map.md (Tier 4 swap-rule line only)"
       ],
       "traceability": [
         "REV-S2-020-01 (§5 defects, §6 rulings 1-5, §8 O-2, §9 re-review requirements)",

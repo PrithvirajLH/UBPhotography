@@ -2079,3 +2079,9 @@ Recorded by product-planner from the orchestrator brief (items 1–11). Nothing 
 - **Alternatives rejected:** moving the viewer facade pill (out of S2-020 scope, voids an approved motion spec); routing the low defects to S2-011 as build ACs (builders would build from stale specs; DEF-01 is medium and the reviewer requires it fixed before S2-011/S2-012 start); waiting for S2-014 before S2-022 (adds a serial review to the S2 critical path).
 - **Consequences:** one more creative review (S2-022) before S2-011 and S2-012 (R-059 updated). S2-022 can run beside S2-014's review: owned paths are disjoint while S2-014 is not done.
 - **Sources:** evidence/reviews/REV-S2-020-01.md §3, §5, §6, §8, §9; OD-003; PD-012; PD-016.
+
+### OD-004 — S2-022 owned_paths extended to two stale Tier 4 swap-rule lines (orchestrator, task assignment)
+- **Status:** accepted 2026-12-30.
+- **Context:** S2-022 AC2 requires `git grep -n "250 ms" design/design-system design/ui` to show historical notes only. Two current-rule lines outside S2-022's owned_paths still say "≥ 250 ms apart": design/ui/pages/home/README.md:102 and design/ui/shell/a11y-map.md:79. No active task owns either file.
+- **Decision:** Add those two files to S2-022 owned_paths, limited to the Tier 4 swap-rule line in each. Both must state the v4 rule (334 ms between swap-applying frames, motion.t4.swap.minSpacingMs). The edits are covered by the S2-022 creative review.
+- **Consequences:** AC2 can be met in full. The motion-spec inconsistency at signature-spec.md:633 ("≤ 4 swaps per window") is outside design/ui and design/design-system; it is routed to the motion-designer separately.
