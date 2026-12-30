@@ -8,7 +8,6 @@
     "S2-014",
     "S2-005",
     "S2-008",
-    "S2-023",
     "S2-025"
   ],
   "blocked_tasks": [],
@@ -260,7 +259,15 @@
     },
     "S2-023": {
       "creative": 1,
-      "history": []
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "1e56ddc",
+          "verdict": "APPROVED",
+          "score": 94.1,
+          "record": "evidence/reviews/REV-S2-023-01.json"
+        }
+      ]
     },
     "S2-025": {
       "qa": 1,
@@ -284,6 +291,7 @@
   ],
   "next_actions": [
     "S2 wave 2 running: B1 S2-004, B2 S2-002, B3 S2-006 (fullstack-builder worktrees), Q S2-013 (qa-performance), U S2-014 (ui-ux-designer); S2-018 creative re-review attempt 2 at a6ae2b2. Merge order per S2-plan §3; S2-004 may not enter QA until S2-020 done (PD-014).",
+    "Planner: route DEF-S2-023-01 (medium, before S3-015) + -02/-03 as a small motion text patch; REV-S2-023-01 O-2 (320 pill padding) to S2-024; S2-024 MOTION_COMMIT target = 1e56ddc",
     "PD-021 (proposed): get fullstack-builder assessment of per-aspect 4:5 encodes vs ADR-0008 C-0008-6 before S3-010; check-tokens motion-baseline FAIL expected from S2-023 first commit until S2-024",
     "Planner: route DEF-S2-022-01 (medium, More vs Next 8 px gap; gate S3-011), DEF-S2-022-02/03, REV-S2-022-01 O-2 (home README version rows) together with REV-S2-014-01 CR-2/3/4/6/OQ-7 into one ds-v1.4 patch task",
     "Route REV-S2-014-01 rulings: DEF-S2-014-06 motion-designer position-only amendment (portfolio.md §2.1/V7) + creative re-review, then viewer.md §2 + planner PD gating S3-011; CR-2/CR-3/OQ-7 chapter-bar.md + tokens.md §5.2, CR-4 matted-print.md, CR-6 watermark master to design-system/assets -> planner (next ds patch task); OQ-1 true 4:5 encodes before S3-010; OQ-6 motion amendment candidate",
@@ -329,5 +337,5 @@
     "2026-12-18: three agents (QA S2-002/005/006, S2-014 review, S2-022 designer) idle >40 min on pending tool calls (likely permission prompts); not bypassed; awaiting owner.",
     "2026-12-30: session restarted; resumed QA S2-002/005/006, S2-014 review, S2-022 designer. S2-022 handoff 11/13 ACs met; OD-004 widens owned_paths for two stale 250 ms lines."
   ],
-  "updated_at": "2026-12-30T17:00:31.623Z"
+  "updated_at": "2026-12-30T17:00:54.431Z"
 }

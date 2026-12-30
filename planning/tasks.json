@@ -3775,14 +3775,35 @@
       "accessibility": "The pill stays a >= 44 px target in the nav row, >= 8 px from Prev and Next (tokens.md §6); Tab order per CR-7; F2/F4 announcement rules unchanged; flash rules unchanged (SC 2.3.1).",
       "performance": "n/a (no value or budget change).",
       "evidence": {
+        "artifacts": [
+          "design/motion/portfolio.md",
+          "design/motion/signature-spec.md",
+          "design/motion/motion-tokens.md",
+          "design/motion/budgets.md",
+          "evidence/screenshots/S2-023"
+        ],
         "commits": [
           "1e56ddc"
         ],
+        "reviews": [
+          "evidence/reviews/REV-S2-023-01.json"
+        ],
         "notes": [
-          "Motion handoff: ACs 1-7 claimed met; check-tokens single expected FAIL (motion baseline, PD-019)"
-        ]
+          "Creative attempt 1 APPROVED 94.1 (80/85) at 1e56ddc; DEF-S2-023-01 medium (before S3-015), -02/-03 low",
+          "check-tokens single expected FAIL (motion baseline) until S2-024 per PD-019"
+        ],
+        "acceptance": {
+          "AC1 CR-1: portfolio.md §2.1 and V7 place the viewer fi": "PASS - evidence/reviews/REV-S2-023-01.md per-AC table (met)",
+          "AC2 CR-1 fallback: portfolio.md states that if this am": "PASS - evidence/reviews/REV-S2-023-01.md per-AC table (met)",
+          "AC3 Value invariance: the diff against a6ae2b2 (portfo": "PASS - evidence/reviews/REV-S2-023-01.md per-AC table (met)",
+          "AC4 signature-spec.md:633 reads <= 3 swaps per window;": "PASS - evidence/reviews/REV-S2-023-01.md per-AC table (met)",
+          "AC5 motion-tokens.md `flash.window.maxStarts` descript": "PASS - evidence/reviews/REV-S2-023-01.md per-AC table (met)",
+          "AC6 OQ-6: the change table records adopt or reject wit": "PASS - evidence/reviews/REV-S2-023-01.md per-AC table (met)",
+          "AC7 Diff limited to this task's owned_paths; one chang": "PASS - evidence/reviews/REV-S2-023-01.md per-AC table (met)",
+          "AC8 Creative review APPROVED >= 90 with no open critic": "PASS - evidence/reviews/REV-S2-023-01.md per-AC table (met)"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -9867,7 +9888,7 @@
       "summary": "CR-1 accepted: portfolio.md §2.1/V7 and viewer.md §2 still put film pill on poster; position-only amendment + re-review, then viewer.md §2 and planner PD gating S3-011; page spec marks pending CR-1 with poster-centre fallback",
       "report": "evidence/reviews/REV-S2-014-01.json",
       "found_in": "4625b7b",
-      "carried_to": "S2-023 (portfolio.md amendment) + S2-024 (component viewer.md §2, page marker); gates S3-011; PD-020"
+      "carried_to": "S2-024 (DA-7 component viewer.md §2, DA-8 page marker removal, DA-9 check-tokens baseline); motion part resolved at 1e56ddc (REV-S2-023-01)"
     },
     {
       "id": "DEF-S2-014-07",
@@ -10006,6 +10027,42 @@
       "report": "evidence/tests/QA-S2-006-01.json",
       "found_in": "c32029e",
       "carried_to": "S2-025 (gates S2-011) + S2-011 AC; PD-019"
+    },
+    {
+      "id": "DEF-S2-023-01",
+      "task_id": "S2-023",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-023-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "portfolio.md §5 C2 Why/Backstop + §11 item 16: OQ-6 residual stated one-directionally; upward jump (Home/PageUp/fling) from above viewport top to below line in one frame never touches band; drop/qualify Home; add upward instant-scroll case at 390/1440 with and without scrollend",
+      "report": "evidence/reviews/REV-S2-023-01.json",
+      "found_in": "1e56ddc",
+      "carried_to": "planner to route (motion text patch before S3-015)"
+    },
+    {
+      "id": "DEF-S2-023-02",
+      "task_id": "S2-023",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-023-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "§2.3 interruption matrix lacks a Film pill press row (V1, V3/V4, VL wait)",
+      "report": "evidence/reviews/REV-S2-023-01.json",
+      "found_in": "1e56ddc",
+      "carried_to": "with DEF-S2-023-01"
+    },
+    {
+      "id": "DEF-S2-023-03",
+      "task_id": "S2-023",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-023-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "signature-spec.md header line 3 still says ready for creative re-review (S2-018); budgets.md date 2026-12-18 beside v4.1",
+      "report": "evidence/reviews/REV-S2-023-01.json",
+      "found_in": "1e56ddc",
+      "carried_to": "with DEF-S2-023-01"
     }
   ]
 }
