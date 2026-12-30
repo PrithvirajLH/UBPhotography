@@ -3617,8 +3617,17 @@
       "security": "Closes the C-A-0010-3 gap on section content: one URL allowlist, one normaliser set and one bounded rich-text AST for every stored field (content-model §6). No new dependency.",
       "accessibility": "n/a (no rendered output change).",
       "performance": "Server/build-side only; 0 KB added to public client JS (budget script shows no Zod or sanitiser module in any client graph).",
-      "evidence": {},
-      "status": "in_progress",
+      "evidence": {
+        "commits": [
+          "fd20d95",
+          "98f8322"
+        ],
+        "notes": [
+          "Merged at 98f8322. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1064/1064. Builder 5 consecutive runs 1064/1064, 0 timeouts",
+          "Deviations: refs.ts holds Id/slug/PageKind/sanitisation registry + InternalRef (cycle avoidance); rich-text strings tagged in types.ts; legal.document.body effective limits clamp to 100 blocks/20000 chars (planner may align literals); hrefs stored canonical"
+        ]
+      },
+      "status": "in_review",
       "blockers": [
         "Ready when S2-005 is done (PD-017: the orchestrator moves S2-021 to ready at that point without a re-plan). The builder may prepare on a branch now; S2-004 code is already on main at ef99b25.",
         "Serialise with any S2-004 rework: both touch src/lib/content/types.ts and tests/unit/sections/; never run them in parallel (PD-017)"
@@ -3639,7 +3648,8 @@
         "S2-004 (registry core, artifact ef99b25)",
         "PD-017",
         "R-061"
-      ]
+      ],
+      "artifact_version": "98f8322"
     },
     {
       "id": "S2-022",
