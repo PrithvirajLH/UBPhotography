@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-18T14:36:26.265Z",
+  "updated_at": "2026-12-30T16:41:57.576Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -1834,7 +1834,8 @@
         "C-0004-1: `npm run lint` fails on a fixture with a hard-coded colour, length or duration outside tokens; if stylelint is used it is listed with licence (G-11)",
         "Fonts self-hosted, subsetted, font-display: swap; total woff2 <= 80 KB, one preload <= 30 KB (budget script output)",
         "prefers-reduced-motion and Save-Data defaults present in the motion layer (CSS)",
-        "The woff2 files in public/fonts/ are byte-identical to the vendored files cited in tokens.md §4 (SHA-256 listed in the handoff), each with its OFL text; @font-face declares the tokens.md §4 unicode-range and fallback metric overrides (size-adjust, ascent-override, descent-override) with the computation method stated"
+        "The woff2 files in public/fonts/ are byte-identical to the vendored files cited in tokens.md §4 (SHA-256 listed in the handoff), each with its OFL text; @font-face declares the tokens.md §4 unicode-range and fallback metric overrides (size-adjust, ascent-override, descent-override) with the computation method stated",
+        "Object-valued tokens (S2-022: `elevation.easel.chamfer` `$value` is an object): the pipeline emits one CSS custom property per leaf (`--<token-path>-<leaf>`), resolves references inside objects and fails the build on an unknown `$type` or shape; a unit test covers elevation.easel.chamfer and asserts every leaf of tokens.json (548c1c4 or later) is emitted"
       ],
       "required_tests": [
         "Determinism test",
@@ -1865,7 +1866,8 @@
         "C-0004-1",
         "ADR-0004",
         "PD-009",
-        "S2 plan: depends on S2-002 because the font AC reads the budget script output"
+        "S2 plan: depends on S2-002 because the font AC reads the budget script output",
+        "REV-S2-022-01 §1 (chamfer $type string -> object), PD-019"
       ]
     },
     {
@@ -2504,7 +2506,8 @@
         "S2-019",
         "S2-020",
         "S2-021",
-        "S2-022"
+        "S2-022",
+        "S2-025"
       ],
       "scope": [
         "Renderers and every layout variant specified in S1-008 for the 6 home types",
@@ -2544,7 +2547,10 @@
         "DEF-S2-018-04: the signature.experience still renderer follows the S2-020-revised signature.experience.md: >= 1024 stage geometry per the approved motion spec §1.1 at 1440 x 900, img `sizes` equal to the photo-window width (not min(1164px, 100vw − 132px)), and E4c with the chamfer line (creative review captures at 1440; the rendered `sizes` attribute asserted in a test)",
         "DEF-S2-019-01: section.teaser has a non-zero bottom block padding at 768, 1024 and 1440 as teaser.link.md §2 (S2-020) states (e2e geometry assertion: gap between the last content box and the section bottom > 0 px)",
         "OD-001 (a): the hero LCP preload is emitted in <head> through the S2-010 `head` slot; in the built home HTML <body> contains 0 `<link rel=\"preload\">` elements and <head> contains exactly one image preload whose imagesrcset/imagesizes match the hero <picture> AVIF source (built-HTML test); Picture.astro gains an opt-out or a separate preload helper so no other caller regresses (tests/unit/media/ stays green)",
-        "REV-S2-020-01 O-2: at 1024 x 768 and 1440 x 900 the built home first view matches the H1 and wall-label title line counts and the wall-label position relative to the fold recorded in signature.experience.md by S2-022 (e2e assertion on line count via element height / line-height; creative captures)"
+        "REV-S2-020-01 O-2: at 1024 x 768 and 1440 x 900 the built home first view matches the H1 and wall-label title line counts and the wall-label position relative to the fold recorded in signature.experience.md by S2-022 (e2e assertion on line count via element height / line-height; creative captures)",
+        "The Easel chamfer uses the per-leaf custom properties emitted by S2-003 for `elevation.easel.chamfer` (no hard-coded chamfer values; token lint passes)",
+        "DEF-S2-022-03: the >= 1024 hero shadow follows tokens.md §8.3 as approved at 548c1c4 (constant `elevation.print.hero.lg`); if S2-024 is approved before S2-011 enters QA, its single §8.3 rule governs; a later S2-024 rule change is routed by the orchestrator as a change to S2-011",
+        "DEF-S2-006-02 contract: every homepage <Picture> has a non-empty alt or the explicit `decorative` flag (S2-025); the build passes with the S2-025 check on"
       ],
       "required_tests": [
         "QA Playwright home suite",
@@ -2591,7 +2597,8 @@
         "PD-014",
         "PD-017 (depends on S2-021)",
         "OD-001 (a) LCP preload in head",
-        "PD-018 (binds to the S2-022 patched specs)"
+        "PD-018 (binds to the S2-022 patched specs)",
+        "PD-019 (chamfer object $value, DEF-S2-022-03, S2-025)"
       ]
     },
     {
@@ -3708,6 +3715,247 @@
       "artifact_version": "548c1c4"
     },
     {
+      "id": "S2-023",
+      "epic": "E04-PORTFOLIO",
+      "sprint": "S2",
+      "title": "Motion amendment (portfolio-motion v3 / motion doc fixes): viewer film Play pill to the nav-row centre slot (CR-1, DEF-S2-014-06), signature-spec:633 swap count, maxStarts Tier 4 description, C2 activation band candidate (OQ-6)",
+      "type": "design",
+      "business_objective": "The viewer builder (S3-011) and the chapter-bar builder (S3-015) get one approved motion spec that agrees with the accepted page designs, so no control is painted over the photograph being viewed and no stale swap count reaches QA.",
+      "priority": "P1",
+      "complexity": "S",
+      "recommended_agent": "motion-designer",
+      "dependencies": [
+        "S2-015",
+        "S2-018"
+      ],
+      "scope": [
+        "DEF-S2-014-06 / CR-1 (accepted on merit, REV-S2-014-01 §6): design/motion/portfolio.md §2.1 and V7 (and every other portfolio.md line that places the viewer film Play pill, e.g. §4 \"Viewer film item\", §11 test hooks) move the viewer film-facade Play pill from the poster centre to the viewer nav-row centre slot (between Prev and Next). Position only: F1-F6 timings, easings, states and announcements unchanged; Tab order as CR-7 (Play slideshow > Zoom > Close > More > Prev > film pill > Next)",
+        "signature-spec.md:633 (Tier 4 swap row in the flash table) reads \"Counted: <= 3 swaps per window (§5.2)\" to match v4 §5.2; text only, no value changes (REV-S2-022-01 O-5, OD-004)",
+        "motion-tokens.md:90 `flash.window.maxStarts` description names Tier 4 swaps as counted (as approved in REV-S2-018-02 and signature-spec v4 §5.2); description only, value stays 2 (S2-022 open question 3)",
+        "OQ-6 (REV-S2-014-01, amendment candidate): portfolio.md §5 C2 trigger either adopts \"IntersectionObserver band from the viewport top to the activation line (126 / 142) plus a one-shot `scrollend` backstop; rule unchanged (last heading above the line), no per-frame listener\" or rejects it with a reason recorded in the change table",
+        "One change note per changed file (portfolio-motion v3, signature-spec v4.1, motion-tokens v4.1) naming REV-S2-014-01 / REV-S2-022-01 and the item id"
+      ],
+      "out_of_scope": [
+        "Any motion value change (durations, easings, distances, flash limits, tier budgets, token values); a needed value change is a separate change request with its own review",
+        "F1-F6 behaviour, viewer V1-V6, slideshow §3, any new variant or token",
+        "design/design-system/** (component viewer.md §2, the tokens.json maxStarts republish and the check-tokens MOTION_COMMIT baseline are S2-024)",
+        "design/ui/** and design/prototypes/** (S2-014 owns the page viewer \"pending CR-1\" marker until it is done; S2-024 resolves it after)"
+      ],
+      "deliverables": [
+        "Revised design/motion/portfolio.md (§2.1, V7, pill-position lines, §5 C2 if OQ-6 adopted, change table)",
+        "Revised design/motion/signature-spec.md (line 633 row, change note)",
+        "Revised design/motion/motion-tokens.md (maxStarts description row, change note)",
+        "Review evidence: `git diff a6ae2b2 -- design/motion/` (portfolio.md also against 67ddcb4); a value-invariance table; the grep outputs listed in the ACs"
+      ],
+      "acceptance_criteria": [
+        "CR-1: portfolio.md §2.1 and V7 place the viewer film Play pill in the nav-row centre slot at 320, 390, 844 x 390 and 1440, state that nothing is painted over the photograph being viewed, and keep F1-F6 unchanged; `git grep -n \"poster\" design/motion/portfolio.md` output attached with every remaining pill-on-poster hit classified (wall/film.feature context, historical note, or the stated fallback)",
+        "CR-1 fallback: portfolio.md states that if this amendment is not approved the pill stays at the poster centre (REV-S2-014-01 §6)",
+        "Value invariance: the diff against a6ae2b2 (portfolio.md also against 67ddcb4) shows no changed number, duration, easing, token name or token value; a table lists every changed line as \"text only\" or \"position only\" (reviewer verifies)",
+        "signature-spec.md:633 reads <= 3 swaps per window; `git grep -n \"4 swaps\" design/motion` returns only dated historical or change-note lines",
+        "motion-tokens.md `flash.window.maxStarts` description names Tier 4 swaps as counted events; the first cell and the value cell (2) are unchanged, so the check-tokens verbatim check 3 still matches",
+        "OQ-6: the change table records adopt or reject with a reason; if adopted, §5 C2 states the band (viewport top to the activation line), the one-shot `scrollend` backstop, the unchanged rule and \"no per-frame scroll listener\", and §11 test hooks add a fling / End-key case at 390 and 1440",
+        "Diff limited to this task's owned_paths; one change note per changed file",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-014-06 (motion part) verified by the reviewer"
+      ],
+      "required_tests": [
+        "git diff --stat a6ae2b2 -- design/motion/ (only the three owned files)",
+        "git grep -n \"4 swaps\" design/motion (historical notes only)",
+        "git grep -n \"poster\" design/motion/portfolio.md (hits classified)"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "n/a (motion specification text; no code, no network).",
+      "accessibility": "The pill stays a >= 44 px target in the nav row, >= 8 px from Prev and Next (tokens.md §6); Tab order per CR-7; F2/F4 announcement rules unchanged; flash rules unchanged (SC 2.3.1).",
+      "performance": "n/a (no value or budget change).",
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "mandatory": true,
+      "owned_paths": [
+        "design/motion/portfolio.md (§2.1, V7, lines placing the viewer film pill, §5 C2/C4 trigger text for OQ-6, matching §11 test hooks, §12-§13, change table)",
+        "design/motion/signature-spec.md (line 633 row and change note only)",
+        "design/motion/motion-tokens.md (`flash.window.maxStarts` description cell and change note only)"
+      ],
+      "traceability": [
+        "REV-S2-014-01 §5 DEF-S2-014-06, §6 CR-1, CR-7, OQ-6",
+        "REV-S2-022-01 O-5",
+        "S2-022 open question 3",
+        "OD-004",
+        "PD-019",
+        "PD-020",
+        "R-062"
+      ]
+    },
+    {
+      "id": "S2-024",
+      "epic": "E01-CREATIVE",
+      "sprint": "S2",
+      "title": "ds-v1.4 patch: viewer More/Next gap (DEF-S2-022-01..03), viewer §2 pill position (CR-1), chapter-bar CR-2/CR-3/OQ-7, triptych CR-4, watermark master CR-6, maxStarts republish and motion baseline, home README versions (O-2), ui-portfolio tokens.css",
+      "type": "design",
+      "business_objective": "S3 builders (S3-010, S3-011, S3-015, S3-017) bind to one design system that matches the accepted S3 page designs and the amended motion spec, with no target-spacing breach in the viewer thumb zone.",
+      "priority": "P1",
+      "complexity": "S",
+      "recommended_agent": "ui-ux-designer",
+      "dependencies": [
+        "S2-022",
+        "S2-014",
+        "S2-023"
+      ],
+      "scope": [
+        "DEF-S2-022-01 (medium): viewer.md §4.1 keeps >= 8 px between More and the Next nav target at both caps (tokens.md §6) and restates the arithmetic. Preferred option (a): keep the 102 / 66 caps (More at R bottom - 8 while clearing caption line 2, or a trimmed sum that still closes). Option (b) (nav-row 8 px top inset, recomputed photo areas) is allowed only with the matching edit to design/ui/pages/project/viewer.md §2 in this task",
+        "DEF-S2-022-02 (low): the More label aligns to the credit-row baseline in the standard cap, or §4.1 is reworded",
+        "DEF-S2-022-03 (low): tokens.md §8.3 and §20 state one rule for the >= 1024 hero shadow (computed per geometry with the token as the 1440 checkpoint, or a constant with the 1920 deviation of 2.3 px recorded as accepted)",
+        "REV-S2-022-01 O-2: design/ui/pages/home/README.md version rows (status and design-system rows) name the current approved versions; no stale \"ui-home-v1.1\" / \"ds-v1.1\" in a current-version row",
+        "CR-2 (REV-S2-014-01): tokens.md §5.2, chapter-bar.md §4 and section-heading.md (chapter variant) state chapter-heading `scroll-margin-top` = `layout.chapterBar.height` (54), added to the root scroll-padding 72 / 88 so headings land at 126 / 142; `layout.scrollPadding.chapters.*` descriptions restated (values unchanged); the ui-home chapter-bar.html specimen follows",
+        "CR-3: chapter-bar.md draws the bar rule as an inset box-shadow (the scroller keeps the full 54 px) and centres chips with `li { display:flex; align-items:center }`",
+        "OQ-7: chapter-bar.md states that the sticky range ends with the last chapter (bar and story sections share one container)",
+        "CR-4: matted-print.md triptych is 1 + 2 below 768 (3-up from 768)",
+        "CR-6: the watermark master (ub-mark-placeholder.svg, ub-mark-placeholder-1600.png) is committed in design/design-system/assets/watermark/ with a PLACEHOLDER provenance note; design/ui/pages/project/watermark.md points at it; the ui-portfolio copy may stay as a byte-identical prototype copy",
+        "CR-1 follow-through (after S2-023): component viewer.md §2 places the film Play pill in the nav-row centre slot as approved in S2-023; the page viewer.md \"pending CR-1\" marker is resolved",
+        "Motion republish: tokens.json `motion.flash.window.maxStarts.$description` and its tokens.md §13 row equal the S2-023 motion-tokens.md description; check-tokens.mjs MOTION_COMMIT and its header comment move from a6ae2b2 to S2-023's approved artifact_version",
+        "design/prototypes/ui-portfolio/css/tokens.css regenerated from ds-v1.4 tokens.json (covers the ds-v1.3 regeneration noted in REV-S2-014-01 §6)",
+        "One change note per changed file (ds-v1.4) naming the review and the item id"
+      ],
+      "out_of_scope": [
+        "Any token $value change or contrast-pair change (DEF-S2-022-03 resolves wording; if it truly needs a value change, the change is argued, listed and re-reviewed here)",
+        "design/motion/** (S2-023)",
+        "S2-014 owned paths other than the three conditional paths listed in owned_paths; any page composition change",
+        "Component behaviour changes beyond the listed items"
+      ],
+      "deliverables": [
+        "Revised design/design-system/components/{viewer,chapter-bar,section-heading,matted-print}.md",
+        "Revised design/design-system/tokens.md and tokens.json (listed entries only); check-tokens.mjs (MOTION_COMMIT and header comment only)",
+        "New design/design-system/assets/watermark/ (master SVG + 1600 PNG + provenance note)",
+        "Revised design/prototypes/ui-home/viewer-caption.html and chapter-bar.html (plus shared css if needed); design/ui/pages/home/README.md (version rows)",
+        "Revised design/ui/pages/project/viewer.md (§2 and pill marker only) and watermark.md (master path only); regenerated design/prototypes/ui-portfolio/css/tokens.css",
+        "Review evidence listed in the ACs"
+      ],
+      "acceptance_criteria": [
+        "DEF-S2-022-01 (REV-S2-022-01 §8): the viewer.md §4.1 diff is attached with the arithmetic restated at 102 and 66 px (or the recomputed caps)",
+        "DEF-S2-022-01: a measured box table and captures of the specimen at 390 x 844 and 844 x 390 (box table also at 375 x 667 and 320 x 568) show the caption lines, the credit row, the PLACEHOLDER tag (never ellipsised), More (>= 44 px tall, inside R) and a More-to-Next gap >= 8 px; Next's focus ring does not overlap the More box (capture)",
+        "DEF-S2-022-01 coordination: if the caps, photo areas or placement wording change, design/ui/pages/project/viewer.md §2 is edited to match and a diff of both files' cap rows is attached; if the caps stay 102 / 66, the change note states that page §2 stays valid",
+        "DEF-S2-022-02: the More label centre is within +-2 px of the credit-row centre in the standard cap at 390 x 844 (measured), or §4.1 is reworded and the reviewer accepts the wording",
+        "DEF-S2-022-03: tokens.md §8.3 and §20 state the same single rule (quoted in the change note); the ui-home prototype follows it at 1024, 1440 and 1920 (measured)",
+        "O-2: `git grep -n \"ds-v1.1\\|ui-home-v1.1\" design/ui/pages/home/README.md` output attached; every hit is a dated change or history row",
+        "CR-2: tokens.md §5.2, chapter-bar.md §4 and section-heading.md agree; in chapter-bar.html a chip jump lands the heading top at 126 +-1 px (390) and 142 +-1 px (1440) (measured); token values unchanged",
+        "CR-3: chapter-bar.md specifies the inset box-shadow rule; in chapter-bar.html the focus-ring bottom is <= the scroller bottom for a 1-line and a 2-line chip at 390 and 1440 (measured)",
+        "OQ-7: chapter-bar.md states the sticky end at the last chapter and the container rule",
+        "CR-4: matted-print.md states triptych 1 + 2 below 768 and 3-up from 768; captures at 390 and 768",
+        "CR-6: the SHA-256 of the two master files is listed and equals the ui-portfolio copies; watermark.md references the design-system path; the provenance note marks the mark PLACEHOLDER — owner to supply",
+        "CR-1: component viewer.md §2 matches S2-023's approved portfolio.md §2.1 / V7 (nav-row centre slot, >= 8 px from Prev and Next), and page viewer.md no longer says \"pending CR-1\"; `git grep -n -i \"pill\" design/design-system/components/viewer.md design/ui/pages/project/viewer.md` hits classified",
+        "`node design/design-system/tools/check-tokens.mjs` exits 0 on this artifact_version with MOTION_COMMIT = S2-023's artifact_version (output attached: 0 contrast failures, the motion verbatim check passes, \"design/motion/ working copy equals\" passes); the maxStarts $description equals the S2-023 description; the tokens.json `$value` diff against 548c1c4 is empty",
+        "design/prototypes/ui-portfolio/css/tokens.css is regenerated from tokens.json (diff attached; no hand edits)",
+        "Diff limited to this task's owned_paths; one change note per changed file",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-022-01, -02, -03, O-2, CR-2, CR-3, CR-4, CR-6, OQ-7 and DEF-S2-014-06 (viewer.md part) verified by the reviewer"
+      ],
+      "required_tests": [
+        "node design/design-system/tools/check-tokens.mjs (exit 0)",
+        "Playwright measurement of design/prototypes/ui-home/viewer-caption.html at 390 x 844, 844 x 390, 375 x 667 and 320 x 568 (More/Next gap, boxes)",
+        "Playwright measurement of design/prototypes/ui-home/chapter-bar.html at 390 and 1440 (jump landing, ring bottom)",
+        "SHA-256 of the watermark masters and the ui-portfolio copies"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "n/a (design documents, static prototypes and a local Node check; no network).",
+      "accessibility": "Adjacent targets >= 8 px apart in the viewer nav zone (tokens.md §6; WCAG 2.2 SC 2.5.8, aim 44 px); focus not obscured by the chip bar (SC 2.4.11, landing 126 / 142); focus ring whole in the bar; PLACEHOLDER tag never truncated; no contrast change.",
+      "performance": "n/a (no shipped asset change; the watermark master is a design source, not a shipped asset).",
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "mandatory": true,
+      "owned_paths": [
+        "design/design-system/components/viewer.md (§2 pill position, §4.1, change note)",
+        "design/design-system/components/chapter-bar.md",
+        "design/design-system/components/section-heading.md (chapter variant row and change note)",
+        "design/design-system/components/matted-print.md (triptych rule and change note)",
+        "design/design-system/tokens.md (§5.2, §8.3, §13 maxStarts and scrollPadding.chapters rows, §20 and a new ds-v1.4 change log)",
+        "design/design-system/tokens.json (`motion.flash.window.maxStarts.$description`, `layout.scrollPadding.chapters.*.$description`, meta only)",
+        "design/design-system/tools/check-tokens.mjs (MOTION_COMMIT constant and header comment only)",
+        "design/design-system/assets/watermark/ (new)",
+        "design/prototypes/ui-home/ (viewer-caption.html, chapter-bar.html, shared css and tokens.css)",
+        "design/ui/pages/home/README.md (version rows only)",
+        "design/ui/pages/project/viewer.md (§2 cap table and the CR-1 pill marker only; writable only because S2-014 is a dependency and is done first)",
+        "design/ui/pages/project/watermark.md (master path reference only; same condition)",
+        "design/prototypes/ui-portfolio/css/tokens.css (regenerated only; same condition)"
+      ],
+      "traceability": [
+        "REV-S2-022-01 §5 DEF-S2-022-01..03, §6 O-2, §8",
+        "REV-S2-014-01 §6 CR-1, CR-2, CR-3, CR-4, CR-6, OQ-7; relayed tokens.css note",
+        "DEF-S2-014-06 (viewer.md §2 part)",
+        "PD-019",
+        "PD-020",
+        "R-059",
+        "R-062"
+      ]
+    },
+    {
+      "id": "S2-025",
+      "epic": "E02-FOUNDATION",
+      "sprint": "S2",
+      "title": "Foundation QA follow-ups: CSS url() images in the budget script (DEF-S2-002-01), LCP fetchpriority test mutant (DEF-S2-006-01), explicit decorative flag for empty alt in <Picture> (DEF-S2-006-02)",
+      "type": "implementation",
+      "business_objective": "The budget gate counts every image the homepage ships, and the LCP and alt-text guarantees of <Picture> are enforced by tests before S2-011 builds the homepage on them.",
+      "priority": "P1",
+      "complexity": "XS",
+      "recommended_agent": "fullstack-builder",
+      "dependencies": [
+        "S2-002",
+        "S2-006"
+      ],
+      "scope": [
+        "DEF-S2-002-01 (low): scripts/check-budgets.mjs counts images referenced by CSS `url()` in built stylesheets (and inline style attributes) toward the route image budget, or lists each as an explicit, reasoned exclusion in the per-route report; never silently 0",
+        "DEF-S2-006-01 (low): the LCP test asserts `fetchpriority=\"high\"` on the hero <img> element itself, separately from the preload link, so removing it from the <img> fails the test (the QA probe mutant from QA-S2-006-01 is killed)",
+        "DEF-S2-006-02 (low): <Picture> rejects `alt=\"\"` unless an explicit `decorative` prop is true (type error plus a build-time error with a clear message); decorative images render `alt=\"\"`"
+      ],
+      "out_of_scope": [
+        "Budget thresholds (never lowered; ADR-0014)",
+        "Preload placement in Picture.astro (S2-011, OD-001)",
+        "Any media pipeline or rendition change"
+      ],
+      "deliverables": [
+        "Revised scripts/check-budgets.mjs and tests/unit/check-budgets/",
+        "Revised src/components/Picture.astro (alt / decorative contract only) and tests/unit/media/"
+      ],
+      "acceptance_criteria": [
+        "DEF-S2-002-01: a fixture with a 2 MB image referenced only by CSS `url()` makes the budget script exit non-zero, and the per-route report lists the image and its bytes (unit test); any exclusion is named with a reason in the report, never silent",
+        "DEF-S2-006-01: the QA mutant (fetchpriority removed from the hero <img> while the preload keeps it) fails the builder LCP test; the unmutated build passes (mutation run output attached)",
+        "DEF-S2-006-02: `<Picture alt=\"\">` without `decorative` fails type-check and the build with a message naming the prop; `<Picture alt=\"\" decorative>` renders `alt=\"\"`; a non-empty alt with `decorative` is rejected (unit tests)",
+        "Existing tests/unit/check-budgets/ and tests/unit/media/ stay green; `npm run build` and the budget script pass on this task's commit",
+        "Independent QA (qa-performance) PASS bound to this task's commit"
+      ],
+      "required_tests": [
+        "npx vitest run tests/unit/check-budgets tests/unit/media",
+        "npm run build, then node scripts/check-budgets.mjs",
+        "Mutation probe from QA-S2-006-01 re-run"
+      ],
+      "required_approvals": [
+        "qa"
+      ],
+      "security": "n/a (build-time script and a component prop contract; no new input surface).",
+      "accessibility": "Empty alt only when explicitly flagged decorative (WCAG 2.2 SC 1.1.1); informative images can no longer ship with alt=\"\" by accident.",
+      "performance": "The budget gate counts CSS background images toward the ADR-0014 route budgets; no runtime cost.",
+      "evidence": {},
+      "status": "backlog",
+      "blockers": [],
+      "attempt_count": 0,
+      "mandatory": true,
+      "owned_paths": [
+        "scripts/check-budgets.mjs",
+        "tests/unit/check-budgets/",
+        "src/components/Picture.astro (alt / decorative prop contract only; lands before S2-011 touches preload placement)",
+        "tests/unit/media/ (alt and LCP tests only)"
+      ],
+      "traceability": [
+        "QA-S2-002-01 DEF-S2-002-01",
+        "QA-S2-006-01 DEF-S2-006-01, DEF-S2-006-02",
+        "PD-019"
+      ]
+    },
+    {
       "id": "S3-001",
       "epic": "E10-PLATFORM",
       "sprint": "S3",
@@ -4283,7 +4531,8 @@
         "S2-014",
         "S2-015",
         "S2-017",
-        "S3-008"
+        "S3-008",
+        "S2-024"
       ],
       "scope": [
         "Renderers and variants per S2-014",
@@ -4314,7 +4563,9 @@
         "ADR-0014 budgets pass in `npm run budgets` on the production build: initial-route JS <= 60 KB gzip, CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB, page weight at load <= 900 KB (home <= 700 KB); the script output is attached",
         "project.credits shows client_label only when permission is recorded (content-model PR-06)",
         "project.next works in auto and manual mode",
-        "Each project page validates against PR-01..PR-16 at build"
+        "Each project page validates against PR-01..PR-16 at build",
+        "CR-4: the story.media triptych renders 1 + 2 below 768 and 3-up from 768 per matted-print.md ds-v1.4 (e2e at 390 and 768)",
+        "OQ-1 (PD-021): before the build starts, the 4:5 inset-print source decision (per-aspect 4:5 encodes, the reviewer's recommendation, vs height-aware `sizes` on the shared landscape ladder) is accepted as an ADR-0008 amendment with the fullstack-builder's assessment; the build follows it, and at 390 DPR 2.75 every 4:5 inset print fetches a candidate whose pixel height >= its rendered device-pixel height (e2e on currentSrc / naturalHeight) within the page weight budget"
       ],
       "required_tests": [
         "QA Playwright story suite",
@@ -4342,7 +4593,8 @@
         "src/pages/projects/"
       ],
       "traceability": [
-        "§11.3 S3 sections (text.block, story.media, gallery.grid, project.credits, project.next)"
+        "§11.3 S3 sections (text.block, story.media, gallery.grid, project.credits, project.next)",
+        "PD-019 (CR-4), PD-021 (OQ-1)"
       ]
     },
     {
@@ -4358,7 +4610,9 @@
       "dependencies": [
         "S3-010",
         "S2-020",
-        "S2-022"
+        "S2-022",
+        "S2-023",
+        "S2-024"
       ],
       "scope": [
         "<dialog>-based viewer, swipe, arrow keys, Escape, pinch/double-tap zoom, captions, mixed photo/video items"
@@ -4394,7 +4648,8 @@
         "PN-1 measurement: real compositor layer memory during V1 (open) and V3 (change) is measured at 390 x 844 DPR 2.75 and at 1440 x 900 DPR 2 (layer count and sizes from Chromium layers tooling or chrome://tracing cc layers, labelled desktop emulation) and reported against the estimates (8.1-11.85 MB at 390; 20.7 MB at 1440), with the all-inclusive figure (layers + current and next decoded photo) reported alongside for information; if a measured motion-caused figure exceeds the tier ceiling where the estimate passed, the guard formula is corrected (never the ceiling) and a defect is raised",
         "Retained decoded images: at most 2 per viewer instance at every tier (the shown photo and one other: the n ± 1 prefetch or the pending target), and the outgoing bitmap is released when its fade ends (unit test of the retain map; portfolio.md §2.2 V3; PN-1 condition)",
         "DEF-S2-015-08: the fixed caption reservation of viewer.md §4 (DA-6, S2-020) is a hard prerequisite and is implemented: the photo area keeps one height per viewer instance and changes only on resize or orientation change; the portfolio.md §2.1 interim crop path is not implemented (e2e: photo-area box height constant across 5 steps through captions of different lengths at 390 and 1440)",
-        "DEF-S2-015-10: the flash QA patterns of portfolio.md §9.2 include P-grid case (c): one row of gallery tiles revealed, then a wait of about 400 ms (run 1) or about 700 ms (run 2), then another row, then stop, at 390 x 844 and 1440 x 900 for T1, T3 and T4; every window reports method A <= 2, literal <= 3 and method C <= 2 (results attached)"
+        "DEF-S2-015-10: the flash QA patterns of portfolio.md §9.2 include P-grid case (c): one row of gallery tiles revealed, then a wait of about 400 ms (run 1) or about 700 ms (run 2), then another row, then stop, at 390 x 844 and 1440 x 900 for T1, T3 and T4; every window reports method A <= 2, literal <= 3 and method C <= 2 (results attached)",
+        "PD-020 / CR-1: the viewer film Play pill sits in the nav-row centre slot per portfolio.md §2.1 / V7 as amended by S2-023 and component viewer.md §2 (S2-024), never over the photograph; Tab order Play slideshow > Zoom > Close > More > Prev > film pill > Next (CR-7); More-to-Next gap >= 8 px at both caps per viewer.md §4.1 ds-v1.4 (DEF-S2-022-01) (e2e geometry at 320, 390, 844 x 390 and 1440)"
       ],
       "required_tests": [
         "QA viewer suite (touch emulation + keyboard)"
@@ -4423,7 +4678,8 @@
         "PN-1 (ADR-0017 part A note)",
         "S2-015 Q1, Q5; DEF-S2-015-01, -08, -10",
         "PD-016",
-        "PD-018 (binds to the S2-022 patched specs)"
+        "PD-018 (binds to the S2-022 patched specs)",
+        "PD-020 (CR-1, DEF-S2-014-06, DEF-S2-022-01 gate)"
       ]
     },
     {
@@ -4674,7 +4930,9 @@
         "S2-014",
         "S2-015",
         "S2-004",
-        "S2-007"
+        "S2-007",
+        "S2-023",
+        "S2-024"
       ],
       "scope": [
         "Render chapter grouping from section `chapter_id` and project `chapters` (content-model §3.4, §3.7)",
@@ -4714,7 +4972,8 @@
         "The bar reserves its height so CLS stays <= 0.1 with and without JS; its client script is <= 2 KB gzip and counted in the initial-route 60 KB (budget script)",
         "The Contact button remains visible and tappable with the bar present (G-12 tap-count case at 390 px)",
         "Chapter labels are rendered as escaped text (T1); a label containing markup renders literally (test)",
-        "A dangling chapter_id or non-contiguous chapter sections fail the seed build with PR-17 (fixtures)"
+        "A dangling chapter_id or non-contiguous chapter sections fail the seed build with PR-17 (fixtures)",
+        "CR-2 / CR-3 / OQ-7 (chapter-bar.md ds-v1.4) and C2 per portfolio.md §5 as amended by S2-023 (OQ-6 band and scrollend backstop if adopted): a chip jump lands the heading at 126 / 142 px with root scroll-padding 72 / 88; the ring is whole for 1- and 2-line chips; the bar stops sticking after the last chapter; a fling / End-key jump updates the active chip (e2e at 390 and 1440)"
       ],
       "required_tests": [
         "QA Playwright chapters suite (390 px touch emulation, keyboard, JS off)",
@@ -4739,7 +4998,8 @@
         "UD-004 (user scope additions, 2026-12-17) feature 1",
         "content-model §3.4, §3.7, §5.4 PR-17 (UD-004 amendment)",
         "R-047",
-        "PD-015 (CL-2)"
+        "PD-015 (CL-2)",
+        "PD-019 (CR-2, CR-3, OQ-7), PD-020 (OQ-6)"
       ]
     },
     {
@@ -4851,7 +5111,8 @@
       "dependencies": [
         "S2-006",
         "S2-014",
-        "S2-007"
+        "S2-007",
+        "S2-024"
       ],
       "scope": [
         "Watermark compositing with sharp at build for the watermarked widths (planner default 1080, 1440, 1920 AVIF+WebP and the OG JPEG) when seed site_settings.watermark.enabled=true",
@@ -4890,7 +5151,8 @@
         "Budgets on the 3 budget-test photos with the watermark on: 1080 w <= 180 KB, 1920 w <= 400 KB and OG <= 300 KB (ADR-0014), measured and tabled per photo; any exceedance is reported as a budget exception for a USER decision, never relaxed by the builder",
         "Mark placement follows the S2-014 spec (size %, opacity, position, margin) for both positions; renditions at 1080 and 1920 w on light, dark and busy photos are attached for creative review",
         "EXIF/GPS: C-0008-4 re-run on `wm-` renditions shows zero GPS tags",
-        "Lighthouse G-06/G-07 on the heaviest seed project pass with the watermark on and with it off"
+        "Lighthouse G-06/G-07 on the heaviest seed project pass with the watermark on and with it off",
+        "CR-6: the pipeline reads the watermark master from design/design-system/assets/watermark/ (S2-024) or a byte-identical copy in src/assets/watermark/ (SHA-256 equality test)"
       ],
       "required_tests": [
         "Vitest: hash identity when off, originals unchanged, profile selection",
@@ -4914,7 +5176,8 @@
         "UD-004 (user scope additions, 2026-12-17) feature 5",
         "ADR-0008",
         "ADR-0014",
-        "R-049"
+        "R-049",
+        "PD-019 (CR-6)"
       ]
     },
     {
@@ -9579,7 +9842,8 @@
       "responsible_agent": "motion-designer",
       "summary": "CR-1 accepted: portfolio.md §2.1/V7 and viewer.md §2 still put film pill on poster; position-only amendment + re-review, then viewer.md §2 and planner PD gating S3-011; page spec marks pending CR-1 with poster-centre fallback",
       "report": "evidence/reviews/REV-S2-014-01.json",
-      "found_in": "4625b7b"
+      "found_in": "4625b7b",
+      "carried_to": "S2-023 (portfolio.md amendment) + S2-024 (component viewer.md §2, page marker); gates S3-011; PD-020"
     },
     {
       "id": "DEF-S2-014-07",
@@ -9635,7 +9899,7 @@
       "summary": "viewer.md §4.1 More box anchored to R bottom touches the 56x56 Next button (0 px gap, 56 px overlap) at 390x844/375x667/320x568/844x390; tokens.md §6 requires >=8 px between targets; fix and re-review before S3-011",
       "report": "evidence/reviews/REV-S2-022-01.json",
       "found_in": "548c1c4",
-      "carried_to": "next ds patch (before S3-011; planner to route)"
+      "carried_to": "S2-024 (ds-v1.4; gates S3-011; PD-019, PD-020)"
     },
     {
       "id": "DEF-S2-022-02",
@@ -9647,7 +9911,7 @@
       "summary": "Standard cap: More label centre 15.3 px below credit row it should end; align baseline or reword §4.1",
       "report": "evidence/reviews/REV-S2-022-01.json",
       "found_in": "548c1c4",
-      "carried_to": "next ds patch with DEF-S2-022-01"
+      "carried_to": "S2-024 (with DEF-S2-022-01)"
     },
     {
       "id": "DEF-S2-022-03",
@@ -9659,7 +9923,7 @@
       "summary": "tokens.md §20 says hero shadow computed per geometry but §8.3 publishes a constant (prototype applies constant at 1024/1440/1920); state one rule",
       "report": "evidence/reviews/REV-S2-022-01.json",
       "found_in": "548c1c4",
-      "carried_to": "next ds patch or S2-011 AC (planner)"
+      "carried_to": "S2-024 (single rule) + S2-011 AC (build rule); PD-019"
     },
     {
       "id": "DEF-S2-002-01",
@@ -9671,7 +9935,7 @@
       "summary": "Images referenced only via CSS url() are neither counted nor listed as excluded (2 MB CSS background -> exit 0, images 0.00 KB)",
       "report": "evidence/tests/QA-S2-002-01.json",
       "found_in": "c32029e",
-      "carried_to": "planner to route (S2-011 or S2-017)"
+      "carried_to": "S2-025 (gates S2-011); PD-019"
     },
     {
       "id": "DEF-S2-005-01",
@@ -9705,7 +9969,7 @@
       "summary": "Builder LCP test does not detect removal of fetchpriority=high on <img> (preload link also contains it); QA probe kills the mutant",
       "report": "evidence/tests/QA-S2-006-01.json",
       "found_in": "c32029e",
-      "carried_to": "planner to route"
+      "carried_to": "S2-025 (gates S2-011); PD-019"
     },
     {
       "id": "DEF-S2-006-02",
@@ -9717,7 +9981,7 @@
       "summary": "<Picture> accepts alt=\"\" without an explicit decorative flag (task a11y note says empty alt is explicitly flagged)",
       "report": "evidence/tests/QA-S2-006-01.json",
       "found_in": "c32029e",
-      "carried_to": "planner to route (S2-011)"
+      "carried_to": "S2-025 (gates S2-011) + S2-011 AC; PD-019"
     }
   ]
 }
