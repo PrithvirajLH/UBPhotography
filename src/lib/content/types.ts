@@ -9,43 +9,14 @@
  * recorded in `sanitisationRegistry` so the registry invariants test can prove that no string field is untagged.
  */
 import { z } from 'zod';
+import { InternalRef, Id, PAGE_KINDS, PageKind, SANITISATION_CLASSES, SLUG_RE, sanitisationOf, sanitisationRegistry, slug, tag } from './refs';
+import type { SanitisationClass, SanitisationMeta } from './refs';
+import { richHref, strictRichText, textNode } from '../richtext/schema';
+import { codePointLength, normaliseT1, normaliseT2 } from '../security/sanitise/text';
+import { canonicaliseUrl, validateUrl } from '../security/sanitise/url';
 
-// ---------------------------------------------------------------------------------------------------------------------
-// Sanitisation classes
-// ---------------------------------------------------------------------------------------------------------------------
-
-export const SANITISATION_CLASSES = [
-  'T1',
-  'T2',
-  'T3',
-  'T4',
-  'S-ID',
-  'S-REF',
-  'S-SLUG',
-  'S-PHONE',
-  'S-EMAIL',
-  'S-DATE',
-] as const;
-export type SanitisationClass = (typeof SANITISATION_CLASSES)[number];
-
-export interface SanitisationMeta {
-  readonly class: SanitisationClass;
-  /** Maximum length in code points (T1/T2/T3) when applicable. */
-  readonly max?: number;
-}
-
-export const sanitisationRegistry = z.registry<SanitisationMeta>();
-
-/** Tag a string schema with its sanitisation class. Returns the same schema instance. */
-function tag<S extends z.ZodType>(schema: S, meta: SanitisationMeta): S {
-  sanitisationRegistry.add(schema, meta);
-  return schema;
-}
-
-/** The sanitisation class declared for a string schema, or undefined when it is untagged. */
-export function sanitisationOf(schema: z.ZodType): SanitisationMeta | undefined {
-  return sanitisationRegistry.get(schema);
-}
+export { InternalRef, Id, PAGE_KINDS, PageKind, SANITISATION_CLASSES, sanitisationOf, sanitisationRegistry, slug };
+export type { SanitisationClass, SanitisationMeta };
 
 /**
  * Zod clones a schema on every check, and a clone is not registered. Use this instead of `.refine()` on a tagged string
@@ -61,46 +32,13 @@ export function refineKeepClass<S extends z.ZodString>(schema: S, check: (value:
 // Text normalisation (content model section 6.1)
 // ---------------------------------------------------------------------------------------------------------------------
 
-// C0/C1 controls (except LF, handled separately), the Unicode line/paragraph separators.
-// eslint-disable-next-line no-control-regex
-const CONTROL_EXCEPT_LF = /[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u2028\u2029]/g;
-// eslint-disable-next-line no-control-regex
-const CONTROL_ALL = /[\u0000-\u001F\u007F-\u009F\u2028\u2029]/g;
-// Bidi override/isolate controls and zero-width characters.
-const INVISIBLE = /[\u202A-\u202E\u2066-\u2069\u200B\uFEFF]/g;
+/** T1 (S2-005 `normaliseT1`): NFC, controls to a space, bidi and zero-width stripped, spaces collapsed, trimmed. */
+export const normalisePlainLine: (input: string) => string = normaliseT1;
 
-/** T1: NFC, controls (incl. CR/LF/TAB) to a space, bidi and zero-width stripped, spaces collapsed, trimmed. */
-export function normalisePlainLine(input: string): string {
-  return input
-    .normalize('NFC')
-    .replace(CONTROL_ALL, ' ')
-    .replace(INVISIBLE, '')
-    .replace(/ {2,}/g, ' ')
-    .trim();
-}
+/** T2 (S2-005 `normaliseT2`): as T1 but LF is kept (CRLF/CR become LF) and 3+ newlines collapse. */
+export const normalisePlainBlock: (input: string) => string = normaliseT2;
 
-/** T2: as T1 but LF is kept (CRLF/CR become LF) and more than two consecutive blank lines collapse. */
-export function normalisePlainBlock(input: string): string {
-  return input
-    .normalize('NFC')
-    .replace(/\r\n?/g, '\n')
-    .replace(CONTROL_EXCEPT_LF, ' ')
-    .replace(INVISIBLE, '')
-    .replace(/[ ]{2,}/g, ' ')
-    .replace(/ ?\n ?/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-}
-
-export function codePointLength(s: string): number {
-  let n = 0;
-  for (let i = 0; i < s.length; i += 1) {
-    const c = s.charCodeAt(i);
-    if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) i += 1; // surrogate pair counts as one code point
-    n += 1;
-  }
-  return n;
-}
+export { codePointLength };
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Text constructors (T1 / T2)
@@ -134,19 +72,6 @@ export function plainBlock(max: number, lines: number): z.ZodString {
 // Structured strings (S-*) and URLs (T4)
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** 2.1 Id: lowercase UUID (version 1 to 8). */
-export const Id = tag(
-  z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/, 'Must be a lowercase UUID'),
-  { class: 'S-ID' },
-);
-export type Id = z.infer<typeof Id>;
-
-const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-/** 2.2 Slug: `^[a-z0-9]+(?:-[a-z0-9]+)*$`, 1 to `max` characters. */
-export function slug(max = 80): z.ZodString {
-  return tag(z.string().min(1).max(max).regex(SLUG_RE, 'Must be a lowercase slug'), { class: 'S-SLUG', max });
-}
 export const Slug = slug(80);
 export type Slug = z.infer<typeof Slug>;
 
@@ -178,32 +103,16 @@ export const RouteSlug = tag(
   { class: 'S-SLUG', max: 80 },
 );
 
-const IPV4_HOST = /^\d{1,3}(?:\.\d{1,3}){3}$/;
-
-/** True when `value` is an absolute https URL that passes the content model 6.3 first-row checks. */
+/** True when `value` is an absolute https URL accepted by the S2-005 allowlist (`validateUrl`, https only). */
 export function isExternalHttpsUrl(value: string): boolean {
-  if (value.length === 0 || value.length > 2048) return false;
-  // eslint-disable-next-line no-control-regex
-  if (/[\s\u0000-\u001F\u007F-\u009F]/.test(value)) return false;
-  let url: URL;
-  try {
-    url = new URL(value);
-  } catch {
-    return false;
-  }
-  if (url.protocol !== 'https:') return false;
-  // Rejects protocol-relative and relative forms: `new URL` without a base already throws for those.
-  if (!url.hostname || url.username || url.password) return false;
-  if (url.port !== '' && url.port !== '443') return false;
-  if (url.hostname.startsWith('[') || IPV4_HOST.test(url.hostname)) return false;
-  return true;
+  return validateUrl(value, ['https']).ok;
 }
 
-/** 2.6 ExternalUrl (T4): `https:` only, host present, no userinfo, no IP literal, port absent or 443, max 2,048. */
+/** 2.6 ExternalUrl (T4): validated and canonicalised by `validateUrl` / `canonicaliseUrl` (S2-005), https only, max 2,048. */
 export const ExternalUrl = tag(
   z
     .string()
-    .check(z.overwrite((s) => s.trim()))
+    .check(z.overwrite((s) => canonicaliseUrl(s)))
     .refine(isExternalHttpsUrl, { message: 'Must be an absolute https URL' }),
   { class: 'T4', max: 2048 },
 );
@@ -273,7 +182,6 @@ export const CONCEPTS = ['easel'] as const;
 
 export const BREAKPOINTS = ['mobile', 'tablet', 'desktop'] as const;
 export const ASPECTS = ['1:1', '4:5', '3:4', '2:3', '3:2', '4:3', '16:9', '9:16', '21:9'] as const;
-export const PAGE_KINDS = ['home', 'work', 'films', 'about', 'services', 'contact', 'privacy', 'copyright', 'not_found'] as const;
 export const CTA_ACTIONS = ['whatsapp', 'call', 'email', 'inquiry', 'link'] as const;
 export const CONTACT_CHANNELS = ['whatsapp', 'call', 'inquiry', 'email'] as const;
 
@@ -288,20 +196,9 @@ export function docKindOfPage(kind: (typeof PAGE_KINDS)[number]): DocKind {
   return kind === 'privacy' || kind === 'copyright' ? 'legal' : kind;
 }
 
-export const PageKind = z.enum(PAGE_KINDS);
-
 // ---------------------------------------------------------------------------------------------------------------------
 // References, media, links (2.7 to 2.15)
 // ---------------------------------------------------------------------------------------------------------------------
-
-/** 2.7 InternalRef: entity references only. Nothing stores a free path to our own site (DR-3, C-A-0010-4). */
-export const InternalRef = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('page'), page: PageKind }),
-  z.strictObject({ kind: z.literal('project'), id: Id }),
-  z.strictObject({ kind: z.literal('collection'), id: Id }),
-  z.strictObject({ kind: z.literal('anchor'), page: PageKind, anchor: slug(40) }),
-]);
-export type InternalRef = z.infer<typeof InternalRef>;
 
 /** 2.8 LinkTarget. */
 export const LinkTarget = z.discriminatedUnion('type', [
@@ -367,70 +264,17 @@ export const Seo = z.strictObject({
 // Rich text (T3; content model 6.2)
 // ---------------------------------------------------------------------------------------------------------------------
 
-const textNode = z.strictObject({
-  t: z.literal('text'),
-  v: tag(
-    z
-      .string()
-      .check(z.overwrite(normalisePlainLine))
-      .refine((s) => codePointLength(s) <= 2000, { message: 'Must be at most 2000 characters' }),
-    { class: 'T3', max: 2000 },
-  ),
-  marks: z.array(z.enum(['b', 'i'])).max(2).optional(),
-});
+// The S2-005 AST strings are the only rich-text strings; record their sanitisation classes (T3 text, T4 href) once so the
+// registry invariants (every string field tagged) hold. The schemas themselves are not altered.
+tag(textNode.shape.v, { class: 'T3', max: 2000 });
+tag(richHref, { class: 'T4', max: 2048 });
 
-const richHref = tag(
-  z
-    .string()
-    .check(z.overwrite((s) => s.trim()))
-    .refine(
-      (s) =>
-        isExternalHttpsUrl(s) ||
-        /^mailto:[^\s@<>?&,;"]+@[^\s@<>?&,;"]+\.[^\s@<>?&,;"]+$/.test(s) ||
-        /^tel:\+[0-9]{4,15}$/.test(s) ||
-        /^https:\/\/wa\.me\/[0-9]{4,15}(?:\?text=[^\s]*)?$/.test(s),
-      { message: 'Link scheme or host is not on the allowlist' },
-    ),
-  { class: 'T4', max: 2048 },
-);
-
-const inline = z.discriminatedUnion('t', [
-  textNode,
-  z.strictObject({ t: z.literal('link'), href: richHref, c: z.array(textNode).max(20) }),
-  z.strictObject({ t: z.literal('ilink'), ref: InternalRef, c: z.array(textNode).max(20) }),
-  z.strictObject({ t: z.literal('br') }),
-]);
-
-const block = z.discriminatedUnion('t', [
-  z.strictObject({ t: z.literal('p'), c: z.array(inline).max(100) }),
-  z.strictObject({ t: z.literal('h'), level: z.literal([2, 3]), c: z.array(inline).max(100) }),
-  z.strictObject({ t: z.literal('ul'), items: z.array(z.array(inline).max(100)).max(50) }),
-  z.strictObject({ t: z.literal('ol'), items: z.array(z.array(inline).max(100)).max(50) }),
-  z.strictObject({ t: z.literal('quote'), c: z.array(inline).max(100) }),
-]);
-
-type RichInline = z.infer<typeof inline>;
-
-function inlineChars(nodes: readonly RichInline[]): number {
-  let n = 0;
-  for (const node of nodes) {
-    if (node.t === 'text') n += codePointLength(node.v);
-    else if (node.t === 'link' || node.t === 'ilink') for (const c of node.c) n += codePointLength(c.v);
-  }
-  return n;
-}
-
-/** 2.5 RichText(limits): JSON AST of 6.2 with per-field limits on blocks and total characters. */
+/**
+ * 2.5 RichText(limits): the single bounded AST lives in `src/lib/richtext/schema.ts` (S2-005). This is a thin wrapper, so
+ * the node/depth/character ceilings of `RICH_TEXT_LIMITS` apply to every registry field and field limits may only tighten them.
+ */
 export function richText(limits: { maxBlocks: number; maxChars: number }) {
-  return z
-    .array(block)
-    .max(limits.maxBlocks)
-    .refine(
-      (blocks) =>
-        blocks.reduce((sum, b) => sum + (b.t === 'ul' || b.t === 'ol' ? b.items.reduce((s, it) => s + inlineChars(it), 0) : inlineChars(b.c)), 0) <=
-        limits.maxChars,
-      { message: `Rich text must be at most ${limits.maxChars} characters` },
-    );
+  return strictRichText({ maxBlocks: limits.maxBlocks, maxChars: limits.maxChars });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
