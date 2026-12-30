@@ -171,7 +171,7 @@ export const legalDocument = defineSection({
   schema: z.strictObject({
     heading: plainLine(120),
     last_updated: DateOnly.optional(),
-    body: richText({ maxBlocks: 120, maxChars: 30000 }),
+    body: richText({ maxBlocks: 100, maxChars: 20000 }),
     review_state: z.enum(['draft_for_owner_review', 'owner_approved']),
   }),
   layoutVariants: ['document'],
