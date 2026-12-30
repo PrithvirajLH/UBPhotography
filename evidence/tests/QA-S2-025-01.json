@@ -1,0 +1,262 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-025-01",
+  "type": "qa_report",
+  "task_id": "S2-025",
+  "artifact_version": "c54554e",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T17:54:10.404Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree at c54554e (removed afterwards), npm ci (public registry)",
+    "node": "v26.15.0",
+    "browsers": [
+      "none (build-tooling and component-render gate; no browser used)"
+    ],
+    "viewports": [],
+    "network": "none",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "No UI/browser behaviour changed; no viewport, browser, Lighthouse or FPS tests were run (not applicable, stated not hidden). Another QA instance ran npm ci in this worktree about 23:00-23:08; all counted mutation/probe runs happened after it finished and lint/check/build/budgets/vitest were re-run clean afterwards with identical results."
+  },
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Clean worktree at c54554e: npm ci, lint, check, build, budgets, full vitest",
+      "criterion": "AC4",
+      "expected": "All exit 0; 867 tests pass; budgets PASS",
+      "actual": "npm ci exit 0; lint 0; astro check 0 errors 0 warnings; build 0; check-budgets 0 (PASS 1 route); vitest 29 files / 867 passed. Re-run after the other-QA node_modules disturbance window: identical (lint/check/build/budgets/vitest all exit 0, 867/867)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/npm-ci.txt",
+        "evidence/tests/S2-025/lint.txt",
+        "evidence/tests/S2-025/check.txt",
+        "evidence/tests/S2-025/build.txt",
+        "evidence/tests/S2-025/budgets.txt",
+        "evidence/tests/S2-025/vitest.txt",
+        "evidence/tests/S2-025/rerun-vitest.txt",
+        "evidence/tests/S2-025/rerun-budgets.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "css_background_2MB fixture (tests/qa/s2-foundation/fit-fixtures.mjs)",
+      "criterion": "AC1 / DEF-S2-002-01",
+      "expected": "exit 1; report lists image and bytes",
+      "actual": "exit 1; \"image /big.jpg 2000.00 KB [counted: css url() in /a.css]\"; FAIL page weight 2000.14 KB > 700 KB",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/fixture-css2mb.txt"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "CSS url() resolution: relative url in nested stylesheet, inline <style>, single-quoted style attribute",
+      "criterion": "AC1",
+      "expected": "Counted against the right file, exit 1",
+      "actual": "../img/b.jpg from /sub/s.css resolved to /img/b.jpg 2000 KB exit 1; inline <style> exit 1; style='...' attribute counted exit 1 (\"[counted: css url() in inline style attribute]\")",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/extra-rel.txt",
+        "evidence/tests/S2-025/extra-blk.txt",
+        "evidence/tests/S2-025/extra-attr.txt"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "External CSS image, missing file",
+      "criterion": "AC1 (never silent)",
+      "expected": "External: excluded with reason AND fail; missing: fail",
+      "actual": "external: \"excluded: ... external CSS url() image in inline <style>, size unknown\" + FAIL, exit 1; missing: \"FAIL: missing image /nope.jpg\" exit 1",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/extra-ext.txt",
+        "evidence/tests/S2-025/extra-miss.txt"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Skips: data: URI, #fragment, @font-face font",
+      "criterion": "AC1",
+      "expected": "Not counted, exit 0",
+      "actual": "exit 0, Images 0 KB, font counted as font (20 KB) only",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/extra-skip.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "No double counting (same file via img, <style>, class, style attr) and small CSS image counted under budget",
+      "criterion": "AC1",
+      "expected": "Counted once; under-budget passes",
+      "actual": "600 KB image referenced 4 ways counted once (600.00 KB, exit 0); 50 KB CSS image counted once exit 0. Cosmetic: label says \"[counted: css url()...]\" even when also an <img>",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/extra-dup.txt",
+        "evidence/tests/S2-025/extra-small.txt"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Real <Picture> output through the real build and budget script",
+      "criterion": "AC1/AC3",
+      "expected": "Placeholder data: URI in style attr not mis-counted; LCP counted once",
+      "actual": "Temp page with decorative + lcp Picture: build 0, budgets PASS; 15.88 KB lcp image only; bare alt rendered; data:image/webp placeholder skipped",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/build-with-qa-pic.txt",
+        "evidence/tests/S2-025/budgets-with-qa-pic.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "LCP img mutant: remove fetchpriority from <img> (preload keeps it), run builder tests",
+      "criterion": "AC2 / DEF-S2-006-01",
+      "expected": "Builder test fails; unmutated passes",
+      "actual": "Mutant: tests/unit/check-budgets + tests/unit/media 1 failed / 67 passed (exit 1). Unmutated: 868 pass incl. all. Probe s2-006.img-fetchpriority.probe.test.ts passes on unmutated code (qa-probes.txt, 30 pass). Mutant loading=eager->lazy also killed",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/mut-fp-img-removed.txt",
+        "evidence/tests/S2-025/mut-loading-eager.txt",
+        "evidence/tests/S2-025/qa-probes.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Type check: alt=\"\" without decorative; decorative with non-empty alt; missing alt; valid forms",
+      "criterion": "AC3 / DEF-S2-006-02",
+      "expected": "3 type errors on the 3 bad usages, none on valid usages",
+      "actual": "Temp page src/pages/qa-pic.astro: npm run check exit 1, exactly 3 errors on lines 5 (alt=\"\" no decorative), 6 (alt=\"text\" decorative), 7 (no alt); lines 8,9 (alt=\"\" decorative; alt=\"ok\") clean. Page deleted; worktree clean",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/check-bad-pages.txt"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Runtime guards with dynamic values (bypassing the type)",
+      "criterion": "AC3",
+      "expected": "Throw naming `decorative`; missing alt throws; decorative renders empty alt",
+      "actual": "new probe s2-025.probe.test.ts: alt=\"\" no flag throws /decorative/; decorative:false+alt=\"\" throws; decorative+alt \"x\" throws; missing alt throws \"alt is required\"; decorative renders bare alt, no alt text; informative alt unchanged; whitespace-only alt renders alt=\" \" (noted, not a defect). 7/7 pass",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/qa-probes.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Bare `alt` valid HTML for alt=\"\"",
+      "criterion": "AC3",
+      "expected": "alt=\"\" semantics",
+      "actual": "Astro emits `alt` with no value on both rendered <img>. Per the HTML Living Standard an attribute with no value is the empty string, so this equals alt=\"\". No HTML parser is installed in the project, so the parse (parse5) was not executed; verified from the spec and the emitted markup only",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/build-with-qa-pic.txt"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Mutation spot-check of Picture guards",
+      "criterion": "AC3",
+      "expected": "Removing a guard fails a test",
+      "actual": "alt=\"\" guard removed: 1 failed; decorative+alt guard removed: 1 failed (both killed)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/mut-alt-guard-removed.txt",
+        "evidence/tests/S2-025/mut-deco-guard-removed.txt"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Mutation spot-check of CSS url() code",
+      "criterion": "AC1",
+      "expected": "Each behaviour pinned by a unit test",
+      "actual": "Killed: css scan off (3 failed), style-attribute scan off (1), relative-resolve-against-html (9), double count (3). SURVIVED: external-image fail removed (68 pass), data:/skip removed, #fragment skip removed, @font-face strip removed (the last is near-equivalent since fonts are also skipped by extension). Real behaviour is correct (TC-04/05) but unit tests do not pin it: DEF-S2-025-01",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/mut-css-scan-off.txt",
+        "evidence/tests/S2-025/mut-attr-scan-off.txt",
+        "evidence/tests/S2-025/mut-rel-resolve-htmlurl.txt",
+        "evidence/tests/S2-025/mut-dbl-count.txt",
+        "evidence/tests/S2-025/mut-ext-no-fail.txt",
+        "evidence/tests/S2-025/mut-data-skip-off.txt",
+        "evidence/tests/S2-025/mut-fragment-skip-off.txt",
+        "evidence/tests/S2-025/mut-fontface-strip-off.txt"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "Regression: S2-002/S2-006 original behaviour",
+      "criterion": "AC4",
+      "expected": "Existing suites green; prior probes agree",
+      "actual": "867/867 vitest incl. check-budgets and media. Prior s2-006 probe now fails only on its old assertion that alt=\"\" without decorative is allowed (the defect, now intentionally rejected); other 30 probe tests pass. Budget thresholds unchanged (budget table identical in output)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/qa-probes.txt",
+        "evidence/tests/S2-025/rerun-vitest.txt"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Edge: quoted-entity style attribute and @import",
+      "criterion": "AC1 (robustness)",
+      "expected": "Counted or reported sensibly",
+      "actual": "Double-quoted url in a style attribute is emitted by Astro as url(&quot;/b.jpg&quot;); script does not decode entities and fails with false \"missing image /&quot;/b.jpg&quot;\" (fail-closed, exit 1, not silent). @import url(/b.css) is counted as an image (0.01 KB) and the imported stylesheet is not followed. Both low: DEF-S2-025-02",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-025/extra-entity.txt",
+        "evidence/tests/S2-025/extra-import.txt"
+      ]
+    }
+  ],
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-025-01",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "c54554e",
+      "summary": "Unit tests do not pin the external-CSS-image failure, the data: URI skip and the #fragment skip in the new CSS url() code.",
+      "repro": [
+        "Mutate scripts/check-budgets.mjs: delete the problems.push(`external CSS url() image ...`) line (or the r.skip / startsWith(\"#\") check)",
+        "npx vitest run tests/unit/check-budgets tests/unit/media -> 68 passed (mutant survives)"
+      ],
+      "expected": "a unit test fails",
+      "actual": "mutant survives; product behaviour is correct (fixtures TC-04, TC-05)"
+    },
+    {
+      "id": "DEF-S2-025-02",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "c54554e",
+      "summary": "Style-attribute scan does not decode HTML entities: Astro emits double-quoted url() as url(&quot;...&quot;), which gives a false \"missing image /&quot;/b.jpg&quot;\" failure. Also @import url() is counted as an image and the imported sheet is not followed.",
+      "repro": [
+        "Build a page with <div style={'background:url(\"/b.jpg\")'}> where /b.jpg exists",
+        "node scripts/check-budgets.mjs -> exit 1 FAIL: missing image /&quot;/b.jpg&quot; (evidence/tests/S2-025/extra-entity.txt)",
+        "CSS: @import url(/b.css) -> counted as image (extra-import.txt)"
+      ],
+      "expected": "attribute decoded before scanning; @import not treated as an image",
+      "actual": "fail-closed false positive; mislabelled import. Not triggered by current <Picture> (placeholder is a data: URI) but possible on S2-011"
+    }
+  ],
+  "defect_status_checked": {
+    "DEF-S2-002-01": "verified fixed",
+    "DEF-S2-006-01": "verified fixed",
+    "DEF-S2-006-02": "verified fixed"
+  },
+  "verdict": "PASS",
+  "report": "evidence/tests/QA-S2-025-01.md"
+}

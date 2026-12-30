@@ -1,0 +1,38 @@
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+ ❯ tests/unit/check-budgets/check-budgets.test.ts (23 tests | 1 failed) 2012ms
+   ❯ check-budgets: CSS, HTML, fonts, images (C-0014-5) (8)
+     × counts url() images from <style> blocks and inline style attributes, skips data: URIs and font urls 80ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: CSS, HTML, fonts, images (C-0014-5) > counts url() images from <style> blocks and inline style attributes, skips data: URIs and font urls
+AssertionError: expected [ '/i/a.png' ] to deeply equal [ '/i/a.png', '/i/b.png' ]
+
+- Expected
++ Received
+
+  [
+    "/i/a.png",
+-   "/i/b.png",
+  ]
+
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:194:19
+    192|     const { result, out } = run(root);
+    193|     const names = result.routes[0].imageItems.map((i: { name: string }…
+    194|     expect(names).toEqual(['/i/a.png', '/i/b.png']);
+       |                   ^
+    195|     expect(result.routes[0].totals.images).toBe(12000);
+    196|     expect(out).toContain('[counted: css url() in inline <style>]');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 67 passed (68)
+   Start at  23:17:07
+   Duration  4.03s (tests 83%, transform 11%, import 4%, setup 1%)
+

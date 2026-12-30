@@ -1,0 +1,33 @@
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+ ❯ tests/unit/media/picture.test.ts (12 tests | 1 failed) 47ms
+   ❯ <Picture> (10)
+     × LCP image: fetchpriority=high, eager, never lazy, with an image preload carrying srcset and sizes 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/media/picture.test.ts > <Picture> > LCP image: fetchpriority=high, eager, never lazy, with an image preload carrying srcset and sizes
+AssertionError: expected '<img src="/media-seed/seed-rippled-du…' to contain 'loading="eager"'
+
+Expected: "loading="eager""
+Received: "<img src="/media-seed/seed-rippled-dunes/seed-rippled-dunes-828.webp" alt="Dunes" width="3840" height="2560" loading="lazy" decoding="async" fetchpriority="high" style="display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3840 / 2560;object-position:50% 50%;background-color:#464342;background-image:url(data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoQAAsABABoJZwAAubeBygA/vLUM9Gdl6UEvUEqHS5j8IAA);background-size:cover">"
+
+ ❯ tests/unit/media/picture.test.ts:51:20
+     49|     const imgTag = html.match(/<img\b[^>]*>/)?.[0] ?? '';
+     50|     expect(imgTag).toMatch(/\sfetchpriority="high"/);
+     51|     expect(imgTag).toContain('loading="eager"');
+       |                    ^
+     52|     expect(imgTag).not.toContain('loading="lazy"');
+     53|     expect(html).toMatch(/<link[^>]*rel="preload"[^>]*fetchpriority="h…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 67 passed (68)
+   Start at  23:16:24
+   Duration  4.16s (tests 84%, transform 11%, import 5%, setup 1%)
+

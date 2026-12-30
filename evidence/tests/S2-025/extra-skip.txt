@@ -1,0 +1,28 @@
+Performance budgets (ADR-0014 / ADR-0017) on .cloudflare/output/v1/workers/default/assets
+Routes: 1 | 1 KB = 1000 bytes | JS/CSS/HTML gzip, fonts/images encoded bytes
+
+route                                JS        CSS       HTML      Fonts     Images     Weight  status
+/                               0.00 KB    0.13 KB    0.19 KB   20.00 KB    0.00 KB   20.32 KB  ok
+
+-- / (/index.html)
+   css   inline:<style>                                   0.13 KB
+   font  /f.woff2                                         20.00 KB
+   html  /index.html                                      0.19 KB
+   motion code in initial graph: 0.00 KB (limit 1.80 KB)
+
+Budget table (source per row):
+  jsGzip                     60.00 KB  ADR-0014: initial-route JS <= 60 KB gzip (first-party + declared third-party)
+  motionInitialGzip           1.80 KB  ADR-0017 part C / motion budgets.md: initial-route motion code <= 1.8 KB (inside the 60 KB)
+  cssGzip                    30.00 KB  ADR-0014: initial-route CSS <= 30 KB gzip
+  htmlGzip                   40.00 KB  ADR-0014: HTML document <= 40 KB gzip
+  fontsBytes                 80.00 KB  ADR-0014: web fonts <= 80 KB woff2 total on the initial route
+  fontPreloadBytes           30.00 KB  ADR-0014: 1 font preload <= 30 KB
+  fontPreloadCount                  1  ADR-0014: 1 font preload
+  fontFamilies                      2  ADR-0014: <= 2 font families
+  lcpImageBytes             100.00 KB  ADR-0014: LCP hero image mobile <= 100 KB (fetchpriority=high image, 828 w rendition)
+  homeWeight                700.00 KB  ADR-0014: home page weight at load (mobile) <= 700 KB
+  pageWeight                900.00 KB  ADR-0014: other public templates <= 900 KB
+  motionChunkT12             40.00 KB  ADR-0017 Amendment 1 E2: raw WebGL2 Tier 1/2 chunk <= 40 KB gzip (lazy chunk, checked when present)
+
+motion chunk: none built yet (no .js named motion-chunk|easel|webgl); gate applies once S2-009 lands
+PASS: 1 route(s) within budget

@@ -1,0 +1,105 @@
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+ ❯ tests/unit/check-budgets/check-budgets.test.ts (23 tests | 3 failed) 2470ms
+   ❯ check-budgets: CSS, HTML, fonts, images (C-0014-5) (8)
+     × fails a 2 MB image referenced only by a stylesheet url(), and the report lists it with its bytes 117ms
+     × counts url() images from <style> blocks and inline style attributes, skips data: URIs and font urls 70ms
+     × does not double count an image used by both <img> and CSS url(), and flags missing or external CSS images 80ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: CSS, HTML, fonts, images (C-0014-5) > fails a 2 MB image referenced only by a stylesheet url(), and the report lists it with its bytes
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:177:25
+    175|     });
+    176|     const { result, out } = run(root);
+    177|     expect(result.code).toBe(1);
+       |                         ^
+    178|     const item = result.routes[0].imageItems.find((i: { name: string }…
+    179|     expect(item.bytes).toBe(2000000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: CSS, HTML, fonts, images (C-0014-5) > counts url() images from <style> blocks and inline style attributes, skips data: URIs and font urls
+AssertionError: expected [ '/i/b.png' ] to deeply equal [ '/i/a.png', '/i/b.png' ]
+
+- Expected
++ Received
+
+  [
+-   "/i/a.png",
+    "/i/b.png",
+  ]
+
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:194:19
+    192|     const { result, out } = run(root);
+    193|     const names = result.routes[0].imageItems.map((i: { name: string }…
+    194|     expect(names).toEqual(['/i/a.png', '/i/b.png']);
+       |                   ^
+    195|     expect(result.routes[0].totals.images).toBe(12000);
+    196|     expect(out).toContain('[counted: css url() in inline <style>]');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: CSS, HTML, fonts, images (C-0014-5) > does not double count an image used by both <img> and CSS url(), and flags missing or external CSS images
+AssertionError: expected 'Performance budgets (ADR-0014 / ADR-0…' to contain 'missing image /i/gone.png'
+
+- Expected
++ Received
+
+- missing image /i/gone.png
++ Performance budgets (ADR-0014 / ADR-0017) on .cloudflare/output/v1/workers/default/assets
++ Routes: 1 | 1 KB = 1000 bytes | JS/CSS/HTML gzip, fonts/images encoded bytes
++
++ route                                JS        CSS       HTML      Fonts     Images     Weight  status
++ /                               0.00 KB    0.09 KB    0.12 KB    0.00 KB    3.00 KB    3.21 KB  ok
++
++ -- / (/index.html)
++    css   /s.css                                           0.09 KB
++    image /i/a.png                                         3.00 KB
++    html  /index.html                                      0.12 KB
++    motion code in initial graph: 0.00 KB (limit 1.80 KB)
++
++ Budget table (source per row):
++   jsGzip                     60.00 KB  ADR-0014: initial-route JS <= 60 KB gzip (first-party + declared third-party)
++   motionInitialGzip           1.80 KB  ADR-0017 part C / motion budgets.md: initial-route motion code <= 1.8 KB (inside the 60 KB)
++   cssGzip                    30.00 KB  ADR-0014: initial-route CSS <= 30 KB gzip
++   htmlGzip                   40.00 KB  ADR-0014: HTML document <= 40 KB gzip
++   fontsBytes                 80.00 KB  ADR-0014: web fonts <= 80 KB woff2 total on the initial route
++   fontPreloadBytes           30.00 KB  ADR-0014: 1 font preload <= 30 KB
++   fontPreloadCount                  1  ADR-0014: 1 font preload
++   fontFamilies                      2  ADR-0014: <= 2 font families
++   lcpImageBytes             100.00 KB  ADR-0014: LCP hero image mobile <= 100 KB (fetchpriority=high image, 828 w rendition)
++   homeWeight                700.00 KB  ADR-0014: home page weight at load (mobile) <= 700 KB
++   pageWeight                900.00 KB  ADR-0014: other public templates <= 900 KB
++   motionChunkT12             40.00 KB  ADR-0017 Amendment 1 E2: raw WebGL2 Tier 1/2 chunk <= 40 KB gzip (lazy chunk, checked when present)
++
++ motion chunk: none built yet (no .js named motion-chunk|easel|webgl); gate applies once S2-009 lands
++ PASS: 1 route(s) within budget
+
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:208:17
+    206|     const { result, out } = run(root);
+    207|     expect(result.routes[0].totals.images).toBe(3000);
+    208|     expect(out).toContain('missing image /i/gone.png');
+       |                 ^
+    209|     expect(out).toContain('external CSS url() image');
+    210|     expect(out).toContain('excluded: https://cdn.example.test/x.png - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 65 passed (68)
+   Start at  23:16:56
+   Duration  4.35s (tests 81%, transform 12%, import 5%, setup 1%)
+

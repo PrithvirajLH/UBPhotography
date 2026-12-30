@@ -1,0 +1,38 @@
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+ ❯ tests/unit/media/picture.test.ts (12 tests | 1 failed) 283ms
+   ❯ <Picture> (10)
+     × rejects decorative together with non-empty alt 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/media/picture.test.ts > <Picture> > rejects decorative together with non-empty alt
+AssertionError: promise resolved "'<picture><source type="image/avif" sr…'" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+"<picture><source type=\"image/avif\" srcset=\"/media-seed/seed-weathered-pots/seed-weathered-pots-320.avif 320w, /media-seed/seed-weathered-pots/seed-weathered-pots-640.avif 640w, /media-seed/seed-weathered-pots/seed-weathered-pots-828.avif 828w, /media-seed/seed-weathered-pots/seed-weathered-pots-1080.avif 1080w, /media-seed/seed-weathered-pots/seed-weathered-pots-1440.avif 1440w, /media-seed/seed-weathered-pots/seed-weathered-pots-1920.avif 1920w\" sizes=\"calc(100vw - 64px)\"><source type=\"image/webp\" srcset=\"/media-seed/seed-weathered-pots/seed-weathered-pots-320.webp 320w, /media-seed/seed-weathered-pots/seed-weathered-pots-640.webp 640w, /media-seed/seed-weathered-pots/seed-weathered-pots-828.webp 828w, /media-seed/seed-weathered-pots/seed-weathered-pots-1080.webp 1080w, /media-seed/seed-weathered-pots/seed-weathered-pots-1440.webp 1440w, /media-seed/seed-weathered-pots/seed-weathered-pots-1920.webp 1920w\" sizes=\"calc(100vw - 64px)\"><img src=\"/media-seed/seed-weathered-pots/seed-weathered-pots-828.webp\" alt=\"A pot\" width=\"3840\" height=\"2560\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3840 / 2560;object-position:50% 55%;background-color:#6b5a52;background-image:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQAAsABABoJagCdAYtzm+zmEFfwAD+7PiSS8CPODXfKvI6nHJ8yd9l85H0BwR2+HREd9Dd/9ymRft7bNeFjyCe955pKR+l9fFrSz+zEG2uPQnVgBD5kPpcDCKap+gndYFh5oAA);background-size:cover\"></picture>"
+
+ ❯ tests/unit/media/picture.test.ts:88:102
+     86|
+     87|   it('rejects decorative together with non-empty alt', async () => {
+     88|     await expect(render({ id: 'seed-weathered-pots', alt: 'A pot', dec…
+       |                                                                                                      ^
+     89|   });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 67 passed (68)
+   Start at  23:16:46
+   Duration  4.17s (tests 85%, transform 10%, import 4%, setup 1%)
+

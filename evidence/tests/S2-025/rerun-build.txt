@@ -1,0 +1,68 @@
+
+> ub-photography@0.0.0 prebuild
+> node scripts/prebuild.mjs
+
+SKIPPED tokens (S2-003 not landed)
+RUN media:seed
+media:seed ok (3 images, 0 re-encoded, 3 cached)
+RUN headers
+headers: wrote public/_headers
+
+> ub-photography@0.0.0 build
+> astro build
+
+[33m[1m23:23:08[22m [WARN] [config][39m Shiki syntax highlighting uses inline styles that are not compatible with Content Security Policy (CSP). Consider using Prism syntax highlighting instead, or disable CSP if Shiki is required.
+[33m[1m23:23:08[22m [WARN] [csp][39m `security.csp.styleDirective` defines `style-src` resources ('self') as well as `style-src-attr` resources or hashes. Because `style-src-attr` override `style-src` for their scope (browsers do not fall back), those `style-src` resources will not apply there. Add them to the corresponding `kind` if needed.
+[2m23:23:08[22m [34m[types][39m Generated [2m101ms[22m
+[2m23:23:08[22m [34m[build][39m output: [34m"static"[39m
+[2m23:23:08[22m [34m[build][39m mode: [34m"static"[39m
+[2m23:23:08[22m [34m[build][39m directory: [34mC:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\dist\[39m
+[2m23:23:08[22m [34m[build][39m adapter: [32m@astrojs/cloudflare[39m
+[2m23:23:08[22m [34m[build][39m Collecting build info...
+[2m23:23:08[22m [34m[build][39m [32m✓ Completed in 154ms.[39m
+[2m23:23:08[22m [34m[build][39m Building static entrypoints...
+[2m23:23:08[22m [34m[vite][39m [32m✓ built in 153ms[39m
+[2m23:23:09[22m [34m[vite][39m [32m✓ built in 583ms[39m
+[2m23:23:09[22m [34m[build][39m Rearranging server assets...
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+[42m[30m generating static routes [39m[49m
+[2m23:23:10[22m   [34m├─[39m [2m/index.html[22m [2m(+171ms)[22m 
+[2m23:23:10[22m [32m✓ Completed in 750ms.
+[39m
+[2m23:23:10[22m [34m[build][39m [32m✓ Completed in 1.70s.[39m
+[2m23:23:10[22m [34m[@astrojs/cloudflare][39m Injected immutable Cache-Control for /_astro/* into _headers.
+[2m23:23:10[22m [34m[build][39m 1 page(s) built in [1m1.86s[22m
+[2m23:23:10[22m [34m[build][39m [1mComplete![22m
+
+> ub-photography@0.0.0 postbuild
+> node scripts/check-budgets.mjs
+
+Performance budgets (ADR-0014 / ADR-0017) on .cloudflare/output/v1/workers/default/assets
+Routes: 1 | 1 KB = 1000 bytes | JS/CSS/HTML gzip, fonts/images encoded bytes
+
+route                                JS        CSS       HTML      Fonts     Images     Weight  status
+/                               0.00 KB    0.30 KB    1.01 KB    0.00 KB    0.00 KB    1.30 KB  ok
+
+-- / (/index.html)
+   css   inline:<style>                                   0.30 KB
+   html  /index.html                                      1.01 KB
+   motion code in initial graph: 0.00 KB (limit 1.80 KB)
+
+Budget table (source per row):
+  jsGzip                     60.00 KB  ADR-0014: initial-route JS <= 60 KB gzip (first-party + declared third-party)
+  motionInitialGzip           1.80 KB  ADR-0017 part C / motion budgets.md: initial-route motion code <= 1.8 KB (inside the 60 KB)
+  cssGzip                    30.00 KB  ADR-0014: initial-route CSS <= 30 KB gzip
+  htmlGzip                   40.00 KB  ADR-0014: HTML document <= 40 KB gzip
+  fontsBytes                 80.00 KB  ADR-0014: web fonts <= 80 KB woff2 total on the initial route
+  fontPreloadBytes           30.00 KB  ADR-0014: 1 font preload <= 30 KB
+  fontPreloadCount                  1  ADR-0014: 1 font preload
+  fontFamilies                      2  ADR-0014: <= 2 font families
+  lcpImageBytes             100.00 KB  ADR-0014: LCP hero image mobile <= 100 KB (fetchpriority=high image, 828 w rendition)
+  homeWeight                700.00 KB  ADR-0014: home page weight at load (mobile) <= 700 KB
+  pageWeight                900.00 KB  ADR-0014: other public templates <= 900 KB
+  motionChunkT12             40.00 KB  ADR-0017 Amendment 1 E2: raw WebGL2 Tier 1/2 chunk <= 40 KB gzip (lazy chunk, checked when present)
+
+motion chunk: none built yet (no .js named motion-chunk|easel|webgl); gate applies once S2-009 lands
+PASS: 1 route(s) within budget

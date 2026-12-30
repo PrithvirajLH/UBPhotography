@@ -1,0 +1,181 @@
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+ ❯ tests/unit/check-budgets/check-budgets.test.ts (23 tests | 9 failed) 2252ms
+   ❯ check-budgets: JS budget (C-0014-1) (4)
+     × passes a 59 KB initial JS fixture 62ms
+     × fails a 61 KB initial JS fixture with a non-zero code 76ms
+     × follows static imports and modulepreload but not dynamic import() 103ms
+     × adds declared third-party sizes and fails an undeclared third-party script 40ms
+   ❯ check-budgets: three.js assertion (C-0005-4) (3)
+     × fails when a three module is in the initial graph 136ms
+     × fails on three content under an innocuous chunk name 24ms
+     × allows a lazily imported three chunk 93ms
+   ❯ check-budgets: motion code in initial route (ADR-0017 part C) (3)
+     × fails when the lazy WebGL motion chunk is in the initial graph 53ms
+   ❯ check-budgets: no vacuous pass, production output only (C-0013-3) (5)
+     × fails when prerendered HTML carries dev-server markers 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: JS budget (C-0014-1) > passes a 59 KB initial JS fixture
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:47:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: JS budget (C-0014-1) > fails a 61 KB initial JS fixture with a non-zero code
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:54:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: JS budget (C-0014-1) > follows static imports and modulepreload but not dynamic import()
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:67:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: JS budget (C-0014-1) > adds declared third-party sizes and fails an undeclared third-party script
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:75:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: three.js assertion (C-0005-4) > fails when a three module is in the initial graph
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:89:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: three.js assertion (C-0005-4) > fails on three content under an innocuous chunk name
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:96:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: three.js assertion (C-0005-4) > allows a lazily imported three chunk
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:101:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: motion code in initial route (ADR-0017 part C) > fails when the lazy WebGL motion chunk is in the initial graph
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:122:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/unit/check-budgets/check-budgets.test.ts > check-budgets: no vacuous pass, production output only (C-0013-3) > fails when prerendered HTML carries dev-server markers
+ReferenceError: htmlUrl is not defined
+ ❯ followJs scripts/check-budgets.mjs:88:37
+     86|   while (queue.length) {
+     87|     const { ref, from, via } = queue.shift();
+     88|     const r = resolveRef(assetsDir, htmlUrl, ref);
+       |                                     ^
+     89|     if (r.skip) continue;
+     90|     if (r.external) {
+ ❯ analyseRoute scripts/check-budgets.mjs:157:7
+ ❯ scripts/check-budgets.mjs:403:46
+ ❯ checkBudgets scripts/check-budgets.mjs:403:35
+ ❯ run tests/unit/check-budgets/check-budgets.test.ts:36:18
+ ❯ tests/unit/check-budgets/check-budgets.test.ts:258:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  9 failed | 59 passed (68)
+   Start at  23:18:03
+   Duration  4.23s (tests 83%, transform 10%, import 5%, setup 1%)
+

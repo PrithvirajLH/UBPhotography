@@ -1,0 +1,41 @@
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+ ❯ tests/unit/media/s2-006.probe.test.ts (23 tests | 1 failed) 372ms
+   ❯ QA <Picture> render (4)
+     × required props: missing sizes / empty sizes throws; alt undefined throws; alt "" allowed 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/media/s2-006.probe.test.ts > QA <Picture> render > required props: missing sizes / empty sizes throws; alt undefined throws; alt "" allowed
+AssertionError: promise rejected "Error: <Picture id="seed-rippled-dunes">:…" instead of resolving
+ ❯ tests/unit/media/s2-006.probe.test.ts:132:80
+    130|     await expect(render({ id: 'seed-rippled-dunes', alt: 'a', sizes: '…
+    131|     await expect(render({ id: 'seed-rippled-dunes', sizes: '100vw' }))…
+    132|     await expect(render({ id: 'seed-rippled-dunes', alt: '', sizes: '1…
+       |                                                                                ^
+    133|     await expect(render({ id: 'nope', alt: 'a', sizes: '100vw' })).rej…
+    134|   });
+
+Caused by: Error: <Picture id="seed-rippled-dunes">: alt="" requires the explicit `decorative` prop; add `decorative` or write descriptive alt text
+ ❯ src/components/Picture.astro:29:1
+ ❯ Picture node_modules/@astrojs/runtime/dist/internal/server/astro-component.js:13:10
+ ❯ callComponentAsTemplateResultOrResponse node_modules/@astrojs/runtime/dist/internal/server/render/astro/render.js:253:30
+ ❯ renderToString node_modules/@astrojs/runtime/dist/internal/server/render/astro/render.js:240:31
+ ❯ renderPage node_modules/@astrojs/runtime/dist/internal/server/render/page.js:82:16
+ ❯ handlePages node_modules/astro/dist/core/pages/handler.js:39:22
+ ❯ NOOP_MIDDLEWARE_FN node_modules/astro/dist/core/middleware/noop-middleware.js:2:19
+ ❯ callMiddleware node_modules/astro/dist/core/middleware/callMiddleware.js:46:9
+ ❯ handleMiddleware node_modules/astro/dist/core/middleware/astro-middleware.js:51:14
+ ❯ experimental_AstroContainer.renderToString node_modules/astro/dist/container/index.js:271:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 30 passed (31)
+   Start at  23:15:59
+   Duration  983ms (transform 43%, import 31%, tests 23%, setup 3%, worker 1%)
+

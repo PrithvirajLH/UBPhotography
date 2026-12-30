@@ -1,0 +1,26 @@
+
+> ub-photography@0.0.0 check
+> astro check
+
+[2m23:15:19[22m [34m[types][39m Generated [2m675ms[22m
+[2m23:15:19[22m [34m[check][39m Getting diagnostics for Astro files in C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt...
+[96msrc/pages/qa-pic.astro[0m:[93m7[0m:[93m2[0m - [91merror[0m[90m ts(2322): [0mType '{ id: string; sizes: string; }' is not assignable to type 'IntrinsicAttributes & { alt: string; } & { decorative?: false | undefined; } & { id: string; sizes: string; lcp?: boolean | undefined; aspectRatio?: string | undefined; focal?: { ...; } | undefined; class?: string | undefined; }'.
+  Property 'alt' is missing in type '{ id: string; sizes: string; }' but required in type '{ alt: string; }'.
+
+[7m7[0m <Picture id="seed-rippled-dunes" sizes="100vw" />
+[7m [0m [91m ~~~~~~~[0m
+[96msrc/pages/qa-pic.astro[0m:[93m6[0m:[93m45[0m - [91merror[0m[90m ts(2322): [0mType 'true' is not assignable to type 'false'.
+
+[7m6[0m <Picture id="seed-rippled-dunes" alt="text" decorative sizes="100vw" />
+[7m [0m [91m                                            ~~~~~~~~~~[0m
+[96msrc/pages/qa-pic.astro[0m:[93m5[0m:[93m2[0m - [91merror[0m[90m ts(2322): [0mType '{ id: string; alt: ""; sizes: string; }' is not assignable to type 'IntrinsicAttributes & { alt: ""; } & { decorative: true; } & { id: string; sizes: string; lcp?: boolean | undefined; aspectRatio?: string | undefined; focal?: { x: number; y: number; } | undefined; class?: string | undefined; }'.
+  Property 'decorative' is missing in type '{ id: string; alt: ""; sizes: string; }' but required in type '{ decorative: true; }'.
+
+[7m5[0m <Picture id="seed-rippled-dunes" alt="" sizes="100vw" />
+[7m [0m [91m ~~~~~~~[0m
+
+Result (103 files): 
+- 3 errors
+- 0 warnings
+- 0 hints
+
