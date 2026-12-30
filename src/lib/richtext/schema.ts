@@ -7,7 +7,7 @@
  * this module adds node-count / depth / total-character limits, which that module's `richText()` does not enforce.
  */
 import { z } from 'zod';
-import { InternalRef } from '../content/types';
+import { InternalRef } from '../content/refs';
 import { canonicaliseUrl, validateUrl } from '../security/sanitise/url';
 import { codePointLength, normaliseT1 } from '../security/sanitise/text';
 import { RICH_TEXT_LIMITS } from './limits';
