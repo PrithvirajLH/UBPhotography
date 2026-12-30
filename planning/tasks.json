@@ -3604,8 +3604,15 @@
       "security": "n/a (design documents, a static prototype and a local Node check; no network).",
       "accessibility": "More keeps a >= 44 px tall target with aria-expanded/aria-controls inside the reservation (WCAG 2.2 SC 2.5.8, aim 44 px); the PLACEHOLDER tag survives the ellipsis; the Tier 4 swap rule keeps <= 2 flashes per second (SC 2.3.1, MOTION-STANDARDS); no contrast pair changes.",
       "performance": "n/a (no shipped asset change); the Easel elevation values are CSS-only shadows already budgeted in signature-spec v4.",
-      "evidence": {},
-      "status": "in_progress",
+      "evidence": {
+        "commits": [
+          "548c1c4"
+        ],
+        "notes": [
+          "Designer: 12/13 ACs met (AC13 creative pending); check-tokens exit 0 (orchestrator re-run: all checks passed); OD-004 lines fixed"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -3627,7 +3634,8 @@
         "PD-018",
         "REV-S2-018-02 (motion spec v4 at a6ae2b2)",
         "R-059"
-      ]
+      ],
+      "artifact_version": "548c1c4"
     },
     {
       "id": "S3-001",
