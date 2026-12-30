@@ -1849,9 +1849,18 @@
       "accessibility": "Reduced-motion CSS defaults; focus ring tokens applied globally.",
       "performance": "CSS <= 30 KB gzip on the initial route; font budget.",
       "mandatory": true,
-      "artifact_version": null,
-      "evidence": {},
-      "status": "in_progress",
+      "artifact_version": "14b9f2a",
+      "evidence": {
+        "commits": [
+          "39feed5",
+          "14b9f2a"
+        ],
+        "notes": [
+          "Merged at 14b9f2a. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1214/1214",
+          "Findings for routing: (1) check-budgets counts url-less local() fallback @font-face as families -> 4>2 FAIL once global.css is on a page; must land before/with S2-010; (2) SCAFFOLD_EXEMPT src/layouts/Base.astro in config/eslint/tokens.mjs - S2-010 must delete; (3) S2-010 imports global.css, adds font preload, writes data-motion"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -11047,6 +11056,18 @@
       "report": "evidence/tests/QA-S2-025-01.json",
       "found_in": "c54554e",
       "carried_to": "S2-030 (PD-023)"
+    },
+    {
+      "id": "DEF-S2-003-01",
+      "task_id": "S2-003",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "fullstack-builder (S2-003 handoff)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "scripts/check-budgets.mjs counts url-less local() fallback @font-face blocks as font families; with global.css on a page the build fails 4 families > 2 though tokens.md §4.1 requires the fallback faces. Ignore @font-face without url() in the family count + test. Must land before/with S2-010",
+      "report": "planning/tasks.json S2-003 evidence notes",
+      "found_in": "14b9f2a",
+      "carried_to": "planner to route (before S2-010)"
     }
   ]
 }
