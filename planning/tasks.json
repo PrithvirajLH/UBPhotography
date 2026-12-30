@@ -2284,10 +2284,14 @@
         "notes": [
           "Merged at d172536. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1154/1154",
           "OD-008: seed set 3->6 outside owned paths accepted; QA re-runs S2-006 probes",
-          "Known limitation: testimonial permission_note needs live-variant schema before S4-007; renderers must show PLACEHOLDER label from provenance and never build tel:/wa.me/mailto: from placeholder site"
+          "Known limitation: testimonial permission_note needs live-variant schema before S4-007; renderers must show PLACEHOLDER label from provenance and never build tel:/wa.me/mailto: from placeholder site",
+          "QA attempt 1 FAIL 20/21 at d172536 (AC2 boundary bypasses, DEF-S2-007-01); rework attempt 2"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-007-01.json"
         ]
       },
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -11120,6 +11124,42 @@
       "report": "evidence/tests/QA-S2-008-02.json",
       "found_in": "dab3b84",
       "carried_to": "planner to route (low)"
+    },
+    {
+      "id": "DEF-S2-007-01",
+      "task_id": "S2-007",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-007-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Renderer boundary checker misses trailing-slash specifiers (../content/), import.meta.glob, and renderer directories outside its fixed list (e.g. new src/ui/); no lint backstop. AC2 fail",
+      "report": "evidence/tests/QA-S2-007-01.json",
+      "found_in": "d172536",
+      "carried_to": "S2-007 rework attempt 2"
+    },
+    {
+      "id": "DEF-S2-007-02",
+      "task_id": "S2-007",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-007-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Brand-fact guard reads bound fields only; real phone/email/name/venue/award in free text passes",
+      "report": "evidence/tests/QA-S2-007-01.json",
+      "found_in": "d172536",
+      "carried_to": "S2-007 rework attempt 2 (optional hardening) or planner"
+    },
+    {
+      "id": "DEF-S2-007-03",
+      "task_id": "S2-007",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-007-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Claim-like seed copy reads as B9/B15 facts (WhatsApp usually quickest x15, services list teaser, we will reply, titles) - route to S2-011 and owner",
+      "report": "evidence/tests/QA-S2-007-01.json",
+      "found_in": "d172536",
+      "carried_to": "planner: S2-011 + owner copy review"
     }
   ]
 }
