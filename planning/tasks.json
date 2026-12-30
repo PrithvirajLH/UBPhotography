@@ -2274,24 +2274,27 @@
       "accessibility": "Every seed image has alt text (PR-01).",
       "performance": "Snapshots are build-time data; no runtime fetch.",
       "mandatory": true,
-      "artifact_version": "d172536",
+      "artifact_version": "b3fc285",
       "evidence": {
         "commits": [
           "89aa06e",
           "69a8d1a",
-          "d172536"
+          "d172536",
+          "edc42ec",
+          "b3fc285"
         ],
         "notes": [
           "Merged at d172536. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1154/1154",
           "OD-008: seed set 3->6 outside owned paths accepted; QA re-runs S2-006 probes",
           "Known limitation: testimonial permission_note needs live-variant schema before S4-007; renderers must show PLACEHOLDER label from provenance and never build tel:/wa.me/mailto: from placeholder site",
-          "QA attempt 1 FAIL 20/21 at d172536 (AC2 boundary bypasses, DEF-S2-007-01); rework attempt 2"
+          "QA attempt 1 FAIL 20/21 at d172536 (AC2 boundary bypasses, DEF-S2-007-01); rework attempt 2",
+          "Rework merged at b3fc285 (boundary checker: all src/ renderers, normalised specifiers, glob, require). Orchestrator gates green; QA attempt 2 dispatched"
         ],
         "tests": [
           "evidence/tests/QA-S2-007-01.json"
         ]
       },
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
