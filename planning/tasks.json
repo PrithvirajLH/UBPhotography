@@ -2024,13 +2024,34 @@
           "Builder branch 12ae640 merged into main; QA target is integration commit e380ad4 (orchestrator re-run: build 0 with postbuild budgets PASS, vitest 839/839)",
           "QA target moved to c32029e (adds only the tests/qa lint fix) so repo-wide lint is clean",
           "QA attempt 1 FAIL 9/10 at c32029e (DEF-S2-005-01 medium); rework attempt 2 also fixes DEF-S2-021-01 and DEF-S2-005-02",
-          "Rework f1d6e43 merged at 554ee7b; QA target 679b747 (adds only QA probe type fixes). Orchestrator on 554ee7b: lint 0, build 0 budgets PASS, vitest 860/860 under parallel load"
+          "Rework f1d6e43 merged at 554ee7b; QA target 679b747 (adds only QA probe type fixes). Orchestrator on 554ee7b: lint 0, build 0 budgets PASS, vitest 860/860 under parallel load",
+          "QA attempt 2 PASS 6/6 at 679b747"
         ],
         "tests": [
-          "evidence/tests/QA-S2-005-01.json"
-        ]
+          "evidence/tests/QA-S2-005-01.json",
+          "evidence/tests/QA-S2-005-02.json"
+        ],
+        "artifacts": [
+          "src/lib/security/sanitise/index.ts",
+          "src/lib/richtext/schema.ts",
+          "src/lib/richtext/LIMITS.md",
+          "config/eslint/security.mjs",
+          "evidence/tests/S2-005/attempt2"
+        ],
+        "acceptance": {
+          "AC1 Unit tests reject `javascript:`, `data:`, `http:` ": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC2 Bidi override and control characters are stripped ": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC3 Unknown AST node or mark (e.g. h1, h4, img, script": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC4 JSON-LD serialiser escapes `</script` and U+2028/2": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC5 Lint fails on a fixture using set:html or dangerou": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC6 Phone normaliser outputs E.164 +91 numbers for tel": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC7 C-A-0010-1: Zod schema tests accept exactly paragr": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC8 C-A-0010-2: the URL validator parses with `new URL": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC9 C-A-0010-3: the AST schema enforces stated maximum": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)",
+          "AC10 C-A-0010-4 (renderer backstop): when the renderer ": "PASS - evidence/tests/QA-S2-005-01.md (behaviour) + QA-S2-005-02.md (retest)"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
@@ -3597,7 +3618,7 @@
       "accessibility": "n/a (no rendered output change).",
       "performance": "Server/build-side only; 0 KB added to public client JS (budget script shows no Zod or sanitiser module in any client graph).",
       "evidence": {},
-      "status": "backlog",
+      "status": "in_progress",
       "blockers": [
         "Ready when S2-005 is done (PD-017: the orchestrator moves S2-021 to ready at that point without a re-plan). The builder may prepare on a branch now; S2-004 code is already on main at ef99b25.",
         "Serialise with any S2-004 rework: both touch src/lib/content/types.ts and tests/unit/sections/; never run them in parallel (PD-017)"
@@ -3925,7 +3946,7 @@
       "accessibility": "Adjacent targets >= 8 px apart in the viewer nav zone (tokens.md §6; WCAG 2.2 SC 2.5.8, aim 44 px); focus not obscured by the chip bar (SC 2.4.11, landing 126 / 142); focus ring whole in the bar; PLACEHOLDER tag never truncated; no contrast change.",
       "performance": "n/a (no shipped asset change; the watermark master is a design source, not a shipped asset).",
       "evidence": {},
-      "status": "ready",
+      "status": "in_progress",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -9885,13 +9906,16 @@
       "id": "DEF-S2-021-01",
       "task_id": "S2-021",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "orchestrator (integrated main 3a5165f)",
       "responsible_agent": "fullstack-builder",
       "summary": "R-061 threshold hit: tests/unit/s2-001/boundaries.test.ts and tests/unit/sanitise/lint.test.ts time out at 5000 ms (TestTimeoutError, no assertion failure) in consecutive full vitest runs on 3a5165f under parallel-agent load; isolated rerun 10/10 pass. Fix in S2-021 (explicit per-test timeout and/or shared ESLint instance; no assertion removed, no rule disabled); S2-021 owned_paths should include tests/unit/sanitise/lint.test.ts (timeout only).",
       "report": "evidence/tests/S2-008/orchestrator-integrated-vitest-3a5165f.txt",
       "found_in": "3a5165f",
-      "carried_to": "S2-005 rework (merged with DEF-S2-005-01)"
+      "carried_to": "S2-005 rework (merged with DEF-S2-005-01)",
+      "fixed_in": "f1d6e43",
+      "verified_in": "679b747",
+      "verification_note": "Verified by qa-performance in QA-S2-005-02 (3 cold full runs 860/860; bypass forms flagged)"
     },
     {
       "id": "DEF-S2-020-01",
@@ -10202,23 +10226,29 @@
       "id": "DEF-S2-005-01",
       "task_id": "S2-005",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-005-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "tests/unit/sanitise/lint.test.ts (and s2-001/boundaries.test.ts) time out at default 5 s on cold ESLint start; full vitest on fresh worktree failed 2/839 in 3/3 runs; passes with --testTimeout=60000",
       "report": "evidence/tests/QA-S2-005-01.json",
-      "found_in": "c32029e"
+      "found_in": "c32029e",
+      "fixed_in": "f1d6e43",
+      "verified_in": "679b747",
+      "verification_note": "Verified by qa-performance in QA-S2-005-02 (3 cold full runs 860/860; bypass forms flagged)"
     },
     {
       "id": "DEF-S2-005-02",
       "task_id": "S2-005",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-005-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "Lint rule misses computed/string-key forms: el[\"innerHTML\"]=x, {\"dangerouslySetInnerHTML\":...}, Object.assign(el,{innerHTML:x})",
       "report": "evidence/tests/QA-S2-005-01.json",
-      "found_in": "c32029e"
+      "found_in": "c32029e",
+      "fixed_in": "f1d6e43",
+      "verified_in": "679b747",
+      "verification_note": "Verified by qa-performance in QA-S2-005-02 (3 cold full runs 860/860; bypass forms flagged)"
     },
     {
       "id": "DEF-S2-006-01",
@@ -10327,6 +10357,18 @@
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
       "carried_to": "S2-026 (PD-022)"
+    },
+    {
+      "id": "DEF-S2-005-03",
+      "task_id": "S2-005",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-005-02)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "12 HTML-sink forms still not flagged by lint (template-literal/variable keys, Reflect.set, Object.defineProperty, setHTMLUnsafe, parseHTMLUnsafe, createContextualFragment, document[\"write\"], el[\"insertAdjacentHTML\"], Object.assign(el,var), destructuring target, Astro spread set:html); not in ACs",
+      "report": "evidence/tests/QA-S2-005-02.json",
+      "found_in": "679b747",
+      "carried_to": "planner to route (backlog hardening)"
     }
   ]
 }
