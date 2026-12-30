@@ -163,6 +163,9 @@
         tallest = Math.max(tallest, sizer.offsetHeight);
       });
       var cap = innerHeight < 400 ? CAP_COMPACT : CAP_STD;
+      // a film item's caption block is measured as at least its playing block (player-states.md §7, S2-026): cue band + credit
+      // row = 10 + 2 x 20.3 + 4 + 20.3 + 10 = 84.9 -> 85 standard; compact 10 + 20.3 + 4 + 20.3 + 10 = 64.6 -> 65
+      if (items.some(function (it) { return it.kind === 'film'; })) tallest = Math.max(tallest, cap === CAP_STD ? 85 : 65);
       V.dataset.capR = Math.ceil(Math.min(tallest, cap)); V.style.setProperty('--cap-r', V.dataset.capR + 'px');
       V.dataset.capCap = cap; V.dataset.capTallest = Math.ceil(tallest); V.classList.toggle('is-compact', cap === CAP_COMPACT);
     }
@@ -183,8 +186,23 @@
       var over = !sideCaption() && measureItem(it) > cap + 1;
       V.classList.toggle('is-collapsed', over); moreBtn.hidden = !over;
       prevBtn.setAttribute('aria-disabled', String(i === 0)); nextBtn.setAttribute('aria-disabled', String(i === items.length - 1));
-      clearTimeout(filmTimer); V.classList.remove('film-loading', 'film-playing');
-      mid.innerHTML = isFilm(i) ? '<button class="play-pill" type="button" data-vfilm><span class="pi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span>Play film ' + esc(it.dur) + '</span></button>' : '';
+      clearTimeout(filmTimer); filmState = ''; V.classList.remove('film-loading', 'film-playing', 'film-error'); filmLock(false);
+      cuesEl.textContent = ''; ferrEl.textContent = '';
+      mid.innerHTML = isFilm(i) ? '<button class="play-pill" type="button" data-vfilm aria-label="Play film ' + esc(it.dur) + '"><span class="pi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="pl">Play film<span class="dur"> ' + esc(it.dur) + '</span></span></button>' : '';
+      if (isFilm(i)) fitPill(mid.querySelector('[data-vfilm]'));
+    }
+    // Slot width W (page viewer.md §4, player-states.md §7): the nav row minus Prev, Next, 2 x 12 padding and 2 x 8 gaps while
+    // Prev / Next sit in the row (< 768); the row minus 2 x 12 at >= 768, where they sit at the photo edges.
+    function slotW() { return innerWidth >= 768 ? V.clientWidth - 24 : V.querySelector('.v-nav').clientWidth - 24 - 112 - 16; }
+    // Pill fit (O-2): the first of these that fits W: full label at right padding 20, at 12, then "Play film" at 20, at 12.
+    function fitPill(b) {
+      var W = slotW(), steps = [[], ['is-tight'], ['is-short'], ['is-short', 'is-tight']];
+      for (var k = 0; k < steps.length; k++) { b.classList.remove('is-tight', 'is-short'); steps[k].forEach(function (c) { b.classList.add(c); }); if (b.offsetWidth <= W) return; }
+    }
+    // Slideshow toggle and Zoom while a film is active (loading, playing, paused, ended): aria-disabled, still focusable,
+    // described by a visually hidden note; re-enabled on a step away or on error (player-states.md §7).
+    function filmLock(on) {
+      [playBtn, zoomBtn].forEach(function (b) { if (on) { b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-describedby', 'v-film-note'); } else { b.removeAttribute('aria-disabled'); b.removeAttribute('aria-describedby'); } });
     }
     function announce(i) { var it = items[i]; var t = (isFilm(i) ? 'Film ' : 'Photograph ') + (i + 1) + ' of ' + items.length + ': ' + (isFilm(i) ? it.title : it.alt); slideLive.textContent = ''; slideLive.appendChild(doc.createTextNode(t)); }
     function setZoom(z) {
@@ -262,42 +280,99 @@
     V.addEventListener('close', function () { stopShow(); });
     prevBtn.addEventListener('click', function () { if (prevBtn.getAttribute('aria-disabled') !== 'true') manual(idx - 1); });
     nextBtn.addEventListener('click', function () { if (nextBtn.getAttribute('aria-disabled') !== 'true') manual(idx + 1); });
-    playBtn.addEventListener('click', function () { if (playing) { stopShow('Slideshow paused'); if (running) running.finish(); } else play(); });
-    zoomBtn.addEventListener('click', function () { if (playing) stopShow('Slideshow paused'); setZoom(zoom > 1 ? 1 : 2); });
+    playBtn.addEventListener('click', function () { if (playBtn.getAttribute('aria-disabled') === 'true') return; if (playing) { stopShow('Slideshow paused'); if (running) running.finish(); } else play(); });
+    zoomBtn.addEventListener('click', function () { if (zoomBtn.getAttribute('aria-disabled') === 'true') return; if (playing) stopShow('Slideshow paused'); setZoom(zoom > 1 ? 1 : 2); });
     moreBtn.addEventListener('click', function () {
       var on = !V.classList.contains('is-more');
       V.style.setProperty('--cap-r', (on ? Math.ceil(measureItem(items[idx])) : +V.dataset.capR) + 'px');
       V.classList.toggle('is-more', on); moreBtn.setAttribute('aria-expanded', String(on)); moreBtn.textContent = on ? 'Less' : 'More';
     });
-    // Viewer film item (viewer.md §4, portfolio.md F1-F4 inside the photo area; DEF-S2-014-03). The pill stays in the
-    // nav-row centre slot (pending CR-1; fallback poster centre). Press: F2 loading (label "Loading film", aria-disabled,
-    // static disc, no live region); then F3: the pill is replaced IN THE SAME SLOT by the compact player controls
-    // (Pause, Captions, Full screen; 44 x 44 each), the poster stays as the labelled stand-in frame (no demo video is
-    // licensed), and focus moves to Pause only if it was still on the pill. A step away re-renders the slot (V7: pause).
-    var VI = {"pause":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.5-6.5z\"/></svg>","cc":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\"/><path d=\"M10.5 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6\"/></svg>","full":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/></svg>"};
-    var filmTimer = 0;
-    function vFilmPlaying(at) {
-      var hadFocus = doc.activeElement && doc.activeElement.closest && doc.activeElement.closest('[data-vfilm]') || doc.activeElement === doc.body;
-      V.classList.remove('film-loading'); V.classList.add('film-playing');
-      mid.innerHTML = '<div class="v-fctl" role="group" aria-label="Film controls"><button class="btn-icon" type="button" data-vf-pp aria-label="Pause film">' + VI.pause + '</button><button class="btn-icon" type="button" data-vf-cc aria-pressed="false" aria-label="Captions">' + VI.cc + '</button><button class="btn-icon" type="button" aria-label="Full screen">' + VI.full + '</button></div>';
-      var ph = creditEl.querySelector('.ph'); if (ph) ph.textContent = 'Stand-in frame';
-      if (hadFocus) mid.querySelector('[data-vf-pp]').focus();
+    // Viewer film item (page viewer.md §4; player-states.md §7; portfolio.md F1-F4 and V7 at 5828b4a). CR-1 is approved
+    // (portfolio-motion-v3 at 1e56ddc; component viewer.md §2 ds-v1.4), so the pill sits in the nav-row centre slot, never on
+    // the poster. Press: F2 loading (label "Loading film", aria-disabled, static disc, no live region). F3, in one frame: the
+    // pill is replaced IN THE SAME SLOT by the film controls (set chosen by the slot width W: < 200 Pause, Captions, Full
+    // screen; 200-415 adds Mute; >= 416 the full bar with time and Seek), the cue band takes the caption text's place in R
+    // (never over the picture), and focus moves to Pause only if it was still on the pill (or on body). Ended and error follow
+    // F4. The slideshow toggle and Zoom are aria-disabled from the press until a step away or an error. No licensed demo video
+    // exists: the poster stays as the labelled stand-in frame (credit tag "Stand-in frame"). A step away re-renders the slot (V7).
+    var VI = {
+      pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+      play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+      again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>',
+      cc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13"/><path d="M10.5 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6"/></svg>',
+      vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+      muted: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+      full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>'
+    };
+    var filmTimer = 0, filmState = '', fPaused = false, fCC = false, fMute = false, fAt = 12, DUR = 42;
+    var cuesEl = V.querySelector('[data-vcues]'), ferrEl = V.querySelector('[data-vferr]');
+    var CUE = '<span class="ph">Placeholder cue</span> [soft shehnai] The lamps are lit one by one along the courtyard.';
+    var mmss = function (t) { return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+    function controlsHtml() {
+      var W = slotW();
+      var pp = '<button class="btn-icon" type="button" data-vf-pp aria-label="Pause film">' + VI.pause + '</button>';
+      var cc = '<button class="btn-icon" type="button" data-vf-cc aria-pressed="false" aria-label="Captions">' + VI.cc + '</button>';
+      var mu = '<button class="btn-icon" type="button" data-vf-mute aria-pressed="false" aria-label="Mute">' + VI.vol + '</button>';
+      var fs = '<button class="btn-icon" type="button" data-vf-fs aria-label="Full screen">' + VI.full + '</button>';
+      if (W >= 416) return '<div class="v-fctl is-bar" role="group" aria-label="Film controls" data-set="bar">' + pp +
+        '<span class="v-t" data-vf-t0 aria-hidden="true"></span><input class="v-seek" type="range" data-vf-seek aria-label="Seek" min="0" max="' + DUR + '" step="1"><span class="v-t" aria-hidden="true">' + mmss(DUR) + '</span>' +
+        cc + mu + fs + '</div>';
+      return '<div class="v-fctl" role="group" aria-label="Film controls" data-set="' + (W >= 200 ? '4' : '3') + '">' + pp + cc + (W >= 200 ? mu : '') + fs + '</div>';
+    }
+    function update() {                                                     // writes state into the existing controls (focus is kept)
+      var pp = mid.querySelector('[data-vf-pp]'); if (!pp) return;
+      var ended = filmState === 'ended';
+      pp.setAttribute('aria-label', ended ? 'Play film again' : fPaused ? 'Play film' : 'Pause film');
+      pp.innerHTML = ended ? VI.again : fPaused ? VI.play : VI.pause;
+      var cc = mid.querySelector('[data-vf-cc]'); if (cc) cc.setAttribute('aria-pressed', String(fCC));
+      var mu = mid.querySelector('[data-vf-mute]'); if (mu) { mu.setAttribute('aria-pressed', String(fMute)); mu.innerHTML = fMute ? VI.muted : VI.vol; }
+      var sk = mid.querySelector('[data-vf-seek]'), at = ended ? DUR : fAt;
+      if (sk) { sk.value = at; sk.setAttribute('aria-valuetext', mmss(at) + ' of ' + mmss(DUR)); sk.style.setProperty('--p', (100 * at / DUR) + '%'); mid.querySelector('[data-vf-t0]').textContent = mmss(at); }
+      cuesEl.innerHTML = fCC && !ended ? CUE : '';                          // captions off or ended: band empty, height kept
+    }
+    function filmTo(st, keep) {
+      var a = doc.activeElement, key = null;
+      if (a && mid.contains(a)) ['data-vfilm', 'data-vf-pp', 'data-vf-cc', 'data-vf-mute', 'data-vf-fs', 'data-vf-seek', 'data-vf-retry'].forEach(function (k) { if (a.hasAttribute(k)) key = k; });
+      var onBody = !a || a === doc.body;
+      var rebuild = keep || st === 'error' || filmState === 'loading' || filmState === 'error' || !mid.querySelector('.v-fctl');
+      filmState = st; V.classList.remove('film-loading');
+      V.classList.toggle('film-playing', st === 'playing' || st === 'ended');
+      V.classList.toggle('film-error', st === 'error');
+      var ph = creditEl.querySelector('.ph');
+      if (st === 'error') {                                                  // F4: the poster stays, the text and Try again below it
+        mid.innerHTML = '<button class="v-retry" type="button" data-vf-retry>Try again</button>';
+        cuesEl.textContent = ''; ferrEl.textContent = 'This film could not be played. Check your connection and try again.';
+        filmLock(false); if (ph) ph.textContent = 'Demo image';
+        if (!keep) status('This film could not be played.');
+        if (key || onBody) mid.querySelector('[data-vf-retry]').focus();      // the control with focus was removed: move to Try again
+        return;
+      }
+      if (rebuild) mid.innerHTML = controlsHtml();
+      filmLock(true); if (ph) ph.textContent = 'Stand-in frame'; ferrEl.textContent = '';
+      update();
+      if (keep && key) { var same = mid.querySelector('[' + key + ']') || mid.querySelector('[data-vf-pp]'); same.focus(); }
+      else if (!keep && st === 'playing' && (key === 'data-vfilm' || onBody)) mid.querySelector('[data-vf-pp]').focus();   // F3
     }
     function vFilmStart(btn) {
       if (btn.getAttribute('aria-disabled') === 'true') return;
       if (playing) stopShow('Slideshow paused at a film');
-      btn.querySelector('span:last-child').textContent = 'Loading film'; btn.setAttribute('aria-disabled', 'true'); V.classList.add('film-loading');
+      var pl = btn.querySelector('.pl'); pl.textContent = 'Loading film'; btn.setAttribute('aria-label', 'Loading film'); btn.setAttribute('aria-disabled', 'true');
+      V.classList.add('film-loading'); filmState = 'loading'; filmLock(true); fitPill(btn);
+      fPaused = false; fCC = false; fMute = false; fAt = 12;
       var at = idx; clearTimeout(filmTimer);
-      filmTimer = setTimeout(function () { if (V.open && idx === at) vFilmPlaying(at); }, 1200);
+      filmTimer = setTimeout(function () { if (V.open && idx === at) { if (q.get('vfilm') === 'error') filmTo('error'); else filmTo('playing'); } }, 1200);
     }
     mid.addEventListener('click', function (e) {
       var b = e.target.closest('[data-vfilm]'); if (b) { vFilmStart(b); return; }
-      var pp = e.target.closest('[data-vf-pp]');
-      if (pp) { var on = pp.getAttribute('aria-label') === 'Pause film'; pp.setAttribute('aria-label', on ? 'Play film' : 'Pause film'); pp.innerHTML = on ? VI.play : VI.pause; return; }
-      var cc = e.target.closest('[data-vf-cc]'); if (cc) cc.setAttribute('aria-pressed', String(cc.getAttribute('aria-pressed') !== 'true'));
+      if (e.target.closest('[data-vf-pp]')) { if (filmState === 'ended') { filmState = 'playing'; fPaused = false; fAt = 0; } else fPaused = !fPaused; update(); return; }
+      if (e.target.closest('[data-vf-cc]')) { fCC = !fCC; update(); return; }
+      if (e.target.closest('[data-vf-mute]')) { fMute = !fMute; update(); return; }
+      if (e.target.closest('[data-vf-retry]')) { writeChrome(idx); var p = mid.querySelector('[data-vfilm]'); if (p) p.focus(); }
     });
+    mid.addEventListener('input', function (e) { if (e.target.matches('[data-vf-seek]')) { fAt = +e.target.value; if (filmState === 'ended') filmState = 'playing'; update(); } });
     V.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
+      if (e.target.closest && e.target.closest('.v-seek')) return;          // the Seek slider owns its arrow keys (player-states.md §7)
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         if (zoom > 1) { panX += e.key === 'ArrowLeft' ? 40 : -40; applyPan(); return; }
@@ -317,9 +392,10 @@
       var dx = e.clientX - sx, dy = e.clientY - sy;
       if (Math.abs(dx) >= 32 && Math.abs(dx) >= 1.5 * Math.abs(dy) && now() - st <= 500) manual(idx + (dx < 0 ? 1 : -1));
     });
-    addEventListener('resize', function () { if (V.open) { reserve(); writeChrome(idx); } });
+    addEventListener('resize', function () { if (V.open) { var fs0 = filmState; reserve(); writeChrome(idx); if (fs0 && fs0 !== 'loading') filmTo(fs0, true); } });   // a resize or rotation re-lays the slot and keeps the film state
     doc.addEventListener('visibilitychange', function () { if (doc.hidden && playing) stopShow('Slideshow paused'); });
-    // prototype query aids: ?viewer=<gallery>:<index>&play=1|ended=1|zoom=1|more=1|err=1
+    // prototype query aids: ?viewer=<gallery>:<index>&play=1|ended=1|zoom=1|more=1|err=1; film item :8 &vfilm=loading|playing|ended|error
+    // (&cc=1 captions on); &focus=play|next
     var vq = q.get('viewer');
     if (vq) addEventListener('load', function () {
       var p = vq.split(':'), tile = doc.querySelector('[data-vopen="' + p[0] + '"][data-index="' + p[1] + '"]') || doc.querySelector('[data-vopen="' + p[0] + '"]');
@@ -330,7 +406,8 @@
       if (q.get('more') === '1' && !moreBtn.hidden) moreBtn.click();
       if (q.get('focus') === 'play') playBtn.focus();
       var vf = q.get('vfilm'), fb = mid.querySelector('[data-vfilm]');
-      if (vf && fb) { fb.focus(); vFilmStart(fb); if (vf === 'loading') clearTimeout(filmTimer); else { clearTimeout(filmTimer); vFilmPlaying(idx); } }
+      if (vf && fb) { fb.focus(); vFilmStart(fb); clearTimeout(filmTimer); if (vf !== 'loading') { filmTo('playing'); if (q.get('cc') === '1') mid.querySelector('[data-vf-cc]').click(); if (vf === 'ended' || vf === 'error') filmTo(vf); } }
+      if (q.get('focus') === 'next') nextBtn.focus();
     });
   })();
 })();

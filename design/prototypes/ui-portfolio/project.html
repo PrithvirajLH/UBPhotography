@@ -49,7 +49,7 @@ try{if(q.indexOf('motion=reduce')>-1||localStorage.getItem('ub.motion')==='reduc
 </section>
 <section id="s-sangeet" class="story-media sm--full-bleed sm-n1" data-surface="wall" aria-labelledby="chapter-sangeet" data-chapter-start>
   <header class="chapter-head"><p class="ch-count t-label">Chapter 3 of 6</p><h2 class="t-m ch-title" id="chapter-sangeet" tabindex="-1">Sangeet</h2></header>
-  <figure class="sm-fig"><div class="sm-prints"><div class="mat sm-wide" style="--ar:1280 / 853"><img style="--wait:#94542A" src="assets/img/event-paper-lanterns-canopy-828.jpg" srcset="assets/img/event-paper-lanterns-canopy-640.jpg 640w, assets/img/event-paper-lanterns-canopy-828.jpg 828w, assets/img/event-paper-lanterns-canopy-1280.jpg 1280w" sizes="(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px" width="1280" height="853" alt="Looking up at clusters of round cream and green paper lanterns hanging beneath an orange canopy." loading="lazy" decoding="async"></div></div><figcaption class="wall-label sm-label"><span class="cap">Lanterns under the canopy, just before dusk. <span class="ph">Placeholder caption</span></span><span class="credit">Photo: Alphacolor 13 · CC0 1.0 via Wikimedia Commons <span class="ph">Demo image</span></span></figcaption></figure>
+  <figure class="sm-fig" style="--ar:1280 / 853"><div class="sm-prints"><div class="mat sm-wide"><img style="--wait:#94542A" src="assets/img/event-paper-lanterns-canopy-828.jpg" srcset="assets/img/event-paper-lanterns-canopy-640.jpg 640w, assets/img/event-paper-lanterns-canopy-828.jpg 828w, assets/img/event-paper-lanterns-canopy-1280.jpg 1280w" sizes="(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px" width="1280" height="853" alt="Looking up at clusters of round cream and green paper lanterns hanging beneath an orange canopy." loading="lazy" decoding="async"></div></div><figcaption class="wall-label sm-label"><span class="cap">Lanterns under the canopy, just before dusk. <span class="ph">Placeholder caption</span></span><span class="credit">Photo: Alphacolor 13 · CC0 1.0 via Wikimedia Commons <span class="ph">Demo image</span></span></figcaption></figure>
 </section>
 <section id="g-sangeet" class="gallery gg--filmstrip" data-surface="wall" aria-labelledby="g-sangeet-h">
   
@@ -163,7 +163,7 @@ try{if(q.indexOf('motion=reduce')>-1||localStorage.getItem('ub.motion')==='reduc
     <button class="btn-icon v-close" type="button" data-vclose aria-label="Close viewer" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
   </div>
   <div class="v-photo" data-vphoto aria-describedby="v-cap-text"></div>
-  <div class="v-cap" data-vcap><div class="v-cap-in"><p class="v-cap-text" id="v-cap-text" data-vcaptext></p><p class="v-credit" data-vcredit></p></div><button class="v-more" type="button" data-vmore aria-expanded="false" aria-controls="v-cap-text" hidden>More</button></div>
+  <div class="v-cap" data-vcap><div class="v-cap-in"><p class="v-cap-text" id="v-cap-text" data-vcaptext></p><p class="v-cues" aria-hidden="true" data-vcues></p><p class="v-ferr" data-vferr></p><p class="v-credit" data-vcredit></p></div><button class="v-more" type="button" data-vmore aria-expanded="false" aria-controls="v-cap-text" hidden>More</button></div>
   <div class="v-nav">
     <button class="btn-icon v-prev" type="button" data-vprev aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="v-mid" data-vmid></div>
@@ -171,6 +171,7 @@ try{if(q.indexOf('motion=reduce')>-1||localStorage.getItem('ub.motion')==='reduc
   </div>
   <p class="vh" aria-live="polite" data-vslide></p>
   <p class="vh" aria-live="polite" data-vstatus></p>
+  <p class="vh" id="v-film-note">Unavailable while this film is open. Step to another item to use it.</p>
   <div class="v-sizer" aria-hidden="true" data-vsizer></div>
 </dialog>
 <script src="js/shell.js" defer></script>

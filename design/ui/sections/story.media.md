@@ -1,6 +1,6 @@
 # story.media — layouts and states
 
-Spec version: **ui-portfolio-v1.1** (S2-014 rework attempt 2: full-bleed fill and portrait behaviour, DEF-S2-014-01; was ui-portfolio-v1), draft for creative review. Specimen: `design/prototypes/ui-portfolio/s-story-media.html`. Component: `components/matted-print.md`. Chapterable in project docs.
+Spec version: **ui-portfolio-v1.1** (S2-014 rework attempt 2: full-bleed fill and portrait behaviour, DEF-S2-014-01; was ui-portfolio-v1), draft for creative review. **S2-026 change (REV-S2-014-02 DEF-S2-014-12):** §2.1 adds the full-bleed label alignment for a narrowed print at ≥ 1024. Nothing else changed. Specimen: `design/prototypes/ui-portfolio/s-story-media.html`. Component: `components/matted-print.md`. Chapterable in project docs.
 
 ## 1. Fields (content model §4.3 #9)
 `items` (1–3 MediaRef, image or film video; **P**), `caption_display` (`below` · `none`; PD-008 removed `overlay`, upcast to `below`). Each item brings `alt_text`, `caption`, `credit`, `focal_point`, `crops`.
@@ -31,7 +31,17 @@ Spec version: **ui-portfolio-v1.1** (S2-014 rework attempt 2: full-bleed fill an
 - **offset-left/right at < 1024 equal inset** (as matted-print.md says); the asymmetry is a desktop composition.
 
 ### 2.1 Wall label
-One label under the group (beside the print for offset-* at ≥ 1024): each caption in `type.body` (17), credits in `type.fine` `--muted`. With 2–3 items each caption starts with its position word: pair "**Left:** / **Right:**" (true at every width); triptych "**First:** / **Second:** / **Third:**" (reading order, true in both the 1 + 2 and the 3-across arrangements). `caption_display = none` removes captions **and keeps credits** (licence attribution and the PLACEHOLDER tag must stay visible).
+- **Full-bleed label at ≥ 1024 (S2-026, DEF-S2-014-12).** The label is centred under the print, and its width is **min(cols 4–9, the print's mat width)**.
+  - A **landscape** print is wider than cols 4–9, so the label keeps cols 4–9.
+  - A **narrowed** print is a portrait (or any frame) that has hit the 100svh − 200 px height cap. It is centred and narrower than cols 4–9, so the label takes **exactly the mat's box**: label left = print (mat) left and label right = print right, ±1 px.
+  - CSS: `grid-column: 1 / -1; justify-self: center; width: min((100% − gutter) / 2, (100svh − 200px) × R + 2 × mat)`, with R on the figure.
+  - Measured in `s-story-media.html` (`#m1p`, 2:3):
+    - at 1024 × 768, mat x 305–719 = label 305–719;
+    - at 1440 × 900, mat 469–971 = label 469–971 (it was 390–1050, 79 px left of the print);
+    - at 1920 × 1080, 649–1271 = 649–1271.
+  - The landscape `#m1` label stays on cols 4–9 (1440: 390–1050).
+  - Below 1024 the label keeps the section margin, as before.
+- One label under the group (beside the print for offset-* at ≥ 1024): each caption in `type.body` (17), credits in `type.fine` `--muted`. With 2–3 items each caption starts with its position word: pair "**Left:** / **Right:**" (true at every width); triptych "**First:** / **Second:** / **Third:**" (reading order, true in both the 1 + 2 and the 3-across arrangements). `caption_display = none` removes captions **and keeps credits** (licence attribution and the PLACEHOLDER tag must stay visible).
 
 ### 2.2 Chapter start
 First section of a chapter: chapter heading block above the prints (text.block.md §2.1), 24 px gap to the print.

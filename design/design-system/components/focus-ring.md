@@ -1,6 +1,7 @@
 # Focus ring
 
 - **ds-v1.1** · Used by every focusable element. **One ring for the whole site**, so a keyboard user learns one cue.
+- **S2-026 change (ui-portfolio-v1.1; REV-S2-024-01 OQ-3):** §4's "Not obscured" line now gives the CR-2 values of `chapter-bar.md` ds-v1.4: `scroll-margin-top` 54 on the heading, added to the root 72 / 88, landing at 126 / 142. The old line put "scroll-margin-top 126 / 142" on the heading. Nothing else changed.
 - **ds-v1.1 delta (DEF-S1-007-01):** the §4 chip-bar example was arithmetically wrong (2 px padding cannot hold a ring that reaches 5 px out). The chip bar now gives 5 px of block padding and 8 px gaps, and §4 and §6 state the rule exactly. There is still no inset-ring exception anywhere.
 
 ## 1. Anatomy
@@ -32,7 +33,7 @@
   - **Chip bar (worked example, ds-v1.1):** the scroller has `padding-block: 5px` around 44 px chips, so the bar is 5 + 44 + 5 = **54 px**; the inline ends have 20 px padding; chips are **8 px** apart, so a ring (5 px) ends 3 px before the next chip. Nothing is cut and no ring touches a neighbour (`chapter-bar.md` §1; capture `design/prototypes/ui-home/screenshots/ui-home-chipbar-focus-390-chromium.png`).
   - **Carousels** (featured.work, testimonials): the scroller has `padding-block: 8px` and 20 px inline padding, for the same reason.
   - Rails and plate grids do not clip, so they need no padding beyond their 8 px gaps.
-- **Not obscured (SC 2.4.11).** `scroll-padding-top` (72 / 88) and the chapter `scroll-margin-top` (**126 / 142** since ds-v1.1) keep focused elements below the sticky header and bar.
+- **Not obscured (SC 2.4.11).** The root `scroll-padding-top` (**72 / 88**, `layout.scrollPadding.base` / `.lg`) keeps focused elements below the sticky header. The chapter heading's `scroll-margin-top` is **54 px** (`layout.chapterBar.height`), which the browser adds to the root padding, so a chip jump lands the heading at **126 / 142** below the header and the chapter bar (`chapter-bar.md` ds-v1.4, CR-2). 126 / 142 is the landing position (`layout.scrollPadding.chapters.*`), not a value set on the heading.
 - **Photos:** a focused gallery tile or card shows the ring outside the tile, on the surface, never over the photograph.
 - **Windows High Contrast / forced colours:** an outline is used rather than a box-shadow, so the ring survives `forced-colors: active` and takes the `Highlight` system colour.
 

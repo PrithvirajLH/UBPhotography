@@ -103,7 +103,7 @@ try{if(q.indexOf('motion=reduce')>-1||localStorage.getItem('ub.motion')==='reduc
     <button class="btn-icon v-close" type="button" data-vclose aria-label="Close viewer" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
   </div>
   <div class="v-photo" data-vphoto aria-describedby="v-cap-text"></div>
-  <div class="v-cap" data-vcap><div class="v-cap-in"><p class="v-cap-text" id="v-cap-text" data-vcaptext></p><p class="v-credit" data-vcredit></p></div><button class="v-more" type="button" data-vmore aria-expanded="false" aria-controls="v-cap-text" hidden>More</button></div>
+  <div class="v-cap" data-vcap><div class="v-cap-in"><p class="v-cap-text" id="v-cap-text" data-vcaptext></p><p class="v-cues" aria-hidden="true" data-vcues></p><p class="v-ferr" data-vferr></p><p class="v-credit" data-vcredit></p></div><button class="v-more" type="button" data-vmore aria-expanded="false" aria-controls="v-cap-text" hidden>More</button></div>
   <div class="v-nav">
     <button class="btn-icon v-prev" type="button" data-vprev aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="v-mid" data-vmid></div>
@@ -111,6 +111,7 @@ try{if(q.indexOf('motion=reduce')>-1||localStorage.getItem('ub.motion')==='reduc
   </div>
   <p class="vh" aria-live="polite" data-vslide></p>
   <p class="vh" aria-live="polite" data-vstatus></p>
+  <p class="vh" id="v-film-note">Unavailable while this film is open. Step to another item to use it.</p>
   <div class="v-sizer" aria-hidden="true" data-vsizer></div>
 </dialog>
 <script src="js/shell.js" defer></script>

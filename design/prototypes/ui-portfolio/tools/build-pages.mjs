@@ -210,7 +210,7 @@ const viewerDialog = () => `
     <button class="btn-icon v-close" type="button" data-vclose aria-label="Close viewer" autofocus>${I.close}</button>
   </div>
   <div class="v-photo" data-vphoto aria-describedby="v-cap-text"></div>
-  <div class="v-cap" data-vcap><div class="v-cap-in"><p class="v-cap-text" id="v-cap-text" data-vcaptext></p><p class="v-credit" data-vcredit></p></div><button class="v-more" type="button" data-vmore aria-expanded="false" aria-controls="v-cap-text" hidden>More</button></div>
+  <div class="v-cap" data-vcap><div class="v-cap-in"><p class="v-cap-text" id="v-cap-text" data-vcaptext></p><p class="v-cues" aria-hidden="true" data-vcues></p><p class="v-ferr" data-vferr></p><p class="v-credit" data-vcredit></p></div><button class="v-more" type="button" data-vmore aria-expanded="false" aria-controls="v-cap-text" hidden>More</button></div>
   <div class="v-nav">
     <button class="btn-icon v-prev" type="button" data-vprev aria-label="Previous photograph">${I.prev}</button>
     <div class="v-mid" data-vmid></div>
@@ -218,6 +218,7 @@ const viewerDialog = () => `
   </div>
   <p class="vh" aria-live="polite" data-vslide></p>
   <p class="vh" aria-live="polite" data-vstatus></p>
+  <p class="vh" id="v-film-note">Unavailable while this film is open. Step to another item to use it.</p>
   <div class="v-sizer" aria-hidden="true" data-vsizer></div>
 </dialog>`;
 
@@ -364,14 +365,15 @@ const storyMedia = ({ layout = 'inset', theme = 'wall', id = 'sm', items = ['pro
   const pos = n === 2 ? ['Left', 'Right'] : n === 3 ? ['First', 'Second', 'Third'] : [''];
   let prints;
   if (layout === 'full-bleed') {
-    // Whole frame (orig ladder, or the 2x3 portrait stand-in). Layout width is set by CSS (--ar + height cap); sizes only
+    // Whole frame (orig ladder, or the 2x3 portrait stand-in). Layout width is set by CSS (--ar + height cap; --ar sits on the
+    // figure so the wall label can take the narrowed print's width at >= 1024, story.media.md §2.1, DEF-S2-014-12); sizes only
     // chooses the file: >= 768 the real rendered width (track, container, or height cap x ratio); < 768 a 300px density
     // cap so a DPR 2.75 phone takes the 828 w rung (story.media.md §6). DEF-S2-014-01.
     const asp = portrait ? '2x3' : 'orig';
     const O = largest(items[0], asp);
     const ar = (O.w / O.h).toFixed(4);
     const sizes = `(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * ${ar})), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * ${ar})), 300px`;
-    prints = `<div class="mat sm-wide" style="--ar:${O.w} / ${O.h}"><img style="--wait:${R[items[0]].dom}" src="assets/img/${pick(items[0], asp, 828).file}" srcset="${srcset(items[0], asp)}" sizes="${sizes}" width="${O.w}" height="${O.h}" alt="${esc(ALT(items[0]))}${portrait ? ' (portrait crop, layout test)' : ''}"${eager ? '' : ' loading="lazy"'} decoding="async"></div>`;
+    prints = `<div class="mat sm-wide"><img style="--wait:${R[items[0]].dom}" src="assets/img/${pick(items[0], asp, 828).file}" srcset="${srcset(items[0], asp)}" sizes="${sizes}" width="${O.w}" height="${O.h}" alt="${esc(ALT(items[0]))}${portrait ? ' (portrait crop, layout test)' : ''}"${eager ? '' : ' loading="lazy"'} decoding="async"></div>`;
   } else {
     const sz = n === 1 ? '(min-width: 1024px) 42vw, (min-width: 768px) 75vw, (min-width: 768px) calc(100vw - 64px), 300px' : n === 2 ? '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 45vw' : '(min-width: 1024px) 24vw, (min-width: 768px) 30vw, 45vw';
     prints = items.map((it, k) => `<div class="mat sm-p sm-p${k + 1}">${imgTag(it, '4x5', n === 3 && k === 0 ? '(min-width: 1024px) 24vw, (min-width: 768px) 30vw, (min-width: 768px) calc(100vw - 64px), 300px' : sz, { cls: 'ratio-45', eager })}</div>`).join('');
@@ -379,7 +381,7 @@ const storyMedia = ({ layout = 'inset', theme = 'wall', id = 'sm', items = ['pro
   const label = captions === 'none' ? '' : `<figcaption class="wall-label sm-label">${items.map((it, k) => `<span class="cap">${pos[k] ? `<span class="pos">${pos[k]}:</span> ` : ''}${esc(CAP[it] || 'A demonstration photograph.')} ${PH('Placeholder caption')}</span>`).join('')}<span class="credit">${items.map((it) => credit(it)).join('<br>')}</span></figcaption>`;
   return `<section id="${id}" class="story-media sm--${layout} sm-n${n}" data-surface="${theme}"${chapter ? ` aria-labelledby="chapter-${chapter.ch.anchor}" data-chapter-start` : ` aria-label="Photographs"`}>
   ${chapter ? chapterHead(chapter.ch, chapter.k, chapter.total) : ''}
-  <figure class="sm-fig"><div class="sm-prints">${prints}</div>${label}</figure>
+  <figure class="sm-fig"${layout === 'full-bleed' ? ` style="--ar:${largest(items[0], portrait ? '2x3' : 'orig').w} / ${largest(items[0], portrait ? '2x3' : 'orig').h}"` : ''}><div class="sm-prints">${prints}</div>${label}</figure>
 </section>`;
 };
 
