@@ -2159,3 +2159,13 @@ unchanged; a retest is bound to the rework commit. Reversible: if the planner am
 - **Alternatives rejected:** S2-026 depending on S2-029 (one fewer baseline move but delays the S3 viewer chain); folding the Email fix into S2-007 (S2-007 does not own src/lib/content/types.ts); folding DEF-S2-025-* into S2-011 (S2-011 is L and on the critical path; check-budgets.mjs is outside its paths).
 - **Reversible:** yes.
 - **Sources:** evidence/tests/QA-S2-021-01.md (deviations, rulings); evidence/reviews/REV-S2-024-01.md §6–§8; evidence/reviews/REV-S2-027-01.md §4–§6; evidence/tests/QA-S2-025-01.md; QA-S2-004-01; QA-S2-005-02; QA-S2-008-01.
+
+## OD-008 — S2-007 may extend the S2-006 seed photo set from 3 to 6 (2026-12-30, orchestrator)
+PD-011 needs at least 6 distinct seed photographs (3 Easel prints and 3 featured covers), but S2-006 shipped 3. The S2-007
+builder added commit 89aa06e outside its owned_paths. It adds 3 CC0 photographs that are already in the S1-001 licence log to
+SEED_SET in src/lib/media/config.mjs, regenerates seed-manifest.json with the unchanged script, and updates two test pins in
+tests/unit/media: the exact id list and the count, 3 to 6. All new renditions use global q60 and build budgets PASS. Accepted
+because it is reversible and adds no new licence. QA for S2-007 re-runs the S2-006 probes against 89aa06e. Also accepted as
+demo data:
+- category and project titles from the approved S1-008 design, flagged is_placeholder
+- business_name "UB Photography", the project name; B1 styling remains a placeholder

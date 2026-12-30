@@ -347,6 +347,7 @@
       "history": []
     },
     "S2-007": {
+      "qa": 1,
       "history": []
     },
     "S2-028": {
@@ -428,5 +429,5 @@
     "2026-12-18: three agents (QA S2-002/005/006, S2-014 review, S2-022 designer) idle >40 min on pending tool calls (likely permission prompts); not bypassed; awaiting owner.",
     "2026-12-30: session restarted; resumed QA S2-002/005/006, S2-014 review, S2-022 designer. S2-022 handoff 11/13 ACs met; OD-004 widens owned_paths for two stale 250 ms lines."
   ],
-  "updated_at": "2026-12-30T18:15:59.177Z"
+  "updated_at": "2026-12-30T18:24:51.560Z"
 }
