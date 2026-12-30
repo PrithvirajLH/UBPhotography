@@ -4206,13 +4206,33 @@
         ],
         "notes": [
           "Committed after S2-024 (25ffa39) per PD-022. check-tokens: single expected FAIL design/motion/ differs from 1e56ddc (R-062/R-063 window until S2-026)",
-          "Designer OQ-A: optional keydown Home/PageUp recompute for Safari<26.2 not added (new listener) - reviewer to rule"
-        ]
+          "Designer OQ-A: optional keydown Home/PageUp recompute for Safari<26.2 not added (new listener) - reviewer to rule",
+          "Creative attempt 1 APPROVED 95.3 (81/85) at 5828b4a; DEF-S2-023-01..03 verified; DEF-S2-027-01 low"
+        ],
+        "artifacts": [
+          "design/motion/portfolio.md",
+          "design/motion/signature-spec.md",
+          "design/motion/budgets.md",
+          "evidence/screenshots/S2-027/upward-jump-probe.json"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S2-027-01.json"
+        ],
+        "acceptance": {
+          "AC1 DEF-S2-023-01: portfolio.md §5 C2 Why/Backstop nam": "PASS - evidence/reviews/REV-S2-027-01.md per-AC table (met)",
+          "AC2 DEF-S2-023-01: §11 item 16 lists an upward instant": "PASS - evidence/reviews/REV-S2-027-01.md per-AC table (met)",
+          "AC3 DEF-S2-023-02: §2.3 has a Film pill press row cove": "PASS - evidence/reviews/REV-S2-027-01.md per-AC table (met)",
+          "AC4 DEF-S2-023-03: `git grep -n \"ready for creative re": "PASS - evidence/reviews/REV-S2-027-01.md per-AC table (met)",
+          "AC5 `git diff 1e56ddc -- design/motion/motion-tokens.m": "PASS - evidence/reviews/REV-S2-027-01.md per-AC table (met)",
+          "AC6 `node design/design-system/tools/check-tokens.mjs`": "PASS - evidence/reviews/REV-S2-027-01.md per-AC table (met)",
+          "AC7 No number in design/motion/ changes except dates a": "PASS - evidence/reviews/REV-S2-027-01.md per-AC table (met)",
+          "AC8 Creative review APPROVED >= 90 with no open critic": "PASS - evidence/reviews/REV-S2-027-01.md per-AC table (met)"
+        }
       },
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
-      "status": "in_review",
+      "status": "done",
       "owned_paths": [
         "design/motion/portfolio.md (§2.3 Film pill press row, §5 C2 Why/Backstop, §11 item 16, change table)",
         "design/motion/signature-spec.md (header line 3 only)",
@@ -10307,37 +10327,46 @@
       "id": "DEF-S2-023-01",
       "task_id": "S2-023",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-023-01)",
       "responsible_agent": "motion-designer",
       "summary": "portfolio.md §5 C2 Why/Backstop + §11 item 16: OQ-6 residual stated one-directionally; upward jump (Home/PageUp/fling) from above viewport top to below line in one frame never touches band; drop/qualify Home; add upward instant-scroll case at 390/1440 with and without scrollend",
       "report": "evidence/reviews/REV-S2-023-01.json",
       "found_in": "1e56ddc",
-      "carried_to": "S2-027 (PD-022)"
+      "carried_to": "S2-027 (PD-022)",
+      "fixed_in": "5828b4a",
+      "verified_in": "5828b4a",
+      "verification_note": "Verified by creative-reviewer in REV-S2-027-01"
     },
     {
       "id": "DEF-S2-023-02",
       "task_id": "S2-023",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-023-01)",
       "responsible_agent": "motion-designer",
       "summary": "§2.3 interruption matrix lacks a Film pill press row (V1, V3/V4, VL wait)",
       "report": "evidence/reviews/REV-S2-023-01.json",
       "found_in": "1e56ddc",
-      "carried_to": "S2-027 (PD-022)"
+      "carried_to": "S2-027 (PD-022)",
+      "fixed_in": "5828b4a",
+      "verified_in": "5828b4a",
+      "verification_note": "Verified by creative-reviewer in REV-S2-027-01"
     },
     {
       "id": "DEF-S2-023-03",
       "task_id": "S2-023",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-023-01)",
       "responsible_agent": "motion-designer",
       "summary": "signature-spec.md header line 3 still says ready for creative re-review (S2-018); budgets.md date 2026-12-18 beside v4.1",
       "report": "evidence/reviews/REV-S2-023-01.json",
       "found_in": "1e56ddc",
-      "carried_to": "S2-027 (PD-022)"
+      "carried_to": "S2-027 (PD-022)",
+      "fixed_in": "5828b4a",
+      "verified_in": "5828b4a",
+      "verification_note": "Verified by creative-reviewer in REV-S2-027-01"
     },
     {
       "id": "DEF-S2-014-11",
@@ -10398,6 +10427,18 @@
       "report": "evidence/tests/QA-S2-005-02.json",
       "found_in": "679b747",
       "carried_to": "planner to route (backlog hardening)"
+    },
+    {
+      "id": "DEF-S2-027-01",
+      "task_id": "S2-027",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-027-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "§5 C2 Why Home example should be conditional on chapter 1 heading position at page top (at/above line: IO callback gives chapter 1 without scrollend); widen qualifier, limit no-scrollend parenthesis, mirror in §17. Text only; next portfolio.md touch, not required before S3-015",
+      "report": "evidence/reviews/REV-S2-027-01.json",
+      "found_in": "5828b4a",
+      "carried_to": "planner to route (next motion touch)"
     }
   ]
 }

@@ -8,8 +8,7 @@
     "S2-008",
     "S2-025",
     "S2-024",
-    "S2-021",
-    "S2-027"
+    "S2-021"
   ],
   "blocked_tasks": [],
   "gate_attempts": {
@@ -297,7 +296,15 @@
     },
     "S2-027": {
       "creative": 1,
-      "history": []
+      "history": [
+        {
+          "attempt": 1,
+          "artifact_version": "5828b4a",
+          "verdict": "APPROVED",
+          "score": 95.3,
+          "record": "evidence/reviews/REV-S2-027-01.json"
+        }
+      ]
     }
   },
   "last_checkpoint": "76439cf",
@@ -317,6 +324,7 @@
   ],
   "next_actions": [
     "S2 wave 2 running: B1 S2-004, B2 S2-002, B3 S2-006 (fullstack-builder worktrees), Q S2-013 (qa-performance), U S2-014 (ui-ux-designer); S2-018 creative re-review attempt 2 at a6ae2b2. Merge order per S2-plan §3; S2-004 may not enter QA until S2-020 done (PD-014).",
+    "Planner: REV-S2-027-01 OQ-A recommendation - small motion CR or S3-015 AC: keydown (Home/End/PageUp/PageDown/Space) recompute only where onscrollend missing, then gate item 16(ii); route DEF-S2-027-01 (low) with it; S2-026 MOTION_COMMIT target = 5828b4a",
     "Planner: route S2-024 OQ-1 (component viewer.md §5 Tab row), OQ-2 (player-states.md:45, portfolio.js:273, ui-portfolio viewer More placement), OQ-3 (focus-ring.md:35) - likely S2-026",
     "Planner (low): legal.document.body declares maxBlocks 120/maxChars 30000 but S2-005 ceilings clamp to 100/20000; align definition literals or raise ceiling (S2-021 deviation 3)",
     "Planner: route DEF-S2-023-01 (medium, before S3-015) + -02/-03 as a small motion text patch; REV-S2-023-01 O-2 (320 pill padding) to S2-024; S2-024 MOTION_COMMIT target = 1e56ddc",
@@ -365,5 +373,5 @@
     "2026-12-18: three agents (QA S2-002/005/006, S2-014 review, S2-022 designer) idle >40 min on pending tool calls (likely permission prompts); not bypassed; awaiting owner.",
     "2026-12-30: session restarted; resumed QA S2-002/005/006, S2-014 review, S2-022 designer. S2-022 handoff 11/13 ACs met; OD-004 widens owned_paths for two stale 250 ms lines."
   ],
-  "updated_at": "2026-12-30T17:35:00.066Z"
+  "updated_at": "2026-12-30T17:40:49.419Z"
 }
