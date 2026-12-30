@@ -1,0 +1,4 @@
+export function f(el: HTMLElement, x: string) {
+  Object.assign(el, { innerHTML: x });
+  Object.assign(el, { "outerHTML": x });
+}
