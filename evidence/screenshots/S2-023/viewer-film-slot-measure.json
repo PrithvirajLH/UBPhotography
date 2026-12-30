@@ -1,0 +1,14 @@
+{
+  "captured_by": "creative-reviewer (REV-S2-023-01)",
+  "captured_at": "2026-12-30",
+  "source": "git archive ee1437d design/prototypes/ui-portfolio, served on 127.0.0.1:4195; Chromium via playwright@1.66.0",
+  "method": "project.html?viewer=g-reception:7, click Next to film item 9 of 15; boxes as [left, top, right, bottom] px; duringFade sampled 60 ms after the Next click; tabFromClose = 5 Tab presses after focusing Close",
+  "note": "Transcribed from the script's stdout. Screenshots viewer-film-slot-<w>x<h>.png in this folder were taken after settle.",
+  "sizes": {
+    "320x568":  { "photo": [0, 56, 320, 410],    "cap": [0, 410, 320, 512],   "pill": [76, 514, 244, 566],  "prev": [12, 512, 68, 568], "next": [252, 512, 308, 568],   "pillH": 52, "gapPrev": 8,   "gapNext": 8,   "elementsIntersectingPhotoArea": [], "controlsInsidePhotoArea": [], "duringFade": { "pillAnimations": 0, "pillOpacity": "1", "slides": 2, "slideAnimations": [0, 1] }, "tabFromClose": ["More", "Previous photograph", "Play film 0:42", "Next photograph", "PLACEHOLDER · Demo site"] },
+    "390x844":  { "photo": [0, 56, 390, 686],    "cap": [0, 686, 390, 788],   "pill": [102, 790, 288, 842], "prev": [12, 788, 68, 844], "next": [322, 788, 378, 844],   "pillH": 52, "gapPrev": 34,  "gapNext": 34,  "elementsIntersectingPhotoArea": [], "controlsInsidePhotoArea": [], "duringFade": { "pillAnimations": 0, "pillOpacity": "1", "slides": 2, "slideAnimations": [0, 1] }, "tabFromClose": ["Previous photograph", "Play film 0:42", "Next photograph", "PLACEHOLDER · Demo site", "Play slideshow"] },
+    "844x390":  { "photo": [56, 56, 788, 268],   "cap": [0, 268, 844, 334],   "pill": [329, 336, 515, 388], "prev": [0, 134, 56, 190],  "next": [788, 134, 844, 190],   "pillH": 52, "gapPrev": 273, "gapNext": 273, "elementsIntersectingPhotoArea": [], "controlsInsidePhotoArea": [], "duringFade": { "pillAnimations": 0, "pillOpacity": "1", "slides": 2, "slideAnimations": [0, 1] }, "tabFromClose": ["Previous photograph", "Play film 0:42", "Next photograph", "PLACEHOLDER · Demo site", "Play slideshow"] },
+    "1440x900": { "photo": [72, 56, 1048, 844],  "cap": [1120, 56, 1440, 188], "pill": [464, 846, 656, 898], "prev": [8, 422, 64, 478], "next": [1056, 422, 1112, 478], "pillH": 52, "gapPrev": 400, "gapNext": 400, "elementsIntersectingPhotoArea": [], "controlsInsidePhotoArea": [], "duringFade": { "pillAnimations": 0, "pillOpacity": "1", "slides": 2, "slideAnimations": [0, 1] }, "tabFromClose": ["Previous photograph", "Play film 0:42", "Next photograph", "PLACEHOLDER · Demo site", "Play slideshow"] }
+  },
+  "onscrollend_delete_probe_chromium": { "inWindowBefore": true, "ownProperty": true, "deleteReturned": true, "inWindowAfter": false }
+}

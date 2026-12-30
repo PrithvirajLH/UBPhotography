@@ -1,0 +1,80 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S2-023-01",
+  "type": "creative_review",
+  "task_id": "S2-023",
+  "artifact": "design/motion/portfolio.md (portfolio-motion-v3), design/motion/signature-spec.md, design/motion/motion-tokens.md, design/motion/budgets.md (motion-spec-v4.1) as changed in commit 1e56ddc",
+  "artifact_version": "1e56ddc",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-30T00:00:00Z",
+  "attempt": 1,
+  "evidence_inspected": [
+    "git diff a6ae2b2 1e56ddc -- design/motion (4 files, +131 / -19; word diff of portfolio.md read in full)",
+    "git diff 67ddcb4 a6ae2b2 -- design/motion/portfolio.md (empty: identical)",
+    "git show --stat 1e56ddc (only the 4 owned design/motion files)",
+    "git grep -n \"4 swaps\" 1e56ddc -- design/motion (7 hits, classified by reviewer)",
+    "git grep -n poster / pill 1e56ddc -- design/motion/portfolio.md (every pill line classified by reviewer)",
+    "node design/design-system/tools/check-tokens.mjs at HEAD 554ee7b (design/ identical to 1e56ddc): 1 expected FAIL 'design/motion/ differs from a6ae2b2'; motion verbatim check ok, 45 rows",
+    "planning/tasks.json S2-023 (8 ACs, owned_paths); planning/DECISIONS.md PD-019, PD-020, OD-006",
+    "evidence/reviews/REV-S2-014-01 (CR-1, CR-7, OQ-6), REV-S2-015-02, REV-S2-018-02 records",
+    "design/prototypes/ui-portfolio at ee1437d (git archive, served 127.0.0.1:4195): css/portfolio.css viewer grid; screenshots/viewer-film.json; tools/rework-checks.mjs",
+    "evidence/screenshots/S2-023/viewer-film-slot-320x568.png",
+    "evidence/screenshots/S2-023/viewer-film-slot-390x844.png",
+    "evidence/screenshots/S2-023/viewer-film-slot-844x390.png",
+    "evidence/screenshots/S2-023/viewer-film-slot-1440x900.png",
+    "evidence/screenshots/S2-023/viewer-film-slot-measure.json (boxes, gaps, photo-area intersection, getAnimations during the V3 fade, Tab order from Close, onscrollend delete probe)",
+    "caniuse scrollend (Safari 26.2+) for the OQ-6 residual-risk claim"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility"
+  ],
+  "excluded_categories": {
+    "client_conversion": "Spec-only amendment; no enquiry, contact or conversion path is touched.",
+    "admin_usability": "No admin surface."
+  },
+  "scores": {
+    "original_art_direction": { "score": 19, "max": 20, "notes": "The pill moves into the ink chrome, so the viewer reads as a dark gallery wall: the poster is shown whole and the one red disc sits below it like a label. That is coherent with the viewer's identity and the §0.3 'being viewed' rule. Not a template choice. One point held because the 320 label fit is unproven (O-2, UI lane)." },
+    "photographic_storytelling": { "score": 20, "max": 20, "notes": "This resolves the only approved overlay on a viewed image. Verified at ee1437d at all four sizes: no element other than the poster has a box intersecting the photo area (0 elements), and the photo area contains no controls." },
+    "mobile_ux": { "score": 19, "max": 20, "notes": "At 390 the pill sits in the thumb zone (nav row 788-844, pill 102-288, 34 px from Prev and Next). At 844x390 the film item, which the designer had not captured, is now measured: nav row 334-390 under the caption 268-334, pill 329-515, Prev and Next at the photo edges. That matches the §2.1 table. At 320 the gap is exactly the 8 px minimum, with no slack for a longer label (O-2)." },
+    "motion_craftsmanship": { "score": 13, "max": 15, "notes": "No duration, easing, distance or token changed (verified by diff). The slot-as-chrome rule reuses the caption timing and the existing finish() primitive. OQ-6 is mechanically correct and adds no per-frame work. Deductions: the OQ-6 'Why' and residual statement cover only downward crossings, and test hook 16 lacks an upward jump case (DEF-S2-023-01, medium). The §2.3 interruption matrix has no row for a film-pill press (DEF-S2-023-02, low)." },
+    "accessibility": { "score": 9, "max": 10, "notes": "The CR-7 Tab order is stated and verified in the prototype: Close > (More) > Previous > Play film > Next. The pill is 52 px tall, above the 44 px minimum. Focus and announcements are unchanged. One point held because, without scrollend, an upward jump (Home, PageUp, upward fling) can leave aria-current on the wrong chip, and the spec does not acknowledge this (DEF-S2-023-01)." }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "overall_score": 94.1,
+  "verdict": "APPROVED",
+  "acceptance_criteria": [
+    { "ac": 1, "status": "met", "notes": "§2.1 diagram, position bullet and table, V7, §0.3 rule 1, the §4 note and §11 item 15 place the pill in the nav-row centre slot at 320, 390, 844x390 and 1440. They state that nothing is painted over the poster, and F1-F6 rows are verbatim. The reviewer classified every poster/pill hit: lines 318, 349, 364, 367 and 709 are the wall/film.feature context; 702, 703 and 706 are verbatim F rows mapped by the §4 note; 6, 9, 435, 1053 and 1054 are the change note or fallback; 409, 551, 556, 560 and 712 are the new slot text." },
+    { "ac": 2, "status": "met", "notes": "The §2.1 fallback bullet and the header state that the pill stays at the poster centre as at 67ddcb4, and list the reverting lines." },
+    { "ac": 3, "status": "met", "notes": "The diff changes no duration, easing, token name or token value. Changed numbers: 4 -> 3 at signature-spec:633 and budgets:45, which restate the approved v4 §5.2 and t4.swap.minSpacingMs 334. The C2 rootMargin top inset changes from -y to 0, which OQ-6 authorises (AC6); the §16 table discloses it as 'top inset -y -> 0'. Each file's change table or note labels its lines as text only or position only." },
+    { "ac": 4, "status": "met", "notes": "signature-spec:633 reads '≤ 3 swaps per window (§5.2)'. The 7 '4 swaps' hits are budgets:212 (change note), portfolio:1014 (Q4, annotated as historical and resolved), signature-spec:35/37/38 (v4 change table, historical), signature-spec:778 ('≤ 3 Tier 4 swaps', a false positive) and signature-spec:879 (change note)." },
+    { "ac": 5, "status": "met", "notes": "motion-tokens:90 names Tier 4 swaps as counted events. The first cell and the value cell (2) are byte-identical. check-tokens: motion verbatim ok (45 rows); the only FAIL is the expected baseline check (PD-020, R-062)." },
+    { "ac": 6, "status": "met", "notes": "The §16 table records ADOPTED with a reason. §5 C2 states the band (viewport top to the line), the one-shot passive scrollend backstop shared with C4 (c), 'Unchanged in v3' for the rule, and 'No per-frame scroll listener'. §11 item 16 adds End-key and fling cases at 390 and 1440, and item 6 adds the listener audit. The upward-direction gap is a medium craft defect (DEF-S2-023-01), not an AC miss." },
+    { "ac": 7, "status": "met", "notes": "Commit 1e56ddc touches only the 4 owned design/motion files: budgets.md only line 45 plus an appended note (OD-006); signature-spec and motion-tokens only the row or cell plus a version line and note. Each changed file has one change note (portfolio §16, signature-spec v4.1 note, motion-tokens v4.1 note, budgets v4.1 note)." },
+    { "ac": 8, "status": "met", "notes": "This review: APPROVED 94.1, no critical or high defect, bound to 1e56ddc. DEF-S2-014-06 (motion part) is verified resolved in the spec." }
+  ],
+  "rulings": {
+    "question_2_slot_is_chrome": "Position consequence; no new motion value. In v2 the pill was drawn on the incoming slide, so it faded with it. Once the pill leaves the slide, it belongs to the chrome, and the chrome already updates instantly at attach (the caption, V3/V4). finish() on a press during a fade is the existing §2.3 primitive used for Zoom and Close. No duration, easing or token is introduced, and the pill area is far below the 25 % flash field. The prototype at ee1437d already behaves this way: getAnimations() on the pill is 0 and its opacity is 1 during the fade at all four sizes. Accepted. The §2.3 matrix should still list the event (DEF-S2-023-02, low).",
+    "placement_source": "Acceptable. AC1 requires placement in the slot at four sizes and the 'nothing painted over' statement; both are relational and both are met. Pixel geometry belongs to the UI owner and is labelled as not yet reviewed, and §11 item 15 tests it relationally, so it does not depend on those numbers. The reviewer measured the missing 844x390 film item at ee1437d: nav row 334-390, pill 336-388, photo area 56-268, no intersection. All four rows of the table match. If the S2-014 rework changes geometry, the table is informational and S2-024 updates it; it creates no motion obligation.",
+    "oq6_older_webkit_risk": "Accepted as a residual, with a correction. caniuse confirms scrollend from Safari 26.2 (Dec 2025), so iOS before 26.2 lacks it. The failure mode is visual and ARIA-state only: a stale underline and aria-current. Focus, scroll and content are unaffected, and v2 (the 1 px band) already had a superset of this miss, so v3 is a strict improvement. However, the spec under-describes the residual: the band also misses a heading that goes from fully above the viewport top to below the line in one frame (Home, PageUp, upward fling or scrollbar drag). 'Why' lists Home as fixed by the band. See DEF-S2-023-01."
+  },
+  "defects": [
+    { "id": "DEF-S2-023-01", "severity": "medium", "status": "open", "location": "design/motion/portfolio.md §5 C2 rows 'Why (v3)' and 'Backstop (v3)'; §11 item 16", "description": "The residual statement is one-directional. 'A heading is missed only if it goes from below the line to fully above the viewport top within one frame' omits the mirror case: a heading that goes from fully above the viewport top to below the line in one frame (Home, PageUp, upward fling, scrollbar drag up) never intersects the band either, so no IO callback fires. Example: mid-chapter 5, press Home; no heading is in the band before or after, and chapter 5's chip keeps aria-current at the page top until scrollend fires, or indefinitely where scrollend is missing (Safari/iOS < 26.2). 'Why' lists Home among the cases the band fixes. Test item 16 only checks the downward miss.", "required_correction": "State the residual symmetrically: a heading crossing the whole band in either direction in one frame is corrected by the scrollend backstop, or stays stale (visual and aria-current only) where scrollend is missing. Remove Home from the band-fixed list or qualify it. Add to §11 item 16 a Home-key or upward instant-scroll case at 390 and 1440, with and without scrollend: from mid-chapter >= 3, an instant scroll to the top, after which no chip, or the Rule's chip, has aria-current. Optionally note an implementation choice that closes the gap without per-frame work, such as recomputing on keydown Home/PageUp. Text only; no value change. Must land before S3-015 starts.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S2-023-02", "severity": "low", "status": "open", "location": "design/motion/portfolio.md §2.3 viewer interruption matrix", "description": "V7 defines a new event in the viewer: a film-pill press during an Open fade (V1), a Change fade (V3/V4) or a VL wait. The matrix the S3-011 builder will implement from has no row for it, and V7 only says 'as Zoom does'.", "required_correction": "Add a 'Film pill press' row: Idle -> F1/F2; Open fade -> finish() V1, then F1/F2; Change fade -> finish(), then F1/F2; VL wait -> acts on the current (shown) item, whose content the slot still holds; Zoomed -> as specified by S3-011, or reset zoom then F1/F2. Text only.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S2-023-03", "severity": "low", "status": "open", "location": "design/motion/signature-spec.md header (line 3, 'Status: ready for creative re-review (S2-018 gate, attempt 2 of 4)'); budgets.md header date 2026-12-18", "description": "The version is now v4.1, but the status and date lines still describe the S2-018 v4 submission, so a reader sees a stale status beside the new version number.", "required_correction": "At the next touch, update the header status and date to the v4.1 state, for example 'v4.1 (S2-023, 2026-12-30): text-only fix; v4 approved REV-S2-018-02'.", "responsible_agent": "motion-designer" }
+  ],
+  "observations": [
+    "O-1: The §2.1 source note says the 844x390 film item is not captured. The reviewer captured it at ee1437d (evidence/screenshots/S2-023/viewer-film-slot-844x390.png and the measure JSON); S2-024 / S3-011 may cite it.",
+    "O-2 (UI lane, S2-014 / S2-024, not an S2-023 defect): at 320x568 the slot caps the pill at 168 px. In the capture, the label 'Play film 0:42' runs to the pill's right border with no visible inner padding (overflow hidden). 'Loading film' is the stated widest label, but the duration label appears tighter in the capture. The S2-014 reviewer should check the label's inner padding at 320.",
+    "O-3: The §16 'Kind' label 'text only (trigger mechanism; no value)' for OQ-6 is slightly loose, because the rootMargin top inset changes from -y to 0. The row discloses this, and OQ-6 authorises it; no action needed.",
+    "O-4: check-tokens reads motion-tokens.md at a6ae2b2, not the working copy, so its 'verbatim' pass does not by itself prove AC5. The reviewer verified AC5 by diff: the first cell and the value cell are byte-identical."
+  ],
+  "prior_defect_status": {
+    "DEF-S2-014-06": "Motion part RESOLVED in portfolio-motion-v3 at 1e56ddc: pill in the nav-row slot at four sizes, CR-7 Tab order, F1-F6 unchanged, fallback stated. The component viewer.md §2 follow-through (DA-7, S2-024), the page viewer.md marker removal (DA-8) and the check-tokens baseline move (DA-9, S2-024) remain open in their own lanes."
+  },
+  "re_review_requirements": "None for this approval. It binds to 1e56ddc only. Any edit to design/motion/ (including fixes for DEF-S2-023-01..03) creates a new artifact_version that needs a re-review. For the DEF-S2-023-01 fix, attach the word diff of §5 C2 and §11 item 16 against 1e56ddc, and confirm that no other line changed.",
+  "report": "evidence/reviews/REV-S2-023-01.md"
+}
