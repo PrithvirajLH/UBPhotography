@@ -1,0 +1,45 @@
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q
+
+stderr | tests/integration/security/secrets-guard.test.ts > secrets guard: import-graph reachability (DEF-S2-008-01) > real repo: modules reachable from src/studio and src/scripts-client hold no server-only names
+secrets guard: import-graph roots absent (expected in S2): src/scripts-client
+
+ ❯ tests/integration/security/secrets-guard.test.ts (12 tests | 1 failed) 292ms
+   ❯ secrets guard: import-graph reachability (DEF-S2-008-01) (7)
+     × real repo: modules reachable from src/studio and src/scripts-client hold no server-only names 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/security/secrets-guard.test.ts > secrets guard: import-graph reachability (DEF-S2-008-01) > real repo: modules reachable from src/studio and src/scripts-client hold no server-only names
+AssertionError: expected [ { …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\608171362107\\scratchpad\\qa008r-k7x3q\\src\\lib\\server\\secret.ts",
++     "name": "TURNSTILE_SECRET_KEY",
++     "via": "src\\studio\\p.ts",
++   },
++ ]
+
+ ❯ tests/integration/security/secrets-guard.test.ts:130:20
+    128|     const r = scanReachableFromRoots(['src/studio', 'src/scripts-clien…
+    129|     if (r.rootsAbsent.length) console.warn(`secrets guard: import-grap…
+    130|     expect(r.hits).toEqual([]);
+       |                    ^
+    131|   });
+    132| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  23:49:13
+   Duration  491ms (tests 84%, transform 7%, setup 4%, import 3%, worker 1%)
+

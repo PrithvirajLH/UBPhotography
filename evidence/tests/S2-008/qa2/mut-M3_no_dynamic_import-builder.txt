@@ -1,0 +1,38 @@
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q
+
+ ❯ tests/integration/security/secrets-guard.test.ts (12 tests | 1 failed) 119ms
+   ❯ secrets guard: import-graph reachability (DEF-S2-008-01) (7)
+     × dynamic import("literal") and import type are followed 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/security/secrets-guard.test.ts > secrets guard: import-graph reachability (DEF-S2-008-01) > dynamic import("literal") and import type are followed
+AssertionError: expected [ 'types.ts' ] to deeply equal [ 'secret.mjs', 'types.ts' ]
+
+- Expected
++ Received
+
+  [
+-   "secret.mjs",
+    "types.ts",
+  ]
+
+ ❯ tests/integration/security/secrets-guard.test.ts:98:52
+     96|     });
+     97|     const r = scanReachableFromRoots(t.roots, t.src, [NAME]);
+     98|     expect(r.hits.map((h) => base(h.file)).sort()).toEqual(['secret.mj…
+       |                                                    ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  23:58:20
+   Duration  314ms (tests 67%, transform 18%, setup 8%, import 5%, worker 2%)
+

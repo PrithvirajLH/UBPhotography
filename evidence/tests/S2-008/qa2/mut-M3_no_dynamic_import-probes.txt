@@ -1,0 +1,45 @@
+✔ P1 three-level chain through index.ts re-exports is flagged (18.04ms)
+✔ P1b same chain via @/ and ~/ aliases (5.5585ms)
+✔ P2 .astro page in src/studio importing a server module (frontmatter import) is flagged (5.2902ms)
+✔ P2b secret name written directly in an .astro file under src/studio is flagged (3.33ms)
+✔ P3 .js specifier resolving to a .ts source is flagged (5.8338ms)
+✔ P4 import cycle terminates and still flags the secret (6.4782ms)
+✔ P4b a pure cycle with a clean graph terminates with 0 hits (6.5761ms)
+✔ P5 server module NOT reachable from the roots is not flagged (3.865ms)
+✔ P6 LIMITATION: non-literal dynamic import is not followed (documented, not a defect) (4.6135ms)
+✔ P7 require() and side-effect import and multi-line named import are followed (6.5714ms)
+✔ P8 absent roots are reported, not silently passed (2.6639ms)
+✔ P9 bare package specifier named like a server dir is not resolved into src (3.0705ms)
+✖ P10 dynamic import("literal") of a server module is followed (5.3946ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 554.7931
+
+✖ failing tests:
+
+test at tests\qa\s2-008\guard-probes.test.mjs:134:1
+✖ P10 dynamic import("literal") of a server module is followed (5.3946ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'secret.ts'
+  - ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q/tests/qa/s2-008/guard-probes.test.mjs:139:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'secret.ts' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

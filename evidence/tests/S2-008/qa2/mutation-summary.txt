@@ -1,0 +1,9 @@
+M1_no_index_fallback builder_exit=1       Tests  1 failed | 11 passed (12) probes_exit=1
+M2_no_export_star builder_exit=1       Tests  1 failed | 11 passed (12) probes_exit=1
+M3_no_dynamic_import builder_exit=1       Tests  1 failed | 11 passed (12) probes_exit=0
+M4_no_js_to_ts builder_exit=0       Tests  12 passed (12) probes_exit=1
+M5_no_alias builder_exit=0       Tests  12 passed (12) probes_exit=1
+M6_no_require builder_exit=0       Tests  12 passed (12) probes_exit=1
+M7_no_cycle_guard builder_exit=0       Tests  12 passed (12) probes_exit=0
+M8_flag_all_src builder_exit=1       Tests  2 failed | 10 passed (12) probes_exit=1
+?? tests/qa/s2-008/guard-probes.test.mjs

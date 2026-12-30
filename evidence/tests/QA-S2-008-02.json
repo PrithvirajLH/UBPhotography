@@ -1,0 +1,128 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-008-02",
+  "type": "qa_report",
+  "task_id": "S2-008",
+  "artifact_version": "dab3b84",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-31T00:20:00.000Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree of dab3b84, npm ci (public registry), npm run build",
+    "node": "v26.15.0",
+    "browsers": ["chromium-1259", "firefox-1586", "webkit-2405 (Playwright desktop projects, localhost)"],
+    "viewports": [],
+    "network": "localhost only; no throttling",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "Retest of AC3 (C-0015-6) after guard-only rework plus re-run of the security Playwright specs (protocol-level header/CSP checks, desktop browsers). No UI change: viewports, Lighthouse, throttling, FPS not applicable and not run. S2-013 smoke/axe harness not re-run (guard-only change; attempt-1 TC-12 at 3a5165f stands)."
+  },
+  "summary": { "total": 8, "passed": 8, "failed": 0, "blocked": 0 },
+  "performance": { "lab": null, "field": null, "fps": null },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "AC3 QA repro (DEF-S2-008-01): server secret reachable from src/studio fails the guard",
+      "criterion": "C-0015-6 / AC3",
+      "expected": "vitest secrets-guard.test.ts exits non-zero with src/lib/server/secret.ts + src/studio/p.ts present; exits 0 with the same secret unreachable",
+      "actual": "Repro exit 1 (1 failed | 11 passed; hit file src/lib/server/secret.ts). Control: studio module no longer importing it -> exit 0. Files deleted, worktree clean. Baseline guard test at dab3b84: 12/12 exit 0",
+      "status": "pass",
+      "evidence": ["evidence/tests/S2-008/qa2/repro-fail.txt", "evidence/tests/S2-008/qa2/repro-unreachable.txt", "evidence/tests/S2-008/qa2/guard-baseline.txt"]
+    },
+    {
+      "id": "TC-02",
+      "title": "Independent import-graph probes (tests/qa/s2-008/guard-probes.test.mjs, 13 probes)",
+      "criterion": "C-0015-6 / AC3",
+      "expected": "3-level index re-export chain, @/ and ~/ aliases, .astro frontmatter import, .js->.ts, cycles (terminate), require/side-effect/multi-line imports, dynamic import('literal') flagged; unreachable server module not flagged; bare specifier not resolved into src; non-literal dynamic import not followed (documented limitation)",
+      "actual": "13/13 pass against the guard at dab3b84 in the clean worktree (exit 0) and in the main tree. Cycle probes terminate with exact module counts. P6 non-literal import(p) is not followed: recorded as a documented limitation (the built-output scan remains the backstop), not a defect",
+      "status": "pass",
+      "evidence": ["evidence/tests/S2-008/qa2/probes-worktree.txt", "evidence/tests/S2-008/qa2/probes-baseline.txt", "tests/qa/s2-008/guard-probes.test.mjs"]
+    },
+    {
+      "id": "TC-03",
+      "title": "Mutation check of the builder's tests: required mutants (index fallback, export *, dynamic import)",
+      "criterion": "C-0015-6 / AC3",
+      "expected": "builder tests fail for each required mutant",
+      "actual": "M1 index fallback removed: builder vitest exit 1 (1 failed). M2 export * dropped: exit 1 (1 failed). M3 dynamic import skipped: exit 1 (1 failed). All three killed by the builder tests. Extra mutant M8 (walk all of src/, not just roots): killed (2 failed). Worktree restored with git checkout after each",
+      "status": "pass",
+      "evidence": ["evidence/tests/S2-008/qa2/mutation-summary.txt", "evidence/tests/S2-008/qa2/mut-M1_no_index_fallback-builder.txt", "evidence/tests/S2-008/qa2/mut-M2_no_export_star-builder.txt", "evidence/tests/S2-008/qa2/mut-M3_no_dynamic_import-builder.txt", "evidence/tests/S2-008/qa2/mut-M8_flag_all_src-builder.txt"]
+    },
+    {
+      "id": "TC-04",
+      "title": "Builder claims .js->.ts, ~/ alias and require() resolution: behaviour and test coverage",
+      "criterion": "C-0015-6 / AC3 (builder claims)",
+      "expected": "behaviour works; builder tests would catch regressions",
+      "actual": "Behaviour verified by probes P1b, P3, P7 (pass). However extra mutants M4 (.js->.ts disabled), M5 (~/ alias removed) and M6 (require removed) all SURVIVE the builder test (12/12 pass, exit 0); my probes kill all three (exit 1). M7 (redundant pop-time seen check removed) is an equivalent mutant (cycle safety also comes from the push-time check). Recorded as low DEF-S2-008-02 (coverage gap, not a behaviour defect)",
+      "status": "pass",
+      "evidence": ["evidence/tests/S2-008/qa2/mutation-summary.txt", "evidence/tests/S2-008/qa2/mut-M4_no_js_to_ts-builder.txt", "evidence/tests/S2-008/qa2/mut-M5_no_alias-builder.txt", "evidence/tests/S2-008/qa2/mut-M6_no_require-builder.txt", "evidence/tests/S2-008/qa2/mut-M4_no_js_to_ts-probes.txt"]
+    },
+    {
+      "id": "TC-05",
+      "title": "Absent roots reported, not silent; real-repo scan",
+      "criterion": "C-0015-6 / AC3",
+      "expected": "rootsAbsent lists missing roots; real repo (src/studio, src/scripts-client absent in S2) warns and has 0 hits",
+      "actual": "Probe P8: rootsAbsent length 2, rootsPresent 0. Builder test 'reports absent roots' and 'real repo' pass; the real-repo test emits console.warn for absent roots and asserts hits=[]. The built-output scan (required dir, 0-files refusal) is retained and passes",
+      "status": "pass",
+      "evidence": ["evidence/tests/S2-008/qa2/probes-worktree.txt", "evidence/tests/S2-008/qa2/guard-baseline.txt"]
+    },
+    {
+      "id": "TC-06",
+      "title": "Quality gates at dab3b84 in a clean worktree: lint, check, build, full vitest",
+      "criterion": "QUALITY-STANDARDS / regression",
+      "expected": "all exit 0",
+      "actual": "npm ci exit 0; npm run lint exit 0; npm run check exit 0 (0 errors/warnings/hints); npm run build exit 0 (budgets PASS, 1 route); npx vitest run: 31 files, 1071/1071 passed, exit 0 (a benign typescript.js.map ENOENT sourcemap warning is printed, not a failure)",
+      "status": "pass",
+      "evidence": ["evidence/tests/S2-008/qa2/npm-ci.txt", "evidence/tests/S2-008/qa2/lint.txt", "evidence/tests/S2-008/qa2/check.txt", "evidence/tests/S2-008/qa2/build.txt", "evidence/tests/S2-008/qa2/vitest-full.txt"]
+    },
+    {
+      "id": "TC-07",
+      "title": "Regression of the other S2-008 ACs: security headers + CSP specs on chromium, firefox, webkit (astro preview, workerd)",
+      "criterion": "C-0015-2, C-0015-3, AC4-AC7 (regression)",
+      "expected": "builder headers.spec.ts and QA CSP-intersection spec pass in all 3 browsers; header-table tests (headers-built, config) pass in full vitest",
+      "actual": "chromium exit 0 (9 passed, 1 skipped), firefox exit 0 (9 passed, 1 skipped), webkit exit 0 (9 passed, 1 skipped). The 1 skip is the known /_astro live-asset spec (home inlines its CSS), unchanged from QA-S2-008-01 TC-06. Header/config unit tests are inside the 1071/1071 run",
+      "status": "pass",
+      "evidence": ["evidence/tests/S2-008/qa2/pw-chromium.txt", "evidence/tests/S2-008/qa2/pw-firefox.txt", "evidence/tests/S2-008/qa2/pw-webkit.txt"]
+    },
+    {
+      "id": "TC-08",
+      "title": "QA probe files lint and type-check from the main tree",
+      "criterion": "Process requirement (tests/qa is linted)",
+      "expected": "npx eslint tests/qa and npm run check exit 0",
+      "actual": "npx eslint tests/qa exit 0; npm run check exit 0 (0 errors, 0 warnings, 0 hints) in the main tree with tests/qa/s2-008/guard-probes.test.mjs present",
+      "status": "pass",
+      "evidence": ["evidence/tests/S2-008/qa2/check-main-tree.txt"]
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-S2-008-01",
+      "severity": "low",
+      "status": "verified",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "3a5165f",
+      "summary": "Secrets guard did not follow imports. Fixed in e369a29 (merged dab3b84). Verified: QA repro now exits 1, 13 independent probes pass, required mutants killed.",
+      "repro": [
+        "src/lib/server/secret.ts holds TURNSTILE_SECRET_KEY; src/studio/p.ts imports it",
+        "npx vitest run tests/integration/security/secrets-guard.test.ts"
+      ],
+      "expected": "exit non-zero",
+      "actual": "exit 1 at dab3b84 (evidence/tests/S2-008/qa2/repro-fail.txt)"
+    },
+    {
+      "id": "DEF-S2-008-02",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "dab3b84",
+      "summary": "Builder tests do not cover three resolver behaviours the guard implements: .js specifier -> .ts source, the ~/ alias, and require(). Mutants removing each survive (builder test 12/12, exit 0). Behaviour is correct today (QA probes pass); only regression protection is missing.",
+      "repro": [
+        "In a worktree of dab3b84 edit tests/integration/security/secrets-guard.ts: remove the `if (m) candidates.push(...)` line (or remove `|| spec.startsWith('~/')`, or the require() regex)",
+        "npx vitest run tests/integration/security/secrets-guard.test.ts"
+      ],
+      "expected": "a builder test fails",
+      "actual": "exit 0, 12 passed. Add tests equivalent to tests/qa/s2-008/guard-probes.test.mjs P1b, P3, P7. Not blocking"
+    }
+  ],
+  "verdict": "PASS",
+  "report": "evidence/tests/QA-S2-008-02.md"
+}

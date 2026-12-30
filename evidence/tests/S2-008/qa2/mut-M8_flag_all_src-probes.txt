@@ -1,0 +1,100 @@
+✔ P1 three-level chain through index.ts re-exports is flagged (15.3904ms)
+✔ P1b same chain via @/ and ~/ aliases (5.5872ms)
+✔ P2 .astro page in src/studio importing a server module (frontmatter import) is flagged (3.6852ms)
+✔ P2b secret name written directly in an .astro file under src/studio is flagged (2.2411ms)
+✔ P3 .js specifier resolving to a .ts source is flagged (4.049ms)
+✔ P4 import cycle terminates and still flags the secret (4.9809ms)
+✔ P4b a pure cycle with a clean graph terminates with 0 hits (3.0609ms)
+✖ P5 server module NOT reachable from the roots is not flagged (5.5479ms)
+✖ P6 LIMITATION: non-literal dynamic import is not followed (documented, not a defect) (3.2802ms)
+✔ P7 require() and side-effect import and multi-line named import are followed (4.6659ms)
+✔ P8 absent roots are reported, not silently passed (1.6643ms)
+✖ P9 bare package specifier named like a server dir is not resolved into src (2.9561ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 9
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.0713
+
+✖ failing tests:
+
+test at tests\qa\s2-008\guard-probes.test.mjs:91:1
+✖ P5 server module NOT reachable from the roots is not flagged (5.5479ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     file: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p5\\src\\lib\\server\\secret.ts',
+  +     name: 'TURNSTILE_SECRET_KEY',
+  +     via: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p5\\src\\pages\\api\\x.ts'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q/tests/qa/s2-008/guard-probes.test.mjs:97:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { file: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p5\\src\\lib\\server\\secret.ts', name: 'TURNSTILE_SECRET_KEY', via: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p5\\src\\pages\\api\\x.ts' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\qa\s2-008\guard-probes.test.mjs:100:1
+✖ P6 LIMITATION: non-literal dynamic import is not followed (documented, not a defect) (3.2802ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     file: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p6\\src\\lib\\server\\secret.ts',
+  +     name: 'TURNSTILE_SECRET_KEY',
+  +     via: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p6\\src\\lib\\server\\secret.ts'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q/tests/qa/s2-008/guard-probes.test.mjs:105:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { file: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p6\\src\\lib\\server\\secret.ts', name: 'TURNSTILE_SECRET_KEY', via: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p6\\src\\lib\\server\\secret.ts' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\qa\s2-008\guard-probes.test.mjs:126:1
+✖ P9 bare package specifier named like a server dir is not resolved into src (2.9561ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     file: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p9\\src\\lib\\server\\secret.ts',
+  +     name: 'TURNSTILE_SECRET_KEY',
+  +     via: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p9\\src\\lib\\server\\secret.ts'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q/tests/qa/s2-008/guard-probes.test.mjs:131:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { file: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p9\\src\\lib\\server\\secret.ts', name: 'TURNSTILE_SECRET_KEY', via: 'C:\\Users\\user\\AppData\\Local\\Temp\\qa-guard-hFNYOJ\\p9\\src\\lib\\server\\secret.ts' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

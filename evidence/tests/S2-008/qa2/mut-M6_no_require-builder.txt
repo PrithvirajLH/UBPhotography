@@ -1,0 +1,11 @@
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  23:58:45
+   Duration  534ms (tests 88%, transform 6%, setup 3%, import 2%, worker 1%)
+

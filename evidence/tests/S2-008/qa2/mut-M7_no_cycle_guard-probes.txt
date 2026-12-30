@@ -1,0 +1,20 @@
+✔ P1 three-level chain through index.ts re-exports is flagged (9.582ms)
+✔ P1b same chain via @/ and ~/ aliases (4.8943ms)
+✔ P2 .astro page in src/studio importing a server module (frontmatter import) is flagged (3.153ms)
+✔ P2b secret name written directly in an .astro file under src/studio is flagged (2.082ms)
+✔ P3 .js specifier resolving to a .ts source is flagged (3.8026ms)
+✔ P4 import cycle terminates and still flags the secret (3.8779ms)
+✔ P4b a pure cycle with a clean graph terminates with 0 hits (3.1622ms)
+✔ P5 server module NOT reachable from the roots is not flagged (2.9757ms)
+✔ P6 LIMITATION: non-literal dynamic import is not followed (documented, not a defect) (2.0614ms)
+✔ P7 require() and side-effect import and multi-line named import are followed (4.0677ms)
+✔ P8 absent roots are reported, not silently passed (1.0604ms)
+✔ P9 bare package specifier named like a server dir is not resolved into src (1.9743ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.4233

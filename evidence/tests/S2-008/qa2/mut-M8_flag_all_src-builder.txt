@@ -1,0 +1,62 @@
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q
+
+ ❯ tests/integration/security/secrets-guard.test.ts (12 tests | 2 failed) 267ms
+   ❯ secrets guard: import-graph reachability (DEF-S2-008-01) (7)
+     × a clean graph passes; secrets in modules NOT reachable from the roots are not flagged 7ms
+     × reports absent roots explicitly instead of silently passing 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/security/secrets-guard.test.ts > secrets guard: import-graph reachability (DEF-S2-008-01) > a clean graph passes; secrets in modules NOT reachable from the roots are not flagged
+AssertionError: expected [ { …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "file": "C:\\Users\\user\\AppData\\Local\\Temp\\secrets-guard-GigE29\\clean\\src\\lib\\server\\secret.ts",
++     "name": "TURNSTILE_SECRET_KEY",
++     "via": "C:\\Users\\user\\AppData\\Local\\Temp\\secrets-guard-GigE29\\clean\\src\\lib\\server\\secret.ts",
++   },
++ ]
+
+ ❯ tests/integration/security/secrets-guard.test.ts:116:20
+    114|     });
+    115|     const r = scanReachableFromRoots(t.roots, t.src, [NAME]);
+    116|     expect(r.hits).toEqual([]);
+       |                    ^
+    117|     expect(r.modulesScanned).toBe(2);
+    118|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/security/secrets-guard.test.ts > secrets guard: import-graph reachability (DEF-S2-008-01) > reports absent roots explicitly instead of silently passing
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/integration/security/secrets-guard.test.ts:124:26
+    122|     const r = scanReachableFromRoots(t.roots, t.src, [NAME]);
+    123|     expect(r.rootsAbsent).toHaveLength(2);
+    124|     expect(r.entryFiles).toBe(0);
+       |                          ^
+    125|   });
+    126|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  23:59:04
+   Duration  469ms (tests 83%, transform 9%, setup 4%, import 3%, worker 1%)
+

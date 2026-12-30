@@ -1,0 +1,38 @@
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa008r-k7x3q
+
+ ❯ tests/integration/security/secrets-guard.test.ts (12 tests | 1 failed) 133ms
+   ❯ secrets guard: import-graph reachability (DEF-S2-008-01) (7)
+     × transitive: two levels deep through a re-export (export * from, index resolution) fails 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/security/secrets-guard.test.ts > secrets guard: import-graph reachability (DEF-S2-008-01) > transitive: two levels deep through a re-export (export * from, index resolution) fails
+AssertionError: expected [] to deeply equal [ 'secret.ts' ]
+
+- Expected
++ Received
+
+- [
+-   "secret.ts",
+- ]
++ []
+
+ ❯ tests/integration/security/secrets-guard.test.ts:87:45
+     85|     });
+     86|     const r = scanReachableFromRoots(t.roots, t.src, [NAME]);
+     87|     expect(r.hits.map((h) => base(h.file))).toEqual(['secret.ts']);
+       |                                             ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  23:58:12
+   Duration  331ms (tests 73%, transform 14%, setup 6%, import 4%, worker 2%)
+
