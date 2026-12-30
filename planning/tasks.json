@@ -3770,8 +3770,15 @@
       "security": "n/a (motion specification text; no code, no network).",
       "accessibility": "The pill stays a >= 44 px target in the nav row, >= 8 px from Prev and Next (tokens.md §6); Tab order per CR-7; F2/F4 announcement rules unchanged; flash rules unchanged (SC 2.3.1).",
       "performance": "n/a (no value or budget change).",
-      "evidence": {},
-      "status": "in_progress",
+      "evidence": {
+        "commits": [
+          "1e56ddc"
+        ],
+        "notes": [
+          "Motion handoff: ACs 1-7 claimed met; check-tokens single expected FAIL (motion baseline, PD-019)"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -3789,7 +3796,8 @@
         "PD-019",
         "PD-020",
         "R-062"
-      ]
+      ],
+      "artifact_version": "1e56ddc"
     },
     {
       "id": "S2-024",
