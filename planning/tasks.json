@@ -1761,10 +1761,26 @@
         ],
         "notes": [
           "Builder branch d70fb18 merged into main; QA target is integration commit e380ad4 (orchestrator re-run: build 0 with postbuild budgets PASS, vitest 839/839)",
-          "QA target moved to c32029e (adds only the tests/qa lint fix) so repo-wide lint is clean"
-        ]
+          "QA target moved to c32029e (adds only the tests/qa lint fix) so repo-wide lint is clean",
+          "QA attempt 1 PASS 10/10 at c32029e; DEF-S2-002-01 low"
+        ],
+        "artifacts": [
+          "scripts/check-budgets.mjs",
+          "tests/unit/check-budgets/check-budgets.test.ts",
+          "evidence/tests/S2-002"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-002-01.json"
+        ],
+        "acceptance": {
+          "AC1 C-0014-1: the script follows the built HTML script": "PASS - evidence/tests/QA-S2-002-01.md (qa-performance)",
+          "AC2 C-0014-5: it prints per-route totals for JS, CSS, ": "PASS - evidence/tests/QA-S2-002-01.md (qa-performance)",
+          "AC3 C-0013-3 (path per ADR-0018): it runs only on prod": "PASS - evidence/tests/QA-S2-002-01.md (qa-performance)",
+          "AC4 C-0005-4 capability: it can assert that a route's ": "PASS - evidence/tests/QA-S2-002-01.md (qa-performance)",
+          "AC5 CSS <= 30 KB, HTML <= 40 KB, fonts <= 80 KB checks": "PASS - evidence/tests/QA-S2-002-01.md (qa-performance)"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -2001,17 +2017,23 @@
         ],
         "notes": [
           "Builder branch 12ae640 merged into main; QA target is integration commit e380ad4 (orchestrator re-run: build 0 with postbuild budgets PASS, vitest 839/839)",
-          "QA target moved to c32029e (adds only the tests/qa lint fix) so repo-wide lint is clean"
+          "QA target moved to c32029e (adds only the tests/qa lint fix) so repo-wide lint is clean",
+          "QA attempt 1 FAIL 9/10 at c32029e (DEF-S2-005-01 medium); rework attempt 2 also fixes DEF-S2-021-01 and DEF-S2-005-02"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-005-01.json"
         ]
       },
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
-      "attempt_count": 0,
+      "attempt_count": 1,
       "owned_paths": [
         "src/lib/richtext/",
         "src/lib/security/sanitise/",
         "tests/unit/sanitise/",
-        "config/eslint/security.mjs (stub created by S2-001; PD-009)"
+        "config/eslint/security.mjs (stub created by S2-001; PD-009)",
+        "tests/unit/sanitise/lint.test.ts",
+        "tests/unit/s2-001/boundaries.test.ts"
       ],
       "traceability": [
         "§11.3 S2 sanitisation library",
@@ -2082,10 +2104,29 @@
         ],
         "notes": [
           "Builder branch 08b67fe merged into main; QA target is integration commit e380ad4 (orchestrator re-run: build 0 with postbuild budgets PASS, vitest 839/839)",
-          "QA target moved to c32029e (adds only the tests/qa lint fix) so repo-wide lint is clean"
-        ]
+          "QA target moved to c32029e (adds only the tests/qa lint fix) so repo-wide lint is clean",
+          "QA attempt 1 PASS 12/12 at c32029e; DEF-S2-006-01/02 low"
+        ],
+        "artifacts": [
+          "scripts/process-seed-media.mjs",
+          "src/components/Picture.astro",
+          "src/lib/media/seed-manifest.json",
+          "docs/technical/budget-validation.md",
+          "evidence/tests/S2-006"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-006-01.json"
+        ],
+        "acceptance": {
+          "AC1 C-0008-5 / C-0014-4: for the 3 `budget-test` licen": "PASS - evidence/tests/QA-S2-006-01.md (qa-performance)",
+          "AC2 C-0008-4 (seed path): a GPS-tagged fixture produce": "PASS - evidence/tests/QA-S2-006-01.md (qa-performance)",
+          "AC3 <Picture> emits <picture> with AVIF/WebP srcset + ": "PASS - evidence/tests/QA-S2-006-01.md (qa-performance)",
+          "AC4 Focal point applied with object-position + aspect-": "PASS - evidence/tests/QA-S2-006-01.md (qa-performance)",
+          "AC5 Each manifest carries width, height, dominant colo": "PASS - evidence/tests/QA-S2-006-01.md (qa-performance)",
+          "AC6 ADR-0002 Amendment 1 (sharp LGPL binaries, build t": "PASS - evidence/tests/QA-S2-006-01.md (qa-performance)"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -3532,9 +3573,7 @@
         "src/lib/richtext/schema.ts (InternalRef import line only, only if the cycle needs it)",
         "src/sections/definitions/ (import-path change only, only if a symbol moves)",
         "tests/unit/content/",
-        "tests/unit/sections/ (existing tests adjusted only where an import path moves)",
-        "tests/unit/s2-001/boundaries.test.ts (timeout hardening only)",
-        "tests/unit/sanitise/lint.test.ts"
+        "tests/unit/sections/ (existing tests adjusted only where an import path moves)"
       ],
       "traceability": [
         "C-A-0010-3",
@@ -9354,7 +9393,8 @@
       "responsible_agent": "fullstack-builder",
       "summary": "R-061 threshold hit: tests/unit/s2-001/boundaries.test.ts and tests/unit/sanitise/lint.test.ts time out at 5000 ms (TestTimeoutError, no assertion failure) in consecutive full vitest runs on 3a5165f under parallel-agent load; isolated rerun 10/10 pass. Fix in S2-021 (explicit per-test timeout and/or shared ESLint instance; no assertion removed, no rule disabled); S2-021 owned_paths should include tests/unit/sanitise/lint.test.ts (timeout only).",
       "report": "evidence/tests/S2-008/orchestrator-integrated-vitest-3a5165f.txt",
-      "found_in": "3a5165f"
+      "found_in": "3a5165f",
+      "carried_to": "S2-005 rework (merged with DEF-S2-005-01)"
     },
     {
       "id": "DEF-S2-020-01",
@@ -9620,6 +9660,64 @@
       "report": "evidence/reviews/REV-S2-022-01.json",
       "found_in": "548c1c4",
       "carried_to": "next ds patch or S2-011 AC (planner)"
+    },
+    {
+      "id": "DEF-S2-002-01",
+      "task_id": "S2-002",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-002-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Images referenced only via CSS url() are neither counted nor listed as excluded (2 MB CSS background -> exit 0, images 0.00 KB)",
+      "report": "evidence/tests/QA-S2-002-01.json",
+      "found_in": "c32029e",
+      "carried_to": "planner to route (S2-011 or S2-017)"
+    },
+    {
+      "id": "DEF-S2-005-01",
+      "task_id": "S2-005",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-005-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "tests/unit/sanitise/lint.test.ts (and s2-001/boundaries.test.ts) time out at default 5 s on cold ESLint start; full vitest on fresh worktree failed 2/839 in 3/3 runs; passes with --testTimeout=60000",
+      "report": "evidence/tests/QA-S2-005-01.json",
+      "found_in": "c32029e"
+    },
+    {
+      "id": "DEF-S2-005-02",
+      "task_id": "S2-005",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-005-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Lint rule misses computed/string-key forms: el[\"innerHTML\"]=x, {\"dangerouslySetInnerHTML\":...}, Object.assign(el,{innerHTML:x})",
+      "report": "evidence/tests/QA-S2-005-01.json",
+      "found_in": "c32029e"
+    },
+    {
+      "id": "DEF-S2-006-01",
+      "task_id": "S2-006",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-006-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Builder LCP test does not detect removal of fetchpriority=high on <img> (preload link also contains it); QA probe kills the mutant",
+      "report": "evidence/tests/QA-S2-006-01.json",
+      "found_in": "c32029e",
+      "carried_to": "planner to route"
+    },
+    {
+      "id": "DEF-S2-006-02",
+      "task_id": "S2-006",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-006-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "<Picture> accepts alt=\"\" without an explicit decorative flag (task a11y note says empty alt is explicitly flagged)",
+      "report": "evidence/tests/QA-S2-006-01.json",
+      "found_in": "c32029e",
+      "carried_to": "planner to route (S2-011)"
     }
   ]
 }

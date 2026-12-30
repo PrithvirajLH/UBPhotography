@@ -2085,3 +2085,9 @@ Recorded by product-planner from the orchestrator brief (items 1–11). Nothing 
 - **Context:** S2-022 AC2 requires `git grep -n "250 ms" design/design-system design/ui` to show historical notes only. Two current-rule lines outside S2-022's owned_paths still say "≥ 250 ms apart": design/ui/pages/home/README.md:102 and design/ui/shell/a11y-map.md:79. No active task owns either file.
 - **Decision:** Add those two files to S2-022 owned_paths, limited to the Tier 4 swap-rule line in each. Both must state the v4 rule (334 ms between swap-applying frames, motion.t4.swap.minSpacingMs). The edits are covered by the S2-022 creative review.
 - **Consequences:** AC2 can be met in full. The motion-spec inconsistency at signature-spec.md:633 ("≤ 4 swaps per window") is outside design/ui and design/design-system; it is routed to the motion-designer separately.
+
+### OD-005 — The ESLint test-timeout fix moves from S2-021 to the S2-005 rework (orchestrator, task assignment)
+- **Status:** accepted 2026-12-30.
+- **Context:** S2-005 QA attempt 1 failed only on DEF-S2-005-01: tests/unit/sanitise/lint.test.ts and tests/unit/s2-001/boundaries.test.ts time out at 5 s on a cold ESLint start. This is the same failure as DEF-S2-021-01 (R-061), which was assigned to S2-021. S2-021 cannot start until S2-005 is done.
+- **Decision:** The S2-005 rework (attempt 2) owns both test files, for the timeout or warm-up change only. It must fix DEF-S2-005-01 and DEF-S2-021-01 together, with no assertion removed, no case skipped and no rule disabled. The pass bar is 3 consecutive cold full `npx vitest run` passes with the default config. Both files are removed from S2-021's owned_paths; its AC8 (5 consecutive runs) stays as the regression check.
+- **Consequences:** S2-021 is unblocked as soon as S2-005 passes QA. The low defect DEF-S2-005-02 (computed-key lint bypasses) is folded into the same rework.
