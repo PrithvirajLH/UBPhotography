@@ -1,0 +1,98 @@
+{
+ "390x844": {
+  "more": {
+   "x": 318,
+   "y": 744,
+   "r": 382,
+   "b": 788
+  },
+  "next": {
+   "x": 322,
+   "y": 788,
+   "r": 378,
+   "b": 844
+  },
+  "navRow": {
+   "x": 0,
+   "y": 788,
+   "r": 390,
+   "b": 844
+  },
+  "verticalGap": 0,
+  "horizontalOverlap": 56,
+  "creditRowCentre": 750.7,
+  "moreCentre": 766
+ },
+ "844x390": {
+  "more": {
+   "x": 772,
+   "y": 290,
+   "r": 836,
+   "b": 334
+  },
+  "next": {
+   "x": 776,
+   "y": 334,
+   "r": 832,
+   "b": 390
+  },
+  "navRow": {
+   "x": 0,
+   "y": 334,
+   "r": 844,
+   "b": 390
+  },
+  "verticalGap": 0,
+  "horizontalOverlap": 56,
+  "creditRowCentre": 312.4,
+  "moreCentre": 312
+ },
+ "375x667": {
+  "more": {
+   "x": 303,
+   "y": 567,
+   "r": 367,
+   "b": 611
+  },
+  "next": {
+   "x": 307,
+   "y": 611,
+   "r": 363,
+   "b": 667
+  },
+  "navRow": {
+   "x": 0,
+   "y": 611,
+   "r": 375,
+   "b": 667
+  },
+  "verticalGap": 0,
+  "horizontalOverlap": 56,
+  "creditRowCentre": 573.7,
+  "moreCentre": 589
+ },
+ "320x568": {
+  "more": {
+   "x": 248,
+   "y": 468,
+   "r": 312,
+   "b": 512
+  },
+  "next": {
+   "x": 252,
+   "y": 512,
+   "r": 308,
+   "b": 568
+  },
+  "navRow": {
+   "x": 0,
+   "y": 512,
+   "r": 320,
+   "b": 568
+  },
+  "verticalGap": 0,
+  "horizontalOverlap": 56,
+  "creditRowCentre": 474.7,
+  "moreCentre": 490
+ }
+}
