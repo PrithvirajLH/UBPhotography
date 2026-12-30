@@ -67,6 +67,17 @@ function attrs(tag) {
   return out;
 }
 
+// HTML attribute values are entity-encoded: decode common named entities and all numeric ones in a single pass
+// (single pass so "&amp;quot;" correctly becomes "&quot;", not a quote).
+const NAMED_ENTITIES = { quot: '"', apos: "'", amp: '&', lt: '<', gt: '>' };
+export function decodeEntities(v) {
+  return v.replace(/&(?:#(\d+)|#[xX]([0-9a-fA-F]+)|([a-zA-Z]+));/g, (all, dec, hex, name) => {
+    if (name) return Object.hasOwn(NAMED_ENTITIES, name) ? NAMED_ENTITIES[name] : all;
+    const cp = dec !== undefined ? Number(dec) : parseInt(hex, 16);
+    return cp > 0 && cp <= 0x10ffff && !(cp >= 0xd800 && cp <= 0xdfff) ? String.fromCodePoint(cp) : all;
+  });
+}
+
 // Resolve a reference found in HTML or JS to a file path inside the assets dir, or null for an external/unresolvable URL.
 function resolveRef(assetsDir, fromUrlPath, ref) {
   const clean = ref.split('#')[0].split('?')[0];
@@ -240,11 +251,38 @@ export function analyseRoute(assetsDir, htmlFile, options = {}) {
     cssTexts.push(buf.toString('utf8'));
     cssSources.push({ text: buf.toString('utf8'), from: url, label: url });
   }
+  // DEF-S2-025-02: @import url(x.css) / @import "x.css" is a stylesheet, not an image. Follow it (cycle-guarded by
+  // file), count its gzip bytes as CSS, and scan its url() images and @font-face. External imports fail closed.
+  const importRe = /@import\s+(?:url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s"']+))\s*\)|"([^"]*)"|'([^']*)')[^;{}]*;?/gi;
+  const importedSeen = new Set(cssFiles.keys());
+  for (let i = 0; i < cssSources.length; i++) {
+    const src = cssSources[i];
+    for (const im of src.text.matchAll(importRe)) {
+      const ref = (im[1] ?? im[2] ?? im[3] ?? im[4] ?? im[5] ?? '').trim();
+      const r = resolveRef(assetsDir, src.from, ref);
+      if (r.skip) continue;
+      if (r.external) {
+        notes.excluded.push({ name: r.external, why: `external CSS @import in ${src.label}, size unknown` });
+        problems.push(`external CSS @import before interaction ${r.external} in ${src.label} (size unknown)`);
+        continue;
+      }
+      if (importedSeen.has(r.file)) continue;
+      importedSeen.add(r.file);
+      if (!existsSync(r.file)) {
+        problems.push(`missing stylesheet ${r.urlPath} (@import in ${src.label})`);
+        continue;
+      }
+      const buf = readFileSync(r.file);
+      cssItems.push({ name: r.urlPath, gzip: gz(buf) });
+      cssTexts.push(buf.toString('utf8'));
+      cssSources.push({ text: buf.toString('utf8'), from: r.urlPath, label: r.urlPath });
+    }
+  }
   // DEF-S2-002-01: images referenced only through CSS url() (built stylesheets, <style> blocks, inline style="")
   // are fetched with the page, so they count toward the image total and page weight. url() inside @font-face is a
   // font (handled below). data: URIs are skipped (already inside the CSS/HTML bytes). Never silently 0.
   const cssUrlImages = (text, from, label) => {
-    const stripped = text.replace(/@font-face\s*{[^}]*}/gi, '');
+    const stripped = text.replace(/@font-face\s*{[^}]*}/gi, '').replace(importRe, '');
     for (const u of stripped.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s"']+))\s*\)/gi)) {
       const ref = (u[1] ?? u[2] ?? u[3] ?? '').trim();
       if (!ref || ref.startsWith('#')) continue;
@@ -261,7 +299,7 @@ export function analyseRoute(assetsDir, htmlFile, options = {}) {
     }
   };
   for (const c of cssSources) cssUrlImages(c.text, c.from, c.label);
-  for (const m of body.matchAll(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) cssUrlImages(m[1] ?? m[2] ?? '', htmlUrl, 'inline style attribute');
+  for (const m of body.matchAll(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) cssUrlImages(decodeEntities(m[1] ?? m[2] ?? ''), htmlUrl, 'inline style attribute');
   for (const t of inlineCss) cssItems.push({ name: 'inline:<style>', gzip: gz(Buffer.from(t)) });
   for (const css of cssTexts) {
     for (const ff of css.matchAll(/@font-face\s*{([^}]*)}/gi)) {
