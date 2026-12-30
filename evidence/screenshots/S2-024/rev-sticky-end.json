@@ -1,0 +1,76 @@
+{
+ "390": {
+  "0": {
+   "barTop": -54.3125,
+   "barBottom": -0.3125,
+   "bodyBottom": -0.3125,
+   "afterTop": -0.3125,
+   "overlapsAfter": false
+  },
+  "60": {
+   "barTop": 5.6875,
+   "barBottom": 59.6875,
+   "bodyBottom": 59.6875,
+   "afterTop": 59.6875,
+   "overlapsAfter": false
+  },
+  "100": {
+   "barTop": 45.6875,
+   "barBottom": 99.6875,
+   "bodyBottom": 99.6875,
+   "afterTop": 99.6875,
+   "overlapsAfter": false
+  },
+  "140": {
+   "barTop": 56,
+   "barBottom": 110,
+   "bodyBottom": 139.6875,
+   "afterTop": 139.6875,
+   "overlapsAfter": false
+  },
+  "-200": {
+   "barTop": -254.3125,
+   "barBottom": -200.3125,
+   "bodyBottom": -200.3125,
+   "afterTop": -200.3125,
+   "overlapsAfter": false
+  }
+ },
+ "1440": {
+  "0": {
+   "barTop": -53.65625,
+   "barBottom": 0.34375,
+   "bodyBottom": 0.34375,
+   "afterTop": 0.34375,
+   "overlapsAfter": false
+  },
+  "60": {
+   "barTop": 6.34375,
+   "barBottom": 60.34375,
+   "bodyBottom": 60.34375,
+   "afterTop": 60.34375,
+   "overlapsAfter": false
+  },
+  "100": {
+   "barTop": 46.34375,
+   "barBottom": 100.34375,
+   "bodyBottom": 100.34375,
+   "afterTop": 100.34375,
+   "overlapsAfter": false
+  },
+  "140": {
+   "barTop": 72,
+   "barBottom": 126,
+   "bodyBottom": 140.34375,
+   "afterTop": 140.34375,
+   "overlapsAfter": false
+  },
+  "-200": {
+   "barTop": -100.65625,
+   "barBottom": -46.65625,
+   "bodyBottom": -46.65625,
+   "afterTop": -46.65625,
+   "overlapsAfter": false
+  }
+ }
+}
