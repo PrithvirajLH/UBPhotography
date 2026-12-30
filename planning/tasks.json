@@ -2292,13 +2292,35 @@
           "OD-008: seed set 3->6 outside owned paths accepted; QA re-runs S2-006 probes",
           "Known limitation: testimonial permission_note needs live-variant schema before S4-007; renderers must show PLACEHOLDER label from provenance and never build tel:/wa.me/mailto: from placeholder site",
           "QA attempt 1 FAIL 20/21 at d172536 (AC2 boundary bypasses, DEF-S2-007-01); rework attempt 2",
-          "Rework merged at b3fc285 (boundary checker: all src/ renderers, normalised specifiers, glob, require). Orchestrator gates green; QA attempt 2 dispatched"
+          "Rework merged at b3fc285 (boundary checker: all src/ renderers, normalised specifiers, glob, require). Orchestrator gates green; QA attempt 2 dispatched",
+          "QA attempt 2 PASS 9/9 at b3fc285"
         ],
         "tests": [
-          "evidence/tests/QA-S2-007-01.json"
-        ]
+          "evidence/tests/QA-S2-007-01.json",
+          "evidence/tests/QA-S2-007-02.json"
+        ],
+        "artifacts": [
+          "src/lib/data/static/index.ts",
+          "src/lib/data/types.ts",
+          "src/content/index.ts",
+          "tests/unit/seed/boundary.test.ts",
+          "evidence/tests/S2-007/qa2"
+        ],
+        "acceptance": {
+          "AC1 Seed build validates every document against PR-01.": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC2 Renderers consume only LiveSnapshot (type-level te": "PASS - evidence/tests/QA-S2-007-02.md (AC2 retest, DEF-S2-007-01 verified)",
+          "AC3 Every brand fact (B1-B26) is the literal `PLACEHOL": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC4 testimonials and recognition.list are seeded hidde": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC5 A test fails if a seed brand-fact field holds a no": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC6 Demo projects are labelled demo content; no client": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC7 UD-004: the seed build also validates PR-17 (chapt": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC8 catalogue_no (PD-007): the seed assigns each publi": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC9 PD-011 / featured.work.md §1.2: the seed homepage'": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC10 PD-017: every seed rich-text and URL value parses ": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md",
+          "AC11 PD-023 / DEF-S2-021-03: every seed email value pas": "PASS - evidence/tests/QA-S2-007-02.md + QA-S2-007-01.md"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -11223,13 +11245,16 @@
       "id": "DEF-S2-007-01",
       "task_id": "S2-007",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-007-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "Renderer boundary checker misses trailing-slash specifiers (../content/), import.meta.glob, and renderer directories outside its fixed list (e.g. new src/ui/); no lint backstop. AC2 fail",
       "report": "evidence/tests/QA-S2-007-01.json",
       "found_in": "d172536",
-      "carried_to": "S2-007 rework attempt 2"
+      "carried_to": "S2-007 rework attempt 2",
+      "fixed_in": "edc42ec",
+      "verified_in": "b3fc285",
+      "verification_note": "Verified in QA-S2-007-02"
     },
     {
       "id": "DEF-S2-007-02",
@@ -11374,6 +11399,42 @@
       "report": "evidence/tests/QA-S2-030-01.json",
       "found_in": "b0f2ef2",
       "carried_to": "planner to route (low)"
+    },
+    {
+      "id": "DEF-S2-007-04",
+      "task_id": "S2-007",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-007-02)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Boundary checker: root-relative specifier /src/content/index.ts not caught (resolve ignores non-dot specifiers)",
+      "report": "evidence/tests/QA-S2-007-02.json",
+      "found_in": "b3fc285",
+      "carried_to": "planner to route (low; boundary checker hardening or ESLint backstop)"
+    },
+    {
+      "id": "DEF-S2-007-05",
+      "task_id": "S2-007",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-007-02)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Boundary checker: .mts/.jsx extensions not scanned",
+      "report": "evidence/tests/QA-S2-007-02.json",
+      "found_in": "b3fc285",
+      "carried_to": "planner to route (low; boundary checker hardening or ESLint backstop)"
+    },
+    {
+      "id": "DEF-S2-007-06",
+      "task_id": "S2-007",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-007-02)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "Boundary checker: stripComments mis-handles regex literals containing /* and hides following imports",
+      "report": "evidence/tests/QA-S2-007-02.json",
+      "found_in": "b3fc285",
+      "carried_to": "planner to route (low; boundary checker hardening or ESLint backstop)"
     }
   ]
 }
