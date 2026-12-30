@@ -4294,11 +4294,20 @@
       "security": "n/a (design documents, static prototypes and a local Node check; no network).",
       "accessibility": "Film controls keyboard reachable with accessible names (WCAG 2.1.1, 4.1.2); targets aim 44 px, never below SC 2.5.8; captions user-toggleable and never over the picture (SC 1.2.2); no autoplay; pill label not truncated at 320; reduced motion unchanged.",
       "performance": "n/a (no shipped asset change).",
-      "evidence": {},
+      "evidence": {
+        "commits": [
+          "8e5a88a"
+        ],
+        "notes": [
+          "Committed at 8e5a88a before any S2-029 edit (PD-023). check-tokens exit 0 at MOTION_COMMIT 5828b4a",
+          "AC10 OQ-2 partial per designer: 2 historical pending CR-1 quotes remain in tokens.md:1261 and portfolio.md:1018 (not owned)",
+          "Designer OQs: focus-ring.md §4 inset-ring exception; R floor 85/65 vs component §4.1; S3-011 must expose film state for S3-016; film.feature.md §2 pill wording"
+        ]
+      },
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
-      "status": "in_progress",
+      "status": "in_review",
       "owned_paths": [
         "design/ui/pages/films/player-states.md (§7, line 45 and change note)",
         "design/ui/pages/project/viewer.md (§1/§2 nav layout and stacking, §4 film rows, §4.1 More/ring, pill fit row, change note)",
@@ -4317,7 +4326,8 @@
         "R-062",
         "R-063",
         "PD-023 (REV-S2-024-01 routing)"
-      ]
+      ],
+      "artifact_version": "8e5a88a"
     },
     {
       "id": "S2-027",
