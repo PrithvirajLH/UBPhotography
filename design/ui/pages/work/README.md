@@ -17,10 +17,10 @@ Header · H1 "Work" · intro (2 lines) · link row (54) · first card: cover 326
 ## 3. Weight at load (measured 390 × 844, cold, uncompressed text, JPEG stand-ins)
 | Template | DPR | Total | Images (count) | Image bytes |
 |---|---|---|---|---|
-| work.html | 1 | 294,438 B | 6 | 86,370 |
-| work.html | 2.75 | **726,431 B** (≤ 921,600) | 6 | 518,363 |
+| work.html | 1 | 300,547 B | 6 | 86,370 |
+| work.html | 2.75 | **732,540 B** (≤ 921,600) | 6 | 518,363 |
 
-CSS 85,039 (shell 38,934 is a full copy of the home prototype CSS; the build ships only used rules) · JS 41,290 · fonts 51,124 · HTML 30,615. C-0007-4: 6 images at load; 12 covers per page of results.
+CSS 87,248 (shell 38,934 is a full copy of the home prototype CSS; the build ships only used rules) · JS 45,190 · fonts 51,124 · HTML 30,615. C-0007-4: 6 images at load; 12 covers per page of results.
 
 ## 4. Contact ≤ 2 taps
 Header Contact → sheet → 4 channels (measured on work.html), and the closing banner.

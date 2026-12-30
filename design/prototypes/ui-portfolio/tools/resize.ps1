@@ -22,8 +22,12 @@ $rows = New-Object System.Collections.Generic.List[string]
 foreach ($n in $fourFive.Split(',')) { $rows.Add("$n|4x5|0.5|0.5|320,480,828") }
 foreach ($n in $whole.Split(',')) { $rows.Add("$n|orig|0.5|0.5|640,828,1280") }
 foreach ($n in $poster.Split(',')) { $rows.Add("$n|16x9|0.5|0.45|640,828,1280,1920") }
+# Portrait (2:3) whole-frame crops for the full-bleed portrait test (S2-014 rework, DEF-S2-014-01). The demo set has no
+# portrait originals, so a centred 2:3 crop of a CC0 original stands in for a portrait frame (labelled on the page).
+$portrait = 'event-lamp-flame-dark'
+foreach ($n in $portrait.Split(',')) { $rows.Add("$n|2x3|0.5|0.5|640,828,1280") }
 foreach ($n in $wm.Split(',')) { $rows.Add("$n|wm|0.5|0.5|1080,1920"); $rows.Add("$n|og|0.5|0.5|1200") }
-$ratio = @{ '4x5' = 0.8; '16x9' = 16/9; '21x9' = 21/9; 'og' = 1200/630 }
+$ratio = @{ '2x3' = 2/3; '4x5' = 0.8; '16x9' = 16/9; '21x9' = 21/9; 'og' = 1200/630 }
 $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
 $log = New-Object System.Collections.Generic.List[string]
 $log.Add('file,width,height,bytes,jpeg_quality,source,crop_aspect,focal_x,focal_y,dominant')

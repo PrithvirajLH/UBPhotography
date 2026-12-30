@@ -1,6 +1,6 @@
 # story.media — layouts and states
 
-Spec version: **ui-portfolio-v1** (S2-014, attempt 1), draft for creative review. Specimen: `design/prototypes/ui-portfolio/s-story-media.html`. Component: `components/matted-print.md`. Chapterable in project docs.
+Spec version: **ui-portfolio-v1.1** (S2-014 rework attempt 2: full-bleed fill and portrait behaviour, DEF-S2-014-01; was ui-portfolio-v1), draft for creative review. Specimen: `design/prototypes/ui-portfolio/s-story-media.html`. Component: `components/matted-print.md`. Chapterable in project docs.
 
 ## 1. Fields (content model §4.3 #9)
 `items` (1–3 MediaRef, image or film video; **P**), `caption_display` (`below` · `none`; PD-008 removed `overlay`, upcast to `below`). Each item brings `alt_text`, `caption`, `credit`, `focal_point`, `crops`.
@@ -17,7 +17,16 @@ Spec version: **ui-portfolio-v1** (S2-014, attempt 1), draft for creative review
 | **pair** (2) | 2 × 4:5, mat 8, gutter 12 (photos 118 wide) | 2 × 169 (photos 153 × 191) | gutter 16 | cols 2–11, gutter 24 | as 1024 |
 | **triptych** (3) | **1 + 2**: first print full width (4:5), two below as a pair | same (first 350, then 2 × 169) | 3 in a row, gutter 16 | 3 across cols 1–12, gutter 24 | as 1024 |
 
-- **Full-bleed height cap:** the whole-frame print never exceeds the viewport under the header and the chip bar: `max-height: calc(100svh − 200px)`; a wide frame keeps the container width, a tall frame narrows and centres (mat shrink-wraps). So a landscape at 1440 × 900 is 1050 × 700, not 1344 × 896.
+- **Full-bleed is the whole frame, never cropped, and fills its track** (v1.1, DEF-S2-014-01). The 4:5 print rule does not apply to it (`.mat:not(.sm-wide)`). The mat's width is `min(track, (100svh − 200px) × ratio + 2 × mat)`, where ratio = the media item's width / height, and the photo fills the mat at its own ratio. So a landscape frame always takes the full track; it narrows only when its height would exceed the viewport under the header and the chip bar (100svh − 200 px), and a portrait frame narrows to the height cap and centres. **The layout width comes from CSS only; the `sizes` attribute never sets it.** Measured (`design/prototypes/ui-portfolio/screenshots/fullbleed.json`; 0 crops, rendered ratio = intrinsic ratio everywhere):
+
+  | Viewport | Landscape 3:2 photo (mat) | Portrait 2:3 photo (mat) | File at DPR 1 / 2.75 (landscape) |
+  |---|---|---|---|
+  | 320 × 568 | 296 × 197 (320) | 245 × 368 (269, height-capped) | 640 / 828 |
+  | 390 × 844 | **366 × 244** (390) | 366 × 549 (390) | 640 / 828 |
+  | 768 × 1024 | 736 × 491 (768) | 549 × 824 (581, height-capped) | 828 / 1280 |
+  | 1024 × 768 | 852 × 568 (888, height-capped) | 379 × 568 (415) | 1280 / 1280 |
+  | 1440 × 900 | **1050 × 700** (1086, height-capped) | 467 × 700 (503) | 1280 / 1280 |
+  | 1920 × 1080 | 1308 × 872 (1344, container) | 587 × 880 (623) | 1280 / 1280 (production ladder adds 1920 w) |
 - **Triptych at 390 is "1 + 2", not 3 × 109** (matted-print.md lists 3 × 109). Three 93 px photographs are too small to read on a phone; the 1 + 2 arrangement keeps every photo ≥ 153 px wide. Raised as **CR-4** for the design-system owner (S2-020); the DOM order is unchanged.
 - **offset-left/right at < 1024 equal inset** (as matted-print.md says); the asymmetry is a desktop composition.
 
@@ -45,7 +54,7 @@ First section of a chapter: chapter heading block above the prints (text.block.m
 
 ## 6. Responsive images
 - 4:5 prints: focal-point crop (`crops["4:5"]` or `focal_point`), `sizes="(min-width:1024px) 42vw, (min-width:768px) 75vw, 300px"` (pair 45vw/30vw; triptych first item full). **The 300px below 768 is a deliberate density cap**: a DPR 2.75 phone fetches the 828 w (ADR-0014 ≤ 100 KB), not 1080 w; 828 for a 326 px print is 2.5×, visually identical on phones (measured page weights in `pages/project/README.md` §6).
-- Full-bleed: whole frame, `sizes="(min-width:1440px) 1344px, (min-width:768px) calc(100vw - 24px), 300px"`.
+- Full-bleed: whole-frame ladder; `sizes` states the real rendered width at ≥ 768, including the height cap: `(min-width:1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * R)), (min-width:768px) min(calc(100vw - 32px), calc((100vh - 200px) * R)), 300px` with R = the item's width / height written by the renderer (1308 = 1344 container − 2 × 18 mat; 132 = 2 × 48 margin + 2 × 18 mat; 32 = 2 × 16 mat). Below 768 the 300px is the same density cap as the 4:5 prints (it picks the 828 w file for a 366 px photo at DPR 2.75: 2.26 device px per CSS px); it is a file choice only, the layout is CSS.
 - **Open question OQ-1** (pipeline): if 4:5 crops are drawn with `object-position` from the shared landscape ladder (C-0008-6, no extra encode), a 326 × 408 crop at DPR 2.75 needs a source ≥ 1122 px tall, i.e. the 1920 w landscape file (~200 KB). The prototype uses true 4:5 encodes. The planner/builder should decide between per-aspect encodes and height-aware `sizes` before S3-010.
 
 ## 7. Content limits

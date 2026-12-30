@@ -1,6 +1,6 @@
 # films.index — layouts and states
 
-Spec version: **ui-portfolio-v1** (S2-014, attempt 1), draft for creative review. Specimen: `design/prototypes/ui-portfolio/s-films-index.html`; template: `films.html` (feature-first, ink). Player states: `design/ui/pages/films/player-states.md`.
+Spec version: **ui-portfolio-v1.1** (S2-014 rework attempt 2: feature pill in the label column at ≥ 1024, DEF-S2-014-08), draft for creative review. Specimen: `design/prototypes/ui-portfolio/s-films-index.html`; template: `films.html` (feature-first, ink). Player states: `design/ui/pages/films/player-states.md`.
 
 ## 1. Fields (content model §4.3 #7)
 `heading` (T1 80, default "Films"), `intro` (T2 400/6), `limit` (int 1–50; used when the section appears on Home). Items: projects with `show_in_films = true`, in Work order; each item is that project's first `film`-role video (its `film.feature`, or the first film item in its media).
@@ -10,7 +10,7 @@ Spec version: **ui-portfolio-v1** (S2-014, attempt 1), draft for creative review
 ## 2. Layouts (390 designed first)
 | Layout | 320 | 390 (origin) | 768 | 1024 | 1440 / 1920 |
 |---|---|---|---|---|---|
-| **feature-first** (Films default) | feature: full-width 16:9 poster in a 12 mat (poster 296 × 166), Play pill and wall label below; then cards in one column | feature poster 366 × 206; cards one column, poster 326 × 183 | feature full width; cards 2 columns | feature poster cols 1–8 (mat 18), wall label cols 9–12 bottom-aligned; cards 3 columns | as 1024 |
+| **feature-first** (Films default) | feature: full-width 16:9 poster in a 12 mat (poster 296 × 166), Play pill and wall label below; then cards in one column | feature poster 366 × 206; cards one column, poster 326 × 183 | feature full width; cards 2 columns | feature poster cols 1–8 (mat 18); cols 9–12 bottom-aligned hold the **Play pill first**, then the wall label (v1.1, DEF-S2-014-08: at 1440 × 900 the pill sits at y ≈ 525–580, in the first viewport, beside the poster, never on it); cards 3 columns | as 1024 |
 | **grid** | one column of film cards | one column | 2 columns | 3 columns | as 1024 |
 | **list** | rows 96 tall: number · title + "Film · 3:20 · from No. 01" · 96 × 62 poster thumb (16:9 in a 4 mat) | same | thumb 128 × 80 | 12-col row, thumb cols 11–12 | same |
 

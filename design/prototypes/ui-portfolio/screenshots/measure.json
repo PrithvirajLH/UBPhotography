@@ -1,6 +1,6 @@
 {
  "base": "http://127.0.0.1:4185/",
- "when": "2026-12-18T14:27:28.638Z",
+ "when": "2026-12-30T16:42:59.036Z",
  "playwright": "1.66.0 chromium (desktop emulation)",
  "overflow": {
   "checks": 171,
@@ -1243,11 +1243,11 @@
  },
  "weight": {
   "work.html@dpr1": {
-   "totalBytes": 294438,
+   "totalBytes": 300547,
    "byType": {
     "document": 30615,
-    "stylesheet": 85039,
-    "script": 41290,
+    "stylesheet": 87248,
+    "script": 45190,
     "font": 51124,
     "image": 86370
    },
@@ -1280,11 +1280,11 @@
    ]
   },
   "collection.html@dpr1": {
-   "totalBytes": 280097,
+   "totalBytes": 286259,
    "byType": {
-    "document": 30400,
-    "stylesheet": 85039,
-    "script": 41290,
+    "document": 30453,
+    "stylesheet": 87248,
+    "script": 45190,
     "font": 51124,
     "image": 72244
    },
@@ -1299,12 +1299,12 @@
      14213
     ],
     [
-     "assets/img/landscape-desert-dunes-blue-sky-4x5-320.jpg",
-     14795
-    ],
-    [
      "assets/img/landscape-chandrashila-stone-hut-4x5-320.jpg",
      14354
+    ],
+    [
+     "assets/img/landscape-desert-dunes-blue-sky-4x5-320.jpg",
+     14795
     ],
     [
      "assets/img/landscape-coastal-town-sepia-sky-4x5-320.jpg",
@@ -1313,11 +1313,11 @@
    ]
   },
   "project.html@dpr1": {
-   "totalBytes": 422173,
+   "totalBytes": 428397,
    "byType": {
-    "document": 56884,
-    "stylesheet": 85039,
-    "script": 41290,
+    "document": 56999,
+    "stylesheet": 87248,
+    "script": 45190,
     "font": 51124,
     "image": 187836
    },
@@ -1352,12 +1352,12 @@
      13188
     ],
     [
-     "assets/img/texture-dark-leaves-4x5-320.jpg",
-     13884
-    ],
-    [
      "assets/img/product-wire-wrapped-pendant-4x5-320.jpg",
      13774
+    ],
+    [
+     "assets/img/texture-dark-leaves-4x5-320.jpg",
+     13884
     ],
     [
      "assets/img/texture-submerged-wood-4x5-320.jpg",
@@ -1370,11 +1370,11 @@
    ]
   },
   "films.html@dpr1": {
-   "totalBytes": 395468,
+   "totalBytes": 401573,
    "byType": {
-    "document": 22998,
-    "stylesheet": 85039,
-    "script": 41290,
+    "document": 22994,
+    "stylesheet": 87248,
+    "script": 45190,
     "font": 51124,
     "image": 195017
    },
@@ -1385,20 +1385,20 @@
      39970
     ],
     [
-     "assets/img/architecture-jal-mahal-jaipur-16x9-640.jpg",
-     36997
-    ],
-    [
      "assets/img/landscape-gurudongmar-lake-peaks-16x9-640.jpg",
      37538
+    ],
+    [
+     "assets/img/event-firework-burst-night-16x9-640.jpg",
+     16766
     ],
     [
      "assets/img/event-paper-lanterns-canopy-16x9-640.jpg",
      39903
     ],
     [
-     "assets/img/event-firework-burst-night-16x9-640.jpg",
-     16766
+     "assets/img/architecture-jal-mahal-jaipur-16x9-640.jpg",
+     36997
     ],
     [
      "assets/img/landscape-clouds-over-forest-hills-16x9-640.jpg",
@@ -1407,11 +1407,11 @@
    ]
   },
   "work.html@dpr2.75": {
-   "totalBytes": 726431,
+   "totalBytes": 732540,
    "byType": {
     "document": 30615,
-    "stylesheet": 85039,
-    "script": 41290,
+    "stylesheet": 87248,
+    "script": 45190,
     "font": 51124,
     "image": 518363
    },
@@ -1444,11 +1444,11 @@
    ]
   },
   "collection.html@dpr2.75": {
-   "totalBytes": 684516,
+   "totalBytes": 690678,
    "byType": {
-    "document": 30400,
-    "stylesheet": 85039,
-    "script": 41290,
+    "document": 30453,
+    "stylesheet": 87248,
+    "script": 45190,
     "font": 51124,
     "image": 476663
    },
@@ -1477,11 +1477,11 @@
    ]
   },
   "project.html@dpr2.75": {
-   "totalBytes": 873055,
+   "totalBytes": 879279,
    "byType": {
-    "document": 56884,
-    "stylesheet": 85039,
-    "script": 41290,
+    "document": 56999,
+    "stylesheet": 87248,
+    "script": 45190,
     "font": 51124,
     "image": 638718
    },
@@ -1516,12 +1516,12 @@
      28972
     ],
     [
-     "assets/img/product-wire-wrapped-pendant-4x5-480.jpg",
-     29336
-    ],
-    [
      "assets/img/texture-dark-leaves-4x5-480.jpg",
      29817
+    ],
+    [
+     "assets/img/product-wire-wrapped-pendant-4x5-480.jpg",
+     29336
     ],
     [
      "assets/img/texture-submerged-wood-4x5-480.jpg",
@@ -1534,11 +1534,11 @@
    ]
   },
   "films.html@dpr2.75": {
-   "totalBytes": 602630,
+   "totalBytes": 608735,
    "byType": {
-    "document": 22998,
-    "stylesheet": 85039,
-    "script": 41290,
+    "document": 22994,
+    "stylesheet": 87248,
+    "script": 45190,
     "font": 51124,
     "image": 402179
    },
@@ -1553,16 +1553,16 @@
      94487
     ],
     [
-     "assets/img/event-firework-burst-night-16x9-828.jpg",
-     26820
+     "assets/img/landscape-gurudongmar-lake-peaks-16x9-828.jpg",
+     86515
     ],
     [
      "assets/img/architecture-jal-mahal-jaipur-16x9-828.jpg",
      65577
     ],
     [
-     "assets/img/landscape-gurudongmar-lake-peaks-16x9-828.jpg",
-     86515
+     "assets/img/event-firework-burst-night-16x9-828.jpg",
+     26820
     ],
     [
      "assets/img/landscape-clouds-over-forest-hills-16x9-828.jpg",
@@ -1577,56 +1577,56 @@
    "cls": "ratio-45",
    "url": "wedding-hands-held-ceremony-4x5-320.jpg",
    "size": 128000,
-   "startTime": 72
+   "startTime": 64
   },
   "collection.html@dpr1": {
    "tag": "IMG",
    "cls": "",
    "url": "landscape-tea-hill-munnar-4x5-320.jpg",
    "size": 128000,
-   "startTime": 64
+   "startTime": 60
   },
   "project.html@dpr1": {
    "tag": "IMG",
    "cls": "",
    "url": "wedding-hands-held-ceremony-4x5-320.jpg",
    "size": 128000,
-   "startTime": 84
+   "startTime": 72
   },
   "films.html@dpr1": {
    "tag": "IMG",
    "cls": "film-poster",
    "url": "wedding-hands-held-ceremony-16x9-640.jpg",
    "size": 75224,
-   "startTime": 76
+   "startTime": 64
   },
   "work.html@dpr2.75": {
    "tag": "IMG",
    "cls": "ratio-45",
    "url": "wedding-hands-held-ceremony-4x5-828.jpg",
    "size": 132682,
-   "startTime": 76
+   "startTime": 68
   },
   "collection.html@dpr2.75": {
    "tag": "IMG",
    "cls": "",
    "url": "landscape-tea-hill-munnar-4x5-828.jpg",
    "size": 167628,
-   "startTime": 68
+   "startTime": 60
   },
   "project.html@dpr2.75": {
    "tag": "IMG",
    "cls": "",
    "url": "wedding-hands-held-ceremony-4x5-828.jpg",
    "size": 167628,
-   "startTime": 100
+   "startTime": 72
   },
   "films.html@dpr2.75": {
    "tag": "IMG",
    "cls": "film-poster",
    "url": "wedding-hands-held-ceremony-16x9-828.jpg",
    "size": 75224,
-   "startTime": 68
+   "startTime": 60
   }
  },
  "tab": {

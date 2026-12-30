@@ -1,0 +1,866 @@
+[
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "320x568",
+  "dpr": 1,
+  "mat": [
+   320,
+   221
+  ],
+  "photo": [
+   296,
+   197.3
+  ],
+  "intrinsicRatio": 1.495,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 368,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-640.jpg",
+  "docScrollWidth": 320,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "320x568",
+  "dpr": 1,
+  "mat": [
+   269,
+   392
+  ],
+  "photo": [
+   245.3,
+   368
+  ],
+  "intrinsicRatio": 0.6659,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 368,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-640.jpg",
+  "docScrollWidth": 320,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "320x568",
+  "dpr": 1,
+  "mat": [
+   320,
+   221
+  ],
+  "photo": [
+   296,
+   197.3
+  ],
+  "intrinsicRatio": 1.495,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 368,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-640.jpg",
+  "docScrollWidth": 320,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "320x568",
+  "dpr": 2.75,
+  "mat": [
+   320,
+   221
+  ],
+  "photo": [
+   296,
+   197.3
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 368,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-828.jpg",
+  "docScrollWidth": 320,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "320x568",
+  "dpr": 2.75,
+  "mat": [
+   269,
+   392
+  ],
+  "photo": [
+   245.3,
+   368
+  ],
+  "intrinsicRatio": 0.6667,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 368,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-828.jpg",
+  "docScrollWidth": 320,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "320x568",
+  "dpr": 2.75,
+  "mat": [
+   320,
+   221
+  ],
+  "photo": [
+   296,
+   197.3
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 368,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-828.jpg",
+  "docScrollWidth": 320,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "390x844",
+  "dpr": 1,
+  "mat": [
+   390,
+   268
+  ],
+  "photo": [
+   366,
+   243.9
+  ],
+  "intrinsicRatio": 1.495,
+  "renderedRatio": 1.5007,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 644,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-640.jpg",
+  "docScrollWidth": 390,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "390x844",
+  "dpr": 1,
+  "mat": [
+   390,
+   573
+  ],
+  "photo": [
+   366,
+   549
+  ],
+  "intrinsicRatio": 0.6659,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 644,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-640.jpg",
+  "docScrollWidth": 390,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "390x844",
+  "dpr": 1,
+  "mat": [
+   390,
+   268
+  ],
+  "photo": [
+   366,
+   243.9
+  ],
+  "intrinsicRatio": 1.495,
+  "renderedRatio": 1.5007,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 644,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-640.jpg",
+  "docScrollWidth": 390,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "390x844",
+  "dpr": 2.75,
+  "mat": [
+   390,
+   268
+  ],
+  "photo": [
+   366,
+   243.9
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5007,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 644,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-828.jpg",
+  "docScrollWidth": 390,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "390x844",
+  "dpr": 2.75,
+  "mat": [
+   390,
+   573
+  ],
+  "photo": [
+   366,
+   549
+  ],
+  "intrinsicRatio": 0.6667,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 644,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-828.jpg",
+  "docScrollWidth": 390,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "390x844",
+  "dpr": 2.75,
+  "mat": [
+   390,
+   268
+  ],
+  "photo": [
+   366,
+   243.9
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5007,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 644,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-828.jpg",
+  "docScrollWidth": 390,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "768x1024",
+  "dpr": 1,
+  "mat": [
+   768,
+   522
+  ],
+  "photo": [
+   736,
+   490.5
+  ],
+  "intrinsicRatio": 1.502,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 824,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-828.jpg",
+  "docScrollWidth": 768,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "768x1024",
+  "dpr": 1,
+  "mat": [
+   581,
+   856
+  ],
+  "photo": [
+   549.3,
+   824
+  ],
+  "intrinsicRatio": 0.6663,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 824,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-640.jpg",
+  "docScrollWidth": 768,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "768x1024",
+  "dpr": 1,
+  "mat": [
+   768,
+   522
+  ],
+  "photo": [
+   736,
+   490.5
+  ],
+  "intrinsicRatio": 1.502,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 824,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-828.jpg",
+  "docScrollWidth": 768,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "768x1024",
+  "dpr": 2.75,
+  "mat": [
+   768,
+   522
+  ],
+  "photo": [
+   736,
+   490.5
+  ],
+  "intrinsicRatio": 1.502,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 824,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-1280.jpg",
+  "docScrollWidth": 768,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "768x1024",
+  "dpr": 2.75,
+  "mat": [
+   581,
+   856
+  ],
+  "photo": [
+   549.3,
+   824
+  ],
+  "intrinsicRatio": 0.6663,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 824,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-1280.jpg",
+  "docScrollWidth": 768,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "768x1024",
+  "dpr": 2.75,
+  "mat": [
+   768,
+   522
+  ],
+  "photo": [
+   736,
+   490.5
+  ],
+  "intrinsicRatio": 1.502,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 824,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-1280.jpg",
+  "docScrollWidth": 768,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "1024x768",
+  "dpr": 1,
+  "mat": [
+   888,
+   604
+  ],
+  "photo": [
+   852.3,
+   568
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 568,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-1280.jpg",
+  "docScrollWidth": 1024,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "1024x768",
+  "dpr": 1,
+  "mat": [
+   415,
+   604
+  ],
+  "photo": [
+   378.7,
+   568
+  ],
+  "intrinsicRatio": 0.6655,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 568,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-640.jpg",
+  "docScrollWidth": 1024,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "1024x768",
+  "dpr": 1,
+  "mat": [
+   888,
+   604
+  ],
+  "photo": [
+   852.3,
+   568
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 568,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-1280.jpg",
+  "docScrollWidth": 1024,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "1024x768",
+  "dpr": 2.75,
+  "mat": [
+   888,
+   604
+  ],
+  "photo": [
+   852.3,
+   568
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 568,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-1280.jpg",
+  "docScrollWidth": 1024,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "1024x768",
+  "dpr": 2.75,
+  "mat": [
+   415,
+   604
+  ],
+  "photo": [
+   378.7,
+   568
+  ],
+  "intrinsicRatio": 0.6655,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 568,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-1280.jpg",
+  "docScrollWidth": 1024,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "1024x768",
+  "dpr": 2.75,
+  "mat": [
+   888,
+   604
+  ],
+  "photo": [
+   852.3,
+   568
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 568,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-1280.jpg",
+  "docScrollWidth": 1024,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "1440x900",
+  "dpr": 1,
+  "mat": [
+   1086,
+   736
+  ],
+  "photo": [
+   1050.4,
+   700
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 700,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-1280.jpg",
+  "docScrollWidth": 1440,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "1440x900",
+  "dpr": 1,
+  "mat": [
+   503,
+   736
+  ],
+  "photo": [
+   466.7,
+   700
+  ],
+  "intrinsicRatio": 0.6657,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 700,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-640.jpg",
+  "docScrollWidth": 1440,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "1440x900",
+  "dpr": 1,
+  "mat": [
+   1086,
+   736
+  ],
+  "photo": [
+   1050.4,
+   700
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 700,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-1280.jpg",
+  "docScrollWidth": 1440,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "1440x900",
+  "dpr": 2.75,
+  "mat": [
+   1086,
+   736
+  ],
+  "photo": [
+   1050.4,
+   700
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 700,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-1280.jpg",
+  "docScrollWidth": 1440,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "1440x900",
+  "dpr": 2.75,
+  "mat": [
+   503,
+   736
+  ],
+  "photo": [
+   466.7,
+   700
+  ],
+  "intrinsicRatio": 0.6657,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 700,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-1280.jpg",
+  "docScrollWidth": 1440,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "1440x900",
+  "dpr": 2.75,
+  "mat": [
+   1086,
+   736
+  ],
+  "photo": [
+   1050.4,
+   700
+  ],
+  "intrinsicRatio": 1.5,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 700,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-1280.jpg",
+  "docScrollWidth": 1440,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "1920x1080",
+  "dpr": 1,
+  "mat": [
+   1344,
+   908
+  ],
+  "photo": [
+   1308,
+   871.7
+  ],
+  "intrinsicRatio": 1.5017,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 880,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-1280.jpg",
+  "docScrollWidth": 1920,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "1920x1080",
+  "dpr": 1,
+  "mat": [
+   623,
+   916
+  ],
+  "photo": [
+   586.7,
+   880
+  ],
+  "intrinsicRatio": 0.6659,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 880,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-640.jpg",
+  "docScrollWidth": 1920,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "1920x1080",
+  "dpr": 1,
+  "mat": [
+   1344,
+   908
+  ],
+  "photo": [
+   1308,
+   871.7
+  ],
+  "intrinsicRatio": 1.5017,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 880,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-1280.jpg",
+  "docScrollWidth": 1920,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1",
+  "kind": "landscape",
+  "viewport": "1920x1080",
+  "dpr": 2.75,
+  "mat": [
+   1344,
+   908
+  ],
+  "photo": [
+   1308,
+   871.7
+  ],
+  "intrinsicRatio": 1.5017,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 880,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "architecture-jal-mahal-jaipur-1280.jpg",
+  "docScrollWidth": 1920,
+  "cropped": false
+ },
+ {
+  "page": "s-story-media.html",
+  "id": "m1p",
+  "kind": "portrait",
+  "viewport": "1920x1080",
+  "dpr": 2.75,
+  "mat": [
+   623,
+   916
+  ],
+  "photo": [
+   586.7,
+   880
+  ],
+  "intrinsicRatio": 0.6659,
+  "renderedRatio": 0.6667,
+  "objectFit": "cover",
+  "aspect": "1280 / 1920",
+  "heightCap": 880,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 0.6667)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 0.6667)), 300px",
+  "currentSrc": "event-lamp-flame-dark-2x3-1280.jpg",
+  "docScrollWidth": 1920,
+  "cropped": false
+ },
+ {
+  "page": "project.html",
+  "id": "s-sangeet",
+  "kind": "landscape (project Sangeet)",
+  "viewport": "1920x1080",
+  "dpr": 2.75,
+  "mat": [
+   1344,
+   908
+  ],
+  "photo": [
+   1308,
+   871.7
+  ],
+  "intrinsicRatio": 1.5017,
+  "renderedRatio": 1.5006,
+  "objectFit": "cover",
+  "aspect": "1280 / 853",
+  "heightCap": 880,
+  "sizes": "(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * 1.5006)), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * 1.5006)), 300px",
+  "currentSrc": "event-paper-lanterns-canopy-1280.jpg",
+  "docScrollWidth": 1920,
+  "cropped": false
+ }
+]

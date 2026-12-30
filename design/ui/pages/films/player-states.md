@@ -1,6 +1,6 @@
 # Film player states (S2-014, ui-portfolio-v1)
 
-- **Status:** draft for creative review. Motion: `design/motion/portfolio.md` §4 F1–F7 (approved, followed as written). Sections: `../../sections/film.feature.md`, `films.index.md`; viewer film item: `../project/viewer.md` §4. Builder task: S3-012.
+- **Status:** draft for creative review, **v1.1 (S2-014 rework attempt 2)**. Delta from v1: §3 "Announced" column aligned with portfolio.md F2 (no live region on loading) and F4 (error text in a polite region; no announcement on ended); error focus rule stated (DEF-S2-014-02, -05); §7 viewer film item states added (DEF-S2-014-03). Motion: `design/motion/portfolio.md` §4 F1–F7 (approved, followed as written). Sections: `../../sections/film.feature.md`, `films.index.md`; viewer film item: `../project/viewer.md` §4. Builder task: S3-012.
 - **Prototype:** `design/prototypes/ui-portfolio/film-states.html` shows all eight states side by side (390 first); the live facade is on `films.html` and `project.html` (Baraat). `?filmfail=1` makes Play fail. No licensed demo video exists: "playing" shows the poster as a labelled stand-in frame.
 
 ## 1. Rules
@@ -22,13 +22,13 @@ Captions show in the band below the picture (never burned over the image); in na
 | State | What is shown | Control names | Focus | Announced |
 |---|---|---|---|---|
 | **1 poster (facade)** | poster print; pill "( ● Play film 2:40 )" below | pill: "Play film 2:40" | — | — |
-| **2 loading** | poster stays; pill label "Loading film", disc static | `aria-disabled="true"` (stays focusable) | stays on the pill | "Loading film" (polite) |
+| **2 loading** | poster stays; pill label "Loading film", disc static | `aria-disabled="true"` (stays focusable) | stays on the pill | **nothing** (F2: no live region; the pill's new name is read on the next focus or virtual-cursor pass) |
 | **3 playing** | picture replaces poster; bar and band appear | "Pause film", "Captions" (pressed?), "Mute", "Full screen", slider "Seek" | moves to **Pause** if it was on the pill (F3) | — |
 | **4 paused** | last frame; bar stays | "Play film" | unchanged | — |
 | **5 captions on** | cue text in the band; CC shows a 2 px `sindoor.lamp` underline | "Captions", `aria-pressed="true"` | unchanged | — |
 | **5b captions off** | band empty (height kept, no shift) | `aria-pressed="false"` | — | — |
-| **6 ended** | last frame stays (no auto replay, no "up next"); seek at 100 % | "Play film again" | unchanged | "Film ended" |
-| **7 error** | poster returns; text below: "This film could not be played. Check your connection and try again." + line button **Try again**; transcript link stays | "Try again" | moves to Try again | the error text (assertive once) |
+| **6 ended** | last frame stays (no auto replay, no "up next"); seek at 100 % | "Play film again" | unchanged (F4) | nothing (F4; the toggle's new name is read on the next pass) |
+| **7 error** | poster returns; text below: "This film could not be played. Check your connection and try again." + line button **Try again**; transcript link stays | "Try again" | the pill is hidden in this state, so focus moves to **Try again** if it was on the pill (or had dropped to `body`); otherwise it stays where the visitor put it (F3's `moveFocusIfStill` rule; F4 "focus stays on the control used" cannot apply to a removed control) | "This film could not be played." written once into the facade's **polite** status region (present and empty from load, visually hidden; F4) |
 | **8 YouTube facade** (beyond the Mux cap) | owner's poster (never a YouTube thumbnail); pill; note "Plays from YouTube (youtube-nocookie.com). Nothing loads from YouTube until you press Play." | pill described by the note | — | — |
 
 After Play on a YouTube item the `youtube-nocookie.com` iframe replaces the poster with YouTube's own controls (our bar is not shown; captions follow YouTube's CC). Focus moves into the iframe.
@@ -41,3 +41,13 @@ The bar and band add about 131 px at 390 under the picture when Play is pressed 
 
 ## 6. Contrast (ink)
 Controls and time 14.86:1 · muted time 8.00:1 · seek fill and CC indicator `sindoor.lamp` 6.23:1 (non-text ≥ 3:1) · pill label on paper `--text` 14.86:1, sindoor disc vs paper ≥ 3:1 · focus ring light on ink 14.86:1, drawn inset inside the mat so it is never clipped.
+
+## 7. Viewer film item (`../project/viewer.md` §4; pill position pending CR-1)
+| State | Nav-row centre slot | Photo area | Focus | Announced |
+|---|---|---|---|---|
+| poster | Play film pill "Play film 0:42" (inside the slot: max width = row − 2 × 56 − 16, never over Prev/Next) | poster, whole | — | slide region "Film 9 of 15: <title>" (on arrival) |
+| loading | same pill, label "Loading film", `aria-disabled`, static muted disc (F2) | poster unchanged | stays on the pill | nothing (F2) |
+| playing | the pill is replaced **in the same slot** by a 3-button group "Film controls": Pause film / Play film, Captions (`aria-pressed`), Full screen; 44 × 44 each, 8 apart (148 px, fits 320) | the picture (prototype: the poster as a stand-in frame, credit tag "Stand-in frame") | moves to Pause if it was on the pill (F3) | nothing |
+| paused / captions | toggles as §3 | | unchanged | nothing |
+| step away | slot re-renders for the next item; the film pauses (V7) | next item | stays on the control used | slide region as usual |
+Prototype: `project.html?viewer=g-reception:8&vfilm=loading` / `&vfilm=playing`; captures `ui-portfolio-viewer-film{,-loading,-playing}-{320x568,390,1440}.png`.

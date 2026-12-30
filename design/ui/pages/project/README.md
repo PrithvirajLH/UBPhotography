@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **ui-portfolio-v1** (S2-014 attempt 1): draft for independent creative review. Not self-approved. |
+| Status | **ui-portfolio-v1.1** (S2-014 rework attempt 2, after REV-S2-014-01): draft for independent creative review. Not self-approved. Delta: full-bleed whole frame (DEF-01), film error focus (DEF-02), viewer film states (DEF-03), lows DEF-07–10; CR-2/3/4/7 accepted and applied in this prototype and these specs (the design-system component edits are routed to the ds patch) |
 | Direction | D1 Salon (UD-003), palette `salon`, accent `sindoor`; design system **ds-v1.1** (not modified) |
 | Motion authority | `design/motion/portfolio.md` at 67ddcb4 (approved; §0.2 tier contract) and `variants.md` §3 at bff462f. Not modified |
 | Prototype | `design/prototypes/ui-portfolio/project.html` (six chapters), `project-2ch.html`, `project-12ch.html`. Run `node design/prototypes/ui-portfolio/serve.mjs` → http://127.0.0.1:4185/ |
@@ -20,7 +20,7 @@ Placeholder content (G-10): every brand fact, caption, credit role, chapter labe
 | 3 | `story.media` | inset | wall | **1 Haldi** | spices flat lay |
 | 4 | `text.block` | narrow | wall | Haldi | one paragraph |
 | 5 | `story.media` | pair | wall | **2 Mehendi** | mehndi plate · wreath |
-| 6 | `story.media` | full-bleed | wall | **3 Sangeet** | lanterns (whole frame) |
+| 6 | `story.media` | full-bleed | wall | **3 Sangeet** | lanterns (whole frame: 366 × 244 at 390, 1050 × 700 at 1440 × 900; v1 cropped it to 4:5, DEF-01) |
 | 7 | `gallery.grid` | filmstrip | wall | Sangeet | 5 photographs |
 | 8 | `film.feature` | inset | ink | **4 Baraat** | "A night of small flames" (Mux) |
 | 9 | `story.media` | triptych | wall | **5 Pheras** | rings · two bouquets |
@@ -101,8 +101,8 @@ Measured at 390 × 844, cold cache, no scrolling, prototype JPEG stand-ins (AVIF
 
 | Template | DPR | Total at load | Images at load (count) | Images bytes | Fonts | CSS | JS | HTML |
 |---|---|---|---|---|---|---|---|---|
-| project.html | 1 | 422,173 B | 11 | 187,836 | 51,124 | 85,039 | 41,290 | 56,884 |
-| project.html | 2.75 | **873,055 B** (≤ 921,600 = 900 KB) | 11 | 638,718 | 51,124 | 85,039 | 41,290 | 56,884 |
+| project.html | 1 | 428,397 B | 11 | 187,836 | 51,124 | 87,248 | 45,190 | 56,999 |
+| project.html | 2.75 | **879,279 B** (≤ 921,600 = 900 KB) | 11 | 638,718 | 51,124 | 87,248 | 45,190 | 56,999 |
 
 - The 11 images at load are the hero (828 w), the Haldi, Mehendi and Sangeet prints (828 w each), the 5 filmstrip thumbs (480 w) and the film poster (828 w): Chromium fetches lazy images within its load-distance margin. The 15 Reception tiles and the next-story cover load on scroll.
 - **Density cap rule:** below 768, full-width prints declare `sizes` of `300px` so a DPR 2.75 phone takes the 828 w rung (≤ 100 KB), not 1080 w (`story.media.md` §6). Without it the template measured 979,900 B at load (over the ceiling).

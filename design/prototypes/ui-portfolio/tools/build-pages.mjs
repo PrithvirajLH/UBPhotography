@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const csv = readFileSync(join(root, 'assets', 'renditions.csv'), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1).map((l) => l.split(','));
 const R = {};
 for (const [file, w, h, bytes, , , asp, , , dom] of csv) {
-  const name = file.replace(/(-4x5|-16x9|-wm|-og)?-\d+\.jpg$/, '');
+  const name = file.replace(/(-4x5|-2x3|-16x9|-wm|-og)?-\d+\.jpg$/, '');
   R[name] ??= { dom };
   (R[name][asp] ??= []).push({ w: +w, h: +h, bytes: +bytes, file });
 }
@@ -299,9 +299,9 @@ const filmFacade = (f, { id, state = 'poster', sizes = '(min-width: 1440px) 1100
     </div>
     <div class="film-under">
       <button class="play-pill film-pill" type="button" data-film-play aria-describedby="${id}-yt"><span class="pi">${I.play}</span><span class="pl" data-pill-label>Play film ${f.dur}</span></button>
-      <p class="film-status t-fine" role="status" data-film-status></p>
+      <p class="film-status vh" role="status" data-film-status></p>
       ${yt ? `<p class="film-yt t-fine" id="${id}-yt">Plays from YouTube (youtube-nocookie.com). Nothing loads from YouTube until you press Play.</p>` : `<span hidden id="${id}-yt"></span>`}
-      <p class="film-err t-fine" data-film-err>This film could not be loaded. Check your connection and try again. <button class="btn-text" type="button" data-film-retry>Try again</button></p>
+      <p class="film-err t-fine" data-film-err>This film could not be played. Check your connection and try again. <button class="btn-text" type="button" data-film-retry>Try again</button></p>
     </div>
   </div>`;
 };
@@ -350,22 +350,28 @@ const TEXT = [
   'This paragraph stands in for the owner’s own words about the day: what mattered, who was there and how the light changed. It is written at reading size, 17 px at 390, and never set over a photograph.',
   'A third paragraph shows the measure: lines stay under 64 characters, so long passages remain comfortable on a phone held in one hand.',
 ];
-const textBlock = ({ layout = 'standard', theme = 'wall', id = 'tb', heading = 'About this story', level = 2, paras = 2, chapter = null } = {}) => {
+const textBlock = ({ layout = 'standard', theme = 'wall', id = 'tb', heading = 'About this story', level = 2, paras = 2, chapter = null, text = null } = {}) => {
   const hTag = chapter ? 'h3' : `h${level}`;
   return `<section id="${id}" class="text-block tb--${layout}" data-surface="${theme}" aria-labelledby="${chapter ? `chapter-${chapter.ch.anchor}` : `${id}-h`}"${chapter ? ' data-chapter-start' : ''}>
   ${chapter ? chapterHead(chapter.ch, chapter.k, chapter.total) : ''}
-  <div class="tb-in">${heading ? `<${hTag} id="${id}-h" class="${hTag === 'h2' ? 't-m' : 't-s'} tb-h">${esc(heading)}</${hTag}>` : ''}<div class="tb-body">${TEXT.slice(0, paras).map((p) => `<p>${p}</p>`).join('')}</div></div>
+  <div class="tb-in">${heading ? `<${hTag} id="${id}-h" class="${hTag === 'h2' ? 't-m' : 't-s'} tb-h">${esc(heading)}</${hTag}>` : ''}<div class="tb-body">${(text || TEXT).slice(0, paras).map((p) => `<p>${p}</p>`).join('')}</div></div>
 </section>`;
 };
 
 // ---------- 5. story.media (full-bleed | inset | offset-left | offset-right | pair | triptych) ----------
-const storyMedia = ({ layout = 'inset', theme = 'wall', id = 'sm', items = ['product-spices-flatlay-dark'], captions = 'below', chapter = null, eager = false } = {}) => {
+const storyMedia = ({ layout = 'inset', theme = 'wall', id = 'sm', items = ['product-spices-flatlay-dark'], captions = 'below', chapter = null, eager = false, portrait = false } = {}) => {
   const n = items.length;
   const pos = n === 2 ? ['Left', 'Right'] : n === 3 ? ['First', 'Second', 'Third'] : [''];
   let prints;
   if (layout === 'full-bleed') {
-    const O = largest(items[0], 'orig');
-    prints = `<div class="mat sm-wide"><img style="--wait:${R[items[0]].dom}" src="assets/img/${pick(items[0], 'orig', 828).file}" srcset="${srcset(items[0], 'orig')}" sizes="(min-width: 1440px) 1344px, (min-width: 768px) calc(100vw - 24px), 300px" width="${O.w}" height="${O.h}" alt="${esc(ALT(items[0]))}"${eager ? '' : ' loading="lazy"'} decoding="async"></div>`;
+    // Whole frame (orig ladder, or the 2x3 portrait stand-in). Layout width is set by CSS (--ar + height cap); sizes only
+    // chooses the file: >= 768 the real rendered width (track, container, or height cap x ratio); < 768 a 300px density
+    // cap so a DPR 2.75 phone takes the 828 w rung (story.media.md §6). DEF-S2-014-01.
+    const asp = portrait ? '2x3' : 'orig';
+    const O = largest(items[0], asp);
+    const ar = (O.w / O.h).toFixed(4);
+    const sizes = `(min-width: 1024px) min(1308px, calc(100vw - 132px), calc((100vh - 200px) * ${ar})), (min-width: 768px) min(calc(100vw - 32px), calc((100vh - 200px) * ${ar})), 300px`;
+    prints = `<div class="mat sm-wide" style="--ar:${O.w} / ${O.h}"><img style="--wait:${R[items[0]].dom}" src="assets/img/${pick(items[0], asp, 828).file}" srcset="${srcset(items[0], asp)}" sizes="${sizes}" width="${O.w}" height="${O.h}" alt="${esc(ALT(items[0]))}${portrait ? ' (portrait crop, layout test)' : ''}"${eager ? '' : ' loading="lazy"'} decoding="async"></div>`;
   } else {
     const sz = n === 1 ? '(min-width: 1024px) 42vw, (min-width: 768px) 75vw, (min-width: 768px) calc(100vw - 64px), 300px' : n === 2 ? '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 45vw' : '(min-width: 1024px) 24vw, (min-width: 768px) 30vw, 45vw';
     prints = items.map((it, k) => `<div class="mat sm-p sm-p${k + 1}">${imgTag(it, '4x5', n === 3 && k === 0 ? '(min-width: 1024px) 24vw, (min-width: 768px) 30vw, (min-width: 768px) calc(100vw - 64px), 300px' : sz, { cls: 'ratio-45', eager })}</div>`).join('');
@@ -513,7 +519,7 @@ pages.push(page('work-empty.html', 'Work (empty state)', [workIndex({ id: 'wi', 
 const LAND = ['landscape-manali-forested-peaks', 'landscape-clouds-over-forest-hills', 'landscape-gurudongmar-lake-peaks', 'landscape-chandrashila-stone-hut', 'landscape-coastal-town-sepia-sky', 'landscape-desert-dunes-blue-sky', 'texture-rippled-dunes-monochrome'];
 pages.push(page('collection.html', 'Collection: Landscapes and travel', [
   storyHero({ s: { ...S(4), img: 'landscape-tea-hill-munnar', cat: 'Collection' }, title: 'Landscapes and travel', kicker: `Collection iii · 4 stories ${PH()}`, sub: `Hills, high water and open sky. ${PH('Placeholder intro')}` }).replace(/<span class="no">No\. 04<\/span> · Collection/, '<span class="no">iii</span> · Collection'),
-  textBlock({ id: 'c-intro', layout: 'narrow', heading: '', paras: 1 }),
+  textBlock({ id: 'c-intro', layout: 'narrow', heading: '', paras: 1, text: [`This paragraph stands in for the owner’s introduction to the landscape work: the places, the seasons and the patience the pictures took. ${PH('Placeholder collection intro')}`] }),
   collectionProjects({ layout: 'grid' }),
   galleryGrid({ id: 'g-land', layout: 'masonry', heading: 'Selected photographs', items: LAND }),
   contactCta({ layout: 'banner', id: 'contact', heading: 'Planning a journey like this?' }),
@@ -529,7 +535,7 @@ const WM = [['landscape-desert-dunes-blue-sky', 'light (bright sky and sand)'], 
 for (const w of [1080, 1920]) {
   writeFileSync(join(root, `wm-${w}.html`), `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Watermark mock-up at ${w} w · PLACEHOLDER (S2-014)</title><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/watermark.css"></head><body class="wm-page">
 <p class="wm-note"><b>PLACEHOLDER</b> · Watermark mock-up, ${w} w renditions · mark: typographic placeholder (owner logo to be supplied) · demo photographs CC0 1.0 via Wikimedia Commons · spec: design/ui/pages/project/watermark.md</p>
-${WM.map(([n, kind], k) => { const r = R[n].wm.find((x) => x.w === w); const pos = k === 1 ? 'bl' : 'br'; return `<figure class="wm-fig"><div class="wm-r wm-${pos}" style="width:${r.w}px;height:${r.h}px;--rw:${r.w}"><img src="assets/img/${r.file}" width="${r.w}" height="${r.h}" alt="${esc(ALT(n))}"><img class="wm-mark" src="assets/watermark/ub-mark-placeholder-1600.png" alt=""></div><figcaption>${w} × ${r.h} · ${kind} · position ${pos === 'br' ? 'bottom-right (default)' : 'bottom-left'} · mark ${Math.round(r.w * 0.14)} px wide (14 %), margin ${Math.round(r.w * 0.03)} px (3 %), opacity 0.55 · ${esc(creditTxt(n))}</figcaption></figure>`; }).join('\n')}
+${WM.flatMap(([n, kind]) => [[n, kind, 'br'], [n, kind, 'bl']]).map(([n, kind, pos], k) => { const r = R[n].wm.find((x) => x.w === w); return `<figure class="wm-fig"><div class="wm-r wm-${pos}" style="width:${r.w}px;height:${r.h}px;--rw:${r.w}"><img src="assets/img/${r.file}" width="${r.w}" height="${r.h}" alt="${esc(ALT(n))}"><img class="wm-mark" src="assets/watermark/ub-mark-placeholder-1600.png" alt=""></div><figcaption>${w} × ${r.h} · ${kind} · position ${pos === 'br' ? 'bottom-right (default)' : 'bottom-left'} · mark ${Math.round(r.w * 0.14)} px wide (14 %), margin ${Math.round(r.w * 0.03)} px (3 %), opacity 0.55 · ${esc(creditTxt(n))}</figcaption></figure>`; }).join('\n')}
 </body></html>`);
 }
 writeFileSync(join(root, 'wm-og.html'), `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Watermark on the OG crop · PLACEHOLDER (S2-014)</title><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/watermark.css"></head><body class="wm-page">
@@ -565,6 +571,7 @@ specPage('s-text-block.html', 'text.block: narrow, standard, two-column', 'Layou
 ]);
 specPage('s-story-media.html', 'story.media: six layouts', 'Layouts full-bleed, inset (default), offset-left, offset-right, pair and triptych; caption_display below and none. Spec: design/ui/sections/story.media.md.', [
   ['story.media · full-bleed · wall · 1 landscape item (whole frame)', storyMedia({ id: 'm1', layout: 'full-bleed', items: ['architecture-jal-mahal-jaipur'] })],
+  ['story.media · full-bleed · wall · 1 portrait item (whole frame; PLACEHOLDER 2:3 crop of a CC0 demo image, the demo set has no portrait originals)', storyMedia({ id: 'm1p', layout: 'full-bleed', items: ['event-lamp-flame-dark'], portrait: true })],
   ['story.media · inset · wall', storyMedia({ id: 'm2', layout: 'inset', items: ['wedding-rings-succulent'] })],
   ['story.media · offset-left · smoke', storyMedia({ id: 'm3', layout: 'offset-left', theme: 'smoke', items: ['event-lamp-flame-dark'] })],
   ['story.media · offset-right · wall', storyMedia({ id: 'm4', layout: 'offset-right', items: ['product-leather-duffel-bag'] })],

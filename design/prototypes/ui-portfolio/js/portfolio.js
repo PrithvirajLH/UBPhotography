@@ -97,11 +97,20 @@
     var st = f.getAttribute('data-state');
     if (/loading/.test(st)) { label.textContent = 'Loading film'; pill.setAttribute('aria-disabled', 'true'); }
     if (/error/.test(st)) status.textContent = '';
+    // F4 error: the poster stays, the error text shows below it; the polite status region (present from load, empty) gets
+    // the short message; the pill is hidden in this state, so focus moves to "Try again" if it was on the pill (or was
+    // dropped to body), never otherwise (same moveFocusIfStill rule as F3). DEF-S2-014-02 / -05.
+    function fail() {
+      var hadFocus = doc.activeElement === pill || doc.activeElement === doc.body || !doc.activeElement;
+      setFilm(f, 'error'); pill.removeAttribute('aria-disabled'); label.textContent = orig;
+      status.textContent = 'This film could not be played.';
+      if (hadFocus) f.querySelector('[data-film-retry]').focus();
+    }
     function start() {
       if (pill.getAttribute('aria-disabled') === 'true') return;
       label.textContent = 'Loading film'; pill.setAttribute('aria-disabled', 'true'); setFilm(f, 'loading');   // F2: text swap, static disc
       setTimeout(function () {
-        if (q.get('filmfail') === '1') { setFilm(f, 'error'); pill.removeAttribute('aria-disabled'); label.textContent = orig; return; }   // prototype aid
+        if (q.get('filmfail') === '1') { fail(); return; }   // prototype aid: the error path (F4)
         var hadFocus = doc.activeElement === pill || doc.activeElement === doc.body || !doc.activeElement;
         setFilm(f, 'playing');                                                                            // F3: instant swap, no poster fade
         if (hadFocus) f.querySelector('[data-fb-play]').focus();
@@ -110,7 +119,7 @@
     pill.addEventListener('click', start);
     // pointer convenience: a tap on the poster does what the pill does (the pill stays the one keyboard / screen-reader control)
     f.querySelector('.film-frame').addEventListener('click', function () { if (/poster/.test(f.getAttribute('data-state'))) start(); });
-    var retry = f.querySelector('[data-film-retry]'); if (retry) retry.addEventListener('click', function () { setFilm(f, 'poster'); pill.removeAttribute('aria-disabled'); label.textContent = orig; pill.focus(); });
+    var retry = f.querySelector('[data-film-retry]'); if (retry) retry.addEventListener('click', function () { setFilm(f, 'poster'); status.textContent = ''; pill.removeAttribute('aria-disabled'); label.textContent = orig; pill.focus(); });
     var pp = f.querySelector('[data-fb-play]');
     pp.addEventListener('click', function () {
       var s = f.getAttribute('data-state'), cc = /cc/.test(s) ? ' cc' : '';
@@ -174,6 +183,7 @@
       var over = !sideCaption() && measureItem(it) > cap + 1;
       V.classList.toggle('is-collapsed', over); moreBtn.hidden = !over;
       prevBtn.setAttribute('aria-disabled', String(i === 0)); nextBtn.setAttribute('aria-disabled', String(i === items.length - 1));
+      clearTimeout(filmTimer); V.classList.remove('film-loading', 'film-playing');
       mid.innerHTML = isFilm(i) ? '<button class="play-pill" type="button" data-vfilm><span class="pi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span>Play film ' + esc(it.dur) + '</span></button>' : '';
     }
     function announce(i) { var it = items[i]; var t = (isFilm(i) ? 'Film ' : 'Photograph ') + (i + 1) + ' of ' + items.length + ': ' + (isFilm(i) ? it.title : it.alt); slideLive.textContent = ''; slideLive.appendChild(doc.createTextNode(t)); }
@@ -259,7 +269,33 @@
       V.style.setProperty('--cap-r', (on ? Math.ceil(measureItem(items[idx])) : +V.dataset.capR) + 'px');
       V.classList.toggle('is-more', on); moreBtn.setAttribute('aria-expanded', String(on)); moreBtn.textContent = on ? 'Less' : 'More';
     });
-    mid.addEventListener('click', function (e) { if (e.target.closest('[data-vfilm]')) { stopShow(); e.target.closest('[data-vfilm]').querySelector('span:last-child').textContent = 'No demo video is licensed (PLACEHOLDER)'; } });
+    // Viewer film item (viewer.md §4, portfolio.md F1-F4 inside the photo area; DEF-S2-014-03). The pill stays in the
+    // nav-row centre slot (pending CR-1; fallback poster centre). Press: F2 loading (label "Loading film", aria-disabled,
+    // static disc, no live region); then F3: the pill is replaced IN THE SAME SLOT by the compact player controls
+    // (Pause, Captions, Full screen; 44 x 44 each), the poster stays as the labelled stand-in frame (no demo video is
+    // licensed), and focus moves to Pause only if it was still on the pill. A step away re-renders the slot (V7: pause).
+    var VI = {"pause":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.5-6.5z\"/></svg>","cc":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\"/><path d=\"M10.5 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6\"/></svg>","full":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/></svg>"};
+    var filmTimer = 0;
+    function vFilmPlaying(at) {
+      var hadFocus = doc.activeElement && doc.activeElement.closest && doc.activeElement.closest('[data-vfilm]') || doc.activeElement === doc.body;
+      V.classList.remove('film-loading'); V.classList.add('film-playing');
+      mid.innerHTML = '<div class="v-fctl" role="group" aria-label="Film controls"><button class="btn-icon" type="button" data-vf-pp aria-label="Pause film">' + VI.pause + '</button><button class="btn-icon" type="button" data-vf-cc aria-pressed="false" aria-label="Captions">' + VI.cc + '</button><button class="btn-icon" type="button" aria-label="Full screen">' + VI.full + '</button></div>';
+      var ph = creditEl.querySelector('.ph'); if (ph) ph.textContent = 'Stand-in frame';
+      if (hadFocus) mid.querySelector('[data-vf-pp]').focus();
+    }
+    function vFilmStart(btn) {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      if (playing) stopShow('Slideshow paused at a film');
+      btn.querySelector('span:last-child').textContent = 'Loading film'; btn.setAttribute('aria-disabled', 'true'); V.classList.add('film-loading');
+      var at = idx; clearTimeout(filmTimer);
+      filmTimer = setTimeout(function () { if (V.open && idx === at) vFilmPlaying(at); }, 1200);
+    }
+    mid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-vfilm]'); if (b) { vFilmStart(b); return; }
+      var pp = e.target.closest('[data-vf-pp]');
+      if (pp) { var on = pp.getAttribute('aria-label') === 'Pause film'; pp.setAttribute('aria-label', on ? 'Play film' : 'Pause film'); pp.innerHTML = on ? VI.play : VI.pause; return; }
+      var cc = e.target.closest('[data-vf-cc]'); if (cc) cc.setAttribute('aria-pressed', String(cc.getAttribute('aria-pressed') !== 'true'));
+    });
     V.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -293,6 +329,8 @@
       if (q.get('zoom') === '1') setZoom(2);
       if (q.get('more') === '1' && !moreBtn.hidden) moreBtn.click();
       if (q.get('focus') === 'play') playBtn.focus();
+      var vf = q.get('vfilm'), fb = mid.querySelector('[data-vfilm]');
+      if (vf && fb) { fb.focus(); vFilmStart(fb); if (vf === 'loading') clearTimeout(filmTimer); else { clearTimeout(filmTimer); vFilmPlaying(idx); } }
     });
   })();
 })();

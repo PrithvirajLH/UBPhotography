@@ -1,0 +1,270 @@
+{
+ "filmError": {
+  "films.html": {
+   "focus": "BUTTON \"Try again\"",
+   "state": "error",
+   "status": "This film could not be played.",
+   "statusRole": "status",
+   "errText": "This film could not be played. Check your connection and try again. Try again",
+   "afterRetry": "Play film 3:20"
+  },
+  "project.html": {
+   "focus": "BUTTON \"Try again\"",
+   "state": "error",
+   "status": "This film could not be played.",
+   "statusRole": "status",
+   "errText": "This film could not be played. Check your connection and try again. Try again",
+   "afterRetry": "Play film 2:40"
+  }
+ },
+ "viewerFilm": {
+  "320x568": {
+   "loading": {
+    "prev": {
+     "x": 12,
+     "y": 512,
+     "w": 56,
+     "h": 56
+    },
+    "next": {
+     "x": 252,
+     "y": 512,
+     "w": 56,
+     "h": 56
+    },
+    "mid": {
+     "x": 76,
+     "y": 514,
+     "w": 168,
+     "h": 52
+    },
+    "names": [
+     "Loading film [aria-disabled]"
+    ],
+    "focus": "Loading film",
+    "tag": "Demo image",
+    "docW": 320,
+    "insideSlot": true,
+    "buttonsSpan": [
+     76,
+     244
+    ]
+   },
+   "playing": {
+    "prev": {
+     "x": 12,
+     "y": 512,
+     "w": 56,
+     "h": 56
+    },
+    "next": {
+     "x": 252,
+     "y": 512,
+     "w": 56,
+     "h": 56
+    },
+    "mid": {
+     "x": 86,
+     "y": 518,
+     "w": 148,
+     "h": 44
+    },
+    "names": [
+     "Pause film",
+     "Captions [pressed=false]",
+     "Full screen"
+    ],
+    "focus": "Pause film",
+    "tag": "Stand-in frame",
+    "docW": 320,
+    "insideSlot": true,
+    "buttonsSpan": [
+     86,
+     234
+    ]
+   }
+  },
+  "390x844": {
+   "loading": {
+    "prev": {
+     "x": 12,
+     "y": 788,
+     "w": 56,
+     "h": 56
+    },
+    "next": {
+     "x": 322,
+     "y": 788,
+     "w": 56,
+     "h": 56
+    },
+    "mid": {
+     "x": 106,
+     "y": 790,
+     "w": 179,
+     "h": 52
+    },
+    "names": [
+     "Loading film [aria-disabled]"
+    ],
+    "focus": "Loading film",
+    "tag": "Demo image",
+    "docW": 390,
+    "insideSlot": true,
+    "buttonsSpan": [
+     106,
+     284
+    ]
+   },
+   "playing": {
+    "prev": {
+     "x": 12,
+     "y": 788,
+     "w": 56,
+     "h": 56
+    },
+    "next": {
+     "x": 322,
+     "y": 788,
+     "w": 56,
+     "h": 56
+    },
+    "mid": {
+     "x": 121,
+     "y": 794,
+     "w": 148,
+     "h": 44
+    },
+    "names": [
+     "Pause film",
+     "Captions [pressed=false]",
+     "Full screen"
+    ],
+    "focus": "Pause film",
+    "tag": "Stand-in frame",
+    "docW": 390,
+    "insideSlot": true,
+    "buttonsSpan": [
+     121,
+     269
+    ]
+   }
+  },
+  "1440x900": {
+   "loading": {
+    "prev": {
+     "x": 8,
+     "y": 422,
+     "w": 56,
+     "h": 56
+    },
+    "next": {
+     "x": 1056,
+     "y": 422,
+     "w": 56,
+     "h": 56
+    },
+    "mid": {
+     "x": 0,
+     "y": 844,
+     "w": 1120,
+     "h": 56
+    },
+    "names": [
+     "Loading film [aria-disabled]"
+    ],
+    "focus": "Loading film",
+    "tag": "Demo image",
+    "docW": 1440,
+    "insideSlot": true,
+    "buttonsSpan": [
+     468,
+     652
+    ]
+   },
+   "playing": {
+    "prev": {
+     "x": 8,
+     "y": 422,
+     "w": 56,
+     "h": 56
+    },
+    "next": {
+     "x": 1056,
+     "y": 422,
+     "w": 56,
+     "h": 56
+    },
+    "mid": {
+     "x": 0,
+     "y": 844,
+     "w": 1120,
+     "h": 56
+    },
+    "names": [
+     "Pause film",
+     "Captions [pressed=false]",
+     "Full screen"
+    ],
+    "focus": "Pause film",
+    "tag": "Stand-in frame",
+    "docW": 1440,
+    "insideSlot": true,
+    "buttonsSpan": [
+     486,
+     634
+    ]
+   }
+  }
+ },
+ "compactMore": {
+  "R": "66",
+  "capBox": [
+   0,
+   268,
+   844,
+   334
+  ],
+  "more": [
+   772,
+   290,
+   836,
+   334
+  ],
+  "textEnds": [
+   {
+    "el": ".v-cap-text",
+    "maxRight": 717,
+    "top": 279,
+    "bottom": 358
+   },
+   {
+    "el": ".v-ct",
+    "maxRight": 538,
+    "top": 303,
+    "bottom": 321
+   }
+  ],
+  "limitX": 760,
+  "tag": [
+   60,
+   164
+  ],
+  "overlap": false
+ },
+ "filmsPill1440": {
+  "pill": [
+   960,
+   525,
+   193,
+   56
+  ],
+  "inFirstViewport": true
+ },
+ "collectionGrid": {
+  "columns": "548px 548px",
+  "items": 4,
+  "rows": 2,
+  "intro": "This paragraph stands in for the owner’s introduction to the landscape work: the"
+ }
+}

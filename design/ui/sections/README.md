@@ -56,7 +56,9 @@ Studio never offers a removed value. In the prototype, `s-teaser.html` keeps one
 
 ## 4. Content limits honoured by the layouts
 
-The layouts are drawn at the content model's maximum lengths. A T1 60-character title wraps to at most 3 lines at 320. A T2 300/4 body is at most 4 paragraphs. None of these is truncated with an ellipsis: titles wrap, and the layouts grow taller. The exceptions are the chapter chips (S3-015), which truncate at `size.chip.maxWidth` and show the full label in the chapter heading.
+The layouts are drawn at the content model's maximum lengths. A T1 60-character title wraps to at most 3 lines at 320. A T2 300/4 body is at most 4 paragraphs. None of these is truncated with an ellipsis: titles wrap, and the layouts grow taller. Two bounded exceptions to "wrap and grow" (v1.2, S2-014 rework; REV-S2-020-01 ruling 4, PD-018):
+1. **Chapter chips** (S3-015) are bounded by `size.chip.maxWidth` (240 px): a long label wraps to two lines inside the 44 px chip and is **never truncated** (`chapter-bar.md` §1; the 40-character label limit always fits two lines). The full label is also the chapter heading.
+2. **Collapsed viewer caption** (S3-011): when a caption plus credit is taller than the viewer's caption reservation (102 px, or 66 px below 400 px tall), the caption is clamped with an ellipsis to 2 lines (1 line in the compact cap) and the credit row to 1 line, with a 64 × 44 **More** button; the PLACEHOLDER tag is never truncated, and the full text stays in the DOM for screen readers (`components/viewer.md` §4.1, `../pages/project/viewer.md` §2). This is the only ellipsis on public pages.
 
 ## 5. S3 portfolio section types (S2-014, ui-portfolio-v1; additive rows)
 
@@ -74,4 +76,4 @@ Draft for creative review (S2-014 attempt 1). Specimen pages live in `design/pro
 | `project.credits` | list, columns | `none`, `reveal.fade` | wall, smoke, ink | [project.credits.md](project.credits.md) | `s-project-credits.html` |
 | `project.next` | banner, card | `none`, `reveal.exposure` | wall, smoke, ink | [project.next.md](project.next.md) | `s-project-next.html` |
 
-Notes for these rows: the §2 shared rules apply unchanged (no text on photographs, wall labels, closed motion sets, states, placeholders). Chapterable types (content model §13.1): `text.block`, `story.media`, `gallery.grid`, `film.feature`; their chapter-start treatment is in `text.block.md` §2.1. Chapter chips are never truncated (they wrap to two lines at 240 px, `chapter-bar.md` §1); the §4 sentence above that says they truncate predates ds-v1.1 and is reported for the S2-020 owner rather than edited here.
+Notes for these rows: the §2 shared rules apply unchanged (no text on photographs, wall labels, closed motion sets, states, placeholders). Chapterable types (content model §13.1): `text.block`, `story.media`, `gallery.grid`, `film.feature`; their chapter-start treatment is in `text.block.md` §2.1. Truncation rules: §4 (chips wrap, never truncate; the collapsed viewer caption is the one ellipsis).

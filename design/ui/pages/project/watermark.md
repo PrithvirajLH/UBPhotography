@@ -29,7 +29,7 @@
 So a phone visitor on the page sees clean 828 w prints (the density cap in `story.media.md` §6), and the viewer at 1080+ and every shared preview carry the mark.
 
 ## 3. Mock-ups (3 photographs × 1080 and 1920, plus OG)
-Photographs: **light** `landscape-desert-dunes-blue-sky` (sky and sand), **dark** `event-lamp-flame-dark` (lamp on black), **busy** `architecture-ranakpur-carved-dome` (carved stone, high detail). Each at 1080 w and 1920 w with the mark bottom-right, plus each in bottom-left.
+Photographs: **light** `landscape-desert-dunes-blue-sky` (sky and sand), **dark** `event-lamp-flame-dark` (lamp on black), **busy** `architecture-ranakpur-carved-dome` (carved stone, high detail). Each at 1080 w and 1920 w with the mark bottom-right, plus each in bottom-left (v1.1, DEF-S2-014-10: `wm-1080.html` and `wm-1920.html` now show all six figures, 3 photographs × 2 corners; v1 showed only the dark photograph bottom-left).
 - Light: the ink outline reads on bright sand; the mark sits on sand, clear of the dune ridge.
 - Dark: the paper fill reads on black; bottom-right sits in empty dark; bottom-left sits near, not on, the lamp (an example of when the owner should keep bottom-right).
 - Busy: both tones together keep the letters separate from the carving at 55 %; the mark does not cover the dome's centre.

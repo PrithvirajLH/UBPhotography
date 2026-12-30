@@ -14,6 +14,7 @@ Spec version: **ui-portfolio-v1** (S2-014, attempt 1), draft for creative review
 | **list** | index rows: 36 px number · title + meta · 64 × 80 thumb, ≥ 96 tall | same | number 48, thumb 80 × 100 | 12-col row: number col 3, title + meta cols 4–10 (meta beside the title), thumb col 12 | same |
 
 - The list number is the item's **position in the list** (01–48), visual only (`aria-hidden`). The story number "No. nn" is in the meta line.
+- With exactly 2 or 4 projects the ≥ 1024 grid uses 2 columns (collection.projects.md §2 rule, v1.1).
 - Nothing truncates: a 100-character title wraps (about 4 lines of Serif 28 at 320).
 
 ### 2.1 Collection link row (`show_category_filter = true`)
