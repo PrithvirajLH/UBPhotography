@@ -1963,12 +1963,14 @@
         {
           "text": "PD-014 gate: QA may start only after S2-020 is done; QA then diffs registry motion lists against the revised section specs",
           "resolved": true,
-          "resolved_by": "S2-020 done 2026-12-18"
+          "resolved_by": "S2-020 done 2026-12-18",
+          "status": "resolved"
         },
         {
           "text": "PD-017: QA verifies only the S2-004 acceptance criteria at artifact_version ef99b25; the C-A-0010-3 registry gaps found by the S2-005 builder are owned by S2-021 and are neither an S2-004 defect nor a QA fail reason",
           "resolved": true,
-          "resolved_by": "QA-S2-004-01 PASS at ef99b25 under PD-017 scope; registry gaps delivered by S2-021"
+          "resolved_by": "QA-S2-004-01 PASS at ef99b25 under PD-017 scope; registry gaps delivered by S2-021",
+          "status": "resolved"
         }
       ],
       "attempt_count": 0,
