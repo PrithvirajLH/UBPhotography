@@ -4323,13 +4323,40 @@
         "notes": [
           "Committed at 8e5a88a before any S2-029 edit (PD-023). check-tokens exit 0 at MOTION_COMMIT 5828b4a",
           "AC10 OQ-2 partial per designer: 2 historical pending CR-1 quotes remain in tokens.md:1261 and portfolio.md:1018 (not owned)",
-          "Designer OQs: focus-ring.md §4 inset-ring exception; R floor 85/65 vs component §4.1; S3-011 must expose film state for S3-016; film.feature.md §2 pill wording"
-        ]
+          "Designer OQs: focus-ring.md §4 inset-ring exception; R floor 85/65 vs component §4.1; S3-011 must expose film state for S3-016; film.feature.md §2 pill wording",
+          "Creative attempt 1 APPROVED 91.8 (78/85) at 8e5a88a; DEF-S2-026-01 medium before S3-011; O-1 check-tokens fails on CRLF checkouts (line-ending sensitivity)"
+        ],
+        "artifacts": [
+          "design/ui/pages/films/player-states.md",
+          "design/ui/pages/project/viewer.md",
+          "design/design-system/components/viewer.md",
+          "design/prototypes/ui-portfolio/screenshots/s2-026-measure.json",
+          "evidence/screenshots/S2-026"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S2-026-01.json"
+        ],
+        "acceptance": {
+          "AC1 DEF-S2-014-11: player-states.md §7 and viewer.md §": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC2 DEF-S2-014-11: ended and error rows (F4) exist wit": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC3 O-2: at 320 x 568 the measured inner padding betwe": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC4 DEF-S2-014-12: at 1024 and 1440 the narrowed portr": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC5 DEF-S2-014-13: films.html at 1024 x 768 measured p": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC6 DEF-S2-014-14: collection.html at 1024 measured 2-": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC7 `node design/design-system/tools/check-tokens.mjs`": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC8 DEF-S2-024-01: diff of the stacking or inset-ring ": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC9 OQ-1: component viewer.md §5 has a Tab row consist": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC10 OQ-2: `git grep -n \"pending CR-1\" design/` returns": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC11 OQ-3: focus-ring.md scroll-margin-top text equals ": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC12 OQ-4: component viewer.md §3, page viewer.md §2 an": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC13 Diff limited to this task's owned_paths; one chang": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)",
+          "AC14 Creative review APPROVED >= 90 with no open critic": "PASS - evidence/reviews/REV-S2-026-01.md per-AC table (met)"
+        }
       },
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
-      "status": "in_review",
+      "status": "done",
       "owned_paths": [
         "design/ui/pages/films/player-states.md (§7, line 45 and change note)",
         "design/ui/pages/project/viewer.md (§1/§2 nav layout and stacking, §4 film rows, §4.1 More/ring, pill fit row, change note)",
@@ -10922,49 +10949,61 @@
       "id": "DEF-S2-014-11",
       "task_id": "S2-014",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-02)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Viewer film playing state incomplete (player-states §7, viewer.md §4): Seek/time/Mute or justified reduced set fitting 320; caption cue placement never over picture; ended/error rows (F4); slideshow toggle during film; layout if CR-1 fails; captures 320/390/1440",
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
-      "carried_to": "S2-026 (PD-022)"
+      "carried_to": "S2-026 (PD-022)",
+      "fixed_in": "8e5a88a",
+      "verified_in": "8e5a88a",
+      "verification_note": "Verified by creative-reviewer in REV-S2-026-01"
     },
     {
       "id": "DEF-S2-014-12",
       "task_id": "S2-014",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-02)",
       "responsible_agent": "ui-ux-designer",
       "summary": "At >=1024 portrait full-bleed print centred but label stays on cols 4-10 (79 px left of print at 1440); specify label alignment for narrowed prints",
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
-      "carried_to": "S2-026 (PD-022)"
+      "carried_to": "S2-026 (PD-022)",
+      "fixed_in": "8e5a88a",
+      "verified_in": "8e5a88a",
+      "verification_note": "Verified by creative-reviewer in REV-S2-026-01"
     },
     {
       "id": "DEF-S2-014-13",
       "task_id": "S2-014",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-02)",
       "responsible_agent": "ui-ux-designer",
       "summary": "films.html 1024x768: Play pill top y 380 sits 11 px above poster top y 391",
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
-      "carried_to": "S2-026 (PD-022)"
+      "carried_to": "S2-026 (PD-022)",
+      "fixed_in": "8e5a88a",
+      "verified_in": "8e5a88a",
+      "verification_note": "Verified by creative-reviewer in REV-S2-026-01"
     },
     {
       "id": "DEF-S2-014-14",
       "task_id": "S2-014",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-02)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Collection 2/4-item grid spans cols 1-12 at 1024 vs spec cols 2-11; make relative to container or amend spec",
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
-      "carried_to": "S2-026 (PD-022)"
+      "carried_to": "S2-026 (PD-022)",
+      "fixed_in": "8e5a88a",
+      "verified_in": "8e5a88a",
+      "verification_note": "Verified by creative-reviewer in REV-S2-026-01"
     },
     {
       "id": "DEF-S2-005-03",
@@ -11069,13 +11108,16 @@
       "id": "DEF-S2-024-01",
       "task_id": "S2-024",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-024-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "R (position:relative) paints over top edge of Next outside focus ring at all 4 sizes (focus-ring never-clipped rule); state nav row stacks above R or inset ring; fix specimen; capture all 4 ring edges >=3 px clear of More at 390x844 and 844x390; fold O-6 (viewport clips ring bottom). Before S3-011",
       "report": "evidence/reviews/REV-S2-024-01.json",
       "found_in": "25ffa39",
-      "carried_to": "S2-026 (PD-023)"
+      "carried_to": "S2-026 (PD-023)",
+      "fixed_in": "8e5a88a",
+      "verified_in": "8e5a88a",
+      "verification_note": "Verified by creative-reviewer in REV-S2-026-01"
     },
     {
       "id": "DEF-S2-025-01",
@@ -11160,6 +11202,54 @@
       "report": "evidence/tests/QA-S2-007-01.json",
       "found_in": "d172536",
       "carried_to": "planner: S2-011 + owner copy review"
+    },
+    {
+      "id": "DEF-S2-026-01",
+      "task_id": "S2-026",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-026-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "At 568x320 a 2-line caption cue pushes the credit row 8.9 px past R (clipped mid-glyph) contrary to player-states §7.3; credit row must give way while a 2-line cue shows; add 568x320/600x320 to measure tool with no-child-past-R check",
+      "report": "evidence/reviews/REV-S2-026-01.json",
+      "found_in": "8e5a88a",
+      "carried_to": "planner to route (before S3-011)"
+    },
+    {
+      "id": "DEF-S2-026-02",
+      "task_id": "S2-026",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-026-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "ds-v1.4.1 doc patch: focus-ring.md §4 and component viewer.md §4.1 still describe outside ring / no inset exception; add R-floor 85/65 sentence",
+      "report": "evidence/reviews/REV-S2-026-01.json",
+      "found_in": "8e5a88a",
+      "carried_to": "planner to route (before S3-011)"
+    },
+    {
+      "id": "DEF-S2-026-03",
+      "task_id": "S2-026",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-026-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Disabled Play slideshow/Zoom during film change colour only and the explanatory note is hidden from sighted users; specify a visible response to a press",
+      "report": "evidence/reviews/REV-S2-026-01.json",
+      "found_in": "8e5a88a",
+      "carried_to": "planner to route (before S3-016)"
+    },
+    {
+      "id": "DEF-S2-026-04",
+      "task_id": "S2-026",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-026-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "film.feature.md:22 still says viewer keeps the pill on the poster; reword to slot rule",
+      "report": "evidence/reviews/REV-S2-026-01.json",
+      "found_in": "8e5a88a",
+      "carried_to": "planner to route (before S3-012)"
     }
   ]
 }
