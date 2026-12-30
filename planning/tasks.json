@@ -9170,10 +9170,28 @@
         ],
         "notes": [
           "Merged at 8084a3d. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1259/1259",
-          "Builder AC3 note: already percent-encoded %D8%9C accepted like encoded U+202E (inert); raw rejected"
-        ]
+          "Builder AC3 note: already percent-encoded %D8%9C accepted like encoded U+202E (inert); raw rejected",
+          "QA attempt 1 PASS 9/9 at 8084a3d; encoded-bidi accepted as inert (QA ruling; O-1 optional hardening)"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-028-01.json"
+        ],
+        "artifacts": [
+          "src/lib/content/types.ts",
+          "src/lib/security/sanitise/url.ts",
+          "src/sections/definitions/pages.ts",
+          "tests/unit/content/email-parity.test.ts"
+        ],
+        "acceptance": {
+          "AC1 DEF-S2-021-03: the 7 QA-S2-021-01 inputs that vali": "PASS - evidence/tests/QA-S2-028-01.md",
+          "AC2 DEF-S2-021-03: Email contains no email regex or gr": "PASS - evidence/tests/QA-S2-028-01.md",
+          "AC3 DEF-S2-021-02: validateUrl rejects U+061C raw and ": "PASS - evidence/tests/QA-S2-028-01.md",
+          "AC4 Deviation 3: `git grep -n \"maxBlocks: 120\\|maxChar": "PASS - evidence/tests/QA-S2-028-01.md",
+          "AC5 `npm run check`, `npm run lint` and the full vites": "PASS - evidence/tests/QA-S2-028-01.md",
+          "AC6 Diff limited to owned_paths": "PASS - evidence/tests/QA-S2-028-01.md"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "id": "S2-028",
@@ -11075,25 +11093,31 @@
       "id": "DEF-S2-021-02",
       "task_id": "S2-021",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-021-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "validateUrl FORBIDDEN_RAW omits U+061C and U+180E (061C accepted percent-encoded in path; 180E silently dropped from host)",
       "report": "evidence/tests/QA-S2-021-01.json",
       "found_in": "98f8322",
-      "carried_to": "S2-028 (PD-023)"
+      "carried_to": "S2-028 (PD-023)",
+      "fixed_in": "f40252b",
+      "verified_in": "8084a3d",
+      "verification_note": "Verified in QA-S2-028-01"
     },
     {
       "id": "DEF-S2-021-03",
       "task_id": "S2-021",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-021-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "Registry Email constructor does not delegate to validateEmail; accepts bidi/ZW/NUL/NEL chars, a@b..co, trailing dot, IP literal (7/7 rejected by validateEmail); site_settings.email feeds mailto",
       "report": "evidence/tests/QA-S2-021-01.json",
       "found_in": "98f8322",
-      "carried_to": "S2-028 (PD-023)"
+      "carried_to": "S2-028 (PD-023)",
+      "fixed_in": "f40252b",
+      "verified_in": "8084a3d",
+      "verification_note": "Verified in QA-S2-028-01"
     },
     {
       "id": "DEF-S2-021-04",
