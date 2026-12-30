@@ -1,0 +1,6 @@
+ src/lib/content/refs.ts                          |  66 ++++
+ src/lib/content/types.ts                         | 206 ++-----------
+ src/lib/richtext/schema.ts                       |   2 +-
+ tests/unit/content/import-cycles.test.ts         |  82 +++++
+ tests/unit/content/registry-sanitisation.test.ts | 370 +++++++++++++++++++++++
+ 5 files changed, 544 insertions(+), 182 deletions(-)

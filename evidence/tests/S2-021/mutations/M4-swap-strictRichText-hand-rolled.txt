@@ -1,0 +1,46 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+·············································································································································································································································································································
+
+ Test Files  6 failed | 11 passed (17)
+      Tests  301 passed (301)
+   Start at  23:17:06
+   Duration  3.03s (tests 34%, import 26%, transform 24%, setup 14%, worker 3%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts [ tests/unit/content/registry-sanitisation.test.ts ]
+ FAIL  tests/unit/sections/documents.test.ts [ tests/unit/sections/documents.test.ts ]
+ FAIL  tests/unit/sections/registry.test.ts [ tests/unit/sections/registry.test.ts ]
+ FAIL  tests/unit/sections/renderer-map.test.ts [ tests/unit/sections/renderer-map.test.ts ]
+ FAIL  tests/unit/sections/upcasters.test.ts [ tests/unit/sections/upcasters.test.ts ]
+ReferenceError: block is not defined
+ ❯ richText src/lib/content/types.ts:277:18
+    275|  */
+    276| export function richText(limits: { maxBlocks: number; maxChars: number…
+    277|   return z.array(block).max(limits.maxBlocks);
+       |                  ^
+    278| }
+    279|
+ ❯ src/sections/definitions/pages.ts:19:10
+ ❯ src/sections/definitions/registry.ts:9:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/sections/types.test.ts [ tests/unit/sections/types.test.ts ]
+ReferenceError: block is not defined
+ ❯ richText src/lib/content/types.ts:277:18
+    275|  */
+    276| export function richText(limits: { maxBlocks: number; maxChars: number…
+    277|   return z.array(block).max(limits.maxBlocks);
+       |                  ^
+    278| }
+    279|
+ ❯ tests/unit/sections/types.test.ts:116:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

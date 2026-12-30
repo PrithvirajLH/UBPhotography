@@ -1,0 +1,99 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+·····························································································································································x·······································································································································································x·x············································································································································································································································································x····x·······································································································································································································································································································································································
+
+ Test Files  3 failed | 14 passed (17)
+      Tests  5 failed | 956 passed (961)
+   Start at  23:16:46
+   Duration  3.63s (transform 36%, tests 32%, import 22%, setup 8%, worker 1%)
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach story.ts text.block.body > node limit: exactly 500 nodes parses, 501 is rejected
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach pages.ts legal.document.body > node limit: exactly 500 nodes parses, 501 is rejected
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:130:50
+    128|     const doc = (inlines: number) => [para(100), para(100), para(100),…
+    129|     expect(schema().safeParse(doc(495)).success).toBe(true);
+    130|     expect(schema().safeParse(doc(496)).success).toBe(false);
+       |                                                  ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/sanitise/benchmark.test.ts > limit-sized document parse time (local benchmark) > parses a document at the node/char ceilings quickly
+AssertionError: expected 500 to be 5000 // Object.is equality
+
+- Expected
++ Received
+
+- 5000
++ 500
+
+ ❯ tests/unit/sanitise/benchmark.test.ts:23:21
+     21|     const m = measureRichText(doc as never);
+     22|     expect(m.chars).toBe(L.maxChars);
+     23|     expect(m.nodes).toBe(L.maxNodes);
+       |                     ^
+     24|     parseRichText(doc); // warm-up
+     25|     const runs = 50;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/sanitise/richtext-schema.test.ts > rich-text limits (C-A-0010-3) > records the limit values
+AssertionError: expected { Object (maxBlocks, maxNodes, ...) } to match object { maxBlocks: 100, maxNodes: 500, …(3) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "maxBlocks": 100,
+    "maxChars": 20000,
+    "maxDepth": 3,
+-   "maxNodes": 500,
++   "maxNodes": 5000,
+    "maxTextNodeChars": 2000,
+  }
+
+ ❯ tests/unit/sanitise/richtext-schema.test.ts:106:15
+    104| describe('rich-text limits (C-A-0010-3)', () => {
+    105|   it('records the limit values', () => {
+    106|     expect(L).toMatchObject({ maxBlocks: 100, maxNodes: 500, maxDepth:…
+       |               ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/unit/sanitise/richtext-schema.test.ts > rich-text limits (C-A-0010-3) > nodes: exactly at the limit accepted, one over rejected
+AssertionError: expected 500 to be 5000 // Object.is equality
+
+- Expected
++ Received
+
+- 5000
++ 500
+
+ ❯ tests/unit/sanitise/richtext-schema.test.ts:123:51
+    121|       return doc;
+    122|     };
+    123|     expect(measureRichText(mk(0) as never).nodes).toBe(L.maxNodes);
+       |                                                   ^
+    124|     ok(mk(0));
+    125|     expect(parseRichText(mk(0)).ok).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

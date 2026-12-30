@@ -1,0 +1,31 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+··················································································································································································································································································································································································································································································································································································································································································································································································x··············································································································································································································
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  1 failed | 960 passed (961)
+   Start at  23:17:46
+   Duration  2.71s (transform 40%, import 26%, tests 23%, setup 9%, worker 2%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/sections/types.test.ts > text normalisation and limits (content model 6.1) > every constructor records its class
+AssertionError: expected 'S-ID' to be 'T4' // Object.is equality
+
+Expected: "T4"
+Received: "S-ID"
+
+ ❯ tests/unit/sections/types.test.ts:50:48
+     48|     expect(sanitisationOf(plainLine(5))?.class).toBe('T1');
+     49|     expect(sanitisationOf(plainBlock(5, 2))?.class).toBe('T2');
+     50|     expect(sanitisationOf(ExternalUrl)?.class).toBe('T4');
+       |                                                ^
+     51|     expect(sanitisationOf(Id)?.class).toBe('S-ID');
+     52|     expect(sanitisationOf(Slug)?.class).toBe('S-SLUG');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

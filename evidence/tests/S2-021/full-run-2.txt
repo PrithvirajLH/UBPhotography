@@ -1,0 +1,15 @@
+
+> ub-photography@0.0.0 test
+> vitest run
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+
+ Test Files  31 passed (31)
+      Tests  1064 passed (1064)
+   Start at  23:12:44
+   Duration  4.67s (tests 53%, transform 27%, import 13%, setup 5%, worker 1%)
+

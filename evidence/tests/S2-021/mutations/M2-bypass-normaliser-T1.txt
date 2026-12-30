@@ -1,0 +1,1393 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+·······························································································································································································································x·x····················································································································x············································································································································································································································································································································································································································································································································xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx············
+
+ Test Files  3 failed | 14 passed (17)
+      Tests  85 failed | 876 passed (961)
+   Start at  23:16:37
+   Duration  3.02s (transform 41%, import 29%, tests 22%, setup 6%, worker 2%)
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 85 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > registry normalisers are the S2-005 functions
+AssertionError: expected [Function normalisePlainLine] to be [Function normaliseT1] // Object.is equality
+
+- Expected
++ Received
+
+- [Function normaliseT1]
++ [Function normalisePlainLine]
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:325:32
+    323| describe('normaliser parity (T1 / T2 registry fields vs S2-005 normali…
+    324|   it('registry normalisers are the S2-005 functions', () => {
+    325|     expect(normalisePlainLine).toBe(normaliseT1);
+       |                                ^
+    326|     expect(normalisePlainBlock).toBe(normaliseT2);
+    327|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+200E produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u200eb' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a‎b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+200F produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u200fb' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a‏b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+061C produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a؜b' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a؜b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2060 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u2060b' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a⁠b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+180E produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a᠎b' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a᠎b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202A produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u202ab' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a‪b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202B produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u202bb' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a‫b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202C produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u202cb' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a‬b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202D produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u202db' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a‭b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202E produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u202eb' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a‮b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2066 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u2066b' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a⁦b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2067 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u2067b' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a⁧b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2068 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u2068b' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a⁨b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2069 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u2069b' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a⁩b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+FEFF produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\ufeffb' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "a﻿b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0000 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0000b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "a b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0001 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0001b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0002 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0002b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0003 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0003b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0004 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0004b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0005 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0005b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0006 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0006b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0007 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0007b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0008 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\bb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0009 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\tb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "a	b"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000A produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\nb' to be 'a b' // Object.is equality
+
+- Expected
++ Received
+
+- a b
++ a
++ b
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000B produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u000bb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000C produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\fb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000D produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\rb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000E produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u000eb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000F produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u000fb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0010 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0010b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0011 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0011b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0012 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0012b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0013 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0013b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0014 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0014b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0015 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0015b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0016 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0016b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0017 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0017b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0018 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0018b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0019 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0019b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001A produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u001ab' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001B produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u001bb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001C produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u001cb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001D produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u001db' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001E produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u001eb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001F produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u001fb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+007F produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u007fb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0080 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0080b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0081 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0081b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0082 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0082b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0083 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0083b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0084 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0084b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0085 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0085b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0086 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0086b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0087 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0087b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0088 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0088b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0089 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0089b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008A produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u008ab' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008B produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u008bb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008C produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u008cb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008D produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u008db' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008E produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u008eb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008F produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u008fb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0090 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0090b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0091 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0091b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0092 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0092b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0093 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0093b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0094 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0094b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0095 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0095b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0096 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0096b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0097 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0097b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0098 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0098b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0099 produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u0099b' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009A produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u009ab' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009B produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u009bb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009C produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u009cb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009D produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u009db' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009E produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u009eb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009F produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a\u009fb' to be 'a b' // Object.is equality
+
+Expected: "a b"
+Received: "ab"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:339:39
+    337|         const r1 = T1.safeParse(input);
+    338|         const r2 = T2.safeParse(input);
+    339|         expect(r1.success && r1.data).toBe(t1);
+       |                                       ^
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/85]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > real registry fields (T1 heading, T1 site name, T2 project summary, T3 text node) leave nothing the audit flags
+AssertionError: expected 'a\u200e\u200f؜\u2060᠎\u202a\u202b\u20…' to be 'a b' // Object.is equality
+
+- Expected
++ Received
+
+- a b
++ a‎‏؜⁠᠎‪‫‬‭‮⁦⁧⁨⁩﻿ 	
++ b
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:354:21
+    352|
+    353|     const heading = (field('text.block', 'heading') as z.ZodString).pa…
+    354|     expect(heading).toBe(expected);
+       |                     ^
+    355|
+    356|     const body = field('text.block', 'body').parse([{ t: 'p', c: [text…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/85]⎯
+
+ FAIL  tests/unit/sections/documents.test.ts > project chapters and chapter_nav (UD-004 F1) > label is T1, 1 to 40 characters
+AssertionError: expected 'Sangeet​  night' to be 'Sangeet night' // Object.is equality
+
+Expected: "Sangeet night"
+Received: "Sangeet​  night"
+
+ ❯ tests/unit/sections/documents.test.ts:87:110
+     85|     expect(Chapters.safeParse([{ id: uuid(), label: 'x'.repeat(41), an…
+     86|     expect(Chapters.safeParse([{ id: uuid(), label: 'x'.repeat(40), an…
+     87|     expect(Chapters.parse([{ id: uuid(), label: ' Sangeet\u{200B}  nig…
+       |                                                                                                              ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[83/85]⎯
+
+ FAIL  tests/unit/sections/types.test.ts > text normalisation and limits (content model 6.1) > T1 strips controls, bidi and zero-width, collapses spaces and trims
+AssertionError: expected 'a\tb\r\nc\u202ed​e   f' to be 'a b cde f' // Object.is equality
+
+- Expected
++ Received
+
+- a b cde f
++ a	b
++ c‮d​e   f
+
+ ❯ tests/unit/sections/types.test.ts:26:71
+     24| describe('text normalisation and limits (content model 6.1)', () => {
+     25|   it('T1 strips controls, bidi and zero-width, collapses spaces and tr…
+     26|     expect(normalisePlainLine('  a\tb\r\nc\u{202E}d\u{200B}e   f  ')).…
+       |                                                                       ^
+     27|     expect(normalisePlainLine('e\u{301}')).toBe('\u{E9}');
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[84/85]⎯
+
+ FAIL  tests/unit/sections/types.test.ts > text normalisation and limits (content model 6.1) > T1 min applies after normalisation
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/sections/types.test.ts:37:64
+     35|
+     36|   it('T1 min applies after normalisation', () => {
+     37|     expect(plainLine(40, 1).safeParse('   \u{200B} ').success).toBe(fa…
+       |                                                                ^
+     38|     expect(plainLine(40, 1).safeParse(' Haldi ').data).toBe('Haldi');
+     39|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[85/85]⎯
+

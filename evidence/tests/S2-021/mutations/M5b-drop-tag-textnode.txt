@@ -1,0 +1,121 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+·································································································································································································································································································································································································································································································································································································································································································x······xx······x················································································································································································································································································
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  4 failed | 957 passed (961)
+   Start at  23:17:36
+   Duration  2.39s (transform 44%, import 24%, tests 23%, setup 7%, worker 1%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > text.block has no untagged string field
+ FAIL  tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > legal.document has no untagged string field
+AssertionError: expected [ 'body[].c[].v', …(14) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "body[].c[].v",
++   "body[].c[].c[].v",
++   "body[].c[].c[].v",
++   "body[].c[].v",
++   "body[].c[].c[].v",
++   "body[].c[].c[].v",
++   "body[].items[][].v",
++   "body[].items[][].c[].v",
++   "body[].items[][].c[].v",
++   "body[].items[][].v",
++   "body[].items[][].c[].v",
++   "body[].items[][].c[].v",
++   "body[].c[].v",
++   "body[].c[].c[].v",
++   "body[].c[].c[].v",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:165:41
+    163| describe('sanitisation classes (AC: every string field declares one)',…
+    164|   it.each(defs.map((d) => [d.type, d] as const))('%s has no untagged s…
+    165|     expect(untaggedStrings(def.schema)).toEqual([]);
+       |                                         ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > about.profile has no untagged string field
+AssertionError: expected [ 'bio[].c[].v', …(14) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "bio[].c[].v",
++   "bio[].c[].c[].v",
++   "bio[].c[].c[].v",
++   "bio[].c[].v",
++   "bio[].c[].c[].v",
++   "bio[].c[].c[].v",
++   "bio[].items[][].v",
++   "bio[].items[][].c[].v",
++   "bio[].items[][].c[].v",
++   "bio[].items[][].v",
++   "bio[].items[][].c[].v",
++   "bio[].items[][].c[].v",
++   "bio[].c[].v",
++   "bio[].c[].c[].v",
++   "bio[].c[].c[].v",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:165:41
+    163| describe('sanitisation classes (AC: every string field declares one)',…
+    164|   it.each(defs.map((d) => [d.type, d] as const))('%s has no untagged s…
+    165|     expect(untaggedStrings(def.schema)).toEqual([]);
+       |                                         ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > services.list has no untagged string field
+AssertionError: expected [ 'items[].details[].c[].v', …(14) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "items[].details[].c[].v",
++   "items[].details[].c[].c[].v",
++   "items[].details[].c[].c[].v",
++   "items[].details[].c[].v",
++   "items[].details[].c[].c[].v",
++   "items[].details[].c[].c[].v",
++   "items[].details[].items[][].v",
++   "items[].details[].items[][].c[].v",
++   "items[].details[].items[][].c[].v",
++   "items[].details[].items[][].v",
++   "items[].details[].items[][].c[].v",
++   "items[].details[].items[][].c[].v",
++   "items[].details[].c[].v",
++   "items[].details[].c[].c[].v",
++   "items[].details[].c[].c[].v",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:165:41
+    163| describe('sanitisation classes (AC: every string field declares one)',…
+    164|   it.each(defs.map((d) => [d.type, d] as const))('%s has no untagged s…
+    165|     expect(untaggedStrings(def.schema)).toEqual([]);
+       |                                         ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

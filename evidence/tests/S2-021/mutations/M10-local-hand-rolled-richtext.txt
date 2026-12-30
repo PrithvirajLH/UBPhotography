@@ -1,0 +1,470 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+···························································································································································································x·x·xxx·xx················································································································································································································································································································································································································x·xxxxxxxxxxxx···x·x·xxxxxxxxxxxxxxxxxxxxxxx·xxx·xxxx·x·x··xxxx··············································x·················································································x············································································································································································
+
+ Test Files  2 failed | 15 passed (17)
+      Tests  60 failed | 901 passed (961)
+   Start at  23:18:33
+   Duration  2.16s (transform 39%, import 26%, tests 24%, setup 9%, worker 2%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 60 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > rich-text fields are built by strictRichText (C-A-0010-3) > the helper recognises strictRichText and richText() output
+AssertionError: expected [] to deeply equal [ 'a' ]
+
+- Expected
++ Received
+
+- [
+-   "a",
+- ]
++ []
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:65:94
+     63|   it('the helper recognises strictRichText and richText() output', () …
+     64|     expect(localAsts(z.strictObject({ a: strictRichText() })).offender…
+     65|     expect(localAsts(z.strictObject({ a: richText({ maxBlocks: 3, maxC…
+       |                                                                                              ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > rich-text fields are built by strictRichText (C-A-0010-3) > all 24 section definitions: every rich-text field uses the single S2-005 block union, none a local AST
+AssertionError: expected [] to deeply equal [ 'about.profile:bio', …(3) ]
+
+- Expected
++ Received
+
+- [
+-   "about.profile:bio",
+-   "legal.document:body",
+-   "services.list:items[].details",
+-   "text.block:body",
+- ]
++ []
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:86:24
+     84|     }
+     85|     // text.block.body, about.profile.bio, services.list.items[].detai…
+     86|     expect(all.sort()).toEqual(['about.profile:bio', 'legal.document:b…
+       |                        ^
+     87|   });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > rich-text fields are built by strictRichText (C-A-0010-3) > page, project and site_settings documents: no local AST
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/unit/content/registry-sanitisation.test.ts:103:19
+    101|     }
+    102|     // Page and project documents carry rich text through their sectio…
+    103|     expect(total).toBeGreaterThan(0);
+       |                   ^
+    104|   });
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach story.ts text.block.body > node limit: exactly 500 nodes parses, 501 is rejected
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach pages.ts legal.document.body > node limit: exactly 500 nodes parses, 501 is rejected
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:130:50
+    128|     const doc = (inlines: number) => [para(100), para(100), para(100),…
+    129|     expect(schema().safeParse(doc(495)).success).toBe(true);
+    130|     expect(schema().safeParse(doc(496)).success).toBe(false);
+       |                                                  ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach story.ts text.block.body > depth limit: block > link > text (depth 3) parses, a link nested in a link is rejected
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach pages.ts legal.document.body > depth limit: block > link > text (depth 3) parses, a link nested in a link is rejected
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:136:112
+    134|     const link = (c: unknown[]) => [{ t: 'p', c: [{ t: 'link', href: '…
+    135|     expect(schema().safeParse(link([text('ok')])).success).toBe(true);
+    136|     expect(schema().safeParse(link([{ t: 'link', href: 'https://exampl…
+       |                                                                                                                ^
+    137|   });
+    138|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach story.ts text.block.body > total-character limit: exactly the field maximum parses, one more is rejected
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach pages.ts legal.document.body > total-character limit: exactly the field maximum parses, one more is rejected
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:146:59
+    144|     };
+    145|     expect(schema().safeParse(doc(maxChars)).success).toBe(true);
+    146|     expect(schema().safeParse(doc(maxChars + 1)).success).toBe(false);
+       |                                                           ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach story.ts text.block.body > block limit: exactly the maximum number of blocks parses, one more is rejected
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach pages.ts legal.document.body > block limit: exactly the maximum number of blocks parses, one more is rejected
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:152:60
+    150|     const doc = (n: number) => Array.from({ length: n }, () => ({ t: '…
+    151|     expect(schema().safeParse(doc(maxBlocks)).success).toBe(true);
+    152|     expect(schema().safeParse(doc(maxBlocks + 1)).success).toBe(false);
+       |                                                            ^
+    153|   });
+    154|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach story.ts text.block.body > one text node over 2000 characters is rejected
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > limits reach pages.ts legal.document.body > one text node over 2000 characters is rejected
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:157:83
+    155|   it('one text node over 2000 characters is rejected', () => {
+    156|     expect(schema().safeParse([{ t: 'p', c: [text('a'.repeat(2000))] }…
+    157|     expect(schema().safeParse([{ t: 'p', c: [text('a'.repeat(2001))] }…
+       |                                                                                   ^
+    158|   });
+    159| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://example.com"
+AssertionError: expected 'https://example.com' to be 'https://example.com/' // Object.is equality
+
+Expected: "https://example.com/"
+Received: "https://example.com"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:260:27
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+    260|         expect(node.href).toBe(expected.href);
+       |                           ^
+    261|         expect(node.href).toBe(canonicaliseUrl(input));
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "HTTPS://EXAMPLE.COM/Path"
+AssertionError: expected 'HTTPS://EXAMPLE.COM/Path' to be 'https://example.com/Path' // Object.is equality
+
+Expected: "https://example.com/Path"
+Received: "HTTPS://EXAMPLE.COM/Path"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:260:27
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+    260|         expect(node.href).toBe(expected.href);
+       |                           ^
+    261|         expect(node.href).toBe(canonicaliseUrl(input));
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "  https://example.com/  "
+AssertionError: expected '  https://example.com/  ' to be 'https://example.com/' // Object.is equality
+
+Expected: "https://example.com/"
+Received: "  https://example.com/  "
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:260:27
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+    260|         expect(node.href).toBe(expected.href);
+       |                           ^
+    261|         expect(node.href).toBe(canonicaliseUrl(input));
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "\thttps://example.com/\n"
+AssertionError: expected '\thttps://example.com/\n' to be 'https://example.com/' // Object.is equality
+
+- Expected
++ Received
+
+- https://example.com/
++ 	https://example.com/
++
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:260:27
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+    260|         expect(node.href).toBe(expected.href);
+       |                           ^
+    261|         expect(node.href).toBe(canonicaliseUrl(input));
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://example.com:443/"
+AssertionError: expected 'https://example.com:443/' to be 'https://example.com/' // Object.is equality
+
+Expected: "https://example.com/"
+Received: "https://example.com:443/"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:260:27
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+    260|         expect(node.href).toBe(expected.href);
+       |                           ^
+    261|         expect(node.href).toBe(canonicaliseUrl(input));
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://example.com:8443/"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "http://example.com/"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://user:pw@example.com/"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://192.168.0.1/"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://[::1]/"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https:/example.com"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https:///example.com"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://exa mple.com/"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://example.com/\u0000"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://example.com/‎"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://example.com\\evil"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "//example.com"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "/relative/path"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "#anchor"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "javascript:alert(1)"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "JaVaScRiPt:alert(1)"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "data:text/html,<script>1</script>"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "vbscript:msgbox(1)"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "file:///etc/passwd"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "ftp://example.com/"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "mailto:hello@example.com?bcc=evil@example.com"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "mailto:a@b.co,c@d.co"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "tel:+91-98765-43210"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "tel:+91ABCDEFGHIJ"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "tel:9876543210"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://wa.me/919876543210?foo=bar"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://wa.me/abc"
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href ""
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "   "
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "https://example.com/aaaaaaaaaaaaaaaaaaaa...(2120)"
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:257:25
+    255|       const expected = validateUrl(input);
+    256|       const r = richText({ maxBlocks: 2, maxChars: 10 }).safeParse(lin…
+    257|       expect(r.success).toBe(expected.ok);
+       |                         ^
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "MAILTO:Hello@Example.COM"
+AssertionError: expected 'MAILTO:Hello@Example.COM' to be 'mailto:Hello@example.com' // Object.is equality
+
+Expected: "mailto:Hello@example.com"
+Received: "MAILTO:Hello@Example.COM"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:260:27
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+    260|         expect(node.href).toBe(expected.href);
+       |                           ^
+    261|         expect(node.href).toBe(canonicaliseUrl(input));
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "Tel:+919876543210"
+AssertionError: expected 'Tel:+919876543210' to be 'tel:+919876543210' // Object.is equality
+
+Expected: "tel:+919876543210"
+Received: "Tel:+919876543210"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:260:27
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+    260|         expect(node.href).toBe(expected.href);
+       |                           ^
+    261|         expect(node.href).toBe(canonicaliseUrl(input));
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > rich-text link href "HTTPS://WA.ME/919876543210"
+AssertionError: expected 'HTTPS://WA.ME/919876543210' to be 'https://wa.me/919876543210' // Object.is equality
+
+Expected: "https://wa.me/919876543210"
+Received: "HTTPS://WA.ME/919876543210"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:260:27
+    258|       if (r.success && expected.ok) {
+    259|         const node = (r.data[0] as { c: Array<{ href: string }> }).c[0…
+    260|         expect(node.href).toBe(expected.href);
+       |                           ^
+    261|         expect(node.href).toBe(canonicaliseUrl(input));
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > named hostile forms resolve as specified
+AssertionError: javascript:alert(1): expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:288:30
+    286|       'https://example.com/\u0000',
+    287|     ]) {
+    288|       expect(rich(bad), bad).toBe(false);
+       |                              ^
+    289|     }
+    290|     for (const good of ['MAILTO:Hello@Example.COM', 'Tel:+919876543210…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/23]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > real registry fields (T1 heading, T1 site name, T2 project summary, T3 text node) leave nothing the audit flags
+AssertionError: expected 'a\u200e\u200f؜\u2060᠎\u202a\u202b\u20…' to be 'a b' // Object.is equality
+
+- Expected
++ Received
+
+- a b
++ a‎‏؜⁠᠎‪‫‬‭‮⁦⁧⁨⁩﻿ 	
++ b
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:357:30
+    355|
+    356|     const body = field('text.block', 'body').parse([{ t: 'p', c: [text…
+    357|     expect(body[0]!.c[0]!.v).toBe(expected);
+       |                              ^
+    358|     expect(hasForbiddenChars(body[0]!.c[0]!.v)).toBe(false);
+    359|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/23]⎯
+
+ FAIL  tests/unit/sections/types.test.ts > rich text AST (T3, content model 6.2) > accepts allowlisted nodes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/sections/types.test.ts:120:126
+    118|   it('accepts allowlisted nodes', () => {
+    119|     expect(rt.safeParse([{ t: 'p', c: [text('hello'), { t: 'br' }, { t…
+    120|     expect(rt.safeParse([{ t: 'h', level: 2, c: [text('Title')] }, { t…
+       |                                                                                                                              ^
+    121|   });
+    122|   it.each([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/23]⎯
+
+ FAIL  tests/unit/sections/types.test.ts > rich text AST (T3, content model 6.2) > rejects {"t":"p","c":[{"t":"img","src":"x"}]}
+ FAIL  tests/unit/sections/types.test.ts > rich text AST (T3, content model 6.2) > rejects {"t":"p","c":[{"t":"link","href":"javascript:alert(1)","c":[{"t":"text","v":"x"}]}]}
+ FAIL  tests/unit/sections/types.test.ts > rich text AST (T3, content model 6.2) > rejects {"t":"p","c":[{"t":"link","href":"http://example.com","c":[{"t":"text","v":"x"}]}]}
+ FAIL  tests/unit/sections/types.test.ts > rich text AST (T3, content model 6.2) > rejects {"t":"p","c":[{"t":"text","v":"x","marks":["u"]}]}
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/sections/types.test.ts:131:43
+    129|     [{ t: 'p', c: [text('x')], class: 'big' }],
+    130|   ])('rejects %j', (block) => {
+    131|     expect(rt.safeParse([block]).success).toBe(false);
+       |                                           ^
+    132|   });
+    133|   it('enforces block and character limits', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/23]⎯
+
+ FAIL  tests/unit/sections/types.test.ts > rich text AST (T3, content model 6.2) > enforces block and character limits
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/sections/types.test.ts:134:97
+    132|   });
+    133|   it('enforces block and character limits', () => {
+    134|     expect(rt.safeParse(Array.from({ length: 4 }, () => ({ t: 'p', c: …
+       |                                                                                                 ^
+    135|     expect(rt.safeParse([{ t: 'p', c: [text('x'.repeat(21))] }]).succe…
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/23]⎯
+
+ FAIL  tests/unit/sections/types.test.ts > rich text AST (T3, content model 6.2) > allows mailto, tel and wa.me links, no query on mailto
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/sections/types.test.ts:142:67
+    140|     expect(rt.safeParse(link('tel:+919800000000')).success).toBe(true);
+    141|     expect(rt.safeParse(link('https://wa.me/919800000000?text=hi')).su…
+    142|     expect(rt.safeParse(link('mailto:a@b.co?subject=x')).success).toBe…
+       |                                                                   ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/23]⎯
+

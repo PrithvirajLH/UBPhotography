@@ -1,0 +1,247 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-021-01",
+  "type": "qa_report",
+  "task_id": "S2-021",
+  "artifact_version": "98f8322",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T17:51:56.141Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; fresh git worktree at 98f8322, npm ci (public registry), npm run build",
+    "node": "v26.15.0",
+    "browsers": [],
+    "viewports": [],
+    "network": "none (no browser or server used)",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "Library/registry change with no rendered output: no browser, viewport, Lighthouse or FPS run was needed or performed. Lab performance fields are therefore null."
+  },
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "AC1 walk: all 24 definitions + page/project/site_settings roots are strictRichText; offender fixture fails",
+      "criterion": "C-A-0010-3 rich text",
+      "expected": "AC1 walk: all 24 definitions + page/project/site_settings roots are strictRichText; offender fixture fails",
+      "actual": "registry-sanitisation walk finds 4 roots (about.profile:bio, legal.document:body, services.list:items[].details, text.block:body), every one identical to schema.ts `block`; hand-rolled fixture reported as offender. Mutation M10 (hand-rolled AST in richText()) kills 23 tests; M4 and M4b (z.array(block) / default RichText) are killed by the limit tests; my probe confirms the same four fields reject 501 nodes.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/ac6-vitest.txt",
+        "evidence/tests/S2-021/probe-run.txt",
+        "evidence/tests/S2-021/mutations/M10-local-hand-rolled-richtext.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "AC2 limits reach registry fields (text.block.body and legal.document.body): node, depth, char, block, text-node at limit and one over",
+      "criterion": "C-A-0010-3 limits",
+      "expected": "AC2 limits reach registry fields (text.block.body and legal.document.body): node, depth, char, block, text-node at limit and one over",
+      "actual": "5 cases x 2 fields = 10 pass (500 nodes ok / 501 rejected; 4000 chars ok / 4001 rejected on text.block; 20000 / 20001 on legal; blocks; 2000-char node). Depth: the grammar cannot nest past 3, so the test proves block>link>text parses and link-in-link is rejected by shape (not by the depth counter); accepted, see observation O-3. `git diff a9ac967 98f8322 -- src/sections` is empty, so no limit changed. My probe: 501 nodes rejected on all 4 rich-text fields, 20,001 rejected on legal, astral and NFC-expanded text counted in code points after normalisation, 5000 x 100-node blocks rejected in < 2 s.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/ac6-vitest.txt",
+        "evidence/tests/S2-021/probe-run.txt",
+        "evidence/tests/S2-021/diffstat.txt"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "AC3 exactly one rich-text AST in src/",
+      "criterion": "single AST",
+      "expected": "AC3 exactly one rich-text AST in src/",
+      "actual": "Builder grep test passes; my `git grep z.literal(ul|ol|quote|ilink) 98f8322 -- src` returns only src/lib/richtext/schema.ts (lines 34, 44-46).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/ac6-vitest.txt"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "AC4 URL parity: registry link and ExternalUrl vs validateUrl/canonicaliseUrl, named hostile forms",
+      "criterion": "URL parity",
+      "expected": "AC4 URL parity: registry link and ExternalUrl vs validateUrl/canonicaliseUrl, named hostile forms",
+      "actual": "Builder table: 46 inputs (builder handoff says 48; AC needs >= 30) x 2 field shapes, all parity assertions pass, including MAILTO:, Tel:, HTTPS://WA.ME/ (canonicalised to lowercase), javascript:, data:, vbscript:, //x, ?bcc=, tel with letters, wa.me.evil.example, xwa.me, whitespace and control characters. ExternalUrl is https-only (validateUrl(x, [\"https\"])): wa.me, mailto and tel are rejected. My probe: 74 further hostile inputs (userinfo, wa.me@evil, ports, trailing dot, fullwidth host, bidi, IP literals, IDN, 2048/2049-length, mailto CRLF and BCC) all agree with validateUrl on accept/reject and on canonical output; canonical output is idempotent; lookalike hosts never classify as wa.me; non-string input rejected. Mutations M1 (prefix regex), M8 (ExternalUrl allows mailto) and M9 (no canonicalise) are killed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/ac6-vitest.txt",
+        "evidence/tests/S2-021/probe-run.txt",
+        "evidence/tests/S2-021/mutations/M1-prefix-regex-externalurl.txt",
+        "evidence/tests/S2-021/mutations/M8-externalurl-allows-mailto.txt",
+        "evidence/tests/S2-021/mutations/M9-externalurl-no-canonicalise.txt"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "AC5 normaliser parity: 80 code points x 4 input shapes for T1 and T2; no flagged character survives",
+      "criterion": "normaliser parity",
+      "expected": "AC5 normaliser parity: 80 code points x 4 input shapes for T1 and T2; no flagged character survives",
+      "actual": "Table has 80 code points (builder handoff says 79), 4 shapes each, T1 and T2: all equal normaliseT1/normaliseT2; normalisePlainLine === normaliseT1 and normalisePlainBlock === normaliseT2 by identity; ZWJ/ZWNJ kept (Devanagari test). My probe: hostile string (bidi, controls, U+0085, U+2028/9, U+00AD, NUL) through 92 T1/T2 tagged string schemas found by walking all 24 definitions and SiteSettings: every result equals the S2-005 normaliser and hasForbiddenChars is false. Mutations M2 (bypass T1) and M7 (T2 uses T1) are killed (85 and 83 failing tests).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/ac6-vitest.txt",
+        "evidence/tests/S2-021/probe-run.txt",
+        "evidence/tests/S2-021/mutations/M2-bypass-normaliser-T1.txt",
+        "evidence/tests/S2-021/mutations/M7-T2-uses-T1.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "AC6 regression: vitest sections+sanitise+content, check, lint, build, budgets, Zod absent from client graphs",
+      "criterion": "no regression",
+      "expected": "AC6 regression: vitest sections+sanitise+content, check, lint, build, budgets, Zod absent from client graphs",
+      "actual": "Fresh worktree at 98f8322, npm ci exit 0. `npx vitest run tests/unit/sections tests/unit/sanitise tests/unit/content`: exit 0, 961/961, 17 files. `npm run check`: exit 0, 0 errors/0 warnings/0 hints. `npm run lint`: exit 0. `npm run build`: exit 0 and postbuild budgets PASS. `npm run budgets`: exit 0, route JS 0.00 KB. client-graph.test.ts passes; no .js file in the build output and no \"zod\" in any JS. No test file in the diff is modified or deleted (diff is 2 added files); no .skip/.only added. Test count before = 1064 - 197 new = 867 (derived from the 197 tests in the two new files).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/ac6-vitest.txt",
+        "evidence/tests/S2-021/check.txt",
+        "evidence/tests/S2-021/lint.txt",
+        "evidence/tests/S2-021/build.txt",
+        "evidence/tests/S2-021/budgets.txt",
+        "evidence/tests/S2-021/diffstat.txt"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "AC7 no import cycle among content, richtext and sanitise; DFS positive control",
+      "criterion": "import cycle",
+      "expected": "AC7 no import cycle among content, richtext and sanitise; DFS positive control",
+      "actual": "import-cycles.test.ts passes (no cycle, refs.ts imports only zod, schema.ts reaches content only through refs.ts). The positive control is a synthetic a>b>c>a map, so it proves the DFS but not the real graph; I closed that gap with mutation M6 (schema.ts imports ../content/types again): the real-graph test fails (2 tests).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/ac6-vitest.txt",
+        "evidence/tests/S2-021/mutations/M6-cycle-schema-imports-types.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "AC8 / R-061: 5 consecutive full `npm test` runs, 0 timeouts",
+      "criterion": "R-061",
+      "expected": "AC8 / R-061: 5 consecutive full `npm test` runs, 0 timeouts",
+      "actual": "5 runs on a fresh checkout: exit 0, 31 files, 1064/1064, durations 4.66-4.93 s, 0 lines mentioning timeout. Caveat: the five runs were back to back, so only the first started with a cold Vite cache; the S2-005 rework (OD-005) owns the cold-start fix and boundaries.test.ts now warms ESLint under an explicit COLD timeout with no assertion removed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/full-runs-summary.txt",
+        "evidence/tests/S2-021/full-run-1.txt",
+        "evidence/tests/S2-021/full-run-2.txt",
+        "evidence/tests/S2-021/full-run-3.txt",
+        "evidence/tests/S2-021/full-run-4.txt",
+        "evidence/tests/S2-021/full-run-5.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "AC9 graph: S2-007, S2-011 and S2-017 depend on S2-021",
+      "criterion": "ordering",
+      "expected": "AC9 graph: S2-007, S2-011 and S2-017 depend on S2-021",
+      "actual": "planning/tasks.json: all three list S2-021 in dependencies.",
+      "status": "pass",
+      "evidence": []
+    },
+    {
+      "id": "TC-10",
+      "title": "Diff scope: only types.ts, refs.ts, one import line in schema.ts, two new tests; no dependency change",
+      "criterion": "scope",
+      "expected": "Diff scope: only types.ts, refs.ts, one import line in schema.ts, two new tests; no dependency change",
+      "actual": "git diff a9ac967 98f8322 --stat: 5 files (refs.ts +66, types.ts -182/+, schema.ts 1 line, 2 new test files). src/sections, package.json and package-lock.json unchanged. types.ts export surface is 60 names before and 60 after, none missing and none added. No prefix regex remains for URLs (the remaining regexes are Id, slug, PhoneE164, Email, DateOnly).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/diffstat.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Mutation testing: 5+ mutations must be killed by the builder suites",
+      "criterion": "test strength",
+      "expected": "Mutation testing: 5+ mutations must be killed by the builder suites",
+      "actual": "14 mutations run, 13 killed. Required five: prefix regex (M1, 7 failing tests), normaliser bypass (M2, 85), raised maxNodes (M3 limits.ts, 5), swapped strictRichText import (M4 z.array(block): 6 failing; M4b default RichText: 3), dropped tag (M5 richHref 8, M5b textNode 4, M5c ExternalUrl 1). Also M6 cycle (2), M7 (83), M8 (2), M9 (1), M10 (23). Survivor M3b (`maxNodes: 5000` passed only through the registry wrapper) is an equivalent mutant: strictRichText clamps to min(field, 500), so the ceiling holds. Note: my first M4/M4b attempts referenced a symbol that was not imported and \"failed\" on a ReferenceError; they were superseded by M4-proper and M4b-proper runs and are not counted as kills.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/mutations/mutation-summary.json",
+        "evidence/tests/S2-021/mutations/M3-raise-maxNodes-limits.txt",
+        "evidence/tests/S2-021/mutations/M3b-raise-maxNodes-wrapper-only.txt",
+        "evidence/tests/S2-021/mutations/M4-proper-handrolled-z.arrayblock.txt",
+        "evidence/tests/S2-021/mutations/M4b-proper-default-RichText.txt"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Hostile probes (tests/qa/s2-foundation/s2-021.probe.test.ts): URLs, bidi/control, 501 nodes, 20,001 chars",
+      "criterion": "hostile input",
+      "expected": "Hostile probes (tests/qa/s2-foundation/s2-021.probe.test.ts): URLs, bidi/control, 501 nodes, 20,001 chars",
+      "actual": "12 probe tests, 12 pass (vitest --reporter=verbose, exit 0). Findings: U+061C and U+180E are not rejected by validateUrl (see DEF-S2-021-02); the stored value is still clean (percent-encoded or dropped), so this is low. U+2028/U+FEFF trailing are trimmed like any whitespace, same as validateUrl.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/probe-run.txt"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Rich-text and structured strings outside the AC list: Email and PhoneE164 against S2-005 validators",
+      "criterion": "C-A-0010-3 intent (exploratory)",
+      "expected": "Rich-text and structured strings outside the AC list: Email and PhoneE164 against S2-005 validators",
+      "actual": "registry `Email` accepts \"a@b.co\" + U+202E, zero-width U+200B inside the domain, a leading NUL, a trailing U+0085, \"a@b..co\", \"a@b.co.\" and \"a@[1.2.3.4]\"; S2-005 `validateEmail` rejects all of them. PhoneE164 is stricter than the library (canonical E.164 only), no gap. Not one of the S2-021 AC items (AC5 names T1/T2 strings), so it does not fail the task, but it is the same class of gap that S2-021 closes and the email feeds mailto rendering (DR-8). Logged as DEF-S2-021-03.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-021/probe-run.txt"
+      ]
+    }
+  ],
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-021-02",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "98f8322",
+      "summary": "src/lib/security/sanitise/url.ts FORBIDDEN_RAW omits U+061C (ALM) and U+180E, which T1/T2 normalisers treat as forbidden. A U+061C in a path is accepted and stored percent-encoded (%D8%9C); U+180E in a host is dropped silently by host parsing (https://exa<U+180E>mple.com/ is stored as https://example.com/). Registry and library agree (parity holds); the gap is in the S2-005 library.",
+      "repro": [
+        "In a worktree at 98f8322 with npm ci, run node -e or a vitest case: validateUrl(\"https://example.com/\\u061C\") and validateUrl(\"https://exa\\u180Emple.com/\")",
+        "or run tests/qa/s2-foundation/s2-021.probe.test.ts (copied to tests/unit/, vitest --reporter=verbose) and read the ACCEPTED lines"
+      ],
+      "expected": "Rejected like U+202E and U+200E, or documented as out of scope",
+      "actual": "Both accepted; stored value is canonical and contains no raw character, so impact is cosmetic"
+    },
+    {
+      "id": "DEF-S2-021-03",
+      "severity": "medium",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "98f8322",
+      "summary": "The registry `Email` constructor (src/lib/content/types.ts, SiteSettings.email) does not delegate to S2-005 validateEmail. It accepts bidi, zero-width and control characters and malformed domains that validateEmail rejects.",
+      "repro": [
+        "Worktree at 98f8322, npm ci. In a vitest file import { Email } from src/lib/content/types and { validateEmail } from src/lib/security/sanitise/phone",
+        "Compare Email.safeParse(x).success with validateEmail(x).ok for x in: \"a@b.co\\u202E\", \"a@b.c\\u200Bo\", \"\\u0000a@b.co\", \"a@b.co\\u0085\", \"a@b..co\", \"a@b.co.\", \"a@[1.2.3.4]\"",
+        "Registry accepts all seven, validateEmail rejects all seven"
+      ],
+      "expected": "Registry Email result equals validateEmail (same stance as ExternalUrl and the T1/T2 fields)",
+      "actual": "Registry accepts; stored email can carry a bidi override or a NUL into mailto rendering (S2-011) and CTAs",
+      "note": "Outside the nine S2-021 ACs (AC4 lists URL-typed fields; AC5 lists T1/T2), so it does not fail this gate. Route to the planner: fold into S2-007/S2-011 before the contact section binds to site_settings.email, or a one-line S2-021 follow-up."
+    },
+    {
+      "id": "DEF-S2-021-04",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "98f8322",
+      "summary": "Builder handoff counts are off by a few: the URL parity table has 46 inputs, not 48, and the normaliser table has 80 code points, not 79. Both still exceed the AC minimum (>= 30 inputs; every listed code point). Documentation only.",
+      "repro": [
+        "Count entries of URL_INPUTS and CODE_POINTS in tests/unit/content/registry-sanitisation.test.ts at 98f8322 (verbose vitest lists 46 \"rich-text link href\" and 80 \"produces exactly\" cases)"
+      ],
+      "expected": "Handoff numbers equal the test table",
+      "actual": "46 and 80"
+    }
+  ],
+  "verdict": "PASS",
+  "report": "evidence/tests/QA-S2-021-01.md"
+}

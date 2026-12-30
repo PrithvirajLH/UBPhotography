@@ -1,0 +1,54 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+···············································································································································································································································································································································································································································································································································································································································································································································································································································································xx·················x······························································································
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  3 failed | 958 passed (961)
+   Start at  23:18:18
+   Duration  2.69s (transform 42%, import 25%, tests 23%, setup 8%, worker 2%)
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > ExternalUrl "mailto:hello@example.com" (https only)
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > ExternalUrl "MAILTO:Hello@Example.COM" (https only)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:271:25
+    269|       const expected = validateUrl(input, ['https']);
+    270|       const r = ExternalUrl.safeParse(input);
+    271|       expect(r.success).toBe(expected.ok);
+       |                         ^
+    272|       if (r.success && expected.ok) expect(r.data).toBe(expected.href);
+    273|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > named hostile forms resolve as specified
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:306:71
+    304|     // The https-only ExternalUrl never accepts a wa.me, mailto or tel…
+    305|     expect(ExternalUrl.safeParse('https://wa.me/919876543210').success…
+    306|     expect(ExternalUrl.safeParse('mailto:hello@example.com').success).…
+       |                                                                       ^
+    307|   });
+    308| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

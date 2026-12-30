@@ -1,0 +1,63 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+····················································································································································································································································································································································································································································································································································································································································································································································································································································x·x···x······································································································································
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  3 failed | 958 passed (961)
+   Start at  23:18:26
+   Duration  2.28s (transform 43%, import 26%, tests 22%, setup 8%, worker 2%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > ExternalUrl "https://example.com" (https only)
+AssertionError: expected 'https://example.com' to be 'https://example.com/' // Object.is equality
+
+Expected: "https://example.com/"
+Received: "https://example.com"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:272:52
+    270|       const r = ExternalUrl.safeParse(input);
+    271|       expect(r.success).toBe(expected.ok);
+    272|       if (r.success && expected.ok) expect(r.data).toBe(expected.href);
+       |                                                    ^
+    273|     },
+    274|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > ExternalUrl "HTTPS://EXAMPLE.COM/Path" (https only)
+AssertionError: expected 'HTTPS://EXAMPLE.COM/Path' to be 'https://example.com/Path' // Object.is equality
+
+Expected: "https://example.com/Path"
+Received: "HTTPS://EXAMPLE.COM/Path"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:272:52
+    270|       const r = ExternalUrl.safeParse(input);
+    271|       expect(r.success).toBe(expected.ok);
+    272|       if (r.success && expected.ok) expect(r.data).toBe(expected.href);
+       |                                                    ^
+    273|     },
+    274|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > ExternalUrl "https://example.com:443/" (https only)
+AssertionError: expected 'https://example.com:443/' to be 'https://example.com/' // Object.is equality
+
+Expected: "https://example.com/"
+Received: "https://example.com:443/"
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:272:52
+    270|       const r = ExternalUrl.safeParse(input);
+    271|       expect(r.success).toBe(expected.ok);
+    272|       if (r.success && expected.ok) expect(r.data).toBe(expected.href);
+       |                                                    ^
+    273|     },
+    274|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

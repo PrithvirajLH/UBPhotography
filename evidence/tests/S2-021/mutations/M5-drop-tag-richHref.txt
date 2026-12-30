@@ -1,0 +1,167 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+·································································································································································································································································································································································································································································································································································································································································································x······xx······x·······················································································································································································································x······xx······x·········································
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  8 failed | 953 passed (961)
+   Start at  23:17:26
+   Duration  2.55s (transform 40%, import 27%, tests 22%, setup 9%, worker 2%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > text.block has no untagged string field
+ FAIL  tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > legal.document has no untagged string field
+AssertionError: expected [ 'body[].c[].href', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "body[].c[].href",
++   "body[].c[].href",
++   "body[].items[][].href",
++   "body[].items[][].href",
++   "body[].c[].href",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:165:41
+    163| describe('sanitisation classes (AC: every string field declares one)',…
+    164|   it.each(defs.map((d) => [d.type, d] as const))('%s has no untagged s…
+    165|     expect(untaggedStrings(def.schema)).toEqual([]);
+       |                                         ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > about.profile has no untagged string field
+AssertionError: expected [ 'bio[].c[].href', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "bio[].c[].href",
++   "bio[].c[].href",
++   "bio[].items[][].href",
++   "bio[].items[][].href",
++   "bio[].c[].href",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:165:41
+    163| describe('sanitisation classes (AC: every string field declares one)',…
+    164|   it.each(defs.map((d) => [d.type, d] as const))('%s has no untagged s…
+    165|     expect(untaggedStrings(def.schema)).toEqual([]);
+       |                                         ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > services.list has no untagged string field
+AssertionError: expected [ 'items[].details[].c[].href', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "items[].details[].c[].href",
++   "items[].details[].c[].href",
++   "items[].details[].items[][].href",
++   "items[].details[].items[][].href",
++   "items[].details[].c[].href",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:165:41
+    163| describe('sanitisation classes (AC: every string field declares one)',…
+    164|   it.each(defs.map((d) => [d.type, d] as const))('%s has no untagged s…
+    165|     expect(untaggedStrings(def.schema)).toEqual([]);
+       |                                         ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > no free-text internal links (C-A-0010-4 registry part) > text.block declares no path-string link field
+ FAIL  tests/unit/sections/registry.test.ts > no free-text internal links (C-A-0010-4 registry part) > legal.document declares no path-string link field
+AssertionError: expected [ 'body[].c[].href', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "body[].c[].href",
++   "body[].c[].href",
++   "body[].items[][].href",
++   "body[].items[][].href",
++   "body[].c[].href",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:279:46
+    277| describe('no free-text internal links (C-A-0010-4 registry part)', () …
+    278|   it.each(defs.map((d) => [d.type, d] as const))('%s declares no path-…
+    279|     expect(pathStringLinkFields(def.schema)).toEqual([]);
+       |                                              ^
+    280|   });
+    281|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > no free-text internal links (C-A-0010-4 registry part) > about.profile declares no path-string link field
+AssertionError: expected [ 'bio[].c[].href', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "bio[].c[].href",
++   "bio[].c[].href",
++   "bio[].items[][].href",
++   "bio[].items[][].href",
++   "bio[].c[].href",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:279:46
+    277| describe('no free-text internal links (C-A-0010-4 registry part)', () …
+    278|   it.each(defs.map((d) => [d.type, d] as const))('%s declares no path-…
+    279|     expect(pathStringLinkFields(def.schema)).toEqual([]);
+       |                                              ^
+    280|   });
+    281|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/unit/sections/registry.test.ts > no free-text internal links (C-A-0010-4 registry part) > services.list declares no path-string link field
+AssertionError: expected [ 'items[].details[].c[].href', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "items[].details[].c[].href",
++   "items[].details[].c[].href",
++   "items[].details[].items[][].href",
++   "items[].details[].items[][].href",
++   "items[].details[].c[].href",
++ ]
+
+ ❯ tests/unit/sections/registry.test.ts:279:46
+    277| describe('no free-text internal links (C-A-0010-4 registry part)', () …
+    278|   it.each(defs.map((d) => [d.type, d] as const))('%s declares no path-…
+    279|     expect(pathStringLinkFields(def.schema)).toEqual([]);
+       |                                              ^
+    280|   });
+    281|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

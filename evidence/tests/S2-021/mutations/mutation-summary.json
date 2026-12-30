@@ -1,0 +1,152 @@
+[
+ {
+  "name": "M1-prefix-regex-externalurl",
+  "applied": true,
+  "exit": 1,
+  "tests": "21 failed | 940 passed (961)",
+  "firstFails": [
+   "tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > ExternalUrl",
+   "tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > named hosti",
+   "tests/unit/sections/types.test.ts > ExternalUrl (T4, content model 6.3): https only, never a relative path > rejects \"https://user:pw@exampl"
+  ],
+  "failCount": 7
+ },
+ {
+  "name": "M2-bypass-normaliser-T1",
+  "applied": true,
+  "exit": 1,
+  "tests": "85 failed | 876 passed (961)",
+  "firstFails": [
+   "tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > registry normalisers ",
+   "tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+200E produces exact",
+   "tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+200F produces exact"
+  ],
+  "failCount": 85
+ },
+ {
+  "name": "M3-raise-maxNodes-limits",
+  "applied": true,
+  "exit": 1,
+  "tests": "5 failed | 956 passed (961)",
+  "firstFails": [
+   "tests/unit/content/registry-sanitisation.test.ts > limits reach story.ts text.block.body > node limit: exactly 500 nodes parses, 501 is reje",
+   "tests/unit/content/registry-sanitisation.test.ts > limits reach pages.ts legal.document.body > node limit: exactly 500 nodes parses, 501 is ",
+   "tests/unit/sanitise/benchmark.test.ts > limit-sized document parse time (local benchmark) > parses a document at the node/char ceilings quic"
+  ],
+  "failCount": 5
+ },
+ {
+  "name": "M3b-raise-maxNodes-wrapper-only",
+  "applied": true,
+  "exit": 0,
+  "tests": "961 passed (961)",
+  "firstFails": [],
+  "failCount": 0
+ },
+ {
+  "name": "M4-swap-strictRichText-hand-rolled",
+  "applied": true,
+  "exit": 1,
+  "tests": "301 passed (301)",
+  "firstFails": [],
+  "failCount": 0
+ },
+ {
+  "name": "M4b-swap-strictRichText-default-RichText",
+  "applied": true,
+  "exit": 1,
+  "tests": "301 passed (301)",
+  "firstFails": [],
+  "failCount": 0
+ },
+ {
+  "name": "M5-drop-tag-richHref",
+  "applied": true,
+  "exit": 1,
+  "tests": "8 failed | 953 passed (961)",
+  "firstFails": [
+   "tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > text.block has no untagged string field",
+   "tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > legal.document has no untagged string fi",
+   "tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > about.profile has no untagged string fie"
+  ],
+  "failCount": 8
+ },
+ {
+  "name": "M5b-drop-tag-textnode",
+  "applied": true,
+  "exit": 1,
+  "tests": "4 failed | 957 passed (961)",
+  "firstFails": [
+   "tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > text.block has no untagged string field",
+   "tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > legal.document has no untagged string fi",
+   "tests/unit/sections/registry.test.ts > sanitisation classes (AC: every string field declares one) > about.profile has no untagged string fie"
+  ],
+  "failCount": 4
+ },
+ {
+  "name": "M5c-drop-tag-externalurl",
+  "applied": true,
+  "exit": 1,
+  "tests": "1 failed | 960 passed (961)",
+  "firstFails": [
+   "tests/unit/sections/types.test.ts > text normalisation and limits (content model 6.1) > every constructor records its class"
+  ],
+  "failCount": 1
+ },
+ {
+  "name": "M6-cycle-schema-imports-types",
+  "applied": true,
+  "exit": 1,
+  "tests": "2 failed | 822 passed (824)",
+  "firstFails": [
+   "tests/unit/content/import-cycles.test.ts > import graph > has no cycle (type-only imports included)",
+   "tests/unit/content/import-cycles.test.ts > import graph > types.ts reaches richtext/schema.ts, and schema.ts reaches content only through re"
+  ],
+  "failCount": 2
+ },
+ {
+  "name": "M7-T2-uses-T1",
+  "applied": true,
+  "exit": 1,
+  "tests": "83 failed | 878 passed (961)",
+  "firstFails": [
+   "tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > registry normalisers ",
+   "tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+200E produces exact",
+   "tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+200F produces exact"
+  ],
+  "failCount": 83
+ },
+ {
+  "name": "M8-externalurl-allows-mailto",
+  "applied": true,
+  "exit": 1,
+  "tests": "3 failed | 958 passed (961)",
+  "firstFails": [
+   "tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > ExternalUrl",
+   "tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > named hosti"
+  ],
+  "failCount": 2
+ },
+ {
+  "name": "M9-externalurl-no-canonicalise",
+  "applied": true,
+  "exit": 1,
+  "tests": "3 failed | 958 passed (961)",
+  "firstFails": [
+   "tests/unit/content/registry-sanitisation.test.ts > URL parity: registry fields vs validateUrl / canonicaliseUrl (>= 30 inputs) > ExternalUrl"
+  ],
+  "failCount": 1
+ },
+ {
+  "name": "M10-local-hand-rolled-richtext",
+  "applied": true,
+  "exit": 1,
+  "tests": "60 failed | 901 passed (961)",
+  "firstFails": [
+   "tests/unit/content/registry-sanitisation.test.ts > rich-text fields are built by strictRichText (C-A-0010-3) > the helper recognises strictR",
+   "tests/unit/content/registry-sanitisation.test.ts > rich-text fields are built by strictRichText (C-A-0010-3) > all 24 section definitions: e",
+   "tests/unit/content/registry-sanitisation.test.ts > rich-text fields are built by strictRichText (C-A-0010-3) > page, project and site_settin"
+  ],
+  "failCount": 23
+ }
+]

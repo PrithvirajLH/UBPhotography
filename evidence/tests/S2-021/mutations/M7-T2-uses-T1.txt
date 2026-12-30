@@ -1,0 +1,175 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa021x
+
+··································································································································································································································x································································································································································································································································································································································································································································································································································································································································xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx············
+
+ Test Files  2 failed | 15 passed (17)
+      Tests  83 failed | 878 passed (961)
+   Start at  23:18:08
+   Duration  2.55s (transform 42%, import 27%, tests 24%, setup 6%, worker 2%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 83 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > registry normalisers are the S2-005 functions
+AssertionError: expected [Function normaliseT1] to be [Function normaliseT2] // Object.is equality
+
+- Expected
++ Received
+
+- [Function normaliseT2]
++ [Function normaliseT1]
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:326:33
+    324|   it('registry normalisers are the S2-005 functions', () => {
+    325|     expect(normalisePlainLine).toBe(normaliseT1);
+    326|     expect(normalisePlainBlock).toBe(normaliseT2);
+       |                                 ^
+    327|   });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+200E produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+200F produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+061C produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2060 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+180E produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202A produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202B produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202C produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202D produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+202E produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2066 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2067 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2068 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+2069 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+FEFF produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0000 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0001 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0002 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0003 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0004 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0005 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0006 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0007 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0008 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0009 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000A produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000B produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000C produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000D produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000E produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+000F produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0010 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0011 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0012 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0013 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0014 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0015 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0016 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0017 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0018 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0019 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001A produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001B produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001C produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001D produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001E produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+001F produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+007F produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0080 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0081 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0082 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0083 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0084 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0085 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0086 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0087 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0088 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0089 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008A produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008B produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008C produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008D produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008E produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+008F produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0090 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0091 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0092 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0093 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0094 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0095 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0096 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0097 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0098 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+0099 produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009A produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009B produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009C produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009D produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009E produces exactly normaliseT1 / normaliseT2 output
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > U+009F produces exactly normaliseT1 / normaliseT2 output
+AssertionError: expected 'a b' to be 'a\nb' // Object.is equality
+
+- Expected
++ Received
+
+- a
+- b
++ a b
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:341:39
+    339|         expect(r1.success && r1.data).toBe(t1);
+    340|         // T2 may reject only on its line cap; none of these inputs is…
+    341|         expect(r2.success && r2.data).toBe(t2);
+       |                                       ^
+    342|         expect(hasForbiddenChars(t1)).toBe(false);
+    343|         expect(hasForbiddenChars(t2, true)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/content/registry-sanitisation.test.ts > normaliser parity (T1 / T2 registry fields vs S2-005 normalisers) > real registry fields (T1 heading, T1 site name, T2 project summary, T3 text node) leave nothing the audit flags
+AssertionError: expected 'a b' to be 'a\n\nb' // Object.is equality
+
+- Expected
++ Received
+
+- a
+-
+- b
++ a b
+
+ ❯ tests/unit/content/registry-sanitisation.test.ts:362:21
+    360|     const summaryField = (ProjectEditorSchema as unknown as { shape: R…
+    361|     const summary = summaryField.parse(hostile.slice(0, 250));
+    362|     expect(summary).toBe(normaliseT2(hostile.slice(0, 250)));
+       |                     ^
+    363|     expect(hasForbiddenChars(summary, true)).toBe(false);
+    364|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/unit/sections/types.test.ts > text normalisation and limits (content model 6.1) > T2 keeps LF, converts CRLF, collapses blank runs and enforces lines
+AssertionError: expected 'a b' to be 'a\n\nb' // Object.is equality
+
+- Expected
++ Received
+
+- a
+-
+- b
++ a b
+
+ ❯ tests/unit/sections/types.test.ts:42:55
+     40|
+     41|   it('T2 keeps LF, converts CRLF, collapses blank runs and enforces li…
+     42|     expect(normalisePlainBlock('a\r\n\r\n\r\n\r\nb')).toBe('a\n\nb');
+       |                                                       ^
+     43|     expect(plainBlock(100, 2).safeParse('a\nb').success).toBe(true);
+     44|     expect(plainBlock(100, 2).safeParse('a\nb\nc').success).toBe(false…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
