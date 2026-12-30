@@ -46,5 +46,5 @@ restart, re-read `.studio/state.json` and `planning/tasks.json` (the SessionStar
 `/studio-resume`.
 
 ## Environment notes
-Windows 11, PowerShell. Validators and hooks require Node.js ≥ 20; checkpoints require Git. If either is missing,
+Windows 11, PowerShell. Validators and hooks require Node.js ≥ 22.23.4 (`package.json` engines; `.nvmrc` pins 26.15.0; the build loads `.ts` directly); checkpoints require Git. If either is missing,
 record a blocker and ask the user — do not install system software without consent.

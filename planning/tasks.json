@@ -1849,22 +1849,25 @@
       "accessibility": "Reduced-motion CSS defaults; focus ring tokens applied globally.",
       "performance": "CSS <= 30 KB gzip on the initial route; font budget.",
       "mandatory": true,
-      "artifact_version": "14b9f2a",
+      "artifact_version": "00ed874",
       "evidence": {
         "commits": [
           "39feed5",
-          "14b9f2a"
+          "14b9f2a",
+          "16e8d18",
+          "00ed874"
         ],
         "notes": [
           "Merged at 14b9f2a. Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1214/1214",
           "Findings for routing: (1) check-budgets counts url-less local() fallback @font-face as families -> 4>2 FAIL once global.css is on a page; must land before/with S2-010; (2) SCAFFOLD_EXEMPT src/layouts/Base.astro in config/eslint/tokens.mjs - S2-010 must delete; (3) S2-010 imports global.css, adds font preload, writes data-motion",
-          "QA attempt 1 FAIL 21/22 at 14b9f2a (DEF-S2-003-02 html root motion); rework attempt 2"
+          "QA attempt 1 FAIL 21/22 at 14b9f2a (DEF-S2-003-02 html root motion); rework attempt 2",
+          "Rework merged at 00ed874 (html root motion). Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1268/1268. QA attempt 2 pending (new device). motion-root.test.ts needs chromium installed"
         ],
         "tests": [
           "evidence/tests/QA-S2-003-01.json"
         ]
       },
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
