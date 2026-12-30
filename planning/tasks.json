@@ -2853,20 +2853,22 @@
       "accessibility": "Specifies focus order, visible focus (>= 3:1), contrast (WCAG 2.2 AA, ratios listed), target sizes >= 24 CSS px (aim 44), reduced-motion and Tier 4 states, screen-reader text for imagery.",
       "performance": "States the LCP element and its rendition budget (ADR-0014), image counts per view at 390 px, font budget and motion cost per tier.",
       "mandatory": true,
-      "artifact_version": "4625b7b",
+      "artifact_version": "ee1437d",
       "evidence": {
         "commits": [
-          "4625b7b"
+          "4625b7b",
+          "ee1437d"
         ],
         "notes": [
           "Designer handoff ui-portfolio-v1: AC1-5,7-10 claimed met, AC6 pending creative; CR-1..7, OQ-1..8 raised",
-          "Creative attempt 1 REJECTED 85.3 at 4625b7b (high DEF-S2-014-01); rework attempt 2"
+          "Creative attempt 1 REJECTED 85.3 at 4625b7b (high DEF-S2-014-01); rework attempt 2",
+          "Rework attempt 2 at ee1437d: designer reports all owned defects fixed; overflow 0/171; weights <=879,279 B"
         ],
         "reviews": [
           "evidence/reviews/REV-S2-014-01.json"
         ]
       },
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 1,
       "owned_paths": [
