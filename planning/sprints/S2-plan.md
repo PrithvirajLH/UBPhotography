@@ -282,3 +282,12 @@ This section changes no existing task status.
 - **Graph:** S3-011 += S2-023, S2-024 (PD-020). S3-015 += S2-023, S2-024. S3-010 += S2-024 (CR-4) plus the OQ-1 AC (PD-021, proposed: an ADR-0008 decision before the build). S3-017 += S2-024 (CR-6). S2-011 += S2-025, plus ACs for the chamfer per-leaf properties, the DEF-S2-022-03 build rule and the alt contract. S2-003 += the object `$value` AC.
 - **Lanes now:** Lane M is S2-023 (motion-designer), Lane U is the S2-014 rework (ui-ux-designer), and Lane B adds S2-025 (fullstack-builder). These three are disjoint. S2-025's only shared file is `Picture.astro`, and S2-011 is ordered after it.
 - **Order:** S2-023 ∥ S2-014 rework → creative reviews → S2-024 → creative review → S3-010/011/015/017. S2-025 → QA → S2-011. None of the design tasks gates S2-011, S2-012 or S2-017.
+
+## 17. REV-S2-014-02 / REV-S2-023-01 open-defect routing (2026-12-30; PD-022, R-063)
+This section changes no existing task status.
+- **S2-024 scope is unchanged** and it can be dispatched now. It gets one out_of_scope line and a sequencing AC: its artifact is committed before S2-027's edits, and its check-tokens evidence runs at its own commit.
+- **New S2-026** (ui-ux-designer, S, creative, backlog; depends on S2-014, S2-024, S2-027): DEF-S2-014-11 (medium, viewer film playing state in player-states.md §7 and page viewer.md §4, with captures at 320/390/844x390/1440), REV-S2-023-01 O-2 (320 pill inner padding >= 12 px), and DEF-S2-014-12/-13/-14 (low). It also moves `MOTION_COMMIT` to S2-027's artifact_version.
+- **New S2-027** (motion-designer, XS, creative, **ready**; depends on S2-023): DEF-S2-023-01 (OQ-6 residual in both directions plus the upward-jump hook at 390/1440 with and without scrollend), DEF-S2-023-02 (Film pill press row in §2.3) and DEF-S2-023-03 (stale header and date). Text only; motion-tokens.md is untouched.
+- **Graph:** S3-009 += S2-026; S3-010 += S2-026; S3-011 += S2-026, S2-027; S3-012 += S2-026; S3-015 += S2-027.
+- **Lanes now:** Lane U is S2-024 (owns design/design-system/**, design/prototypes/ui-home/**, home README rows and the page viewer.md §2 / watermark.md / ui-portfolio tokens.css rows). Lane M is S2-027 (owns design/motion/portfolio.md, signature-spec.md and budgets.md only). They are disjoint. Lane B (fullstack) is unchanged.
+- **Order:** S2-024 ∥ S2-027 → creative reviews → commit S2-024 before S2-027 → S2-026 → creative review → S3-009/010/011/012/015. Between S2-027's commit and S2-026, check-tokens has one expected FAIL (motion equality); every other check must pass.

@@ -1,7 +1,7 @@
 {
   "schema": "ubstudio.tasks/v1",
   "project": "UB Photography",
-  "updated_at": "2026-12-30T16:41:57.576Z",
+  "updated_at": "2026-12-30T17:12:44.952Z",
   "notes": "Source of truth for backlog and task state. Planner refines content; orchestrator owns status transitions and evidence references. See docs/EVIDENCE-SCHEMA.md.",
   "release": {
     "status": "not_ready",
@@ -3882,7 +3882,8 @@
         "Any token $value change or contrast-pair change (DEF-S2-022-03 resolves wording; if it truly needs a value change, the change is argued, listed and re-reviewed here)",
         "design/motion/** (S2-023)",
         "S2-014 owned paths other than the three conditional paths listed in owned_paths; any page composition change",
-        "Component behaviour changes beyond the listed items"
+        "Component behaviour changes beyond the listed items",
+        "DEF-S2-014-11..14 and REV-S2-023-01 O-2 (S2-026); DEF-S2-023-01..03 (S2-027) (PD-022)"
       ],
       "deliverables": [
         "Revised design/design-system/components/{viewer,chapter-bar,section-heading,matted-print}.md",
@@ -3908,7 +3909,8 @@
         "`node design/design-system/tools/check-tokens.mjs` exits 0 on this artifact_version with MOTION_COMMIT = S2-023's artifact_version (output attached: 0 contrast failures, the motion verbatim check passes, \"design/motion/ working copy equals\" passes); the maxStarts $description equals the S2-023 description; the tokens.json `$value` diff against 548c1c4 is empty",
         "design/prototypes/ui-portfolio/css/tokens.css is regenerated from tokens.json (diff attached; no hand edits)",
         "Diff limited to this task's owned_paths; one change note per changed file",
-        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-022-01, -02, -03, O-2, CR-2, CR-3, CR-4, CR-6, OQ-7 and DEF-S2-014-06 (viewer.md part) verified by the reviewer"
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-022-01, -02, -03, O-2, CR-2, CR-3, CR-4, CR-6, OQ-7 and DEF-S2-014-06 (viewer.md part) verified by the reviewer",
+        "Sequencing (PD-022): this task's artifact_version is committed before S2-027's motion edits, and its check-tokens evidence is run at that artifact_version (clean worktree if later commits exist); if S2-027 is already approved when this artifact is cut, MOTION_COMMIT is set to S2-027's artifact_version instead and the change note says so"
       ],
       "required_tests": [
         "node design/design-system/tools/check-tokens.mjs (exit 0)",
@@ -3949,7 +3951,8 @@
         "PD-019",
         "PD-020",
         "R-059",
-        "R-062"
+        "R-062",
+        "PD-022"
       ]
     },
     {
@@ -4023,6 +4026,157 @@
         "PD-019"
       ],
       "artifact_version": "c54554e"
+    },
+    {
+      "id": "S2-026",
+      "epic": "E04-PORTFOLIO",
+      "sprint": "S2",
+      "type": "design",
+      "priority": "P1",
+      "title": "Viewer film playing state and S3 page low fixes (ui-portfolio-v1.1): DEF-S2-014-11 player-states §7 / viewer §4, DEF-S2-014-12..14, REV-S2-023-01 O-2 pill fit at 320, MOTION_COMMIT to S2-027",
+      "business_objective": "S3-011 and S3-012 build the viewer film and films player from a complete, reviewed playing state (controls, captions, ended/error) that fits a 320 px phone, and S3-009/S3-010 build grids and narrowed prints without spec gaps.",
+      "complexity": "S",
+      "recommended_agent": "ui-ux-designer",
+      "dependencies": [
+        "S2-014",
+        "S2-024",
+        "S2-027"
+      ],
+      "scope": [
+        "DEF-S2-014-11 (medium): player-states.md §7 and page viewer.md §4 complete the viewer film playing state: Seek, time and Mute (or a justified reduced set) fitting 320; caption cue placement never over the picture; ended and error rows (F4); slideshow toggle behaviour while a film plays; the layout if CR-1 fails (poster-centre fallback, PD-020); consistent with the S2-027 §2.3 Film pill press row",
+        "REV-S2-023-01 O-2: at 320 the capped viewer film pill (168 px) keeps a visible inner padding (>= 12 px each side) for \"Play film 0:42\", or a stated shorter label / different cap that still keeps >= 8 px to Prev and Next; component viewer.md §2 and page viewer.md agree",
+        "DEF-S2-014-12 (low): story.media.md specifies the label alignment for narrowed (portrait full-bleed) prints at >= 1024 and the prototype applies it",
+        "DEF-S2-014-13 (low): films.html at 1024 x 768 keeps the Play pill top at or below the poster top (spec row in films.index.md or film.feature.md if needed)",
+        "DEF-S2-014-14 (low): the collection 2/4-item grid at 1024 spans cols 2-11 (max-width relative to the container), or collection.projects.md is amended with the reason",
+        "check-tokens.mjs MOTION_COMMIT and its header comment move to S2-027's approved artifact_version (PD-022); no edit if S2-024 already set it there",
+        "One change note per changed file (ui-portfolio-v1.1) naming the review and item id"
+      ],
+      "out_of_scope": [
+        "Any token $value or contrast-pair change",
+        "design/motion/** (S2-027)",
+        "Page composition changes beyond the listed items; regenerating ui-portfolio css/tokens.css (S2-024)",
+        "Component viewer.md sections other than the §2 film-pill fit row and change note"
+      ],
+      "deliverables": [
+        "Revised design/ui/pages/films/player-states.md (§7) and design/ui/pages/project/viewer.md (§4 and pill fit row)",
+        "Revised design/ui/sections/{story.media,films.index,film.feature,collection.projects}.md (listed rows only)",
+        "Revised design/prototypes/ui-portfolio/ (viewer film playing specimen, s-story-media.html, films.html, collection.html, css/portfolio.css, js as needed) with captures",
+        "Revised design/design-system/components/viewer.md (§2 film-pill fit row) and check-tokens.mjs (MOTION_COMMIT + header comment only)",
+        "Review evidence listed in the ACs"
+      ],
+      "acceptance_criteria": [
+        "DEF-S2-014-11: player-states.md §7 and viewer.md §4 list every playing-state control with size, position and accessible name; captures of the viewer film playing state at 320 x 568, 390 x 844, 844 x 390 and 1440 x 900; a measured box table shows every target >= 44 px (never below 24 px with >= 8 px spacing, SC 2.5.8), no control or caption cue overlapping the picture box, and no horizontal overflow at 320",
+        "DEF-S2-014-11: ended and error rows (F4) exist with copy, focus target and announcement; the slideshow toggle behaviour while a film plays is stated (paused, disabled or hidden, with the reason) and is consistent with S3-016 inputs; the CR-1-fails layout is specified",
+        "O-2: at 320 x 568 the measured inner padding between the pill label and each pill border is >= 12 px, the label is not truncated, and the pill keeps >= 8 px to Prev and Next (measured); component viewer.md §2 and page viewer.md state the same cap/label rule (diff attached)",
+        "DEF-S2-014-12: at 1024 and 1440 the narrowed portrait print label left edge equals the print left edge +-1 px (or the stated rule), measured in s-story-media.html",
+        "DEF-S2-014-13: films.html at 1024 x 768 measured pill top >= poster top",
+        "DEF-S2-014-14: collection.html at 1024 measured 2-up and 4-up grids span cols 2-11 +-1 px, or the amended spec row is quoted and the reviewer accepts it",
+        "`node design/design-system/tools/check-tokens.mjs` exits 0 on this artifact_version with MOTION_COMMIT = S2-027's artifact_version (\"design/motion/ working copy equals\" passes; output attached)",
+        "Diff limited to this task's owned_paths; one change note per changed file",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-014-11..14 and REV-S2-023-01 O-2 verified by the reviewer"
+      ],
+      "required_tests": [
+        "Playwright measurement of the viewer film playing state at 320 x 568, 390 x 844, 844 x 390 and 1440 x 900 (boxes, gaps, pill padding, overflow)",
+        "Playwright measurement of s-story-media.html (1024, 1440), films.html (1024 x 768) and collection.html (1024)",
+        "node design/design-system/tools/check-tokens.mjs (exit 0)"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "n/a (design documents, static prototypes and a local Node check; no network).",
+      "accessibility": "Film controls keyboard reachable with accessible names (WCAG 2.1.1, 4.1.2); targets aim 44 px, never below SC 2.5.8; captions user-toggleable and never over the picture (SC 1.2.2); no autoplay; pill label not truncated at 320; reduced motion unchanged.",
+      "performance": "n/a (no shipped asset change).",
+      "evidence": {},
+      "blockers": [],
+      "attempt_count": 0,
+      "mandatory": true,
+      "status": "backlog",
+      "owned_paths": [
+        "design/ui/pages/films/player-states.md (§7 and change note)",
+        "design/ui/pages/project/viewer.md (§4 film rows, pill fit row, change note; after S2-024)",
+        "design/ui/sections/story.media.md, films.index.md, film.feature.md, collection.projects.md (listed rows and change notes only)",
+        "design/prototypes/ui-portfolio/ (html, js, css/portfolio.css, screenshots; not css/tokens.css)",
+        "design/design-system/components/viewer.md (§2 film-pill fit row and change note only; after S2-024)",
+        "design/design-system/tools/check-tokens.mjs (MOTION_COMMIT constant and header comment only; after S2-024)"
+      ],
+      "traceability": [
+        "REV-S2-014-02 DEF-S2-014-11..14",
+        "REV-S2-023-01 O-2",
+        "PD-020",
+        "PD-022",
+        "R-062",
+        "R-063"
+      ]
+    },
+    {
+      "id": "S2-027",
+      "epic": "E04-PORTFOLIO",
+      "sprint": "S2",
+      "type": "design",
+      "priority": "P1",
+      "title": "Motion text patch (portfolio-motion v3.1): OQ-6 residual both directions + upward-jump test hook (DEF-S2-023-01), Film pill press interruption row (DEF-S2-023-02), stale header/date (DEF-S2-023-03)",
+      "business_objective": "S3-015 (chapter bar C2 activation) and S3-011 (viewer film pill) build from a motion spec whose backstop and interruption rules are complete in both scroll directions, so no edge case is invented during the build.",
+      "complexity": "XS",
+      "recommended_agent": "motion-designer",
+      "dependencies": [
+        "S2-023"
+      ],
+      "scope": [
+        "DEF-S2-023-01 (medium): portfolio.md §5 C2 Why/Backstop states the OQ-6 residual in both directions; the upward case (Home / PageUp / fling from above the viewport top to below the activation line in one frame, never touching the band) is resolved by the existing backstop, or Home is dropped/qualified; §11 item 16 gains the upward instant-scroll test hook at 390 and 1440, with and without scrollend",
+        "DEF-S2-023-02 (low): portfolio.md §2.3 interruption matrix gains a Film pill press row (V1, V3/V4, VL wait) using existing values only",
+        "DEF-S2-023-03 (low): signature-spec.md header line 3 no longer says \"ready for creative re-review (S2-018)\"; budgets.md date line matches v4.1",
+        "One change-table row per changed file naming REV-S2-023-01 and the defect id"
+      ],
+      "out_of_scope": [
+        "Any motion value, timing, easing, budget or tier change (a needed value change becomes a separate change request with its own review; PD-020 constraint)",
+        "design/motion/motion-tokens.md (untouched, so the check-tokens verbatim check is unaffected)",
+        "design/design-system/** including check-tokens.mjs MOTION_COMMIT (moved by S2-026; PD-022)",
+        "design/ui/** and prototypes"
+      ],
+      "deliverables": [
+        "Revised design/motion/portfolio.md (§2.3 row, §5 C2 Why/Backstop, §11 item 16 + upward hook, change table)",
+        "Revised design/motion/signature-spec.md (header line 3 only) and design/motion/budgets.md (date line only)",
+        "Review evidence listed in the ACs"
+      ],
+      "acceptance_criteria": [
+        "DEF-S2-023-01: portfolio.md §5 C2 Why/Backstop names both directions and states, for the upward one-frame jump, which rule activates the correct chip (or that Home is excluded, with the reason); diff attached",
+        "DEF-S2-023-01: §11 item 16 lists an upward instant-scroll case at 390 x 844 and 1440 x 900, each with and without scrollend support, with the expected active chip stated",
+        "DEF-S2-023-02: §2.3 has a Film pill press row covering V1, V3/V4 and the VL wait; every value in it already exists in the approved spec (cited by section)",
+        "DEF-S2-023-03: `git grep -n \"ready for creative re-review\" design/motion/signature-spec.md` returns no current-header hit; the budgets.md date equals the v4.1 change date (output attached)",
+        "`git diff 1e56ddc -- design/motion/motion-tokens.md` is empty; `git diff 1e56ddc --stat -- design/motion/` lists only portfolio.md, signature-spec.md and budgets.md",
+        "`node design/design-system/tools/check-tokens.mjs` output attached: every check passes except the single expected \"design/motion/ differs from <MOTION_COMMIT>\" line (R-062 window rule); the verbatim motion check passes",
+        "No number in design/motion/ changes except dates and version labels (reviewer checks the diff)",
+        "Creative review APPROVED >= 90 with no open critical/high defect, bound to this task's artifact_version (G-09); DEF-S2-023-01, -02, -03 verified by the reviewer"
+      ],
+      "required_tests": [
+        "git diff 1e56ddc --stat -- design/motion/",
+        "git grep checks listed in the ACs",
+        "node design/design-system/tools/check-tokens.mjs (expected single motion-equality FAIL only)"
+      ],
+      "required_approvals": [
+        "creative"
+      ],
+      "security": "n/a (design text only).",
+      "accessibility": "Keeps the chip bar current-chip state correct for keyboard Home/PageUp users (focus order and state exposure at build, WCAG 2.4.3 / 4.1.2); no reduced-motion rule changes.",
+      "performance": "n/a (text only; no budget value changes).",
+      "evidence": {},
+      "blockers": [],
+      "attempt_count": 0,
+      "mandatory": true,
+      "status": "ready",
+      "owned_paths": [
+        "design/motion/portfolio.md (§2.3 Film pill press row, §5 C2 Why/Backstop, §11 item 16, change table)",
+        "design/motion/signature-spec.md (header line 3 only)",
+        "design/motion/budgets.md (date line only)"
+      ],
+      "traceability": [
+        "REV-S2-023-01 DEF-S2-023-01..03",
+        "OQ-6",
+        "PD-020",
+        "PD-022",
+        "R-062",
+        "R-063"
+      ]
     },
     {
       "id": "S3-001",
@@ -4524,7 +4678,8 @@
         "S2-014",
         "S2-015",
         "S2-017",
-        "S3-008"
+        "S3-008",
+        "S2-026"
       ],
       "scope": [
         "Renderers and layout variants per S2-014",
@@ -4583,7 +4738,8 @@
       ],
       "traceability": [
         "§11.3 S3 sections (work.index, collection.projects)",
-        "R-030 (S3 motion build)"
+        "R-030 (S3 motion build)",
+        "PD-022"
       ]
     },
     {
@@ -4601,7 +4757,8 @@
         "S2-015",
         "S2-017",
         "S3-008",
-        "S2-024"
+        "S2-024",
+        "S2-026"
       ],
       "scope": [
         "Renderers and variants per S2-014",
@@ -4663,7 +4820,8 @@
       ],
       "traceability": [
         "§11.3 S3 sections (text.block, story.media, gallery.grid, project.credits, project.next)",
-        "PD-019 (CR-4), PD-021 (OQ-1)"
+        "PD-019 (CR-4), PD-021 (OQ-1)",
+        "PD-022"
       ]
     },
     {
@@ -4681,7 +4839,9 @@
         "S2-020",
         "S2-022",
         "S2-023",
-        "S2-024"
+        "S2-024",
+        "S2-026",
+        "S2-027"
       ],
       "scope": [
         "<dialog>-based viewer, swipe, arrow keys, Escape, pinch/double-tap zoom, captions, mixed photo/video items"
@@ -4748,7 +4908,8 @@
         "S2-015 Q1, Q5; DEF-S2-015-01, -08, -10",
         "PD-016",
         "PD-018 (binds to the S2-022 patched specs)",
-        "PD-020 (CR-1, DEF-S2-014-06, DEF-S2-022-01 gate)"
+        "PD-020 (CR-1, DEF-S2-014-06, DEF-S2-022-01 gate)",
+        "PD-022"
       ]
     },
     {
@@ -4766,7 +4927,8 @@
         "S2-014",
         "S2-015",
         "S2-017",
-        "S3-008"
+        "S3-008",
+        "S2-026"
       ],
       "scope": [
         "Poster-first facade, source attached on tap",
@@ -4832,7 +4994,8 @@
         "C-0009-4",
         "C-0009-5",
         "R-033",
-        "C-A-0009-3"
+        "C-A-0009-3",
+        "PD-022"
       ]
     },
     {
@@ -5001,7 +5164,8 @@
         "S2-004",
         "S2-007",
         "S2-023",
-        "S2-024"
+        "S2-024",
+        "S2-027"
       ],
       "scope": [
         "Render chapter grouping from section `chapter_id` and project `chapters` (content-model §3.4, §3.7)",
@@ -5068,7 +5232,8 @@
         "content-model §3.4, §3.7, §5.4 PR-17 (UD-004 amendment)",
         "R-047",
         "PD-015 (CL-2)",
-        "PD-019 (CR-2, CR-3, OQ-7), PD-020 (OQ-6)"
+        "PD-019 (CR-2, CR-3, OQ-7), PD-020 (OQ-6)",
+        "PD-022"
       ]
     },
     {
@@ -10089,7 +10254,7 @@
       "summary": "portfolio.md §5 C2 Why/Backstop + §11 item 16: OQ-6 residual stated one-directionally; upward jump (Home/PageUp/fling) from above viewport top to below line in one frame never touches band; drop/qualify Home; add upward instant-scroll case at 390/1440 with and without scrollend",
       "report": "evidence/reviews/REV-S2-023-01.json",
       "found_in": "1e56ddc",
-      "carried_to": "planner to route (motion text patch before S3-015)"
+      "carried_to": "S2-027 (PD-022)"
     },
     {
       "id": "DEF-S2-023-02",
@@ -10101,7 +10266,7 @@
       "summary": "§2.3 interruption matrix lacks a Film pill press row (V1, V3/V4, VL wait)",
       "report": "evidence/reviews/REV-S2-023-01.json",
       "found_in": "1e56ddc",
-      "carried_to": "with DEF-S2-023-01"
+      "carried_to": "S2-027 (PD-022)"
     },
     {
       "id": "DEF-S2-023-03",
@@ -10113,7 +10278,7 @@
       "summary": "signature-spec.md header line 3 still says ready for creative re-review (S2-018); budgets.md date 2026-12-18 beside v4.1",
       "report": "evidence/reviews/REV-S2-023-01.json",
       "found_in": "1e56ddc",
-      "carried_to": "with DEF-S2-023-01"
+      "carried_to": "S2-027 (PD-022)"
     },
     {
       "id": "DEF-S2-014-11",
@@ -10125,7 +10290,7 @@
       "summary": "Viewer film playing state incomplete (player-states §7, viewer.md §4): Seek/time/Mute or justified reduced set fitting 320; caption cue placement never over picture; ended/error rows (F4); slideshow toggle during film; layout if CR-1 fails; captures 320/390/1440",
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
-      "carried_to": "planner to route (before S3-011/S3-012)"
+      "carried_to": "S2-026 (PD-022)"
     },
     {
       "id": "DEF-S2-014-12",
@@ -10137,7 +10302,7 @@
       "summary": "At >=1024 portrait full-bleed print centred but label stays on cols 4-10 (79 px left of print at 1440); specify label alignment for narrowed prints",
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
-      "carried_to": "planner to route (before S3-011/S3-012)"
+      "carried_to": "S2-026 (PD-022)"
     },
     {
       "id": "DEF-S2-014-13",
@@ -10149,7 +10314,7 @@
       "summary": "films.html 1024x768: Play pill top y 380 sits 11 px above poster top y 391",
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
-      "carried_to": "planner to route (before S3-011/S3-012)"
+      "carried_to": "S2-026 (PD-022)"
     },
     {
       "id": "DEF-S2-014-14",
@@ -10161,7 +10326,7 @@
       "summary": "Collection 2/4-item grid spans cols 1-12 at 1024 vs spec cols 2-11; make relative to container or amend spec",
       "report": "evidence/reviews/REV-S2-014-02.json",
       "found_in": "ee1437d",
-      "carried_to": "planner to route (before S3-011/S3-012)"
+      "carried_to": "S2-026 (PD-022)"
     }
   ]
 }
