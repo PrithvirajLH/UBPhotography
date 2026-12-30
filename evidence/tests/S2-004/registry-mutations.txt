@@ -1,0 +1,41 @@
+### M1 featured.work gains reveal.fade
+     × featured.work motion list equals variants.md section 3 exactly 4ms
+     × PD-014 named lists: featured.work, collections.strip, teaser.link, hero.cinematic 0ms
+      Tests  2 failed | 471 passed (473)
+### M2 hero.cinematic loses drift.depth
+     × 4. every other value reads unchanged; unknown values fail and are never mapped 4ms
+     × hero.cinematic motion list equals variants.md section 3 exactly 5ms
+     × PD-014 named lists: featured.work, collections.strip, teaser.link, hero.cinematic 1ms
+      Tests  3 failed | 470 passed (473)
+### M3 a list loses none (project.credits)
+     × is accepted in a project doc on text.block, story.media, gallery.grid and film.feature 5ms
+     × film.feature: a v1 fixture is upcast on read and validated 4ms
+     × film.feature defaults parse, in a full instance too 4ms
+     × film.feature default layout/motion/theme are members of their own lists 1ms
+     × film.feature: motion list contains none and only ADR-0017 variants 0ms
+     × film.feature motion list equals variants.md section 3 exactly 1ms
+### M4 overlay re-added to CAPTION_DISPLAY
+     × a document that still holds overlay after the upcaster step fails validation 4ms
+     × PD-008: teaser.link layout and every caption_display enum 5ms
+      Tests  2 failed | 471 passed (473)
+### M5 text.block chapterable false
+     × is accepted in a project doc on text.block, story.media, gallery.grid and film.feature 4ms
+     × the project body is validated as a project section list 1ms
+     × exactly text.block, story.media, gallery.grid and film.feature are chapterable 4ms
+      Tests  3 failed | 470 passed (473)
+### M6 CURRENT_SECTION_VERSION = 3
+     × 1. transition.shutter reads as entrance.hang 6ms
+     × 2. concept.s1 reads as easel; tray fails while disabled 1ms
+     × 3. surface.paper reads as surface.wall; smoke and ink unchanged 0ms
+     × 4. every other value reads unchanged; unknown values fail and are never mapped 0ms
+     × 7. signature.experience with surface.wall validates 1ms
+     × teaser.link layout overlay -> media-left, validates 0ms
+### M7 loosen strict object (text.block)
+     × text.block: every object in the schema is strict 4ms
+     × text.block: unknown keys are rejected at content, instance and nested levels 0ms
+      Tests  2 failed | 471 passed (473)
+### M8 free-text link path field in contact.cta? (add href: z.string() to text.block)
+     × text.block has no untagged string field 6ms
+     × text.block declares no path-string link field 1ms
+     × text.block fieldOrder, mediaSlots and publishRequired point at real fields 0ms
+      Tests  3 failed | 470 passed (473)

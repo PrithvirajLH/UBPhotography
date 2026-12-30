@@ -1,0 +1,2 @@
+RUN FAILED: ENOENT: no such file or directory, open 'C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa008\test-results\qa-preview-4397.log'
+exit 1

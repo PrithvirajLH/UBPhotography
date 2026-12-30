@@ -1,0 +1,1055 @@
+{
+  "registry": [
+    {
+      "type": "hero.cinematic",
+      "version": 2,
+      "motion": [
+        "none",
+        "entrance.hang",
+        "reveal.exposure",
+        "drift.depth"
+      ],
+      "layout": [
+        "framed",
+        "split",
+        "full-bleed"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "home",
+        "about",
+        "services",
+        "contact",
+        "project",
+        "collection",
+        "work",
+        "films"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "signature.experience",
+      "version": 2,
+      "motion": [
+        "signature.stage",
+        "none"
+      ],
+      "layout": [
+        "stage-full",
+        "stage-inset"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "home",
+        "project"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "featured.work",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.stagger",
+        "reveal.exposure"
+      ],
+      "layout": [
+        "stacked",
+        "mosaic",
+        "carousel"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "home",
+        "work"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "collections.strip",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.stagger"
+      ],
+      "layout": [
+        "strip",
+        "grid"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "home",
+        "work"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "work.index",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.stagger"
+      ],
+      "layout": [
+        "grid",
+        "list"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "work"
+      ],
+      "pinnedIn": [
+        "work"
+      ]
+    },
+    {
+      "type": "collection.projects",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.stagger"
+      ],
+      "layout": [
+        "grid",
+        "list",
+        "mosaic"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "collection"
+      ],
+      "pinnedIn": [
+        "collection"
+      ]
+    },
+    {
+      "type": "films.index",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.stagger"
+      ],
+      "layout": [
+        "grid",
+        "list",
+        "feature-first"
+      ],
+      "theme": [
+        "surface.ink",
+        "surface.smoke"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "films",
+        "home"
+      ],
+      "pinnedIn": [
+        "films"
+      ]
+    },
+    {
+      "type": "text.block",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.fade"
+      ],
+      "layout": [
+        "narrow",
+        "standard",
+        "two-column"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": true,
+      "allowedIn": [
+        "home",
+        "work",
+        "films",
+        "about",
+        "services",
+        "contact",
+        "legal",
+        "not_found",
+        "project",
+        "collection"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "story.media",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.exposure",
+        "drift.depth"
+      ],
+      "layout": [
+        "full-bleed",
+        "inset",
+        "offset-left",
+        "offset-right",
+        "pair",
+        "triptych"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": true,
+      "allowedIn": [
+        "project",
+        "collection",
+        "about",
+        "home"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "gallery.grid",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.stagger"
+      ],
+      "layout": [
+        "masonry",
+        "uniform",
+        "filmstrip",
+        "editorial"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": true,
+      "allowedIn": [
+        "project",
+        "collection",
+        "about",
+        "home"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "film.feature",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.fade"
+      ],
+      "layout": [
+        "full-bleed",
+        "inset"
+      ],
+      "theme": [
+        "surface.ink",
+        "surface.smoke"
+      ],
+      "chapterable": true,
+      "allowedIn": [
+        "project",
+        "films",
+        "home"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "project.credits",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.fade"
+      ],
+      "layout": [
+        "list",
+        "columns"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "project"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "project.next",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.exposure"
+      ],
+      "layout": [
+        "banner",
+        "card"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "project"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "teaser.link",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.fade",
+        "reveal.exposure"
+      ],
+      "layout": [
+        "media-left",
+        "media-right",
+        "text-only"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "home",
+        "about",
+        "services",
+        "work",
+        "films"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "about.profile",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.fade",
+        "reveal.exposure"
+      ],
+      "layout": [
+        "portrait-left",
+        "portrait-top",
+        "text-only"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "about",
+        "home"
+      ],
+      "pinnedIn": [
+        "about"
+      ]
+    },
+    {
+      "type": "services.list",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.stagger"
+      ],
+      "layout": [
+        "stacked",
+        "alternating",
+        "cards"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "services",
+        "home"
+      ],
+      "pinnedIn": [
+        "services"
+      ]
+    },
+    {
+      "type": "contact.cta",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.fade"
+      ],
+      "layout": [
+        "panel",
+        "banner",
+        "inline"
+      ],
+      "theme": [
+        "surface.ink",
+        "surface.wall",
+        "surface.smoke"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "home",
+        "work",
+        "films",
+        "about",
+        "services",
+        "legal",
+        "not_found",
+        "project",
+        "collection"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "contact.channels",
+      "version": 2,
+      "motion": [
+        "none"
+      ],
+      "layout": [
+        "list",
+        "grid"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "contact",
+        "not_found"
+      ],
+      "pinnedIn": [
+        "contact",
+        "not_found"
+      ]
+    },
+    {
+      "type": "inquiry.form",
+      "version": 2,
+      "motion": [
+        "none"
+      ],
+      "layout": [
+        "single-column",
+        "two-column"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "contact"
+      ],
+      "pinnedIn": [
+        "contact"
+      ]
+    },
+    {
+      "type": "testimonials",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.fade"
+      ],
+      "layout": [
+        "stack",
+        "single",
+        "carousel"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "home",
+        "about",
+        "services",
+        "project",
+        "contact"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "recognition.list",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.stagger"
+      ],
+      "layout": [
+        "list",
+        "logos-text"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "about",
+        "home"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "social.links",
+      "version": 2,
+      "motion": [
+        "none"
+      ],
+      "layout": [
+        "inline",
+        "list"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.smoke",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "about",
+        "contact",
+        "home"
+      ],
+      "pinnedIn": []
+    },
+    {
+      "type": "legal.document",
+      "version": 2,
+      "motion": [
+        "none"
+      ],
+      "layout": [
+        "document"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "legal"
+      ],
+      "pinnedIn": [
+        "legal"
+      ]
+    },
+    {
+      "type": "notfound.recovery",
+      "version": 2,
+      "motion": [
+        "none",
+        "reveal.fade"
+      ],
+      "layout": [
+        "centered"
+      ],
+      "theme": [
+        "surface.wall",
+        "surface.ink"
+      ],
+      "chapterable": false,
+      "allowedIn": [
+        "not_found"
+      ],
+      "pinnedIn": [
+        "not_found"
+      ]
+    }
+  ],
+  "report": [
+    {
+      "type": "hero.cinematic",
+      "version": 2,
+      "registry": [
+        "none",
+        "entrance.hang",
+        "reveal.exposure",
+        "drift.depth"
+      ],
+      "variants_md": [
+        "none",
+        "entrance.hang",
+        "reveal.exposure",
+        "drift.depth"
+      ],
+      "spec_md": [
+        "none",
+        "entrance.hang",
+        "reveal.exposure",
+        "drift.depth"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "signature.experience",
+      "version": 2,
+      "registry": [
+        "signature.stage",
+        "none"
+      ],
+      "variants_md": [
+        "signature.stage",
+        "none"
+      ],
+      "spec_md": [
+        "signature.stage",
+        "none"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "featured.work",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.stagger",
+        "reveal.exposure"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.stagger",
+        "reveal.exposure"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.stagger",
+        "reveal.exposure"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "collections.strip",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.stagger"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "work.index",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.stagger"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "collection.projects",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.stagger"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "films.index",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.stagger"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "text.block",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.fade"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "story.media",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.exposure",
+        "drift.depth"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.exposure",
+        "drift.depth"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.exposure",
+        "drift.depth"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "gallery.grid",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.stagger"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "film.feature",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.fade"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "project.credits",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.fade"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "project.next",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.exposure"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.exposure"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.exposure"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "teaser.link",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.fade",
+        "reveal.exposure"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.fade",
+        "reveal.exposure"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.fade",
+        "reveal.exposure"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "about.profile",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.fade",
+        "reveal.exposure"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.fade",
+        "reveal.exposure"
+      ],
+      "spec_md": null,
+      "eq_variants": true,
+      "eq_spec": "no-spec-file",
+      "order_variants": true
+    },
+    {
+      "type": "services.list",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.stagger"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "spec_md": null,
+      "eq_variants": true,
+      "eq_spec": "no-spec-file",
+      "order_variants": true
+    },
+    {
+      "type": "contact.cta",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.fade"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "contact.channels",
+      "version": 2,
+      "registry": [
+        "none"
+      ],
+      "variants_md": [
+        "none"
+      ],
+      "spec_md": null,
+      "eq_variants": true,
+      "eq_spec": "no-spec-file",
+      "order_variants": true
+    },
+    {
+      "type": "inquiry.form",
+      "version": 2,
+      "registry": [
+        "none"
+      ],
+      "variants_md": [
+        "none"
+      ],
+      "spec_md": null,
+      "eq_variants": true,
+      "eq_spec": "no-spec-file",
+      "order_variants": true
+    },
+    {
+      "type": "testimonials",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.fade"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "spec_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "eq_variants": true,
+      "eq_spec": true,
+      "order_variants": true
+    },
+    {
+      "type": "recognition.list",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.stagger"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.stagger"
+      ],
+      "spec_md": null,
+      "eq_variants": true,
+      "eq_spec": "no-spec-file",
+      "order_variants": true
+    },
+    {
+      "type": "social.links",
+      "version": 2,
+      "registry": [
+        "none"
+      ],
+      "variants_md": [
+        "none"
+      ],
+      "spec_md": null,
+      "eq_variants": true,
+      "eq_spec": "no-spec-file",
+      "order_variants": true
+    },
+    {
+      "type": "legal.document",
+      "version": 2,
+      "registry": [
+        "none"
+      ],
+      "variants_md": [
+        "none"
+      ],
+      "spec_md": null,
+      "eq_variants": true,
+      "eq_spec": "no-spec-file",
+      "order_variants": true
+    },
+    {
+      "type": "notfound.recovery",
+      "version": 2,
+      "registry": [
+        "none",
+        "reveal.fade"
+      ],
+      "variants_md": [
+        "none",
+        "reveal.fade"
+      ],
+      "spec_md": null,
+      "eq_variants": true,
+      "eq_spec": "no-spec-file",
+      "order_variants": true
+    }
+  ]
+}

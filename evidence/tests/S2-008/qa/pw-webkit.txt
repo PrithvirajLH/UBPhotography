@@ -1,0 +1,22 @@
+
+Running 10 tests using 10 workers
+
+  ✓   1 [webkit] › tests\integration\security\headers.spec.ts:7:3 › public static page security headers (production build via astro preview) › home carries the full header table (133ms)
+  -   2 [webkit] › tests\integration\security\headers.spec.ts:16:3 › public static page security headers (production build via astro preview) › hashed assets keep the adapter immutable Cache-Control and still get security headers
+  ✓   3 [webkit] › tests\integration\security\headers.spec.ts:38:3 › CSP violations › Picture LQIP pattern (inline style attribute with a data: background) is allowed; script data:/inline is not (612ms)
+style probes {"attrWidth":"7px","h1":"rgb(0, 0, 0)","skip":"absolute"}
+header probes {"dataImg":"loaded","offImg":"error","fetch":"blocked","formAction":"http://evil.test/post"} ["img-src","connect-src"]
+eval probe {"ran":true,"eval":"blocked","fn":"blocked"}
+  ✓   8 [webkit] › tests\qa\csp-intersection.spec.ts:85:1 › allowed paths: inline style attribute works, injected <style> element is blocked, hashed own <style> applied (893ms)
+  ✓   6 [webkit] › tests\qa\csp-intersection.spec.ts:66:1 › header half effective while meta is present: off-origin image, font, fetch, form-action, base are refused; data: image allowed (1.1s)
+  ✓   5 [webkit] › tests\integration\security\headers.spec.ts:27:3 › CSP violations › home journey logs zero CSP violations and no console errors (1.2s)
+  ✓   9 [webkit] › tests\qa\csp-intersection.spec.ts:104:1 › eval / new Function are refused by the real policy pair (no unsafe-eval); hashed inline script itself runs (1.2s)
+script probes {"ran":[]} ["script-src-elem","script-src-elem","script-src-elem","script-src-attr"]
+  ✓   7 [webkit] › tests\qa\csp-intersection.spec.ts:47:1 › meta half effective while header is present: inline script, javascript:, eval, inline handler, off-origin script, data: script all blocked (1.6s)
+  ✓  10 [webkit] › tests\qa\csp-intersection.spec.ts:35:1 › framing from the same origin is also refused (frame-ancestors none, X-Frame-Options DENY) (2.3s)
+framed-by-evil live result: ""
+  ✓   4 [webkit] › tests\qa\csp-intersection.spec.ts:15:1 › frame-ancestors (header half) blocks cross-origin framing of the live response; a header-less control page IS framable (3.9s)
+
+  1 skipped
+  9 passed (4.7s)
+exit 0

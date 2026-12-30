@@ -1,0 +1,235 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-004-01",
+  "type": "qa_report",
+  "task_id": "S2-004",
+  "artifact_version": "ef99b25",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T17:46:59.525Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree, npm ci (public registry), npm run build",
+    "node": "v26.15.0",
+    "browsers": [
+      "chromium-1259",
+      "firefox-1586",
+      "webkit-2405 (Playwright desktop projects, localhost)"
+    ],
+    "viewports": [],
+    "network": "localhost only; no throttling",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "Registry/schema task with no UI and no client JS: evaluated by unit, mutation and type-check tests in a clean worktree at ef99b25 (Node vitest 5.1.2 / astro check). No browser or viewport run was needed and none was made. No physical device. Lighthouse not applicable (no page change). Scope per PD-017: only S2-004 ACs; C-A-0010-3 rich-text registry gaps are S2-021 and not assessed here."
+  },
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "blocked": 0
+  },
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Typed renderer map: type-check fails on an enabled type without a renderer",
+      "criterion": "AC1",
+      "expected": "astro check fails on the fixture; build/type-check fails when a type is enabled with no renderer",
+      "actual": "Builder fixture (renderer-map.typecheck.ts, 4 @ts-expect-error) compiles in npm run check (exit 0) and the vitest TypeScript-API test passes. Mutation M9: ENABLED_SECTION_TYPES=['text.block'] -> astro check exit 1 (ts2345 missing property \"text.block\" in index.ts:84). Note: npm run build still exits 0 in that state (vite does not type-check and no page imports the registry), so the gate is npm run check, not build; AC says \"build/type-check\". ENABLED_SECTION_TYPES is empty by design",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/renderer-map-mutation-and-client-graph.txt",
+        "evidence/tests/S2-004/check.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Every definition's defaults parse (24 types)",
+      "criterion": "AC2",
+      "expected": "24/24 default instances parse",
+      "actual": "Independent probe: sectionInstanceSchema.safeParse of a default instance succeeds for all 24 types; builder test also passes",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt",
+        "tests/qa/s2-004/ac-probes.test.ts"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Every string field declares a sanitisation class",
+      "criterion": "AC3",
+      "expected": "unit test passes and can fail",
+      "actual": "Builder test passes; mutation M8 (untagged z.string() href added to text.block) -> \"text.block has no untagged string field\" fails",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/registry-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "motionVariants contain none, values in ADR-0017 list, allowedIn/pinnedIn vs content-model 4.4",
+      "criterion": "AC4",
+      "expected": "all hold; tests fail on drift",
+      "actual": "Probe: all 24 lists contain none and only MOTION_VARIANTS values. Mutations: featured.work + reveal.fade (2 tests fail), hero.cinematic - drift.depth (3 fail), a list without none (6 fail). allowedIn/pinnedIn covered by builder suite (passes); I did not re-derive content-model 4.4 independently beyond reading the suite",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt",
+        "evidence/tests/S2-004/registry-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Strict objects: unknown keys rejected",
+      "criterion": "AC5",
+      "expected": "instance and content reject unknown keys for all 24 types",
+      "actual": "Probe: extra key at instance level and at content level rejected for 24/24. Mutation M7 (z.object in text.block) -> 2 builder tests fail",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt",
+        "evidence/tests/S2-004/registry-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Upcaster harness: v1 -> v2 on read, validated, per-version fixtures",
+      "criterion": "AC6 (R-039)",
+      "expected": "v1 fixture upcast and validated; future/zero version, unknown type, missing upcaster are errors",
+      "actual": "Probe: transition.shutter -> entrance.hang, surface.paper -> surface.wall, teaser overlay -> media-left, story.media caption overlay -> below, concept.s1 covered by builder test; v2 with overlay fails; unknown motion at v1 fails; version 3 and 0 fail; missing upcaster throws; every definition has upcasters[1]. Mutation M6 (version 3) -> 6+ builder fixture tests fail",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt",
+        "evidence/tests/S2-004/registry-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Zod absent from every public client-script graph",
+      "criterion": "AC7",
+      "expected": "0 client entries reach zod/registry",
+      "actual": "Builder graph test passes on the real tree and on fixtures (direct, transitive, .astro script). Built output of ef99b25 contains 0 .js files and 0 references to zod/sectionInstanceSchema/SectionDefinition (grep). Trivially true today (no client JS); the test guards later sprints",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/renderer-map-mutation-and-client-graph.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "No free-text internal link or path field (C-A-0010-4 registry part)",
+      "criterion": "AC8",
+      "expected": "fixture path-string link field fails the test; none among 24",
+      "actual": "Mutation M8 (href: z.string() default \"/work\" in text.block) -> \"declares no path-string link field\" fails. Grep of link/url/path fields in definitions: only LinkTarget (entity ref), ExternalUrl (https) and mediaSlot metadata paths",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/registry-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "UD-004 F1: chapterable set, chapter_id placement, project chapters and chapter_nav",
+      "criterion": "AC9",
+      "expected": "exactly 4 chapterable; chapter_id rejected outside project and on non-chapterable; chapters <=12, label 1-40 free text, anchor Slug; chapter_nav auto|off default auto",
+      "actual": "Probe: chapterable = film.feature, gallery.grid, story.media, text.block; chapter_id ok in project/text.block, rejected in about doc and on teaser.link; 12 chapters ok, 13 rejected; label \"\" and 41 chars rejected; free-text label outside suggestions accepted; chapter_nav default auto, \"sticky\" rejected. Mutation M5 (text.block chapterable false) -> 3 tests fail",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt",
+        "evidence/tests/S2-004/registry-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "UD-004 F5: site_settings watermark",
+      "criterion": "AC10",
+      "expected": "default {false, bottom-right}; position enum; strict",
+      "actual": "Probe: default parse = {enabled:false, position:bottom-right}; bottom-left ok; top-left rejected; opacity/size/text/image keys rejected",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Q7 (PD-008): overlay removed, upcast on read, final values only",
+      "criterion": "AC11",
+      "expected": "teaser.link layout media-left|media-right|text-only; caption_display below|none; overlay upcast; v2 overlay fails; hero keeps full-bleed",
+      "actual": "Probe: all three layouts exact; every caption_display enum = [below, none]; hero.cinematic keeps full-bleed; teaser overlay v1 -> media-left, story.media overlay v1 -> below; overlay at v2 fails for both. Mutation M4 (overlay re-added to enum) -> 2 builder tests fail",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt",
+        "evidence/tests/S2-004/registry-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "catalogue_no (PD-007): read-only, live-only",
+      "criterion": "AC12",
+      "expected": "absent from editor schema, payload with it rejected, present and positive-integer in live schema, documented",
+      "actual": "Probe with positive control: editor payload without catalogue_no valid; with catalogue_no 5 rejected (strict); live schema accepts 5, rejects 0 and absent. types.ts documents \"system-assigned in the transaction of first publish, never edited, never reused\"",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "PD-014 gate: registry motion lists diffed against variants.md section 3 and the S2-020-revised section specs",
+      "criterion": "AC13",
+      "expected": "0 differences; exact-set tests for the four named types",
+      "actual": "Independent QA probe parses design/motion/variants.md section 3 (24 rows) and the motion bullet of each of the 17 design/ui/sections/*.md files and compares as sets with the registry: 0 differences against variants.md for 24/24 types and 0 against the 17 spec files; order also equals variants.md. The 8 types with no spec file (about.profile, services.list, contact.channels, inquiry.form, recognition.list, social.links, legal.document, notfound.recovery) were compared to variants.md only. Exact lists: featured.work none/reveal.stagger/reveal.exposure; collections.strip none/reveal.stagger; teaser.link none/reveal.fade/reveal.exposure; hero.cinematic none/entrance.hang/reveal.exposure/drift.depth. Design files read from the main tree (HEAD at test time, last commit touching them ee1437d). Mutations M1/M2 prove the builder exact-set tests fail on drift",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/registry-motion-diff.json",
+        "evidence/tests/S2-004/motion-diff-run.txt",
+        "tests/qa/s2-004/motion-diff.probe.test.ts"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "All 24 definitions are version 2; ENABLED_SECTION_TYPES empty",
+      "criterion": "Orchestrator note",
+      "expected": "24 x version 2; empty enabled list",
+      "actual": "Probe: 24 unique types, versions = [2 x 24], ENABLED_SECTION_TYPES = []",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/ac-probes-run.txt",
+        "evidence/tests/S2-004/registry-motion-diff.json"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Quality gates at ef99b25: lint, check, build, full vitest",
+      "criterion": "QUALITY-STANDARDS",
+      "expected": "all exit 0",
+      "actual": "npm run lint exit 0; npm run check exit 0 (0 errors/warnings/hints); npm run build exit 0; npx vitest run: 12 files, 490/490 passed, exit 0 (no ESLint timeouts). Isolated rerun of tests/unit/s2-001/boundaries.test.ts: 6/6 pass, exit 0 (sanitise/lint.test.ts does not exist at this commit)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-004/lint.txt",
+        "evidence/tests/S2-004/check.txt",
+        "evidence/tests/S2-004/build.txt",
+        "evidence/tests/S2-004/vitest-full.txt",
+        "evidence/tests/S2-004/eslint-tests-isolated.txt"
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-S2-004-01",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "ef99b25",
+      "summary": "The typed renderer map gate is enforced by npm run check only; npm run build still exits 0 when a type is enabled without a renderer.",
+      "repro": [
+        "In src/sections/index.ts set ENABLED_SECTION_TYPES = ['text.block'] as const",
+        "npx astro check -> exit 1 (ts2345)",
+        "npm run build -> exit 0"
+      ],
+      "expected": "AC says \"build/type-check fails\": met by the type-check branch",
+      "actual": "build alone does not fail. Informational: CI and the done-gate must run npm run check. Not an AC failure."
+    }
+  ],
+  "verdict": "PASS",
+  "report": "evidence/tests/QA-S2-004-01.md"
+}

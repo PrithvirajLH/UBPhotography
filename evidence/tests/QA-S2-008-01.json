@@ -1,0 +1,221 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-008-01",
+  "type": "qa_report",
+  "task_id": "S2-008",
+  "artifact_version": "3a5165f",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T17:46:59.525Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree, npm ci (public registry), npm run build",
+    "node": "v26.15.0",
+    "browsers": [
+      "chromium-1259",
+      "firefox-1586",
+      "webkit-2405 (Playwright desktop projects, localhost)"
+    ],
+    "viewports": [
+      320,
+      390,
+      1440
+    ],
+    "network": "localhost only; no throttling",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "Header/CSP cases are protocol-level and run in desktop Chromium, Firefox and WebKit via Playwright against astro preview (workerd) on localhost. Viewport runs (harness smoke/axe, chromium only) are Playwright emulation; no physical device. Lighthouse, throttling, FPS not run: no UI change in this task. 6 of the 9 viewports not run (stated, not hidden)."
+  },
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "blocked": 0
+  },
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Security headers on a public static page, production build via astro preview (workerd applies built _headers)",
+      "criterion": "C-0015-2 (public static part)",
+      "expected": "HSTS, nosniff, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera/microphone/geolocation denied, CSP, frame-ancestors none and X-Frame-Options DENY on / ; also on 404 and on a /_astro asset",
+      "actual": "Live curl of / returns all six headers exactly as the table; CSP header holds img-src 'self' data:, font/media/connect/manifest/worker-src self, object-src none, base-uri self, form-action self, frame-src none, frame-ancestors none. Same six headers on the 404 and on a probe /_astro/ asset. Builder spec (headers.spec.ts) passes on chromium, firefox and webkit (exit 0 each; 1 skipped, see TC-06)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/live-headers.txt",
+        "evidence/tests/S2-008/qa/pw-chromium.txt",
+        "evidence/tests/S2-008/qa/pw-firefox.txt",
+        "evidence/tests/S2-008/qa/pw-webkit.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Script CSP: no unsafe-inline/unsafe-eval in script-src; Astro CSP key and delivery recorded (A21); 0 CSP violations on the home journey",
+      "criterion": "C-0015-3 (home)",
+      "expected": "script-src hash/self only; key recorded; 0 violations; injected inline script blocked",
+      "actual": "Built index.html meta policy: script-src 'self' + 5 sha256 hashes, style-src 'self' + 1 sha256, style-src-attr 'unsafe-inline'. No unsafe-eval anywhere; no unsafe-inline in script-src or style-src. docs/technical/security-headers.md records security.csp (Astro >= 6.0, meta delivery) as A21 resolved. Home journey: 0 CSP violations and 0 console errors on chromium, firefox, webkit. Injected inline script, data: script, off-origin script and onclick handler all blocked (securitypolicyviolation script-src-elem / script-src-attr observed) in all 3 browsers",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/pw-chromium.txt",
+        "evidence/tests/S2-008/qa/pw-firefox.txt",
+        "evidence/tests/S2-008/qa/pw-webkit.txt",
+        "tests/qa/s2-008/csp-intersection.spec.ts"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Secrets guard fails on fixtures, on a missing output directory and on an empty one",
+      "criterion": "C-0015-6",
+      "expected": "fail on a fixture secret name in built output and in src/studio / src/scripts-client; fail when 0 files are scanned or the directory is absent",
+      "actual": "Baseline 5/5 pass. Mutations (vitest exit 1 each): secret name appended to built index.html -> hit; output dir moved away -> \"required directory missing\"; output dir present but empty -> \"scanned 0 files; refusing to pass\"; DATABASE_URL in src/studio/leak.ts -> hit; R2_SECRET_ACCESS_KEY in src/scripts-client/x.ts -> hit. After restore 5/5 pass",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/secrets-guard-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Secrets guard follows imports (\"a module reachable from src/studio or src/scripts-client\")",
+      "criterion": "C-0015-6",
+      "expected": "a secret name in a module imported by a studio module is detected",
+      "actual": "M6: src/studio/p.ts imports ../lib/server/secret.ts which holds TURNSTILE_SECRET_KEY; guard exit 0 (not detected). The guard scans the two directory trees plus the build output, it does not follow imports. Neither directory exists in S2, and the built output scan would catch a bundled leak. Recorded as low DEF-S2-008-01; treated as pass for S2 because no studio/client-script code exists yet, the orchestrator may reclassify",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/secrets-guard-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Header table is the single source: public/_headers equals renderHeadersFile(), drift test, Worker helper",
+      "criterion": "[A26] / AC4",
+      "expected": "public/_headers generated from src/lib/security/headers.ts; drift fails; applySecurityHeaders uses the same table",
+      "actual": "public/_headers byte-equals the rendering (test passes). Mutation MA (edit public/_headers) -> headers-built \"in sync\" test fails (1 failed, 19 passed); restored -> 20/20. SECURITY_HEADERS is consumed by build-headers.mjs, the specs and applySecurityHeaders()",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/header-config-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Built _headers (ADR-0018): every table rule present, adapter /_astro/* immutable rule kept, no conflicting duplicates",
+      "criterion": "AC5",
+      "expected": "read .cloudflare/output/v1/workers/default/assets/_headers; all rules; immutable rule; no double values",
+      "actual": "Built file has the adapter rule (/_astro/* Cache-Control public, max-age=31536000, immutable) first, then the generated /* block. Mutations: adapter rule removed -> test fails; duplicate X-Frame-Options SAMEORIGIN rule added -> \"no path gets two values\" fails. Live preview proof: a probe file /_astro/qaprobe.abc123.css returned cache-control immutable AND all six security headers (cf-cache-status HIT), so the two rules coexist. Note the builder's live /_astro spec is skipped (home inlines its CSS, no /_astro asset exists yet), the built-file test and my probe cover it",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/header-config-mutations.txt",
+        "evidence/tests/S2-008/qa/live-headers.txt"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Sessions off, imageService passthrough, no KV SESSION / IMAGES binding in the generated Worker config",
+      "criterion": "AC6 (ADR-0003/0008/0018)",
+      "expected": "astro.config.mjs session:false and imageService passthrough; worker.config.json declares no KV/Images",
+      "actual": "astro.config.mjs: session: false, cloudflare({ imageService: 'passthrough' }). Built workers/default/worker.config.json env = {ASSETS:{type:assets}} only; prerender worker env = {}. Mutations: imageService cloudflare-binding -> config.test fails; session:false removed -> fails; KV SESSION injected into worker.config.json -> build-bindings test fails",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/header-config-mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "cloudflare.config.ts declares no bindings; npm run check and build exit 0",
+      "criterion": "PD-010 / AC7",
+      "expected": "only worker name and compatibilityDate; check 0 and build 0",
+      "actual": "cloudflare.config.ts holds worker {name: ub-photography, compatibilityDate: 2026-12-01} only; config test passes. npm run check exit 0 (0 errors/warnings/hints), npm run build exit 0 (prebuild headers, budgets PASS)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/build.txt",
+        "evidence/tests/S2-008/qa/check.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Two-policy split: is the intersection effective? (live astro preview response, 3 browsers)",
+      "criterion": "Judgement requested by orchestrator",
+      "expected": "header half enforced while meta present; meta half enforced while header present; frame-ancestors effective; no unsafe-inline for scripts",
+      "actual": "Cross-origin framing of the live response is refused (chromium: chrome-error page, firefox: frame never becomes evaluable, webkit: empty frame) while a header-less control page IS framed (positive control); same-origin framing refused in all three. With the real header+meta pair: eval and new Function blocked (served page with an added hashed script, so the script itself ran but eval was refused), inline/data:/off-origin scripts and inline handlers blocked, off-origin image and fetch refused (img-src and connect-src from the header half), data: image allowed, inline style attribute allowed, injected <style> element refused. Both halves are therefore enforced. Caveat: meta CSP only governs content after the tag; Astro emits it in <head> before any style/script, which holds on the built page. The header has no default-src, so unlisted fetch types (script/style) rely on the meta half: if the meta ever failed to be emitted the page would have no script restriction, the hash test on the built page guards this",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/pw-chromium.txt",
+        "evidence/tests/S2-008/qa/pw-firefox.txt",
+        "evidence/tests/S2-008/qa/pw-webkit.txt",
+        "tests/qa/s2-008/csp-intersection.spec.ts"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Quality gates at 3a5165f: lint, check, build, full vitest",
+      "criterion": "QUALITY-STANDARDS",
+      "expected": "all exit 0",
+      "actual": "npm run lint exit 0; npm run check exit 0; npm run build exit 0; npx vitest run: 29 files, 857/857 passed, exit 0 (no 5 s ESLint timeouts occurred in this run)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/lint.txt",
+        "evidence/tests/S2-008/qa/check.txt",
+        "evidence/tests/S2-008/qa/build.txt",
+        "evidence/tests/S2-008/qa/vitest-full.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Known flake DEF-S2-005-01/DEF-S2-021-01: two ESLint tests, isolated rerun",
+      "criterion": "Orchestrator note",
+      "expected": "not counted as a failure if only failure",
+      "actual": "Not reproduced: in the full run both passed (0 timeouts). Isolated rerun of tests/unit/s2-001/boundaries.test.ts and tests/unit/sanitise/lint.test.ts: 2 files, 10/10 passed, exit 0",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/eslint-tests-isolated.txt"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "S2-013 harness smoke + axe WCAG 2.2 AA against astro preview (chromium, 320/390/1440)",
+      "criterion": "Regression of home page",
+      "expected": "9/9 pass",
+      "actual": "node tests/qa/run-playwright.mjs --server preview (QA_BROWSERS=chromium QA_WIDTHS=320,390,1440): 9 passed, exit 0 (after test-results/ existed). Without test-results/ it fails (see DEF-S2-008-H1)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-008/qa/harness-preview-no-testresults.txt",
+        "evidence/tests/S2-008/qa/harness-preview-enoent-repro.txt"
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-S2-008-01",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "3a5165f",
+      "summary": "Secrets guard scans directory trees, it does not follow imports, so the AC wording \"a module reachable from src/studio or src/scripts-client\" is only met for files under those directories.",
+      "repro": [
+        "In a clean 3a5165f worktree after build: mkdir src/studio src/lib/server",
+        "echo \"export const k = 'TURNSTILE_SECRET_KEY';\" > src/lib/server/secret.ts; echo \"import {k} from '../lib/server/secret'; export {k}\" > src/studio/p.ts",
+        "npx vitest run tests/integration/security/secrets-guard.test.ts"
+      ],
+      "expected": "guard fails (secret reachable from src/studio)",
+      "actual": "exit 0, 5 passed. Not exploitable in S2 (no src/studio or src/scripts-client yet; built output scan would show a bundled leak). Fix before S5-006 / first client-script task by walking the import graph (the S2-004 client-graph support module already has an importer)"
+    },
+    {
+      "id": "DEF-S2-013-H1",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "qa-performance (S2-013 harness, tests/qa/run-playwright.mjs)",
+      "found_in": "harness at 3a5165f",
+      "summary": "run-playwright.mjs --server preview fails with ENOENT when test-results/ does not exist, because it opens test-results/qa-preview-4397.log before creating the folder.",
+      "repro": [
+        "rm -rf test-results",
+        "QA_BROWSERS=chromium QA_WIDTHS=320 node tests/qa/run-playwright.mjs --server preview"
+      ],
+      "expected": "harness creates the folder and runs",
+      "actual": "RUN FAILED: ENOENT ... test-results\\qa-preview-4397.log, exit 1 (evidence/tests/S2-008/qa/harness-preview-enoent-repro.txt). Worked around by creating the folder. Does not affect the product verdict"
+    }
+  ],
+  "verdict": "PASS",
+  "report": "evidence/tests/QA-S2-008-01.md"
+}

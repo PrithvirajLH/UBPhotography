@@ -1,0 +1,13 @@
+[WebServer] Default inspector port 9229 not available, using 9230 instead
+[WebServer] 
+
+Running 4 tests using 4 workers
+
+  -  1 [chromium] › tests\integration\security\headers.spec.ts:16:3 › public static page security headers (production build via astro preview) › hashed assets keep the adapter immutable Cache-Control and still get security headers
+  ✓  3 [chromium] › tests\integration\security\headers.spec.ts:7:3 › public static page security headers (production build via astro preview) › home carries the full header table (36ms)
+  ✓  4 [chromium] › tests\integration\security\headers.spec.ts:38:3 › CSP violations › Picture LQIP pattern (inline style attribute with a data: background) is allowed; script data:/inline is not (141ms)
+  ✓  2 [chromium] › tests\integration\security\headers.spec.ts:27:3 › CSP violations › home journey logs zero CSP violations and no console errors (644ms)
+
+  1 skipped
+  3 passed (3.2s)
+exit 0

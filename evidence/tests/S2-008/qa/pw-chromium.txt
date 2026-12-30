@@ -1,0 +1,22 @@
+
+Running 10 tests using 10 workers
+
+  -   2 [chromium] › tests\integration\security\headers.spec.ts:16:3 › public static page security headers (production build via astro preview) › hashed assets keep the adapter immutable Cache-Control and still get security headers
+eval probe {"ran":true,"eval":"blocked","fn":"blocked"}
+header probes {"dataImg":"loaded","offImg":"error","fetch":"blocked","formAction":"http://evil.test/post"} ["img-src","connect-src"]
+style probes {"attrWidth":"7px","h1":"rgb(0, 0, 0)","skip":"absolute"}
+  ✓   1 [chromium] › tests\integration\security\headers.spec.ts:7:3 › public static page security headers (production build via astro preview) › home carries the full header table (465ms)
+  ✓   6 [chromium] › tests\qa\csp-intersection.spec.ts:104:1 › eval / new Function are refused by the real policy pair (no unsafe-eval); hashed inline script itself runs (449ms)
+  ✓  10 [chromium] › tests\qa\csp-intersection.spec.ts:66:1 › header half effective while meta is present: off-origin image, font, fetch, form-action, base are refused; data: image allowed (553ms)
+  ✓   7 [chromium] › tests\qa\csp-intersection.spec.ts:85:1 › allowed paths: inline style attribute works, injected <style> element is blocked, hashed own <style> applied (676ms)
+  ✓   4 [chromium] › tests\integration\security\headers.spec.ts:38:3 › CSP violations › Picture LQIP pattern (inline style attribute with a data: background) is allowed; script data:/inline is not (1.2s)
+  ✓   3 [chromium] › tests\integration\security\headers.spec.ts:27:3 › CSP violations › home journey logs zero CSP violations and no console errors (1.6s)
+  ✓   5 [chromium] › tests\qa\csp-intersection.spec.ts:35:1 › framing from the same origin is also refused (frame-ancestors none, X-Frame-Options DENY) (1.8s)
+script probes {"ran":[]} ["script-src-elem","script-src-elem","script-src-elem","script-src-attr"]
+  ✓   8 [chromium] › tests\qa\csp-intersection.spec.ts:47:1 › meta half effective while header is present: inline script, javascript:, eval, inline handler, off-origin script, data: script all blocked (1.8s)
+framed-by-evil live result: ""
+  ✓   9 [chromium] › tests\qa\csp-intersection.spec.ts:15:1 › frame-ancestors (header half) blocks cross-origin framing of the live response; a header-less control page IS framable (3.3s)
+
+  1 skipped
+  9 passed (4.2s)
+exit 0

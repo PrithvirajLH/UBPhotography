@@ -1,0 +1,36 @@
+### MA drift: edit public/_headers
+     × public/_headers is exactly the rendering of the table (generated, in sync) 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/security/headers-built.test.ts > shared header table > public/_headers is exactly the rendering of the table (generated, in sync)
+      Tests  1 failed | 19 passed (20)
+Updated 1 path from the index
+### MB built _headers loses adapter /_astro/* rule
+     × keeps the adapter's /_astro/* immutable Cache-Control rule 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/security/headers-built.test.ts > built _headers (production build output) > keeps the adapter's /_astro/* immutable Cache-Control rule
+      Tests  1 failed | 19 passed (20)
+### MC built _headers has conflicting duplicate X-Frame-Options on /*
+     × gives no path two values for the same header (Cloudflare would comma-merge them) 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/security/headers-built.test.ts > built _headers (production build output) > gives no path two values for the same header (Cloudflare would comma-merge them)
+      Tests  1 failed | 19 passed (20)
+### MD imageService cloudflare-binding
+     × keeps session: false and imageService passthrough; never the binding/cloudflare image services 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/security/config.test.ts > adapter configuration > keeps session: false and imageService passthrough; never the binding/cloudflare image services
+      Tests  1 failed | 19 passed (20)
+Updated 1 path from the index
+### ME session false removed
+     × keeps session: false and imageService passthrough; never the binding/cloudflare image services 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/security/config.test.ts > adapter configuration > keeps session: false and imageService passthrough; never the binding/cloudflare image services
+      Tests  1 failed | 19 passed (20)
+Updated 1 path from the index
+### MF built worker.config.json declares KV SESSION
+     × declares only the ASSETS binding (no SESSION, no IMAGES, no kv/images types) 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/build-bindings.test.ts > built worker configs declare no KV or Images bindings > declares only the ASSETS binding (no SESSION, no IMAGES, no kv/images types)
+      Tests  1 failed | 19 passed (20)
+### restore
+      Tests  20 passed (20)
+?? tests/qa/csp-intersection.spec.ts

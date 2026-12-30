@@ -1,0 +1,20 @@
+### M9 ENABLED_SECTION_TYPES = ['text.block'] without a renderer
+ src/sections/index.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[2m22:43:05[22m [34m[types][39m Generated [2m116ms[22m
+[2m22:43:05[22m [34m[check][39m Getting diagnostics for Astro files in C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa004...
+[96msrc/sections/index.ts[0m:[93m84[0m:[93m82[0m - [91merror[0m[90m ts(2345): [0mArgument of type '{}' is not assignable to parameter of type 'RendererMapFor<"text.block">'.
+  Property '"text.block"' is missing in type '{}' but required in type 'RendererMapFor<"text.block">'.
+
+[7m84[0m export const rendererMap: RendererMap = defineRendererMap(ENABLED_SECTION_TYPES, {});
+[7m  [0m [91m                                                                                 ~~[0m
+
+Result (49 files): 
+- 1 error
+- 0 warnings
+- 0 hints
+
+astro check exit 1
+npm run build exit 0
+### zod / registry absence in build output
+0

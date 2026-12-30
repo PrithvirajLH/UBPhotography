@@ -1,0 +1,34 @@
+
+> ub-photography@0.0.0 prebuild
+> node scripts/prebuild.mjs
+
+SKIPPED tokens (S2-003 not landed)
+SKIPPED media:seed (S2-006 not landed)
+SKIPPED headers (S2-008 not landed)
+
+> ub-photography@0.0.0 build
+> astro build
+
+[2m22:26:30[22m [34m[types][39m Generated [2m2.03s[22m
+[2m22:26:30[22m [34m[build][39m output: [34m"static"[39m
+[2m22:26:30[22m [34m[build][39m mode: [34m"static"[39m
+[2m22:26:30[22m [34m[build][39m directory: [34mC:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa004\dist\[39m
+[2m22:26:30[22m [34m[build][39m adapter: [32m@astrojs/cloudflare[39m
+[2m22:26:30[22m [34m[build][39m Collecting build info...
+[2m22:26:30[22m [34m[build][39m [32m✓ Completed in 2.09s.[39m
+[2m22:26:30[22m [34m[build][39m Building static entrypoints...
+[2m22:26:30[22m [34m[vite][39m [32m✓ built in 184ms[39m
+[2m22:26:30[22m [34m[vite][39m [32m✓ built in 15ms[39m
+[2m22:26:30[22m [34m[build][39m Rearranging server assets...
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+[42m[30m generating static routes [39m[49m
+[2m22:26:31[22m   [34m├─[39m [2m/index.html[22m [2m(+18ms)[22m 
+[2m22:26:31[22m [32m✓ Completed in 569ms.
+[39m
+[2m22:26:31[22m [34m[build][39m [32m✓ Completed in 911ms.[39m
+[2m22:26:31[22m [34m[@astrojs/cloudflare][39m Injected immutable Cache-Control for /_astro/* into _headers.
+[2m22:26:31[22m [34m[build][39m 1 page(s) built in [1m3.01s[22m
+[2m22:26:31[22m [34m[build][39m [1mComplete![22m
+build exit 0
