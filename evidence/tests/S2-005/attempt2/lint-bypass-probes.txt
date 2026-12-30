@@ -1,0 +1,29 @@
+FLAGGED       1  ok               n1-computed-literal.ts
+FLAGGED       1  ok               n2-computed-outer.ts
+FLAGGED       1  ok               n3-string-key.tsx
+FLAGGED       1  ok               n4-object-assign.ts
+FLAGGED       1  ok               n5-object-assign-outer.ts
+FLAGGED       1  ok               n6-object-assign-stringkey.ts
+FLAGGED       1  ok               n7-plus-equals.ts
+FLAGGED       1  ok               n8-logical-assign.ts
+FLAGGED       1  ok               n9-computed-plus-equals.ts
+FLAGGED       1  ok               n10-assign-computed-key.ts
+FLAGGED       1  ok               n11-assign-second-arg-order.ts
+FLAGGED       1  ok               n12-astro-script.astro
+FLAGGED       1  ok               n13-astro-set-html.astro
+FLAGGED       1  ok               n14-jsx-spread.tsx
+FLAGGED       1  ok               n15-insert-adjacent.ts
+FLAGGED       1  ok               n16-document-write.ts
+NOT FLAGGED   0  observation      r1-template-literal-key.ts
+NOT FLAGGED   0  observation      r2-variable-key.ts
+NOT FLAGGED   0  observation      r3-reflect-set.ts
+NOT FLAGGED   0  observation      r4-define-property.ts
+NOT FLAGGED   0  observation      r5-set-html-unsafe.ts
+NOT FLAGGED   0  observation      r6-contextual-fragment.ts
+NOT FLAGGED   0  observation      r7-computed-insert-adjacent.ts
+NOT FLAGGED   0  observation      r8-computed-document-write.ts
+NOT FLAGGED   0  observation      r9-assign-spread-var.ts
+NOT FLAGGED   0  observation      r10-destructuring-assign.ts
+NOT FLAGGED   0  observation      r11-parse-html-unsafe.ts
+NOT FLAGGED   0  observation      r12-astro-spread.astro
+unexpected misses: 0

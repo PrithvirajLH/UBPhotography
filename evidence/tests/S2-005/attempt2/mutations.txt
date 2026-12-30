@@ -1,0 +1,7 @@
+MUT R1-computed exit=1  Tests 1 failed | 6 passed (7)
+MUT R4-string-dsih exit=1  Tests 1 failed | 6 passed (7)
+MUT R5-set-html exit=1  Tests 1 failed | 6 passed (7)
+MUT R6-plain-innerhtml exit=1  Tests 1 failed | 6 passed (7)
+MUT R3-assign-stringkey exit=1  Tests 1 failed | 6 passed (7)
+MUT R8-outer-only exit=1  Tests 1 failed | 6 passed (7)
+MUT R2-assign-identifier-key exit=1  Tests 1 failed | 6 passed (7)
