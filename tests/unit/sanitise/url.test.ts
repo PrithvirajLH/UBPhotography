@@ -105,3 +105,34 @@ describe('URL allowlist (C-A-0010-2)', () => {
     expect(isAllowedUrl('https://example.com/', ['https'])).toBe(true);
   });
 });
+
+describe('DEF-S2-021-02: U+061C and U+180E are rejected, not dropped', () => {
+  it.each([
+    ['U+061C raw in path', 'https://example.com/a\u061Cb'],
+    ['U+180E raw in path', 'https://example.com/a\u180Eb'],
+    ['U+180E raw in host', 'https://exa\u180Emple.com/'],
+    ['U+061C raw in host', 'https://exa\u061Cmple.com/'],
+  ])('rejects %s', (_name, u) => {
+    const r = validateUrl(u);
+    expect(r.ok).toBe(false);
+  });
+
+  it('rejects the raw character instead of letting the URL parser percent-encode it', () => {
+    // Without FORBIDDEN_RAW, new URL() would silently turn U+061C into %D8%9C and U+180E into %E1%A0%8E.
+    expect(new URL('https://example.com/a\u061Cb').pathname).toBe('/a%D8%9Cb');
+    expect(new URL('https://example.com/a\u180Eb').pathname).toBe('/a%E1%A0%8Eb');
+    expect(validateUrl('https://example.com/a\u061Cb').ok).toBe(false);
+    expect(validateUrl('https://example.com/a\u180Eb').ok).toBe(false);
+  });
+
+  it('an already-encoded U+061C is treated exactly like an already-encoded U+202E (existing behaviour, unchanged)', () => {
+    expect(validateUrl('https://example.com/a%D8%9Cb').ok).toBe(validateUrl('https://example.com/a%E2%80%AEb').ok);
+  });
+
+  it('rejects raw U+061C / U+180E with the forbidden-character reason (not silently normalised)', () => {
+    for (const ch of ['\u061C', '\u180E']) {
+      const r = validateUrl(`https://example.com/a${ch}b`);
+      expect(r).toEqual({ ok: false, reason: expect.stringContaining('control, bidi') });
+    }
+  });
+});

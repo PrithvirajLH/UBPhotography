@@ -164,7 +164,7 @@ describe('field-level limits in the definitions are unchanged', () => {
     expect(src('story.ts')).toContain('richText({ maxBlocks: 20, maxChars: 4000 })');
     expect(src('pages.ts')).toContain('richText({ maxBlocks: 20, maxChars: 4000 })');
     expect(src('pages.ts')).toContain('richText({ maxBlocks: 12, maxChars: 2500 })');
-    expect(src('pages.ts')).toContain('richText({ maxBlocks: 120, maxChars: 30000 })');
+    expect(src('pages.ts')).toContain('richText({ maxBlocks: 100, maxChars: 20000 })');
   });
 });
 

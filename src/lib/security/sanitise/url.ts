@@ -14,7 +14,7 @@ const ALL_KINDS: readonly UrlKind[] = ['https', 'wa.me', 'mailto', 'tel'];
 const IPV4_HOST = /^\d{1,3}(?:\.\d{1,3}){3}$/;
 // Whitespace, controls, bidi/zero-width, and backslash anywhere in the raw value.
 // eslint-disable-next-line no-control-regex
-const FORBIDDEN_RAW = /[\s\u0000-\u001F\u007F-\u009F\u2028\u2029\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF\\]/;
+const FORBIDDEN_RAW = /[\s\u0000-\u001F\u007F-\u009F\u2028\u2029\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF\\]/;
 
 function fail(reason: string): UrlResult {
   return { ok: false, reason };

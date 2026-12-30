@@ -13,6 +13,7 @@ import { InternalRef, Id, PAGE_KINDS, PageKind, SANITISATION_CLASSES, SLUG_RE, s
 import type { SanitisationClass, SanitisationMeta } from './refs';
 import { richHref, strictRichText, textNode } from '../richtext/schema';
 import { codePointLength, normaliseT1, normaliseT2 } from '../security/sanitise/text';
+import { validateEmail } from '../security/sanitise/phone';
 import { canonicaliseUrl, validateUrl } from '../security/sanitise/url';
 
 export { InternalRef, Id, PAGE_KINDS, PageKind, SANITISATION_CLASSES, sanitisationOf, sanitisationRegistry, slug };
@@ -121,18 +122,17 @@ export type ExternalUrl = z.infer<typeof ExternalUrl>;
 /** 2.16 PhoneE164: stored `^\+[1-9]\d{7,14}$`. */
 export const PhoneE164 = tag(z.string().regex(/^\+[1-9]\d{7,14}$/, 'Must be an E.164 number'), { class: 'S-PHONE' });
 
-/** 2.17 Email: single address, no display name, no query characters, domain lower-cased, at most 254 characters. */
+/** 2.17 Email: single address, no display name, no query characters, domain lower-cased, at most 254 characters. Delegates to `validateEmail` (S2-005); no grammar of its own. */
 export const Email = tag(
   z
     .string()
     .check(
       z.overwrite((s) => {
-        const t = s.trim();
-        const at = t.lastIndexOf('@');
-        return at < 0 ? t : t.slice(0, at + 1) + t.slice(at + 1).toLowerCase();
+        const r = validateEmail(s);
+        return r.ok ? r.email : s;
       }),
     )
-    .refine((s) => s.length <= 254 && /^[^\s@<>?&,;"]+@[^\s@<>?&,;"]+\.[^\s@<>?&,;"]+$/.test(s), {
+    .refine((s) => validateEmail(s).ok, {
       message: 'Must be a single plain email address',
     }),
   { class: 'S-EMAIL', max: 254 },
