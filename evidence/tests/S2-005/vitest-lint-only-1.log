@@ -1,0 +1,28 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+ ❯ tests/unit/sanitise/lint.test.ts (4 tests | 1 failed) 5504ms
+   ❯ security lint (ban on raw HTML injection) (4)
+     × fails on set:html with content in an .astro file 5259ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/sanitise/lint.test.ts > security lint (ban on raw HTML injection) > fails on set:html with content in an .astro file
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/sanitise/lint.test.ts:16:3
+     14|
+     15| describe('security lint (ban on raw HTML injection)', () => {
+     16|   it('fails on set:html with content in an .astro file', async () => {
+       |   ^
+     17|     const m = await lint('set-html.astro.txt', 'src/pages/__fixture.as…
+     18|     expect(m.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  21:50:56
+   Duration  6.46s (tests 93%, import 6%, transform 1%, setup 1%)
+

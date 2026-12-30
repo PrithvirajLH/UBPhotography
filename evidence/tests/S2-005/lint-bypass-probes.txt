@@ -1,0 +1,23 @@
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\src\qa-lint\b4-plusequals.ts
+  1:30  error  innerHTML/outerHTML assignment: Raw HTML injection is banned (ADR-0010/0015). Render rich text from the AST via src/lib/richtext  no-restricted-syntax
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\src\qa-lint\b5-sethtml.astro
+  4:11  error  set:html: Raw HTML injection is banned (ADR-0010/0015). Render rich text from the AST via src/lib/richtext  no-restricted-syntax
+  5:6   error  set:html: Raw HTML injection is banned (ADR-0010/0015). Render rich text from the AST via src/lib/richtext  no-restricted-syntax
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\src\qa-lint\b6-dsih.tsx
+  1:41  error  dangerouslySetInnerHTML: Raw HTML injection is banned (ADR-0010/0015). Render rich text from the AST via src/lib/richtext  no-restricted-syntax
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\src\qa-lint\b7-docwrite.ts
+  1:30  error  document.write: Raw HTML injection is banned (ADR-0010/0015). Render rich text from the AST via src/lib/richtext  no-restricted-syntax
+
+✖ 5 problems (5 errors, 0 warnings)
+
+NOT FLAGGED b1-computed.ts
+NOT FLAGGED b2-stringkey.ts
+NOT FLAGGED b3-assign.ts
+FLAGGED b4-plusequals.ts
+FLAGGED b5-sethtml.astro
+FLAGGED b6-dsih.tsx
+FLAGGED b7-docwrite.ts

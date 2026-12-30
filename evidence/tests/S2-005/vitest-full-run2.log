@@ -1,0 +1,44 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+ ❯ tests/unit/s2-001/boundaries.test.ts (6 tests | 1 failed) 24223ms
+   ❯ import-boundary lint (ADR-0012) (6)
+     × rejects src/studio imported from a public page 24088ms
+ ❯ tests/unit/sanitise/lint.test.ts (4 tests | 1 failed) 24286ms
+   ❯ security lint (ban on raw HTML injection) (4)
+     × fails on set:html with content in an .astro file 24126ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/s2-001/boundaries.test.ts > import-boundary lint (ADR-0012) > rejects src/studio imported from a public page
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/s2-001/boundaries.test.ts:13:3
+     11|
+     12| describe('import-boundary lint (ADR-0012)', () => {
+     13|   it('rejects src/studio imported from a public page', async () => {
+       |   ^
+     14|     expect(await messages("import { App } from '../studio/App';\nexpor…
+     15|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/sanitise/lint.test.ts > security lint (ban on raw HTML injection) > fails on set:html with content in an .astro file
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/sanitise/lint.test.ts:16:3
+     14|
+     15| describe('security lint (ban on raw HTML injection)', () => {
+     16|   it('fails on set:html with content in an .astro file', async () => {
+       |   ^
+     17|     const m = await lint('set-html.astro.txt', 'src/pages/__fixture.as…
+     18|     expect(m.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 24 passed (26)
+      Tests  2 failed | 837 passed (839)
+   Start at  21:47:38
+   Duration  29.87s (tests 56%, transform 29%, import 11%, setup 4%, worker 1%)
+

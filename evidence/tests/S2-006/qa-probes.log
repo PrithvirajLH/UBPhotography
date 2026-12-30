@@ -1,0 +1,41 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+stdout | tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > public/media-seed total size
+QA_MEDIA_SEED_BYTES 2720935
+
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > exactly the OD-001 shipped set (dome not shipped) 4ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rippled-dunes > manifest fields 1ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rippled-dunes > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 5ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rippled-dunes > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rippled-dunes > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 19ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-weathered-pots > manifest fields 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-weathered-pots > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 4ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-weathered-pots > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-weathered-pots > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 15ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-submerged-wood > manifest fields 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-submerged-wood > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 5ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-submerged-wood > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-submerged-wood > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 13ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > hero 828 AVIF sizes recorded in the doc match disk (pots 61,352; dunes 15,879; wood 37,759) 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > pots 640 AVIF is the q59 override (38,961 B); no other overrides; floor q58 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > public/media-seed total size 10ms
+stdout | tests/unit/qa-probes/s2-006.probe.test.ts > QA build-output scan can fail > clean real build: >0 files and 0 matches (requires npm run build first)
+QA_SCAN_FILES 44
+
+stdout | tests/unit/qa-probes/s2-006.probe.test.ts > QA build-output scan can fail > planting sharp / @img/sharp / libvips in a COPY of the build makes the scan report matches
+QA_PLANTED_MATCHES [{"file":"workers\\default\\assets\\_astro\\planted.js","reason":"content matches /from\\s*[\"']sharp[\"']/"},{"file":"workers\\default\\libvips-cpp.so.42","reason":"file name"},{"file":"workers\\default\\node_modules\\@img\\sharp-linux-x64\\lib\\sharp-linux-x64.node","reason":"file name"}]
+
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA independent GPS/orientation/ICC fixture through encodeWidth > orientation 8 + P3 + GPS: output has no GPS/EXIF, no orientation tag, sRGB, rotated dimensions 396ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > default: avif before webp, ascending srcset, sizes on both sources, w/h, lazy, decoding async, no fetchpriority/preload 28ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > lcp: eager, fetchpriority high, preload link w/ imagesrcset+imagesizes, never lazy 2ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > required props: missing sizes / empty sizes throws; alt undefined throws; alt "" allowed 5ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > focal point: CSS only; override changes style, not srcset/files 2ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA build-output scan can fail > clean real build: >0 files and 0 matches (requires npm run build first) 15ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA build-output scan can fail > planting sharp / @img/sharp / libvips in a COPY of the build makes the scan report matches 93ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  21:58:55
+   Duration  2.03s (transform 39%, tests 35%, import 24%, setup 1%)
+

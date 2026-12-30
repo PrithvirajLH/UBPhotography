@@ -1,0 +1,16 @@
+(node:18900) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 9 tests using 4 workers
+
+  ✓  1 [chromium-320] › tests\qa\specs\smoke.spec.ts:3:1 › home responds 200 with a title, h1 and no horizontal overflow (204ms)
+  ✓  3 [chromium-320] › tests\qa\specs\smoke.spec.ts:15:1 › reduced motion preference is honoured by the media query (150ms)
+  ✓  2 [chromium-320] › tests\qa\specs\a11y.spec.ts:7:3 › axe WCAG 2.2 AA: / (503ms)
+  ✓  4 [chromium-390] › tests\qa\specs\a11y.spec.ts:7:3 › axe WCAG 2.2 AA: / (469ms)
+  ✓  5 [chromium-390] › tests\qa\specs\smoke.spec.ts:3:1 › home responds 200 with a title, h1 and no horizontal overflow (186ms)
+  ✓  6 [chromium-390] › tests\qa\specs\smoke.spec.ts:15:1 › reduced motion preference is honoured by the media query (160ms)
+  ✓  8 [chromium-1440] › tests\qa\specs\smoke.spec.ts:3:1 › home responds 200 with a title, h1 and no horizontal overflow (308ms)
+  ✓  7 [chromium-1440] › tests\qa\specs\a11y.spec.ts:7:3 › axe WCAG 2.2 AA: / (698ms)
+  ✓  9 [chromium-1440] › tests\qa\specs\smoke.spec.ts:15:1 › reduced motion preference is honoured by the media query (141ms)
+
+  9 passed (2.6s)

@@ -1,0 +1,11 @@
+url_arg exit=2 :: ERROR refusing to run against a server URL; budgets read production build output only (C-0013-3).
+url_flag exit=2 :: ERROR refusing to run against a server URL; budgets read production build output only (C-0013-3).
+unknown_opt exit=2 :: ERROR unknown option --bogus
+dev_env exit=2 :: ERROR dev environment detected (NODE_ENV=development / dev script); budgets run on production build output only.
+astro_dev exit=2 :: ERROR dev environment detected (NODE_ENV=development / dev script); budgets run on production build output only.
+missing_dir exit=2 :: ERROR build output directory not found: .cloudflare/output/v1/workers/default/assets
+empty_dir exit=2 :: ERROR build output directory is empty: .cloudflare/output/v1/workers/default/assets
+stale_dist_only exit=2 :: ERROR build output directory not found: .cloudflare/output/v1/workers/default/assets
+npm_budgets exit=0 :: 
+real_three exit=1 :: Performance budgets (ADR-0014 / ADR-0017) on .cloudflare/output/v1/workers/default/assets
+build_over_exit=1

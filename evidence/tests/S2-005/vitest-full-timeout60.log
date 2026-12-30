@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+
+ Test Files  26 passed (26)
+      Tests  839 passed (839)
+   Start at  21:50:08
+   Duration  25.18s (tests 61%, transform 25%, import 9%, setup 4%, worker 1%)
+

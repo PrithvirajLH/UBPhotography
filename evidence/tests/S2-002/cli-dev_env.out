@@ -1,0 +1,1 @@
+ERROR dev environment detected (NODE_ENV=development / dev script); budgets run on production build output only.

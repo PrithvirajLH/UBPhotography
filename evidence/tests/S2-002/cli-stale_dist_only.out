@@ -1,0 +1,2 @@
+ERROR build output directory not found: .cloudflare/output/v1/workers/default/assets
+Run `npm run build` first. This check never falls back to dist/ and never reads a dev server (ADR-0018, C-0013-3).

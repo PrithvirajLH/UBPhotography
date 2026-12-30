@@ -1,0 +1,190 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-005-01",
+  "type": "qa_report",
+  "task_id": "S2-005",
+  "artifact_version": "c32029e",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T16:36:13.667Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree at c32029e, npm ci (public registry), npm run build",
+    "node": "v26.15.0",
+    "browsers": [
+      "chromium-1259 (Playwright harness smoke/axe only)"
+    ],
+    "viewports": [
+      320,
+      390,
+      1440
+    ],
+    "network": "localhost only; no throttling",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "Viewport runs are Playwright emulation on a desktop browser. No physical device was used. Firefox/WebKit and the other six viewports were not run for this build-tooling gate (no UI change); this is stated, not hidden."
+  },
+  "summary": {
+    "total": 10,
+    "passed": 9,
+    "failed": 1,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "URL allowlist (own 40+ vector list)",
+      "criterion": "AC1, C-A-0010-2",
+      "expected": "reject javascript:, data:, http:, //, vbscript:, obfuscated/uppercase schemes, wa.me@evil, backslash, userinfo, over-long, malformed tel/mailto; accept https/mailto/tel/wa.me",
+      "actual": "All rejected as expected (javascript newline/tab/leading-control/mixed-case, data:, vbscript:, http:, //evil, /relative, #frag, https://wa.me@evil.example/, backslash forms, userinfo, wa.me with port/query/fragment/non-digits, IP and IPv6 literals, 2,100-char URL, mailto with query or two recipients, tel without +/with ext, RLO/zero-width suffix, non-strings). The 6 allowed forms accepted with the right kind. https://wa.me.evil.example/ is accepted only as plain https (never kind wa.me) - correct. 138 own probe tests pass",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/qa-probes.log",
+        "tests/qa/s2-foundation/s2-005.probe.test.ts"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Bidi override and control characters stripped from T1/T2",
+      "criterion": "AC2",
+      "expected": "U+202A-202E, 2066-2069, 200E/F, 061C, 2028/9, 200B, FEFF, 2060, C0/C1 gone from T1 and T2 output; Devanagari ZWJ kept",
+      "actual": "All 21 code points absent in both normalisers; ZWJ preserved",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/qa-probes.log"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Strict AST schema accepts exactly the allowed nodes/marks and rejects the rest",
+      "criterion": "AC3, C-A-0010-1",
+      "expected": "reject h1/h4/h6, code, img, html, script, marks u/s/code, extra props on p/text/link, link href / and #, javascript:, ilink raw path or path-as-id, ilink with extra href, nested link, non-array, string, null",
+      "actual": "All 25 reject cases rejected; full allowed document (p, b/i marks, link, ilink, br, h2, h3, ul, ol, quote) accepted; 200,000-deep hostile JSON rejected without stack overflow",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/qa-probes.log"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "ilink is an entity id; dead target renders span without href; hostile resolver output never emitted",
+      "criterion": "AC3, C-A-0010-4",
+      "expected": "dead id -> <span>Dead</span>; live -> a href from resolver; resolver returning //evil, javascript:, quote-breaking or https URLs -> span",
+      "actual": "All as expected; external link carries rel=\"noopener noreferrer\" with no target; tel link has no target; script text escaped",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/qa-probes.log"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Limits at/over: blocks 100/101, nodes 500/501, chars 20,000/20,001, text node 2,000/2,001, astral chars; benchmark",
+      "criterion": "C-A-0010-3",
+      "expected": "at limit accepted, one over rejected; local parse time reported",
+      "actual": "All six boundaries behave exactly; astral characters are counted as code points. LOCAL benchmark (Node v26.15.0, Windows desktop, near-limit 100 blocks/500 nodes/19,800 chars, 200 iterations): median 0.70 ms, p95 1.61 ms (builder reports ~0.56 ms; same order). Not a deployed measurement (S3-005)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/qa-probes.log"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "JSON-LD serialiser escapes </script, <!--, U+2028/2029 and round-trips",
+      "criterion": "AC4",
+      "expected": "no </script|<script|<!-- and no raw U+2028/2029 in output; JSON.parse returns the original",
+      "actual": "As expected including keys; undefined throws",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/qa-probes.log"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Phone normaliser E.164 +91, tel and wa.me builders; invalid rejected",
+      "criterion": "AC6",
+      "expected": "8 accepted formats incl. Devanagari digits -> +919876543210; 15 invalid rejected",
+      "actual": "As expected; builders throw on non-E.164; generated wa.me text link validates",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/qa-probes.log"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Lint bans set:html and dangerouslySetInnerHTML (fixture and own probes)",
+      "criterion": "AC5",
+      "expected": "ESLint errors on set:html and dangerouslySetInnerHTML with content",
+      "actual": "Own probes flagged: set:html on Fragment and div (.astro), dangerouslySetInnerHTML (.tsx), document.write, innerHTML +=. Builder lint fixture tests pass when ESLint is warm. Not flagged (outside the AC, see DEF-S2-005-02): document.body[\"innerHTML\"]=, { \"dangerouslySetInnerHTML\": ... } string key, Object.assign(el,{innerHTML})",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/lint-bypass-probes.txt",
+        "evidence/tests/S2-005/vitest-lint-only-2.log"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Mutation spot checks: 10 independent mutants, all killed by the builder suite",
+      "criterion": "test strength",
+      "expected": "each mutation makes at least one builder test fail",
+      "actual": "M1 wa.me hostname->href prefix (1 failed); M2 allow heading 1 (1); M3 stop escaping < in JSON-LD (14); M4 maxNodes 501 (2); M5 ilink live check removed (2); M6 bidi range shortened (2); M7 userinfo check removed (2); M8 rel loses noreferrer (1); M9 phone first digit any (2); M10 quote node not strict (1). All 10 killed; tracked tree clean after",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-005/mutations.txt"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Repo gates: npm run lint exit 0; full vitest 839/839 at the default config",
+      "criterion": "required tests",
+      "expected": "vitest run exits 0 reliably",
+      "actual": "lint exit 0. Full vitest run at default 5 s test timeout on a fresh worktree: 3 of 3 runs FAILED 2 tests (837/839): tests/unit/sanitise/lint.test.ts \"fails on set:html with content in an .astro file\" (S2-005) and tests/unit/s2-001/boundaries.test.ts (S2-001, known). Cold ESLint first-use took 16-20 s. lint.test.ts alone failed once (5.26 s) then passed. With --testTimeout=60000: 839/839 pass",
+      "status": "fail",
+      "evidence": [
+        "evidence/tests/S2-005/vitest-full-run1.log",
+        "evidence/tests/S2-005/vitest-full-run2.log",
+        "evidence/tests/S2-005/vitest-full-run3.log",
+        "evidence/tests/S2-005/vitest-lint-only-1.log",
+        "evidence/tests/S2-005/vitest-lint-only-2.log",
+        "evidence/tests/S2-005/vitest-full-timeout60.log",
+        "evidence/tests/S2-005/lint.log"
+      ]
+    }
+  ],
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-005-01",
+      "severity": "medium",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "c32029e",
+      "summary": "The S2-005 lint-fixture test times out at the default 5 s on a cold ESLint start, so the required \"Lint fixture\" test is not reliably green (3/3 full runs failed in a fresh worktree).",
+      "repro": [
+        "git worktree add <dir> c32029e; npm ci (no ESLint cache)",
+        "npx vitest run",
+        "or: npx vitest run tests/unit/sanitise/lint.test.ts (fails ~1 in 2 when cold)"
+      ],
+      "expected": "839/839 pass",
+      "actual": "2 failed | 837 passed; lint.test.ts first test \"Test timed out in 5000ms\" (took 16-20 s in full run, 5.26 s alone). Passes with --testTimeout=60000. Suggested fix: per-file/per-test timeout (e.g. 60 s) or a beforeAll that warms ESLint with its own timeout; same fix applies to tests/unit/s2-001/boundaries.test.ts (S2-001, known flakiness)"
+    },
+    {
+      "id": "DEF-S2-005-02",
+      "severity": "low",
+      "status": "open",
+      "responsible_agent": "fullstack-builder",
+      "found_in": "c32029e",
+      "summary": "Security lint rule can be bypassed by computed/string-key forms: document.body[\"innerHTML\"] = x; { \"dangerouslySetInnerHTML\": {...} }; Object.assign(el, { innerHTML: x }).",
+      "repro": [
+        "Create src/qa-lint/*.ts with those three forms",
+        "npx eslint src/qa-lint"
+      ],
+      "expected": "All flagged (or documented as out of scope)",
+      "actual": "Not flagged. Outside the stated AC (set:html / dangerouslySetInnerHTML with content), hence low"
+    }
+  ],
+  "verdict": "FAIL",
+  "report": "evidence/tests/QA-S2-005-01.md"
+}

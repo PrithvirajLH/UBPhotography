@@ -1,0 +1,6 @@
+MUT M1-default-eager exit=1  Tests 1 failed | 7 passed (8)
+MUT M2-no-fetchpriority exit=0  Tests 8 passed (8)
+MUT M3-lcp-lazy exit=1  Tests 1 failed | 7 passed (8)
+MUT M4-scan-zero-files exit=1  Tests 1 failed | 11 passed (12)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed (1)

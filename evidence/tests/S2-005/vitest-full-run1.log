@@ -1,0 +1,54 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt
+
+9:46:54 PM [vite] [33m[2m(ssr)[22m[39m Failed to load source map for C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt/node_modules/typescript/lib/typescript.js.
+Error: An error occurred while trying to read the map file at typescript.js.map
+Error: ENOENT: no such file or directory, open 'C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\wt\node_modules\typescript\lib\typescript.js.map'
+    at Object.readFileSync (node:fs:627:20)
+    at file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt/node_modules/vite/dist/node/chunks/node.js:19199:15
+    at readFromFileMap (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt/node_modules/vite/dist/node/chunks/node.js:18946:13)
+    at exports.fromMapFileComment (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt/node_modules/vite/dist/node/chunks/node.js:19041:12)
+    at exports.fromMapFileSource (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt/node_modules/vite/dist/node/chunks/node.js:19052:22)
+    at extractSourcemapFromFile (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt/node_modules/vite/dist/node/chunks/node.js:19185:87)
+    at loadAndTransform (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/wt/node_modules/vite/dist/node/chunks/node.js:19334:22)
+ ❯ tests/unit/s2-001/boundaries.test.ts (6 tests | 1 failed) 20834ms
+   ❯ import-boundary lint (ADR-0012) (6)
+     × rejects src/studio imported from a public page 20623ms
+ ❯ tests/unit/sanitise/lint.test.ts (4 tests | 1 failed) 20846ms
+   ❯ security lint (ban on raw HTML injection) (4)
+     × fails on set:html with content in an .astro file 20532ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/s2-001/boundaries.test.ts > import-boundary lint (ADR-0012) > rejects src/studio imported from a public page
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/s2-001/boundaries.test.ts:13:3
+     11|
+     12| describe('import-boundary lint (ADR-0012)', () => {
+     13|   it('rejects src/studio imported from a public page', async () => {
+       |   ^
+     14|     expect(await messages("import { App } from '../studio/App';\nexpor…
+     15|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/sanitise/lint.test.ts > security lint (ban on raw HTML injection) > fails on set:html with content in an .astro file
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/sanitise/lint.test.ts:16:3
+     14|
+     15| describe('security lint (ban on raw HTML injection)', () => {
+     16|   it('fails on set:html with content in an .astro file', async () => {
+       |   ^
+     17|     const m = await lint('set-html.astro.txt', 'src/pages/__fixture.as…
+     18|     expect(m.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 24 passed (26)
+      Tests  2 failed | 837 passed (839)
+   Start at  21:46:51
+   Duration  29.59s (transform 46%, tests 43%, import 7%, setup 4%)
+

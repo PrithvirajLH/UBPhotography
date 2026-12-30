@@ -1,0 +1,19 @@
+AVIF quality 60; 1 KB = 1000 bytes (KiB = bytes/1024 also shown)
+
+| photo | role | bytes | KB | KiB | limit KB | verdict |
+|---|---|---|---|---|---|---|
+| demo-architecture-ranakpur-carved-dome.jpg | hero 828 w AVIF | 103489 | 103.5 | 101.1 | 100 | EXCEEDS |
+| demo-architecture-ranakpur-carved-dome.jpg | thumbnail 640 w AVIF | 62637 | 62.6 | 61.2 | 40 | EXCEEDS |
+| demo-architecture-ranakpur-carved-dome.jpg | full view 1080 w AVIF | 164902 | 164.9 | 161.0 | 180 | PASS |
+| demo-architecture-weathered-pots-window.jpg | hero 828 w AVIF | 61352 | 61.4 | 59.9 | 100 | PASS |
+| demo-architecture-weathered-pots-window.jpg | thumbnail 640 w AVIF | 40871 | 40.9 | 39.9 | 40 | EXCEEDS |
+| demo-architecture-weathered-pots-window.jpg | full view 1080 w AVIF | 94385 | 94.4 | 92.2 | 180 | PASS |
+| demo-texture-dark-leaves.jpg | hero 828 w AVIF | 29851 | 29.9 | 29.2 | 100 | PASS |
+| demo-texture-dark-leaves.jpg | thumbnail 640 w AVIF | 20020 | 20.0 | 19.6 | 40 | PASS |
+| demo-texture-dark-leaves.jpg | full view 1080 w AVIF | 44010 | 44.0 | 43.0 | 180 | PASS |
+| demo-texture-rippled-dunes-monochrome.jpg | hero 828 w AVIF | 15879 | 15.9 | 15.5 | 100 | PASS |
+| demo-texture-rippled-dunes-monochrome.jpg | thumbnail 640 w AVIF | 10415 | 10.4 | 10.2 | 40 | PASS |
+| demo-texture-rippled-dunes-monochrome.jpg | full view 1080 w AVIF | 26047 | 26.0 | 25.4 | 180 | PASS |
+| demo-texture-submerged-wood.jpg | hero 828 w AVIF | 37759 | 37.8 | 36.9 | 100 | PASS |
+| demo-texture-submerged-wood.jpg | thumbnail 640 w AVIF | 25381 | 25.4 | 24.8 | 40 | PASS |
+| demo-texture-submerged-wood.jpg | full view 1080 w AVIF | 54063 | 54.1 | 52.8 | 180 | PASS |

@@ -1,0 +1,30 @@
+css_background_2MB exit=0 | PASS: 1 route(s) within budget|
+css29 exit=0 | PASS: 1 route(s) within budget|
+css31 exit=1 |    FAIL: CSS (gzip) 31.03 KB > 30.00 KB [ADR-0014: initial-route CSS <= 30 KB gzip]|
+font_2_preloads exit=1 |    FAIL: 2 font preloads > 1 [ADR-0014: 1 font preload]|
+font_3_families exit=1 |    FAIL: 3 font families (a, b, c) > 2 [ADR-0014: <= 2 font families]|
+font_preload_31k exit=1 |    FAIL: font preload /f1.woff2 31.00 KB > 30.00 KB [ADR-0014: 1 font preload <= 30 KB]|
+font79 exit=0 | PASS: 1 route(s) within budget|
+font81 exit=1 |    FAIL: fonts (woff2 bytes) 81.00 KB > 80.00 KB [ADR-0014: web fonts <= 80 KB woff2 total on the initial rout|
+html39 exit=0 | PASS: 1 route(s) within budget|
+html41 exit=1 |    FAIL: HTML (gzip) 41.04 KB > 40.00 KB [ADR-0014: HTML document <= 40 KB gzip]|
+js59 exit=0 | PASS: 1 route(s) within budget|
+js60_over exit=1 |    FAIL: initial JS (gzip, incl. declared third-party) 60.07 KB > 60.00 KB [ADR-0014: initial-route JS <= 60 K|
+js60_under exit=0 | PASS: 1 route(s) within budget|
+js61 exit=1 |    FAIL: initial JS (gzip, incl. declared third-party) 61.01 KB > 60.00 KB [ADR-0014: initial-route JS <= 60 K|
+js61_dynamic_only exit=0 | PASS: 1 route(s) within budget|
+js61_split exit=1 |    FAIL: initial JS (gzip, incl. declared third-party) 60.96 KB > 60.00 KB [ADR-0014: initial-route JS <= 60 K|
+lazy_image_900k exit=0 | PASS: 1 route(s) within budget|
+lcp101 exit=1 |    FAIL: LCP image /i-828.avif 101.00 KB > 100.00 KB [ADR-0014: LCP hero image mobile <= 100 KB (fetchpriority|
+lcp99 exit=0 | PASS: 1 route(s) within budget|
+modulepreload_only exit=1 |    FAIL: initial JS (gzip, incl. declared third-party) 61.02 KB > 60.00 KB [ADR-0014: initial-route JS <= 60 K|
+motion_2_5k exit=1 |    FAIL: initial-route motion code (gzip) 2.48 KB > 1.80 KB [ADR-0017 part C / motion budgets.md: initial-rout|
+motion_chunk_41k exit=1 | FAIL: motion chunk /_astro/easel-1.js 40.98 KB > 40.00 KB [ADR-0017 Amendment 1 E2: raw WebGL2 Tier 1/2 chunk |
+motion_chunk_initial exit=1 |    FAIL: motion chunk /_astro/webgl-XYZ.js is in the initial graph (must load lazily after load + idle; ADR-00|
+third_party exit=1 |    FAIL: undeclared third-party script https://evil.example/x.js (declare its gzip size in THIRD_PARTY_DECLARE|
+three_content exit=1 |    FAIL: three.js module in the initial graph: /_astro/vendor-9f3a.js (C-0005-4)|
+three_dynamic_only exit=0 | PASS: 1 route(s) within budget|
+three_name exit=1 |    FAIL: three.js module in the initial graph: /_astro/three.module.js (C-0005-4)|
+weight_home_710 exit=1 |    FAIL: page weight at load 710.08 KB > 700.00 KB [ADR-0014: home page weight at load (mobile) <= 700 KB]|
+weight_other_710 exit=0 | PASS: 2 route(s) within budget|
+zero_routes exit=2 | ERROR 0 prerendered HTML routes found in .cloudflare/output/v1/workers/default/assets (1 files); refusing a va|

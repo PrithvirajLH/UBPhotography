@@ -1,0 +1,3 @@
+seed-rippled-dunes demo-texture-rippled-dunes-monochrome.jpg {"author":true,"licence":true,"licence_url":true,"source":true,"cc0":true,"is_placeholder":true}
+seed-weathered-pots demo-architecture-weathered-pots-window.jpg {"author":true,"licence":true,"licence_url":true,"source":true,"cc0":true,"is_placeholder":true}
+seed-submerged-wood demo-texture-submerged-wood.jpg {"author":true,"licence":true,"licence_url":true,"source":true,"cc0":true,"is_placeholder":true}
