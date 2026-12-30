@@ -1,0 +1,124 @@
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa007-k7x3m
+
+ ✓ tests/unit/qa-probes/s2-006.img-fetchpriority.probe.test.ts > img element itself carries fetchpriority=high in lcp mode and not otherwise 19ms
+stdout | tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > public/media-seed total size
+QA_MEDIA_SEED_BYTES 5710870
+
+ × tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > exactly the OD-001 shipped set (dome not shipped) 5ms
+   → expected [ 'seed-hands-held-ceremony', …(5) ] to deeply equal [ 'seed-rippled-dunes', …(2) ]
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rippled-dunes > manifest fields 1ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rippled-dunes > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 2ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rippled-dunes > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rippled-dunes > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 9ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-weathered-pots > manifest fields 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-weathered-pots > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 1ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-weathered-pots > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-weathered-pots > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 6ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-submerged-wood > manifest fields 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-submerged-wood > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 1ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-submerged-wood > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-submerged-wood > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 6ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-hands-held-ceremony > manifest fields 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-hands-held-ceremony > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 1ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-hands-held-ceremony > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-hands-held-ceremony > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 7ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-mehndi-ritual-plate > manifest fields 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-mehndi-ritual-plate > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 1ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-mehndi-ritual-plate > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-mehndi-ritual-plate > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 6ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rings-succulent > manifest fields 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rings-succulent > every file exists, byte count matches manifest, ascending, within the ladder, no upscaling 1ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rings-succulent > budgets: 828 AVIF <= 100 KB, 640 AVIF <= 40 KB, 1080 AVIF <= 180 KB 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > seed-rings-succulent > files have no EXIF/GPS/XMP and are sRGB; OG is 1200x630 JPEG 5ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > hero 828 AVIF sizes recorded in the doc match disk (pots 61,352; dunes 15,879; wood 37,759) 0ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > pots 640 AVIF is the q59 override (38,961 B); no other overrides; floor q58 0ms
+ × tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > public/media-seed total size 7ms
+   → expected 5710870 to be less than 3000000
+stdout | tests/unit/qa-probes/s2-006.probe.test.ts > QA build-output scan can fail > clean real build: >0 files and 0 matches (requires npm run build first)
+QA_SCAN_FILES 83
+
+stdout | tests/unit/qa-probes/s2-006.probe.test.ts > QA build-output scan can fail > planting sharp / @img/sharp / libvips in a COPY of the build makes the scan report matches
+QA_PLANTED_MATCHES [{"file":"workers\\default\\assets\\_astro\\planted.js","reason":"content matches /from\\s*[\"']sharp[\"']/"},{"file":"workers\\default\\libvips-cpp.so.42","reason":"file name"},{"file":"workers\\default\\node_modules\\@img\\sharp-linux-x64\\lib\\sharp-linux-x64.node","reason":"file name"}]
+
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA independent GPS/orientation/ICC fixture through encodeWidth > orientation 8 + P3 + GPS: output has no GPS/EXIF, no orientation tag, sRGB, rotated dimensions 198ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > default: avif before webp, ascending srcset, sizes on both sources, w/h, lazy, decoding async, no fetchpriority/preload 22ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > lcp: eager, fetchpriority high, preload link w/ imagesrcset+imagesizes, never lazy 1ms
+ × tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > required props: missing sizes / empty sizes throws; alt undefined throws; alt "" allowed 5ms
+   → promise rejected "Error: <Picture id="seed-rippled-dunes">:…" instead of resolving
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > focal point: CSS only; override changes style, not srcset/files 1ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA build-output scan can fail > clean real build: >0 files and 0 matches (requires npm run build first) 10ms
+ ✓ tests/unit/qa-probes/s2-006.probe.test.ts > QA build-output scan can fail > planting sharp / @img/sharp / libvips in a COPY of the build makes the scan report matches 3227ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > exactly the OD-001 shipped set (dome not shipped)
+AssertionError: expected [ 'seed-hands-held-ceremony', …(5) ] to deeply equal [ 'seed-rippled-dunes', …(2) ]
+
+- Expected
++ Received
+
+  [
++   "seed-hands-held-ceremony",
++   "seed-mehndi-ritual-plate",
++   "seed-rings-succulent",
+    "seed-rippled-dunes",
+    "seed-submerged-wood",
+    "seed-weathered-pots",
+  ]
+
+ ❯ tests/unit/qa-probes/s2-006.probe.test.ts:33:49
+     31|   const imgs = Object.values(manifest.images) as SeedImage[];
+     32|   it('exactly the OD-001 shipped set (dome not shipped)', () => {
+     33|     expect(Object.keys(manifest.images).sort()).toEqual(['seed-rippled…
+       |                                                 ^
+     34|     expect(existsSync(join(root, 'public/media-seed/seed-ranakpur-carv…
+     35|     expect(JSON.stringify(manifest)).not.toMatch(/ranakpur/i);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/qa-probes/s2-006.probe.test.ts > QA shipped renditions on disk > public/media-seed total size
+AssertionError: expected 5710870 to be less than 3000000
+ ❯ tests/unit/qa-probes/s2-006.probe.test.ts:88:62
+     86|         else total += statSync(p).size; } };
+     87|     walk(join(root, 'public/media-seed'));
+     88|     console.log('QA_MEDIA_SEED_BYTES', total); expect(total).toBeLessT…
+       |                                                              ^
+     89|   });
+     90| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/qa-probes/s2-006.probe.test.ts > QA <Picture> render > required props: missing sizes / empty sizes throws; alt undefined throws; alt "" allowed
+AssertionError: promise rejected "Error: <Picture id="seed-rippled-dunes">:…" instead of resolving
+ ❯ tests/unit/qa-probes/s2-006.probe.test.ts:132:80
+    130|     await expect(render({ id: 'seed-rippled-dunes', alt: 'a', sizes: '…
+    131|     await expect(render({ id: 'seed-rippled-dunes', sizes: '100vw' }))…
+    132|     await expect(render({ id: 'seed-rippled-dunes', alt: '', sizes: '1…
+       |                                                                                ^
+    133|     await expect(render({ id: 'nope', alt: 'a', sizes: '100vw' })).rej…
+    134|   });
+
+Caused by: Error: <Picture id="seed-rippled-dunes">: alt="" requires the explicit `decorative` prop; add `decorative` or write descriptive alt text
+ ❯ src/components/Picture.astro:29:1
+ ❯ Picture node_modules/@astrojs/runtime/dist/internal/server/astro-component.js:13:10
+ ❯ callComponentAsTemplateResultOrResponse node_modules/@astrojs/runtime/dist/internal/server/render/astro/render.js:253:30
+ ❯ renderToString node_modules/@astrojs/runtime/dist/internal/server/render/astro/render.js:240:31
+ ❯ renderPage node_modules/@astrojs/runtime/dist/internal/server/render/page.js:82:16
+ ❯ handlePages node_modules/astro/dist/core/pages/handler.js:39:22
+ ❯ NOOP_MIDDLEWARE_FN node_modules/astro/dist/core/middleware/noop-middleware.js:2:19
+ ❯ callMiddleware node_modules/astro/dist/core/middleware/callMiddleware.js:46:9
+ ❯ handleMiddleware node_modules/astro/dist/core/middleware/astro-middleware.js:51:14
+ ❯ experimental_AstroContainer.renderToString node_modules/astro/dist/container/index.js:271:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 33 passed (36)
+   Start at  00:10:22
+   Duration  4.11s (tests 80%, transform 11%, import 8%, setup 1%)
+
+exit 1

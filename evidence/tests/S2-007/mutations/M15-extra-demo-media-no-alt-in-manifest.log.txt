@@ -1,0 +1,89 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa007-k7x3m
+
+ ✓ tests/unit/media/pipeline.test.ts > C-0008-4 seed path: EXIF/GPS stripping, orientation, ICC > the fixture really carries GPS, orientation 6 and an ICC profile (guards against a vacuous test) 27ms
+ ✓ tests/unit/media/picture.test.ts > picture helpers > buildSrcset lists ascending widths with w descriptors 3ms
+ ✓ tests/unit/media/picture.test.ts > picture helpers > focalToObjectPosition clamps to 0..100% 0ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > emits AVIF then WebP sources with the caller sizes, explicit dimensions and lazy loading 23ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > sizes is a per-use prop, never hard-coded 3ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > LCP image: fetchpriority=high, eager, never lazy, with an image preload carrying srcset and sizes 1ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > focal point and crop are CSS only: object-position + aspect-ratio, the same files for any focal point 1ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > requires alt 1ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > rejects alt="" without decorative, naming the prop 1ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > renders alt="" for alt="" decorative 1ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > rejects decorative together with non-empty alt 1ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > non-empty alt without decorative renders that alt 1ms
+ ✓ tests/unit/media/picture.test.ts > <Picture> > rejects unknown image ids 0ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > fails on a missing directory 3ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > fails (does not pass vacuously) when it reads 0 files 1ms
+ ✓ tests/unit/media/pipeline.test.ts > C-0008-4 seed path: EXIF/GPS stripping, orientation, ICC > every rendition (AVIF, WebP, OG JPEG) has zero GPS tags and no EXIF block 938ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > passes on a clean tree and counts files 916ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > flags a module path 373ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > flags an @img/sharp package 3ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > flags a libvips binary name 2ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > flags an import of sharp 1ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > flags a require of sharp 407ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > flags a libvips string inside a wasm/native file 2ms
+ ✓ tests/unit/media/build-output.test.ts > scanBuildOutput (ADR-0002 Amendment 1) > flags an @img/sharp reference in a source map 20ms
+ ✓ tests/unit/media/build-output.test.ts > production build output has no sharp/libvips (S2-006) > assets directory exists with files (ADR-0018 output path) and nothing under .cloudflare/output/v1 matches 32ms
+ ✓ tests/unit/media/build-output.test.ts > production build output has no sharp/libvips (S2-006) > the seed renditions were copied into the build assets 1ms
+ ✓ tests/unit/media/pipeline.test.ts > C-0008-4 seed path: EXIF/GPS stripping, orientation, ICC > orientation is applied (pixels rotated, no orientation tag left) and the ICC profile is applied, not copied 800ms
+ ✓ tests/unit/media/pipeline.test.ts > C-0008-4 seed path: EXIF/GPS stripping, orientation, ICC > never upscales: ladder widths above the source width are skipped 791ms
+ ✓ tests/unit/media/pipeline.test.ts > C-0008-4 seed path: EXIF/GPS stripping, orientation, ICC > encodeWidth returns exact requested width 87ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > ships exactly the 6 seed images (3 budget-test photographs, 3 S2-007 wedding photographs) 1ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-rippled-dunes: dimensions, colour, placeholder <= 300 bytes, provenance 0ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-weathered-pots: dimensions, colour, placeholder <= 300 bytes, provenance 0ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-submerged-wood: dimensions, colour, placeholder <= 300 bytes, provenance 0ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-hands-held-ceremony: dimensions, colour, placeholder <= 300 bytes, provenance 0ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-mehndi-ritual-plate: dimensions, colour, placeholder <= 300 bytes, provenance 0ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-rings-succulent: dimensions, colour, placeholder <= 300 bytes, provenance 0ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-rippled-dunes: every rendition file exists, matches its manifest size and is gps-free 11ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-weathered-pots: every rendition file exists, matches its manifest size and is gps-free 9ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-submerged-wood: every rendition file exists, matches its manifest size and is gps-free 13ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-hands-held-ceremony: every rendition file exists, matches its manifest size and is gps-free 9ms
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-mehndi-ritual-plate: every rendition file exists, matches its manifest size and is gps-free 7ms
+ × tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-rings-succulent: every rendition file exists, matches its manifest size and is gps-free 5ms
+   → expected 12647 to be 12648 // Object.is equality
+ ✓ tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > placeholder generator meets the byte limit on a real photo 17ms
+ ✓ tests/unit/media/budget.test.ts > real-photo budgets at AVIF quality 60 > measures all 5 budget-test photos; exceedances equal the declared exception list exactly 3392ms
+ ✓ tests/unit/media/budget.test.ts > real-photo budgets at AVIF quality 60 > budget limits are the ADR-0014 / C-0008-5 numbers (100 / 40 / 180 KB) 0ms
+ ✓ tests/unit/media/budget.test.ts > shipped seeds (OD-001): every rendition within budget, no exceptions > ships exactly the pinned seed set (dunes, pots, wood, plus the three S2-007 wedding photographs) and not the dome 0ms
+ ✓ tests/unit/media/budget.test.ts > shipped seeds (OD-001): every rendition within budget, no exceptions > seed-rippled-dunes: 828 / 640 / 1080 w AVIF are within budget 0ms
+ ✓ tests/unit/media/budget.test.ts > shipped seeds (OD-001): every rendition within budget, no exceptions > seed-weathered-pots: 828 / 640 / 1080 w AVIF are within budget 0ms
+ ✓ tests/unit/media/budget.test.ts > shipped seeds (OD-001): every rendition within budget, no exceptions > seed-submerged-wood: 828 / 640 / 1080 w AVIF are within budget 0ms
+ ✓ tests/unit/media/budget.test.ts > shipped seeds (OD-001): every rendition within budget, no exceptions > seed-hands-held-ceremony: 828 / 640 / 1080 w AVIF are within budget 0ms
+ ✓ tests/unit/media/budget.test.ts > shipped seeds (OD-001): every rendition within budget, no exceptions > seed-mehndi-ritual-plate: 828 / 640 / 1080 w AVIF are within budget 0ms
+ ✓ tests/unit/media/budget.test.ts > shipped seeds (OD-001): every rendition within budget, no exceptions > seed-rings-succulent: 828 / 640 / 1080 w AVIF are within budget 0ms
+ ✓ tests/unit/media/budget.test.ts > shipped seeds (OD-001): every rendition within budget, no exceptions > per-image quality overrides are exactly the pinned list and respect the q58 floor 0ms
+ ✓ tests/unit/media/budget.test.ts > quality floor > rejects an override below q58 1ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 53 passed (54)
+   Start at  00:08:39
+   Duration  3.82s (tests 86%, transform 9%, import 5%, setup 1%)
+
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-rings-succulent: every rendition file exists, matches its manifest size and is gps-free
+AssertionError: expected 12647 to be 12648 // Object.is equality
+
+- Expected
++ Received
+
+- 12648
++ 12647
+
+ ❯ tests/unit/media/pipeline.test.ts:105:26
+    103|       expect(existsSync(file), file).toBe(true);
+    104|       const buf = readFileSync(file);
+    105|       expect(buf.length).toBe(r.bytes);
+       |                          ^
+    106|       expect(await exifr.gps(buf).catch(() => undefined)).toBeUndefine…
+    107|       expect((await sharp(buf).metadata()).exif).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

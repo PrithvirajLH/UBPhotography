@@ -1,0 +1,2 @@
+media:seed ok (6 images, 0 re-encoded, 6 cached)
+exit 0

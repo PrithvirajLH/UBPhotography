@@ -1,0 +1,325 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-007-01",
+  "type": "qa_report",
+  "task_id": "S2-007",
+  "artifact_version": "d172536",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T18:46:41.412Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree at d172536 (removed afterwards), npm ci (public registry)",
+    "node": "v26.15.0",
+    "browsers": [
+      "none (data/build/unit gate; no browser used)"
+    ],
+    "viewports": [],
+    "network": "none",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "S2-007 changes no UI; no viewport, browser, Lighthouse or FPS tests were run (not applicable, stated not hidden). Probes were copied into tests/unit/qa-probes of the worktree because vitest excludes tests/qa."
+  },
+  "summary": {
+    "total": 21,
+    "passed": 20,
+    "failed": 1,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Clean worktree at d172536: npm ci, lint, check, build + budgets, full vitest",
+      "criterion": "Gates (orchestrator claim)",
+      "expected": "lint 0, check 0 errors, build 0 with budgets PASS, vitest 1154/1154",
+      "actual": "npm ci exit 0; lint exit 0; astro check exit 0 (137 files, 0 errors/0 warnings/0 hints); build exit 0, check-budgets \"PASS: 1 route(s) within budget\"; vitest (after build) 36 files, 1154 passed, exit 0. A first vitest run BEFORE building the worktree had 10 failures in 3 integration files that read .cloudflare build output (headers-built, build-bindings, secrets-guard); all pass once the build exists (that first log was overwritten by the re-run).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/lint.txt",
+        "evidence/tests/S2-007/check.txt",
+        "evidence/tests/S2-007/build.txt",
+        "evidence/tests/S2-007/vitest-baseline.txt",
+        "evidence/tests/S2-007/npm-ci.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "AC1 seed build validates PR-01..PR-18, fails on violation, leaves no partial output",
+      "criterion": "AC1",
+      "expected": "Real seed builds; any violation throws SeedValidationError naming the rule; nothing returned; no state leak",
+      "actual": "Real seed builds 19 snapshots (site 1, pages 9, collections 3, projects 6; draft excluded). Blank/whitespace/2-char alt and whitespace alt_override fail PR-01; project-media blank alt fails PR-01; PR-07, PR-10, PR-12, PR-17 (borrowed chapter id, hidden dangling chapter id, swapped chapter order), PR-18 fixtures name their rule; a failing build returns nothing and a later good build is byte-identical; seedDocuments not mutated. Probe suite 43/43 pass.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/probes-final.txt"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "AC2 boundary: renderers cannot import src/content (required mutation + variants)",
+      "criterion": "AC2",
+      "expected": "Planting an import of src/content (or the static adapter) in src/sections, src/components, src/layouts (transitive) fails the boundary test",
+      "actual": "M06a sections->content, M06b components->content, M06c layouts->lib helper->content, M06d sections->adapter: each vitest exit 1, failing tests \"no renderer, component, layout or section file reaches src/content...\" (and \"only src/lib/data/static imports src/content\"). Tree restored clean after each.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/mutations/mutation-results.json",
+        "evidence/tests/S2-007/mutations/M06a-sections-imports-content.log.txt",
+        "evidence/tests/S2-007/mutations/M06b-components-imports-content.log.txt",
+        "evidence/tests/S2-007/mutations/M06c-layouts-transitive-via-lib.log.txt",
+        "evidence/tests/S2-007/mutations/M06d-sections-imports-adapter.log.txt"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "AC2 boundary bypass probes (import forms the checker does not follow)",
+      "criterion": "AC2",
+      "expected": "Every real way a renderer can import src/content is detected",
+      "actual": "NOT DETECTED (boundary test stays green, exit 0): B01 `from \"../content/\"` (trailing slash), B02 `import.meta.glob(\"../content/*.ts\", {eager:true})`, B06 a new renderer directory (src/ui/) importing the adapter (dir not in the hard-coded list). B04 `require()` also undetected (ESM-only; informational). Detected: B03 .astro frontmatter import, B05 src/motion. boundary-bypass probe proves trailing-slash and import.meta.glob are real, resolvable imports of src/content (2/2 pass). No ESLint no-restricted-imports backstop exists (grep eslint.config.mjs). DEF-S2-007-01.",
+      "status": "fail",
+      "evidence": [
+        "evidence/tests/S2-007/mutations-boundary/mutation-results.json",
+        "evidence/tests/S2-007/boundary-bypass-resolve.txt",
+        "tests/qa/s2-007/mutate.mjs",
+        "tests/qa/s2-007/boundary-bypass.probe.test.ts"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "AC3 brand facts B1..B26 literal, is_placeholder=true; contacts non-dialable",
+      "criterion": "AC3",
+      "expected": "B1..B26 = \"PLACEHOLDER — owner to supply\"; phone/WhatsApp/email are the non-dialable constants and labelled",
+      "actual": "BRAND_FACTS has 26 entries B1..B26, each the literal, is_placeholder=true, no approval_ref. Snapshot site data: whatsapp +910000000001, phone +910000000002, email placeholder@example.invalid, provenance.is_placeholder=true; call_hours, region_served, response_time_note, whatsapp_prefill_template, copyright_holder are the literal. M03 (real phone +919876543210 in site.ts) killed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M03-real-phone-site-ts.log.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "AC5 guard fails on a non-placeholder brand fact without approval reference",
+      "criterion": "AC5",
+      "expected": "Guard reports real-looking value in a bound field; approved fact needs a valid approval_ref",
+      "actual": "Phone variants (+91 spaced, 0-prefixed, foreign, tel:) in whatsapp and phone, three real/odd emails all rejected; approval_ref undefined/\"\"/\"approved\"/\"UD-6\"/\"ud-006\"/\"XD-006\" all rejected with \"needs an owner approval reference\". M07 (B13 non-placeholder, no approval_ref) killed. Observation: a well-formed but non-existent ref (UD-999) is accepted (format-only check); whatsapp holding the phone constant is accepted (info).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M07-brand-fact-real-no-approval.log.txt"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "AC4 / UD-005 testimonials and recognition hidden, zero items",
+      "criterion": "AC4",
+      "expected": "All testimonials/recognition.list sections hidden=true with items=[] in seed and in snapshots; un-hiding fails",
+      "actual": "4 sections found in the 9 page snapshots (home/about/services testimonials, about recognition), each hidden=true with items []. Un-hiding the empty home testimonials fails the build with PR-05 (missing items, items[].quote ...). M05 killed (seed-build.test.ts fails at collection; \"real seed passes the guard\" also fails).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M05-unhide-testimonials.log.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "AC6 demo content labelled; nothing invented; credits from licence log",
+      "criterion": "AC6",
+      "expected": "Projects/categories/media labelled placeholder; no client/date/location/award/price; credits name the licence-log photographer",
+      "actual": "No client_label/date/location_label/awards/price on any of the 6 project snapshots; no currency text anywhere; each project credits[0].name equals the Author column of the S1-001 LICENCES.md row for that cover image (parsed independently of the manifest). M04 (client_label added) killed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M04-add-client-label.log.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "AC7 UD-004: PR-17, PR-18, watermark off",
+      "criterion": "AC7",
+      "expected": "Dangling/non-contiguous chapter fixtures fail PR-17; watermark on without wm renditions fails PR-18; seed watermark.enabled=false",
+      "actual": "PR-17: borrowed chapter id, hidden dangling id, swapped order each fail PR-17; M12 dangling chapter killed. PR-18: enabling watermark fails PR-18; M10 (seed watermark on) killed; seed value {enabled:false, position:bottom-right}.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M12-dangling-chapter.log.txt",
+        "evidence/tests/S2-007/mutations/M10-watermark-on.log.txt"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "AC8 PD-007 catalogue_no 1..6 in published order, golden map",
+      "criterion": "AC8",
+      "expected": "Numbers 1..6 in first-publish order; duplicate/missing/draft-number/reassign fail",
+      "actual": "Independent golden slug->number map matches (hands-henna-and-gold 1 ... ripples-in-pale-sand 6); draft has none and no snapshot; 7 seed projects (6 published + 1 draft). Fixtures duplicate, gap(7), 0, -1, 1.5, draft=7, swapped published_at all fail. M02 duplicate (PD-007 \"already used\"), M08 swap (PD-007 order), M11 draft number all killed. Observation: two projects with an identical published_at are not flagged (tie order undefined; info).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M02-duplicate-catalogue-no.log.txt",
+        "evidence/tests/S2-007/mutations/M08-catalogue-swap.log.txt",
+        "evidence/tests/S2-007/mutations/M11-draft-gets-number.log.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "AC9 PD-011 home composition",
+      "criterion": "AC9",
+      "expected": "signature = No.1-3 covers, featured = No.4-6 covers, no duplicate media",
+      "actual": "Home signature source_media = covers of catalogue 1,2,3; featured project_ids resolve to catalogue 4,5,6; 6 distinct media; no hero.cinematic. M09 (featured lists No.1) killed by the PD-011 no-repeat tests. Observation (outside AC): collections.strip on home resolves 3 collection covers that repeat signature/featured photographs.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M09-pd011-duplicate-media.log.txt"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "AC10 PD-017 registry fixed point and hostile fixtures",
+      "criterion": "AC10",
+      "expected": "Authored values equal parsed values; hostile rich text and URLs fail the build",
+      "actual": "Every page, site, collection and project (credits, summary, body) deep-equals its snapshot data (JSON key order differs for projects; toEqual passes). 10 hostile hrefs (JAVASCRIPT:, leading space, tab-split, entity-encoded, data:, vbscript:, protocol-relative, &colon;, NUL-prefixed, file:) fail the build in rich-text links AND external URL fields (20/20). Node count, block count, 200k text, 50-deep nesting and unknown node type each fail. M13 killed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M13-javascript-link.log.txt"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "AC11 PD-023 emails pass validateEmail, stored canonical",
+      "criterion": "AC11",
+      "expected": "Every email in seed and snapshots passes validateEmail and equals its canonical form",
+      "actual": "Only email in seed/snapshots is placeholder@example.invalid; validateEmail ok and equal to canonical. Non-canonical A@B.CO, padded and upper-case-domain variants are flagged by the guard. M14 (uppercase domain) killed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt",
+        "evidence/tests/S2-007/mutations/M14-uppercase-email.log.txt"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "OD-008 re-run of the ORIGINAL S2-006 probes against the 6-image set",
+      "criterion": "OD-008",
+      "expected": "S2-006 probes still hold; pins that assume 3 images are updated by decision",
+      "actual": "36 probes: 33 pass, 3 fail, all explained and none a product regression: (1) \"exactly the OD-001 shipped set\" pins 3 ids (obsolete by OD-008); (2) \"public/media-seed < 3,000,000 B\" now 5,710,870 B (3 MB was my own sanity bound for 3 images, no documented total budget; 6 images are expected to weigh more); (3) \"alt \\\"\\\" allowed\" - <Picture> now throws without `decorative` (S2-025 change 7ed192d; Picture.astro not touched by S2-007). Unchanged S2-006 results: scan-can-fail, EXIF/GPS fixture, focal point, lcp preload, srcset ladder all pass.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/od008-original-s2-006-probes.txt"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "OD-008 adapted probes: per-image budgets, manifest consistency, metadata (6 images)",
+      "criterion": "OD-008",
+      "expected": "Each rendition within S2-006 budgets; manifest == disk; no orphans; no EXIF/GPS; sRGB; OG 1200x630",
+      "actual": "31/31 pass. 640/828/1080 AVIF bytes: hands-held 36,364/62,171/107,816; mehndi-plate 34,508/48,154/69,762; rings 9,299/12,647/17,254; (old) dunes 10,415/15,879/26,047; wood 25,381/37,759/54,063; pots 38,961/61,352/94,385 - all within 40/100/180 KB. All 13 files per image exist with disk bytes == manifest bytes, 78 files total, 0 extra, 0 missing. Original three images byte-identical to S2-006 QA pins (61,352 / 15,879 / 37,759; pots 640 q59 override 38,961); quality overrides unchanged. No GPS/EXIF/XMP, sRGB, ladder 320..1920 no upscaling, <Picture> renders srcset and LCP preload for the 3 new ids. public/media-seed = 5,710,870 B.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/od008-adapted-probe.txt",
+        "tests/qa/s2-007/s2-007.od008.probe.test.ts"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "title": "OD-008 the 3 new photographs are in the S1-001 licence log as CC0",
+      "criterion": "OD-008",
+      "expected": "Each new seed image has a licence-log row, CC0 1.0, author and licence URL match the manifest",
+      "actual": "hands-held-ceremony (Saad), mehndi-ritual-plate (Pablo Heimplatz), rings-succulent (Artsy Vibes): rows found in design/prototypes/_shared/LICENCES.md, \"CC0 1.0 Universal (Public Domain Dedication)\", legalcode URL present, access date 2026-12-17, author matches manifest, is_placeholder=true. All 6 shipped images have rows; ranakpur dome not shipped and not in SEED_SET. M16 (CC0 removed) killed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/od008-adapted-probe.txt",
+        "evidence/tests/S2-007/mutations/M16-licence-not-cc0.log.txt"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "title": "OD-008 reproducibility: full regenerate with the unchanged script",
+      "criterion": "OD-008",
+      "expected": "Deleting public/media-seed and running process-seed-media.mjs reproduces committed bytes",
+      "actual": "rm -rf public/media-seed; node scripts/process-seed-media.mjs: \"6 images, 6 re-encoded, 0 cached\", exit 0; git status clean afterwards (0 changes to tracked or untracked files), so renditions and manifest are byte-identical to the commit.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/od008-regenerate-full.txt"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "title": "Required mutation probes (6) plus 13 extra: each must fail a named test",
+      "criterion": "Mutation",
+      "expected": "Every mutation makes vitest exit non-zero and names a failing test",
+      "actual": "All 19 non-bypass mutations killed (vitest exit 1, tree restored clean each time): required six M01 blank alt (media.test \"every seed media asset ... alt text\"; build PR-01 x31), M02 duplicate catalogue_no (build PD-007), M03 real phone in site.ts (placeholders \"B11 site.whatsapp ... non-dialable\"), M04 client_label (placeholders \"seeds no ... client names\"), M05 un-hide testimonials (build PR-05), M06a/b import src/content from sections/components (boundary \"no renderer ... reaches src/content\"). Extra: M06c/d, M07, M08-M16. Caveat: for the build-level mutations (M01, M02, M04, M05, M08, M10-M13) tests/unit/seed/seed-build.test.ts fails at collection because it calls buildSnapshots(seedDocuments) at describe level, so the AC-specific named tests in that file (golden map, UD-005 hidden) are masked rather than individually failing; the kill is real but is attributed through the build error (PR-01/PD-007/PR-05/PR-17), not through the AC test.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/mutations-summary.txt",
+        "evidence/tests/S2-007/mutations/mutation-results.json",
+        "tests/qa/s2-007/mutate.mjs"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "title": "Brand-fact audit: every string in the seed that could read as a real fact",
+      "criterion": "G-10 / B1-B26",
+      "expected": "No invented name, number, address, price or claim beyond accepted demo data",
+      "actual": "284 distinct strings, 49 flagged by heuristics, all reviewed. No phone/email/URL/number/address/price beyond the placeholder constants, licence URLs and the 2026-12-30 seed date. Accepted by OD-008: \"UB Photography\", 3 category names, 6 project titles. Real-person names appear only as photographer credits from the licence log. Claim-like copy found (DEF-S2-007-03): \"WhatsApp is usually quickest. Every channel reaches the photographer directly.\" in 15 places, \"Share a few details and we will reply.\", the home Commissions teaser \"Weddings and ceremonies, events and celebrations, places, spaces and products.\" (a services list, B9), \"A few stories from the studio\", titles \"Two rings, one morning\" / \"Terracotta in the afternoon\". Full hit list in the report.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/brand-fact-audit.json",
+        "evidence/tests/S2-007/audit-run.txt"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "title": "Guard coverage of free-text fields (hardening probe)",
+      "criterion": "AC5 / G-10",
+      "expected": "Real-looking facts in prose should also be flagged",
+      "actual": "The guard binds known fields only. A real phone in a project summary, a real email in contact.cta body, a real name and venue in a text.block, a credit name, a \"Award-winning ... since 2009\" claim in the home teaser, and a real-looking page title are all NOT flagged (guard 0 violations, build passes). AC5 literal text (\"seed brand-fact field\") is met; recorded as DEF-S2-007-02 (low).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/probe-s2-007.txt"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "title": "Probe hygiene: eslint tests/qa and npm run check from the main tree",
+      "criterion": "QA process",
+      "expected": "eslint exit 0, astro check 0 errors",
+      "actual": "`npx eslint tests/qa` exit 0 (after fixing 2 no-unused-expressions in my probes); `npm run check` in the main tree: 152 files, 0 errors, 0 warnings, 0 hints, exit 0.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/eslint-tests-qa.txt",
+        "evidence/tests/S2-007/check-main-tree.txt"
+      ]
+    }
+  ],
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null,
+    "note": "Not applicable: build-time data and unit-level task, no rendered page changed. INP not measurable in lab."
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-007-01",
+      "severity": "medium",
+      "responsible_agent": "fullstack-builder",
+      "title": "Boundary import-graph test can be bypassed",
+      "repro": "In a clean worktree at d172536 run: node tests/qa/s2-007/mutate.mjs <out> B  (creates src/sections/qa-mut.ts with `import { seedDocuments } from \"../content/\";` or `import.meta.glob(\"../content/*.ts\",{eager:true})`, or src/ui/qa-mut.ts importing ../lib/data/static, then runs tests/unit/seed/boundary.test.ts). Expected: fail. Actual: 9/9 pass for B01 (trailing slash), B02 (import.meta.glob), B06 (unlisted directory). tests/qa/s2-007/boundary-bypass.probe.test.ts proves the first two are real resolvable imports of src/content. Cause: resolve() builds \"src/content//index.ts\" for a trailing slash, specifiersOf() ignores import.meta.glob, and the renderer list is a fixed set of 5 directories. No eslint no-restricted-imports backs it up. Fix: normalise trailing slash, scan import.meta.glob/require specifiers, make the renderer set \"everything under src except src/content, src/lib/data/static and src/pages\", add a lint restriction.",
+      "status": "open"
+    },
+    {
+      "id": "DEF-S2-007-02",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "Placeholder guard only inspects bound fields; real facts in free text pass",
+      "repro": "Run tests/qa/s2-007/s2-007.probe.test.ts case \"gap probe: real-looking facts in UNBOUND free-text fields\" (log line QA_FREE_TEXT_GAP): phone in project summary, email in contact.cta body, real name+venue in text.block, credit name, award claim in teaser body, page title -> guard 0 violations and the build succeeds. Hardening suggestion: scan all string leaves for phone/email/URL patterns and currency; keep an allow-list (placeholder constants, licence URLs).",
+      "status": "open"
+    },
+    {
+      "id": "DEF-S2-007-03",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "Seed copy contains service and response-time claims that read as brand facts (B9, B15)",
+      "repro": "Run tests/qa/s2-007/s2-007.audit.test.ts (QA_AUDIT_OUT=<file>); see evidence/tests/S2-007/brand-fact-audit.json. Hits: \"WhatsApp is usually quickest. Every channel reaches the photographer directly.\" (home, work, films, about, services, 6 projects, 3 collections, contact intro = 15 places); \"Share a few details and we will reply.\"; home Commissions teaser body listing weddings, events, places, spaces, products; \"A few stories from the studio\"; project titles \"Two rings, one morning\", \"Terracotta in the afternoon\". Route to S2-011 creative review / owner decision; none is a number, name, price or award.",
+      "status": "open"
+    }
+  ],
+  "verdict": "FAIL",
+  "report": "evidence/tests/QA-S2-007-01.md"
+}

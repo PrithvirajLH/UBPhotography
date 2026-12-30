@@ -1,0 +1,126 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa007-k7x3m
+
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively 5ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no page imports src/content (pages may use the adapter, never the seed documents) 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > the LiveSnapshot contract module does not reach the seed documents or the adapter (type-level boundary) 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > the seed module does not import the adapter (no cycle) 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags a renderer that imports the seed directly 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags a transitive path and a dynamic import 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags `export * from` and `import type` of the seed 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > accepts a renderer that imports only the LiveSnapshot types 0ms
+ × tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > finds the seed email(s) and validates each with validateEmail 6ms
+   → site.doc.email: expected 'placeholder@example.invalid' to be 'placeholder@EXAMPLE.invalid' // Object.is equality
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too 38ms
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the checker can fail: a non-canonical or display-name address is detected 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > lists B1..B26, each the literal `PLACEHOLDER — owner to supply` with is_placeholder=true 2ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard 37ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every bound text brand-fact field is the literal placeholder 0ms
+ × tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > placeholder phone, WhatsApp and email are non-dialable and labelled (RN-04) 4ms
+   → expected 'placeholder@EXAMPLE.invalid' to match /@example\.invalid$/
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > seeds no logo, social links, portrait, awards, testimonials, prices, client names, dates or addresses 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10) 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.region_served holding a real value fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.call_hours holding a real value fails the guard 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.response_time_note holding a real value fails the guard 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.whatsapp_prefill_template holding a real value fails the guard 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.copyright_holder holding a real value fails the guard 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a dialable phone number or a real email fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a photographer name or bio fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > an invented testimonial, award, social link, client, price or logo fails the guard 2ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > demo content that loses its placeholder label fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > an approved brand fact needs an approval reference and the field must then match it 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a placeholder fact whose value is not the literal fails 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a missing brand fact entry fails 0ms
+ ✓ tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every seed media asset is a licensed demonstration photograph with a manifest entry and alt text 2ms
+ ✓ tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist) 54ms
+ ✓ tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > media ids are unique, stable and valid UUIDs; seed ids never change 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > produces one snapshot per published document, in a stable order 2ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > every snapshot parses with the LiveSnapshot schema and is JSON-serialisable 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > has at least six demo projects in at least three demo categories, all labelled demo content 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > resolves every referenced image with alt text, intrinsic dimensions and renditions 1ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > the seed is a fixed point of the registry parse: stored values are already canonical (S2-021) 2ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > returns warnings and the PR-09 placeholder list without failing 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > seed site settings have watermark.enabled=false (UD-004) 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > is deterministic: two builds are byte-identical 6ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-01: an image with missing alt text fails the build 5ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-01: a per-use alt_override that is too short fails; a valid override passes 9ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-02 / PR-03: a media asset that is not ready, archived or has no renditions fails 8ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-05: a missing required field fails (project cover, section field) 8ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-06: a visible testimonial without confirmed permission fails 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-07: client_label without permission fails 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-08: a featured.work whose projects are all not live fails 2ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-10: a hidden pinned section fails 2ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-11: a duplicate project slug fails 5ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-12: show_in_films without a film fails 5ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-13: two LCP candidates, or an LCP section that is not first, fails 9ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-14: an invalid phone number fails the site settings 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-16: a snapshot above the size cap fails (cap lowered for the fixture) 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-17 (UD-004): a dangling chapter_id fails 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-17 (UD-004): non-contiguous chapter sections fail 6ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-18 (UD-004): enabling the watermark without wm- renditions fails 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PD-017: a rich-text node count above RICH_TEXT_LIMITS fails the seed build 2ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PD-017: a `JAVASCRIPT:` link in rich text fails the seed build 2ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PD-017: a `JAVASCRIPT:` external URL field fails the seed build 1ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > a section that is not allowed in its document kind fails 1ms
+ ✓ tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > a missing page kind or an unknown field fails 4ms
+ ✓ tests/unit/seed/seed-build.test.ts > catalogue_no (PD-007) > assigns each published demo project a unique number in seed first-publish order from 1 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > catalogue_no (PD-007) > a seed change that reassigns an existing project number is caught (golden mapping) 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > catalogue_no (PD-007) > the live snapshots carry catalogue_no, and the never-published project has no snapshot 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > catalogue_no (PD-007) > fails on a duplicate 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > catalogue_no (PD-007) > fails on a missing value for a published project 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > catalogue_no (PD-007) > fails on a value for a never-published project 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > catalogue_no (PD-007) > fails when numbers do not follow first-publish order 3ms
+ ✓ tests/unit/seed/seed-build.test.ts > catalogue_no (PD-007) > the owner-editable project schema never accepts catalogue_no 1ms
+ ✓ tests/unit/seed/seed-build.test.ts > PD-011 / featured.work.md 1.2: the home page repeats no photograph > no media id appears twice across hero.cinematic, signature.experience and featured.work 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > PD-011 / featured.work.md 1.2: the home page repeats no photograph > every featured project is published, so the section renders and the no-repeat rule skips none 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > testimonials and recognition.list (UD-002 D9, UD-005 interpretation) > are seeded hidden with zero items on every page that carries them 0ms
+ ✓ tests/unit/seed/seed-build.test.ts > testimonials and recognition.list (UD-002 D9, UD-005 interpretation) > no project or collection carries one 0ms
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  2 failed | 72 passed (74)
+   Start at  00:08:33
+   Duration  794ms (transform 54%, import 29%, tests 13%, setup 3%, worker 1%)
+
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > finds the seed email(s) and validates each with validateEmail
+AssertionError: site.doc.email: expected 'placeholder@example.invalid' to be 'placeholder@EXAMPLE.invalid' // Object.is equality
+
+Expected: "placeholder@EXAMPLE.invalid"
+Received: "placeholder@example.invalid"
+
+ ❯ tests/unit/seed/emails.test.ts:28:41
+     26|       expect(r.ok, `${f.path}: ${f.value}`).toBe(true);
+     27|       // Already canonical: validateEmail lower-cases the domain and t…
+     28|       if (r.ok) expect(r.email, f.path).toBe(f.value);
+       |                                         ^
+     29|     }
+     30|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > placeholder phone, WhatsApp and email are non-dialable and labelled (RN-04)
+AssertionError: expected 'placeholder@EXAMPLE.invalid' to match /@example\.invalid$/
+
+- Expected:
+/@example\.invalid$/
+
++ Received:
+"placeholder@EXAMPLE.invalid"
+
+ ❯ tests/unit/seed/placeholders.test.ts:37:31
+     35|     // No Indian national number starts with 0 (mobile 6-9, landline 1…
+     36|     for (const phone of [PLACEHOLDER_WHATSAPP, PLACEHOLDER_PHONE]) exp…
+     37|     expect(PLACEHOLDER_EMAIL).toMatch(/@example\.invalid$/);
+       |                               ^
+     38|     // Labelled: the site settings are marked placeholder, so the rend…
+     39|     expect((site['provenance'] as { is_placeholder: boolean }).is_plac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

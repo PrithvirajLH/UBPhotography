@@ -1,0 +1,203 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa007-k7x3m
+
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively 4ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no page imports src/content (pages may use the adapter, never the seed documents) 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > the LiveSnapshot contract module does not reach the seed documents or the adapter (type-level boundary) 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > the seed module does not import the adapter (no cycle) 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags a renderer that imports the seed directly 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags a transitive path and a dynamic import 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags `export * from` and `import type` of the seed 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > accepts a renderer that imports only the LiveSnapshot types 0ms
+ ✓ tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every seed media asset is a licensed demonstration photograph with a manifest entry and alt text 2ms
+ × tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist) 3ms
+   → Seed validation failed (6):
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+ ✓ tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > media ids are unique, stable and valid UUIDs; seed ids never change 0ms
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > finds the seed email(s) and validates each with validateEmail 3ms
+ × tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too 3ms
+   → Seed validation failed (6):
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the checker can fail: a non-canonical or display-name address is detected 2ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > lists B1..B26, each the literal `PLACEHOLDER — owner to supply` with is_placeholder=true 2ms
+ × tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard 5ms
+   → expected [ …(6) ] to deeply equal []
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every bound text brand-fact field is the literal placeholder 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > placeholder phone, WhatsApp and email are non-dialable and labelled (RN-04) 0ms
+ × tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > seeds no logo, social links, portrait, awards, testimonials, prices, client names, dates or addresses 1ms
+   → expected 'Acme Weddings' to be undefined
+ × tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10) 1ms
+   → Seed validation failed (6):
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.region_served holding a real value fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.call_hours holding a real value fails the guard 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.response_time_note holding a real value fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.whatsapp_prefill_template holding a real value fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.copyright_holder holding a real value fails the guard 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a dialable phone number or a real email fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a photographer name or bio fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > an invented testimonial, award, social link, client, price or logo fails the guard 2ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > demo content that loses its placeholder label fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > an approved brand fact needs an approval reference and the field must then match it 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a placeholder fact whose value is not the literal fails 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a missing brand fact entry fails 0ms
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  5 failed | 28 passed (33)
+   Start at  00:07:09
+   Duration  675ms (transform 59%, import 29%, setup 7%, tests 3%, worker 1%)
+
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]
+SeedValidationError: Seed validation failed (6):
+  [PR-07] project:hands-henna-and-gold: client_label needs client_permission_confirmed
+  [PR-07] project:offerings-and-henna: client_label needs client_permission_confirmed
+  [PR-07] project:two-rings-one-morning: client_label needs client_permission_confirmed
+  [PR-07] project:terracotta-in-the-afternoon: client_label needs client_permission_confirmed
+  [PR-07] project:light-through-still-water: client_label needs client_permission_confirmed
+  [PR-07] project:ripples-in-pale-sand: client_label needs client_permission_confirmed
+ ❯ buildSnapshots src/lib/data/static/build.ts:230:32
+    228|
+    229|   const errors = issues.filter((i) => i.severity === 'error');
+    230|   if (errors.length > 0) throw new SeedValidationError(issues);
+       |                                ^
+    231|
+    232|   // PR-09: placeholders are allowed but listed.
+ ❯ tests/unit/seed/seed-build.test.ts:22:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { rule: 'PR-07', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'client_label needs client_permission_confirmed' }, { rule: 'PR-07', severity: 'error', doc: 'project:offerings-and-henna', message: 'client_label needs client_permission_confirmed' }, { rule: 'PR-07', severity: 'error', doc: 'project:two-rings-one-morning', message: 'client_label needs client_permission_confirmed' }, { rule: 'PR-07', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'client_label needs client_permission_confirmed' }, { rule: 'PR-07', severity: 'error', doc: 'project:light-through-still-water', message: 'client_label needs client_permission_confirmed' }, { rule: 'PR-07', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'client_label needs client_permission_confirmed' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too
+SeedValidationError: Seed validation failed (6):
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+ ❯ loadStaticContent src/lib/data/static/index.ts:26:11
+     24|   const violations = brandFactViolations(seedDocuments);
+     25|   if (violations.length > 0) {
+     26|     throw new SeedValidationError(violations.map((message) => ({ rule:…
+       |           ^
+     27|   }
+     28|   cached = buildSnapshots(seedDocuments);
+ ❯ tests/unit/seed/emails.test.ts:33:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)
+SeedValidationError: Seed validation failed (6):
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+ ❯ loadStaticContent src/lib/data/static/index.ts:26:11
+     24|   const violations = brandFactViolations(seedDocuments);
+     25|   if (violations.length > 0) {
+     26|     throw new SeedValidationError(violations.map((message) => ({ rule:…
+       |           ^
+     27|   }
+     28|   cached = buildSnapshots(seedDocuments);
+ ❯ tests/unit/seed/media.test.ts:29:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "B19 project.client_label, date, location_label: a value is present without an owner approval reference",
++   "B19 project.client_label, date, location_label: a value is present without an owner approval reference",
++   "B19 project.client_label, date, location_label: a value is present without an owner approval reference",
++   "B19 project.client_label, date, location_label: a value is present without an owner approval reference",
++   "B19 project.client_label, date, location_label: a value is present without an owner approval reference",
++   "B19 project.client_label, date, location_label: a value is present without an owner approval reference",
++ ]
+
+ ❯ tests/unit/seed/placeholders.test.ts:19:48
+     17|
+     18|   it('the real seed passes the guard', () => {
+     19|     expect(brandFactViolations(seedDocuments)).toEqual([]);
+       |                                                ^
+     20|     expect(() => loadStaticContent()).not.toThrow();
+     21|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > seeds no logo, social links, portrait, awards, testimonials, prices, client names, dates or addresses
+AssertionError: expected 'Acme Weddings' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"Acme Weddings"
+
+ ❯ tests/unit/seed/placeholders.test.ts:49:35
+     47|     for (const p of seedDocuments.projects) {
+     48|       const doc = p.doc as Record<string, unknown>;
+     49|       expect(doc['client_label']).toBeUndefined();
+       |                                   ^
+     50|       expect(doc['date']).toBeUndefined();
+     51|       expect(doc['location_label']).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)
+SeedValidationError: Seed validation failed (6):
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+  [SEED] brand-facts: B19 project.client_label, date, location_label: a value is present without an owner approval reference
+ ❯ loadStaticContent src/lib/data/static/index.ts:26:11
+     24|   const violations = brandFactViolations(seedDocuments);
+     25|   if (violations.length > 0) {
+     26|     throw new SeedValidationError(violations.map((message) => ({ rule:…
+       |           ^
+     27|   }
+     28|   cached = buildSnapshots(seedDocuments);
+ ❯ tests/unit/seed/placeholders.test.ts:57:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' }, { rule: 'SEED', severity: 'error', doc: 'brand-facts', message: 'B19 project.client_label, date, location_label: a value is present without an owner approval reference' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

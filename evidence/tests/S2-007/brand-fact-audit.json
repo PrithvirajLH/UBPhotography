@@ -1,0 +1,492 @@
+{
+  "distinct_strings": 284,
+  "flagged": 49,
+  "hits": [
+    {
+      "text": "Photo: milosz ebert / Unsplash (CC0)",
+      "where": [
+        "seed.media[].credit",
+        "seed.media[].provenance.licence.attribution"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "https://unsplash.com/photos/y7kjgVOy_HA",
+      "where": [
+        "seed.media[].provenance.licence.source_url"
+      ],
+      "flags": [
+        "digit",
+        "email-or-url"
+      ]
+    },
+    {
+      "text": "CC0 1.0 Universal",
+      "where": [
+        "seed.media[].provenance.licence.licence_name"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "where": [
+        "seed.media[].provenance.licence.licence_url"
+      ],
+      "flags": [
+        "digit",
+        "email-or-url"
+      ]
+    },
+    {
+      "text": "Close crop of a couple in Indian wedding clothes holding hands: the bride's hennaed hand and red-and-gold bangles over the groom's hand against his ivory sherwani; faces out of frame.",
+      "where": [
+        "seed.media[].alt_text"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "Photo: Saad / Unsplash (CC0)",
+      "where": [
+        "seed.media[].credit",
+        "seed.media[].provenance.licence.attribution"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "https://unsplash.com/photos/EeN8KSwYMjw",
+      "where": [
+        "seed.media[].provenance.licence.source_url"
+      ],
+      "flags": [
+        "digit",
+        "email-or-url"
+      ]
+    },
+    {
+      "text": "Photo: Pablo Heimplatz / Unsplash (CC0)",
+      "where": [
+        "seed.media[].credit",
+        "seed.media[].provenance.licence.attribution"
+      ],
+      "flags": [
+        "digit",
+        "capitalised-name-like"
+      ]
+    },
+    {
+      "text": "https://unsplash.com/photos/3lW7xgA6gp4",
+      "where": [
+        "seed.media[].provenance.licence.source_url"
+      ],
+      "flags": [
+        "digit",
+        "email-or-url"
+      ]
+    },
+    {
+      "text": "Two wedding bands resting on a pale blue-green succulent rosette in a small white pot, on a grey stone ledge in low light.",
+      "where": [
+        "seed.media[].alt_text"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "Photo: Artsy Vibes / Unsplash (CC0)",
+      "where": [
+        "seed.media[].credit",
+        "seed.media[].provenance.licence.attribution"
+      ],
+      "flags": [
+        "digit",
+        "capitalised-name-like"
+      ]
+    },
+    {
+      "text": "https://unsplash.com/photos/rb4Fse4yjNM",
+      "where": [
+        "seed.media[].provenance.licence.source_url"
+      ],
+      "flags": [
+        "digit",
+        "email-or-url"
+      ]
+    },
+    {
+      "text": "Photo: Igor Ovsyannykov / Unsplash (CC0)",
+      "where": [
+        "seed.media[].credit",
+        "seed.media[].provenance.licence.attribution"
+      ],
+      "flags": [
+        "digit",
+        "capitalised-name-like"
+      ]
+    },
+    {
+      "text": "https://unsplash.com/photos/mlQQ5qN1Imc",
+      "where": [
+        "seed.media[].provenance.licence.source_url"
+      ],
+      "flags": [
+        "digit",
+        "email-or-url"
+      ]
+    },
+    {
+      "text": "Photo: Zugr / Unsplash (CC0)",
+      "where": [
+        "seed.media[].credit",
+        "seed.media[].provenance.licence.attribution"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "https://unsplash.com/photos/asrWX-lU3RE",
+      "where": [
+        "seed.media[].provenance.licence.source_url"
+      ],
+      "flags": [
+        "digit",
+        "email-or-url"
+      ]
+    },
+    {
+      "text": "b8b09238-1d08-464a-9a61-52d07fd916a2",
+      "where": [
+        "seed.categories[].id",
+        "seed.collections[].doc.category_id",
+        "seed.projects[].doc.primary_category_id"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "Weddings and ceremonies",
+      "where": [
+        "seed.categories[].name"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "94d42cf9-73d0-4ced-ba75-a19c1d71a188",
+      "where": [
+        "seed.categories[].id",
+        "seed.collections[].doc.category_id",
+        "seed.projects[].doc.primary_category_id"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "Places and spaces",
+      "where": [
+        "seed.categories[].name"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "9ae657bf-5f01-431f-848b-5b29816c8f89",
+      "where": [
+        "seed.categories[].id",
+        "seed.collections[].doc.category_id",
+        "seed.projects[].doc.primary_category_id"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "+910000000001",
+      "where": [
+        "seed.site.doc.whatsapp"
+      ],
+      "flags": [
+        "digit",
+        "phone-like"
+      ]
+    },
+    {
+      "text": "+910000000002",
+      "where": [
+        "seed.site.doc.phone"
+      ],
+      "flags": [
+        "digit",
+        "phone-like"
+      ]
+    },
+    {
+      "text": "placeholder@example.invalid",
+      "where": [
+        "seed.site.doc.email"
+      ],
+      "flags": [
+        "email-or-url"
+      ]
+    },
+    {
+      "text": "Films",
+      "where": [
+        "seed.site.doc.primary_nav[].label",
+        "seed.pages[].doc.title",
+        "seed.pages[].doc.sections[].content.heading"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "Photographs that keep the feeling of the day.",
+      "where": [
+        "seed.pages[].doc.sections[].content.title"
+      ],
+      "flags": [
+        "time-word"
+      ]
+    },
+    {
+      "text": "Weddings, celebrations, places and objects, hung like an exhibition.",
+      "where": [
+        "seed.pages[].doc.sections[].content.caption"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "A few stories from the studio. These are demonstration stories on licensed demonstration photographs.",
+      "where": [
+        "seed.pages[].doc.sections[].content.intro"
+      ],
+      "flags": [
+        "claim-word"
+      ]
+    },
+    {
+      "text": "2ffc7dc3-fa20-41c0-a25f-11d937832dda",
+      "where": [
+        "seed.pages[].doc.sections[].content.project_ids[]",
+        "seed.projects[].doc.id"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "bbb4ba61-b283-4122-b255-ede2bb6256a1",
+      "where": [
+        "seed.pages[].doc.sections[].content.project_ids[]",
+        "seed.projects[].doc.id"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "6d4c8619-b6cf-4041-ae42-8a4235c13c1a",
+      "where": [
+        "seed.pages[].doc.sections[].content.project_ids[]",
+        "seed.projects[].doc.id"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "Commissions",
+      "where": [
+        "seed.pages[].doc.sections[].content.heading"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "Weddings and ceremonies, events and celebrations, places, spaces and products. Scope and inclusions are written by the owner.",
+      "where": [
+        "seed.pages[].doc.sections[].content.body"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "A short introduction in the owner’s own words. No portrait, client names or awards appear until the owner supplies them.",
+      "where": [
+        "seed.pages[].doc.sections[].content.body"
+      ],
+      "flags": [
+        "claim-word",
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "Tell us about your day.",
+      "where": [
+        "seed.pages[].doc.sections[].content.heading",
+        "seed.collections[].doc.body[].content.heading",
+        "seed.projects[].doc.body[].content.heading"
+      ],
+      "flags": [
+        "claim-word",
+        "time-word"
+      ]
+    },
+    {
+      "text": "WhatsApp is usually quickest. Every channel reaches the photographer directly.",
+      "where": [
+        "seed.pages[].doc.sections[].content.body",
+        "seed.pages[].doc.sections[].content.intro",
+        "seed.collections[].doc.body[].content.body"
+      ],
+      "flags": [
+        "claim-word"
+      ]
+    },
+    {
+      "text": "Every published story, in the studio’s order.",
+      "where": [
+        "seed.pages[].doc.sections[].content.intro"
+      ],
+      "flags": [
+        "claim-word"
+      ]
+    },
+    {
+      "text": "Films from weddings and celebrations appear here once the owner adds them.",
+      "where": [
+        "seed.pages[].doc.sections[].content.intro"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "Tell us about your day",
+      "where": [
+        "seed.pages[].doc.sections[].content.heading"
+      ],
+      "flags": [
+        "claim-word",
+        "time-word"
+      ]
+    },
+    {
+      "text": "Share a few details and we will reply.",
+      "where": [
+        "seed.pages[].doc.sections[].content.intro"
+      ],
+      "flags": [
+        "claim-word"
+      ]
+    },
+    {
+      "text": "2026-12-30",
+      "where": [
+        "seed.pages[].doc.sections[].content.last_updated"
+      ],
+      "flags": [
+        "digit"
+      ]
+    },
+    {
+      "text": "Try the work, the films or get in touch.",
+      "where": [
+        "seed.pages[].doc.sections[].content.body"
+      ],
+      "flags": [
+        "service-or-genre-word"
+      ]
+    },
+    {
+      "text": "Morning",
+      "where": [
+        "seed.projects[].doc.chapters[].label"
+      ],
+      "flags": [
+        "time-word"
+      ]
+    },
+    {
+      "text": "Placeholder copy. The owner writes the real story of the day here, in their own words.",
+      "where": [
+        "seed.projects[].doc.body[].content.body[].c[].v"
+      ],
+      "flags": [
+        "time-word"
+      ]
+    },
+    {
+      "text": "Pablo Heimplatz",
+      "where": [
+        "seed.projects[].doc.credits[].name"
+      ],
+      "flags": [
+        "capitalised-name-like"
+      ]
+    },
+    {
+      "text": "Two rings, one morning",
+      "where": [
+        "seed.projects[].doc.title"
+      ],
+      "flags": [
+        "time-word"
+      ]
+    },
+    {
+      "text": "Artsy Vibes",
+      "where": [
+        "seed.projects[].doc.credits[].name"
+      ],
+      "flags": [
+        "capitalised-name-like"
+      ]
+    },
+    {
+      "text": "Terracotta in the afternoon",
+      "where": [
+        "seed.projects[].doc.title"
+      ],
+      "flags": [
+        "time-word"
+      ]
+    },
+    {
+      "text": "Igor Ovsyannykov",
+      "where": [
+        "seed.projects[].doc.credits[].name"
+      ],
+      "flags": [
+        "capitalised-name-like"
+      ]
+    }
+  ],
+  "mediaText": [
+    "alt: Close crop of a couple in Indian wedding clothes holding hands: the bride's hennaed hand and red-and-gold bangles over the groom's hand against his ivory sherwani; faces out of frame. | credit: Photo: Saad / Unsplash (CC0)",
+    "alt: Overhead view of two hands covered in intricate mehndi, held over a steel plate ringed by small bowls of ritual offerings. | credit: Photo: Pablo Heimplatz / Unsplash (CC0)",
+    "alt: Two wedding bands resting on a pale blue-green succulent rosette in a small white pot, on a grey stone ledge in low light. | credit: Photo: Artsy Vibes / Unsplash (CC0)",
+    "alt: Terracotta pots with leafy plants lined along a weathered ledge in front of an ornate white window grille set in a red wall. | credit: Photo: Igor Ovsyannykov / Unsplash (CC0)",
+    "alt: Close-up of weathered wood beneath rippling clear water, its grain broken into streaks of light by the surface. | credit: Photo: Zugr / Unsplash (CC0)",
+    "alt: Monochrome close view of finely rippled pale sand rising to a dune crest with tufts of dry grass against a dark sky. | credit: Photo: milosz ebert / Unsplash (CC0)"
+  ],
+  "mediaTextCount": 6
+}

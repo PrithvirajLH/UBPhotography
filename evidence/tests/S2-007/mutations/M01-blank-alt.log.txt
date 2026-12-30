@@ -1,0 +1,310 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa007-k7x3m
+
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively 4ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no page imports src/content (pages may use the adapter, never the seed documents) 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > the LiveSnapshot contract module does not reach the seed documents or the adapter (type-level boundary) 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > the seed module does not import the adapter (no cycle) 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags a renderer that imports the seed directly 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags a transitive path and a dynamic import 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags `export * from` and `import type` of the seed 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > accepts a renderer that imports only the LiveSnapshot types 0ms
+ × tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every seed media asset is a licensed demonstration photograph with a manifest entry and alt text 4ms
+   → expected 0 to be greater than 10
+ × tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist) 37ms
+   → Seed validation failed (31):
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] page:home: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] page:home: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:weddings-and-ceremonies: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:places-and-spaces: media seed-weathered-pots has missing or invalid alt text
+  [PR-01] collection:textures-and-landscapes: media seed-submerged-wood has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+ ✓ tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > media ids are unique, stable and valid UUIDs; seed ids never change 1ms
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > finds the seed email(s) and validates each with validateEmail 6ms
+ × tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too 46ms
+   → Seed validation failed (31):
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] page:home: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] page:home: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:weddings-and-ceremonies: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:places-and-spaces: media seed-weathered-pots has missing or invalid alt text
+  [PR-01] collection:textures-and-landscapes: media seed-submerged-wood has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the checker can fail: a non-canonical or display-name address is detected 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > lists B1..B26, each the literal `PLACEHOLDER — owner to supply` with is_placeholder=true 2ms
+ × tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard 49ms
+   → expected [Function] to not throw an error but 'SeedValidationError: Seed validation …' was thrown
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every bound text brand-fact field is the literal placeholder 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > placeholder phone, WhatsApp and email are non-dialable and labelled (RN-04) 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > seeds no logo, social links, portrait, awards, testimonials, prices, client names, dates or addresses 1ms
+ × tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10) 6ms
+   → Seed validation failed (31):
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] page:home: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] page:home: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:weddings-and-ceremonies: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:places-and-spaces: media seed-weathered-pots has missing or invalid alt text
+  [PR-01] collection:textures-and-landscapes: media seed-submerged-wood has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.region_served holding a real value fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.call_hours holding a real value fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.response_time_note holding a real value fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.whatsapp_prefill_template holding a real value fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > site.copyright_holder holding a real value fails the guard 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a dialable phone number or a real email fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a photographer name or bio fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > an invented testimonial, award, social link, client, price or logo fails the guard 3ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > demo content that loses its placeholder label fails the guard 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > an approved brand fact needs an approval reference and the field must then match it 1ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a placeholder fact whose value is not the literal fails 0ms
+ ✓ tests/unit/seed/placeholders.test.ts > placeholder guard fixtures: a real-looking value without approval fails > a missing brand fact entry fails 0ms
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  5 failed | 28 passed (33)
+   Start at  00:06:50
+   Duration  731ms (transform 58%, import 26%, tests 10%, setup 4%, worker 1%)
+
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]
+SeedValidationError: Seed validation failed (31):
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] page:home: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] page:home: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:weddings-and-ceremonies: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:places-and-spaces: media seed-weathered-pots has missing or invalid alt text
+  [PR-01] collection:textures-and-landscapes: media seed-submerged-wood has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+ ❯ buildSnapshots src/lib/data/static/build.ts:230:32
+    228|
+    229|   const errors = issues.filter((i) => i.severity === 'error');
+    230|   if (errors.length > 0) throw new SeedValidationError(issues);
+       |                                ^
+    231|
+    232|   // PR-09: placeholders are allowed but listed.
+ ❯ tests/unit/seed/seed-build.test.ts:22:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:weddings-and-ceremonies', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:places-and-spaces', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:textures-and-landscapes', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too
+SeedValidationError: Seed validation failed (31):
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] page:home: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] page:home: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:weddings-and-ceremonies: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:places-and-spaces: media seed-weathered-pots has missing or invalid alt text
+  [PR-01] collection:textures-and-landscapes: media seed-submerged-wood has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+ ❯ buildSnapshots src/lib/data/static/build.ts:230:32
+    228|
+    229|   const errors = issues.filter((i) => i.severity === 'error');
+    230|   if (errors.length > 0) throw new SeedValidationError(issues);
+       |                                ^
+    231|
+    232|   // PR-09: placeholders are allowed but listed.
+ ❯ loadStaticContent src/lib/data/static/index.ts:28:12
+ ❯ tests/unit/seed/emails.test.ts:33:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:weddings-and-ceremonies', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:places-and-spaces', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:textures-and-landscapes', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every seed media asset is a licensed demonstration photograph with a manifest entry and alt text
+AssertionError: expected 0 to be greater than 10
+ ❯ tests/unit/seed/media.test.ts:17:33
+     15|     for (const m of seedDocuments.media) {
+     16|       expect(entries[m.seed_key], m.seed_key).toBeDefined();
+     17|       expect(m.alt_text.length).toBeGreaterThan(10);
+       |                                 ^
+     18|       expect(m.alt_text).toBe(entries[m.seed_key]!.alt);
+     19|       expect(m.status).toBe('ready');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)
+SeedValidationError: Seed validation failed (31):
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] page:home: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] page:home: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:weddings-and-ceremonies: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:places-and-spaces: media seed-weathered-pots has missing or invalid alt text
+  [PR-01] collection:textures-and-landscapes: media seed-submerged-wood has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+ ❯ buildSnapshots src/lib/data/static/build.ts:230:32
+    228|
+    229|   const errors = issues.filter((i) => i.severity === 'error');
+    230|   if (errors.length > 0) throw new SeedValidationError(issues);
+       |                                ^
+    231|
+    232|   // PR-09: placeholders are allowed but listed.
+ ❯ loadStaticContent src/lib/data/static/index.ts:28:12
+ ❯ tests/unit/seed/media.test.ts:29:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:weddings-and-ceremonies', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:places-and-spaces', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:textures-and-landscapes', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard
+AssertionError: expected [Function] to not throw an error but 'SeedValidationError: Seed validation …' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"SeedValidationError: Seed validation failed (31):
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] page:home: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] page:home: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:weddings-and-ceremonies: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:places-and-spaces: media seed-weathered-pots has missing or invalid alt text
+  [PR-01] collection:textures-and-landscapes: media seed-submerged-wood has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text"
+
+ ❯ tests/unit/seed/placeholders.test.ts:20:43
+     18|   it('the real seed passes the guard', () => {
+     19|     expect(brandFactViolations(seedDocuments)).toEqual([]);
+     20|     expect(() => loadStaticContent()).not.toThrow();
+       |                                           ^
+     21|   });
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)
+SeedValidationError: Seed validation failed (31):
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] page:home: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] page:home: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] page:home: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:weddings-and-ceremonies: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] collection:places-and-spaces: media seed-weathered-pots has missing or invalid alt text
+  [PR-01] collection:textures-and-landscapes: media seed-submerged-wood has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:hands-henna-and-gold: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:offerings-and-henna: media seed-hands-held-ceremony has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-mehndi-ritual-plate has missing or invalid alt text
+  [PR-01] project:two-rings-one-morning: media seed-rings-succulent has missing or invalid alt text
+ ❯ buildSnapshots src/lib/data/static/build.ts:230:32
+    228|
+    229|   const errors = issues.filter((i) => i.severity === 'error');
+    230|   if (errors.length > 0) throw new SeedValidationError(issues);
+       |                                ^
+    231|
+    232|   // PR-09: placeholders are allowed but listed.
+ ❯ loadStaticContent src/lib/data/static/index.ts:28:12
+ ❯ tests/unit/seed/placeholders.test.ts:57:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { issues: [ { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'page:home', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:weddings-and-ceremonies', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:places-and-spaces', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'collection:textures-and-landscapes', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:hands-henna-and-gold', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:offerings-and-henna', message: 'media seed-hands-held-ceremony has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-rings-succulent has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:two-rings-one-morning', message: 'media seed-mehndi-ritual-plate has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:terracotta-in-the-afternoon', message: 'media seed-weathered-pots has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:light-through-still-water', message: 'media seed-submerged-wood has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' }, { rule: 'PR-01', severity: 'error', doc: 'project:ripples-in-pale-sand', message: 'media seed-rippled-dunes has missing or invalid alt text' } ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

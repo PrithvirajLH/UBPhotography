@@ -1,0 +1,72 @@
+[
+  {
+    "id": "B01-trailing-slash-specifier",
+    "probe": "renderer imports \"../content/\" (trailing slash)",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  9 passed (9)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "B02-import-meta-glob",
+    "probe": "renderer reads src/content through import.meta.glob",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  9 passed (9)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "B03-astro-frontmatter",
+    "probe": ".astro component imports src/content in frontmatter",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 7 passed (9)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "B04-require-call",
+    "probe": "renderer uses require() on src/content",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  9 passed (9)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "B05-motion-dir",
+    "probe": "src/motion imports src/content",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 7 passed (9)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "B06-unlisted-renderer-dir",
+    "probe": "a NEW src/ui/ dir (not in the renderer list) imports src/content via a src/lib helper chain to the adapter",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  9 passed (9)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  }
+]

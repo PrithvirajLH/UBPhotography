@@ -1,0 +1,346 @@
+[
+  {
+    "id": "M01-blank-alt",
+    "probe": "blank an alt",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  5 failed | 28 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every seed media asset is a licensed demonstration photograph with a manifest entry and alt text",
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every seed media asset is a licensed demonstration photograph with a manifest entry and alt text",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M02-duplicate-catalogue-no",
+    "probe": "duplicate a catalogue_no",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  4 failed | 29 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M03-real-phone-site-ts",
+    "probe": "real phone in site.ts",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  5 failed | 69 passed (74)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > placeholder phone, WhatsApp and email are non-dialable and labelled (RN-04)",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > placeholder phone, WhatsApp and email are non-dialable and labelled (RN-04)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M04-add-client-label",
+    "probe": "add a client_label",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  5 failed | 28 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > seeds no logo, social links, portrait, awards, testimonials, prices, client names, dates or addresses",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > seeds no logo, social links, portrait, awards, testimonials, prices, client names, dates or addresses",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M05-unhide-testimonials",
+    "probe": "un-hide testimonials",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  4 failed | 29 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M06a-sections-imports-content",
+    "probe": "import src/content from src/sections",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 7 passed (9)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M06b-components-imports-content",
+    "probe": "import src/content from src/components",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 7 passed (9)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M06c-layouts-transitive-via-lib",
+    "probe": "transitive: layouts -> lib helper -> src/content",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 7 passed (9)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M06d-sections-imports-adapter",
+    "probe": "renderer imports the static adapter",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  1 failed | 8 passed (9)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer, component, layout or section file reaches src/content or the static adapter, directly or transitively"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M07-brand-fact-real-no-approval",
+    "probe": "brand fact B13 non-placeholder",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  5 failed | 69 passed (74)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > lists B1..B26, each the literal `PLACEHOLDER — owner to supply` with is_placeholder=true",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > lists B1..B26, each the literal `PLACEHOLDER — owner to supply` with is_placeholder=true",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M08-catalogue-swap",
+    "probe": "reassign existing numbers",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  4 failed | 29 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M09-pd011-duplicate-media",
+    "probe": "featured.work repeats a signature photograph",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  3 failed | 71 passed (74)",
+    "failing_tests": [
+      "× tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-08: a featured.work whose projects are all not live fails",
+      "× tests/unit/seed/seed-build.test.ts > PD-011 / featured.work.md 1.2: the home page repeats no photograph > no media id appears twice across hero.cinematic, signature.experience and featured.work",
+      "× tests/unit/seed/seed-build.test.ts > PD-011 / featured.work.md 1.2: the home page repeats no photograph > every featured project is published, so the section renders and the no-repeat rule skips none",
+      "FAIL  tests/unit/seed/seed-build.test.ts > seed build fails on violations (fixtures prove each check can fail) > PR-08: a featured.work whose projects are all not live fails",
+      "FAIL  tests/unit/seed/seed-build.test.ts > PD-011 / featured.work.md 1.2: the home page repeats no photograph > no media id appears twice across hero.cinematic, signature.experience and featured.work",
+      "FAIL  tests/unit/seed/seed-build.test.ts > PD-011 / featured.work.md 1.2: the home page repeats no photograph > every featured project is published, so the section renders and the no-repeat rule skips none"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M10-watermark-on",
+    "probe": "UD-004 watermark on",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  4 failed | 29 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M11-draft-gets-number",
+    "probe": "never-published project given catalogue_no",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  4 failed | 29 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M12-dangling-chapter",
+    "probe": "PR-17 dangling chapter_id",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  4 failed | 29 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M13-javascript-link",
+    "probe": "PD-017 JAVASCRIPT: link in seed rich text",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  4 failed | 29 passed (33)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)",
+      "FAIL  tests/unit/seed/seed-build.test.ts [ tests/unit/seed/seed-build.test.ts ]",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every rendition referenced by a snapshot exists on disk (PR-02: renditions exist)",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > the real seed passes the guard",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > every document, media asset and category is labelled placeholder/demo content (G-10)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M14-uppercase-email",
+    "probe": "PD-023 non-canonical email",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 72 passed (74)",
+    "failing_tests": [
+      "× tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > finds the seed email(s) and validates each with validateEmail",
+      "× tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > placeholder phone, WhatsApp and email are non-dialable and labelled (RN-04)",
+      "FAIL  tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > finds the seed email(s) and validates each with validateEmail",
+      "FAIL  tests/unit/seed/placeholders.test.ts > placeholder guard: brand facts B1..B26 (RN-04 -> R-037) > placeholder phone, WhatsApp and email are non-dialable and labelled (RN-04)"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M15-extra-demo-media-no-alt-in-manifest",
+    "probe": "OD-008: shrink a new rendition budget (rings 828 AVIF inflated in manifest bytes)",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  1 failed | 53 passed (54)",
+    "failing_tests": [
+      "× tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-rings-succulent: every rendition file exists, matches its manifest size and is gps-free",
+      "FAIL  tests/unit/media/pipeline.test.ts > seed manifest (ADR-0008 metadata, R-029) > seed-rings-succulent: every rendition file exists, matches its manifest size and is gps-free"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "M16-licence-not-cc0",
+    "probe": "OD-008: a seed image loses CC0",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 72 passed (74)",
+    "failing_tests": [
+      "× tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every seed media asset is a licensed demonstration photograph with a manifest entry and alt text",
+      "× tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > resolves every referenced image with alt text, intrinsic dimensions and renditions",
+      "FAIL  tests/unit/seed/media.test.ts > seed media (PR-01, PR-02, licence records) > every seed media asset is a licensed demonstration photograph with a manifest entry and alt text",
+      "FAIL  tests/unit/seed/seed-build.test.ts > seed build: the real seed validates and converts > resolves every referenced image with alt text, intrinsic dimensions and renditions"
+    ],
+    "tree_clean_after": true
+  }
+]
