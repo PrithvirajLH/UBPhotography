@@ -1,0 +1,87 @@
+[2mDefault inspector port 9229 not available, using 9232 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa003-k7x2
+
+ ❯ tests/unit/tokens/lint.test.ts (14 tests | 4 failed) 5380ms
+   ❯ C-0004-1: hard-coded value check (scanner) (7)
+     × flags colours in every common spelling 7ms
+     × reports line and column 3ms
+     × checks the last declaration without a semicolon and declarations nested in rules 2ms
+   ❯ C-0004-1: npm run lint fails on hard-coded values (ESLint integration) (7)
+     × lints <style> blocks in .astro files 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/tokens/lint.test.ts > C-0004-1: hard-coded value check (scanner) > flags colours in every common spelling
+AssertionError: expected [] to include 'hardcoded-colour'
+ ❯ bad tests/unit/tokens/lint.test.ts:21:88
+     19| describe('C-0004-1: hard-coded value check (scanner)', () => {
+     20|   const scan = (css: string) => L.scanCss(css, { breakpoints: L.loadBr…
+     21|   const bad = (css: string, rule: string) => expect(scan(css).map((v: …
+       |                                                                                        ^
+     22|   const ok = (css: string) => expect(scan(css)).toEqual([]);
+     23|
+ ❯ tests/unit/tokens/lint.test.ts:25:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/tokens/lint.test.ts > C-0004-1: hard-coded value check (scanner) > reports line and column
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/unit/tokens/lint.test.ts:53:15
+     51|   it('reports line and column', () => {
+     52|     const v = scan('a {\n  color: #fff;\n}\n');
+     53|     expect(v).toHaveLength(1);
+       |               ^
+     54|     expect(v[0]).toMatchObject({ line: 2, column: 10 });
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/tokens/lint.test.ts > C-0004-1: hard-coded value check (scanner) > checks the last declaration without a semicolon and declarations nested in rules
+AssertionError: expected [] to include 'hardcoded-colour'
+ ❯ bad tests/unit/tokens/lint.test.ts:21:88
+     19| describe('C-0004-1: hard-coded value check (scanner)', () => {
+     20|   const scan = (css: string) => L.scanCss(css, { breakpoints: L.loadBr…
+     21|   const bad = (css: string, rule: string) => expect(scan(css).map((v: …
+       |                                                                                        ^
+     22|   const ok = (css: string) => expect(scan(css)).toEqual([]);
+     23|
+ ❯ tests/unit/tokens/lint.test.ts:72:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/unit/tokens/lint.test.ts > C-0004-1: npm run lint fails on hard-coded values (ESLint integration) > lints <style> blocks in .astro files
+AssertionError: expected [ 'ub-tokens/no-hardcoded-values' ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "ub-tokens/no-hardcoded-values",
+-   "ub-tokens/no-hardcoded-values",
+  ]
+
+ ❯ tests/unit/tokens/lint.test.ts:92:17
+     90|     const bad = await lintText(fx('bad.astro.txt'), 'src/components/__…
+     91|     const ids = rules(bad);
+     92|     expect(ids).toEqual(['ub-tokens/no-hardcoded-values', 'ub-tokens/n…
+       |                 ^
+     93|     expect(bad.messages[0]!.message).toMatch(/#123456/);
+     94|     expect(bad.messages[0]!.line).toBe(7);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 43 passed (47)
+   Start at  00:27:27
+   Duration  5.80s (tests 95%, import 3%, transform 1%, setup 1%)
+

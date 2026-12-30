@@ -1,0 +1,2 @@
+tokens: generated files are up to date
+check from other cwd exit 0

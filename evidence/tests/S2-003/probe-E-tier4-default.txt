@@ -1,0 +1,79 @@
+[2mDefault inspector port 9229 not available, using 9232 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa003-k7x2
+
+ ❯ tests/unit/tokens/tokens.test.ts (33 tests | 1 failed) 159ms
+   ❯ cascade layers, reduced motion and Save-Data (S2-003 AC4) (4)
+     × the motion layer zeroes animation and transition under reduced motion, reduced data and data-motion=reduce 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/tokens/tokens.test.ts > cascade layers, reduced motion and Save-Data (S2-003 AC4) > the motion layer zeroes animation and transition under reduced motion, reduced data and data-motion=reduce
+AssertionError: expected '/* Reduced-motion and Save-Data defau…' to contain 'html:not([data-motion=\'auto\'])'
+
+- Expected
++ Received
+
+- html:not([data-motion='auto'])
++ /* Reduced-motion and Save-Data defaults (docs/MOTION-STANDARDS.md tier 4; design/motion/tiers.md §2.1 A1-A3).
++    The head bootstrap writes html[data-motion="reduce"] for an OS reduce, the site switch and Save-Data before first paint.
++    With no JS the attribute is absent, which is tier 4 by construction, so CSS motion is off until it reads "auto".
++    The media queries repeat the same rules so the defaults hold before, or without, the bootstrap. */
++ @layer motion {
++   html[data-motion='reduce'] *,
++   html[data-motion='reduce'] *::before,
++   html[data-motion='reduce'] *::after,
++     animation-duration: 0s !important;
++     animation-delay: 0s !important;
++     animation-iteration-count: 1 !important;
++     transition-duration: 0s !important;
++     transition-delay: 0s !important;
++     scroll-behavior: auto !important;
++   }
++
++   @media (prefers-reduced-motion: reduce) {
++     *,
++     *::before,
++     *::after {
++       animation-duration: 0s !important;
++       animation-delay: 0s !important;
++       animation-iteration-count: 1 !important;
++       transition-duration: 0s !important;
++       transition-delay: 0s !important;
++       scroll-behavior: auto !important;
++     }
++   }
++
++   /* Save-Data: the standard media feature where supported; the bootstrap covers navigator.connection.saveData. */
++   @media (prefers-reduced-data: reduce) {
++     *,
++     *::before,
++     *::after {
++       animation-duration: 0s !important;
++       animation-delay: 0s !important;
++       animation-iteration-count: 1 !important;
++       transition-duration: 0s !important;
++       transition-delay: 0s !important;
++       scroll-behavior: auto !important;
++     }
++   }
++ }
++
+
+ ❯ tests/unit/tokens/tokens.test.ts:412:15
+    410|     expect(m).toContain('@media (prefers-reduced-data: reduce)');
+    411|     expect(m).toContain("html[data-motion='reduce']");
+    412|     expect(m).toContain("html:not([data-motion='auto'])");
+       |               ^
+    413|     expect(m.match(/transition-duration: 0s !important;/g)!.length).to…
+    414|     expect(m.match(/animation-duration: 0s !important;/g)!.length).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 46 passed (47)
+   Start at  00:27:43
+   Duration  5.33s (tests 95%, import 4%, transform 1%, setup 1%)
+

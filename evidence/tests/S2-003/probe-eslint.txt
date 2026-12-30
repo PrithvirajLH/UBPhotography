@@ -1,0 +1,1 @@
+npx eslint tests/qa exit 0

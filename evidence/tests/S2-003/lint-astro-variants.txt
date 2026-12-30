@@ -1,0 +1,5 @@
+   5:14  error  Hard-coded colour "#ff0000" in "color". Use a colour role or token custom property (var(--bg), var(--text), var(--color-...)). [hardco
+   7:22  error  'a' is defined but never used                                                                                                         
+   8:15  error  Hard-coded length "7px" in "margin". Use a space, size, layout, border or radius token (var(--space-4)). [hardcoded-length]           
+  11:15  error  Hard-coded length "7px" in "margin". Use a space, size, layout, border or radius token (var(--space-4)). [hardcoded-length]           
+✖ 4 problems (4 errors, 0 warnings)

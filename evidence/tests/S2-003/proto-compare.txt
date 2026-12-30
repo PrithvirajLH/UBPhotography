@@ -1,0 +1,65 @@
+root: proto 336, new 364, identical 316, value-differs 20, missing-in-new 0, extra-in-new 28
+  DIFF --type-display-xl-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-display-l-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-display-m-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-display-s-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-sheet-title-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-channel-name-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-menu-link-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-numeral-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-wordmark-mono-family
+    proto: "Instrument Serif", "Iowan Old Style", Georgia, serif
+    new  : var(--font-stack-display)
+  DIFF --type-wordmark-sub-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-body-l-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-body-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-ui-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-input-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-label-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-error-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-fine-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-chip-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-tag-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+  DIFF --type-banner-family
+    proto: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    new  : var(--font-stack-text)
+extra-in-new groups: --font --type --breakpoint --theme
+extra sample: --font-file-serif400 --font-file-serif400italic --font-file-sans --font-budget-totalBytes --font-budget-preloadBytes --font-display --font-weight-regular --font-weight-semibold --font-weight-bold --type-numeral-style --type-wordmark-sub-transform --type-wordmark-sub-ls-below360 --type-label-transform --type-chip-size-wrapped --type-tag-transform --breakpoint-xs --breakpoint-sm --brea
+surface/accent blocks: proto 11, new 10
+  PROTO BLOCK DECLS NOT IN NEW: [data-surface="paper"]

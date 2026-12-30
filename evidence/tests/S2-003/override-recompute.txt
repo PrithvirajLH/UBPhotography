@@ -1,0 +1,12 @@
+instrument-serif-400.woff2 {"upm":1000,"ascent":990,"descent":-310,"lineGap":0,"xWidthAvg":341}
+  capsize-unpack method : {"size-adjust":"76.492%","ascent-override":"129.426%","descent-override":"40.527%"}
+  fonts.json (builder)  : {"size-adjust":"76.91%","ascent-override":"128.722%","descent-override":"40.307%"}
+  delta (pp)            : size-adjust 0.418, ascent-override -0.704, descent-override -0.220
+  invariant ascent  : override*size-adjust = 0.99000 vs font 0.99000
+  invariant descent : override*size-adjust = 0.31000 vs font 0.31000
+instrument-sans-var.woff2 {"upm":1000,"ascent":970,"descent":-250,"lineGap":0,"xWidthAvg":458}
+  capsize-unpack method : {"size-adjust":"102.736%","ascent-override":"94.416%","descent-override":"24.334%"}
+  fonts.json (builder)  : {"size-adjust":"103.51%","ascent-override":"93.711%","descent-override":"24.152%"}
+  delta (pp)            : size-adjust 0.774, ascent-override -0.705, descent-override -0.182
+  invariant ascent  : override*size-adjust = 0.97000 vs font 0.97000
+  invariant descent : override*size-adjust = 0.25000 vs font 0.25000

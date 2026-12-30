@@ -1,0 +1,2 @@
+tokens: generated files are up to date
+tokens:check exit 0

@@ -1,0 +1,63 @@
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa003-k7x2
+
+ ❯ tests/unit/tokens/tokens.test.ts (33 tests | 2 failed) 156ms
+   ❯ tokens.css generation (S2-003 AC1, AC6) (9)
+     × --check passes on the committed files 12ms
+   ❯ fonts (S2-003 AC3, AC5) (9)
+     × @font-face: font-display swap, the tokens.md section 4.2 unicode-range, local fallback faces with metric overrides 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/tokens/tokens.test.ts > tokens.css generation (S2-003 AC1, AC6) > --check passes on the committed files
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/tokens/tokens.test.ts:69:61
+     67|
+     68|   it('--check passes on the committed files', () => {
+     69|     expect(B.run({ check: true, log: () => undefined }).ok).toBe(true);
+       |                                                             ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/tokens/tokens.test.ts > fonts (S2-003 AC3, AC5) > @font-face: font-display swap, the tokens.md section 4.2 unicode-range, local fallback faces with metric overrides
+AssertionError: expected '\n  font-family: "Instrument Serif";\…' to contain 'font-display: swap;'
+
+- Expected
++ Received
+
+- font-display: swap;
++
++   font-family: "Instrument Serif";
++   font-style: normal;
++   font-weight: 400;
++   src: url("/fonts/instrument-serif-400.woff2") format("woff2");
++   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
++
+
+ ❯ tests/unit/tokens/tokens.test.ts:303:17
+    301|     expect(real).toHaveLength(3);
+    302|     for (const f of real) {
+    303|       expect(f).toContain('font-display: swap;');
+       |                 ^
+    304|       expect(f).toContain(`unicode-range: ${B.UNICODE_RANGE};`);
+    305|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 45 passed (47)
+   Start at  00:26:57
+   Duration  6.68s (tests 96%, import 3%, transform 1%)
+

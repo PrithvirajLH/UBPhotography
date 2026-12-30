@@ -1,0 +1,28 @@
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa003-k7x2\src\qa-tmp\probe.astro
+  5:14  error  Hard-coded colour "#ff0000" in "color". Use a colour role or token custom property (var(--bg), var(--text), var(--color-...)). [hardcoded-colour]  ub-tokens/no-hardcoded-values
+  5:32  error  Hard-coded length "13px" in "padding". Use a space, size, layout, border or radius token (var(--space-4)). [hardcoded-length]                      ub-tokens/no-hardcoded-values
+  5:58  error  Hard-coded duration "200ms" in "transition". Use a motion duration token (var(--motion-dur-view)). [hardcoded-duration]                            ub-tokens/no-hardcoded-values
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa003-k7x2\src\qa-tmp\probe.css
+  1:13  error  Hard-coded colour "#ff0000" in "color". Use a colour role or token custom property (var(--bg), var(--text), var(--color-...))  ub-tokens/hardcoded-colour
+
+✖ 4 problems (4 errors, 0 warnings)
+
+npx eslint src/qa-tmp exit 1
+
+> ub-photography@0.0.0 lint
+> eslint .
+
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa003-k7x2\src\qa-tmp\probe.astro
+  5:14  error  Hard-coded colour "#ff0000" in "color". Use a colour role or token custom property (var(--bg), var(--text), var(--color-...)). [hardcoded-colour]  ub-tokens/no-hardcoded-values
+  5:32  error  Hard-coded length "13px" in "padding". Use a space, size, layout, border or radius token (var(--space-4)). [hardcoded-length]                      ub-tokens/no-hardcoded-values
+  5:58  error  Hard-coded duration "200ms" in "transition". Use a motion duration token (var(--motion-dur-view)). [hardcoded-duration]                            ub-tokens/no-hardcoded-values
+
+C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa003-k7x2\src\qa-tmp\probe.css
+  1:13  error  Hard-coded colour "#ff0000" in "color". Use a colour role or token custom property (var(--bg), var(--text), var(--color-...))  ub-tokens/hardcoded-colour
+
+✖ 4 problems (4 errors, 0 warnings)
+
+npm run lint exit 1

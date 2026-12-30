@@ -1,0 +1,353 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-003-01",
+  "type": "qa_report",
+  "task_id": "S2-003",
+  "artifact_version": "14b9f2a",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T19:00:30.064Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree at 14b9f2a (scratchpad qa003-k7x2, removed after the run), npm ci from the public registry, npm run build",
+    "node": "v26.15.0",
+    "browsers": [
+      "chromium-1259 (Playwright desktop)",
+      "firefox-1586 (Playwright desktop)",
+      "webkit-2405 (Playwright desktop)"
+    ],
+    "viewports": [
+      390
+    ],
+    "network": "localhost static server only; no throttling",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "Desktop browsers driven by Playwright at a 390 px wide viewport; this is not a physical device and not touch emulation. Only 390 of the nine required viewports was run because S2-003 ships no layout (tokens, fonts and a CSS layer entry, no UI). Lighthouse was not run: there is no page that uses global.css yet. prefers-reduced-data cannot be emulated by Playwright 1.66, so that media block is verified statically only."
+  },
+  "summary": {
+    "total": 22,
+    "passed": 21,
+    "failed": 1,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Deterministic generation: two runs, identical sha256, no timestamp or absolute path, tokens:check",
+      "criterion": "AC1",
+      "expected": "tokens.css, fonts.css, fonts.json byte-identical across runs and equal to the committed files; npm run tokens:check exits 0",
+      "actual": "Committed, run1 and run2 sha256 are identical for all three files (tokens.css 56577cf8..., fonts.css 7841475b..., fonts.json c032306d...). No drive letter, 'Users' or ISO date in any output. node scripts/build-tokens.mjs --check exits 0, also from cwd=/. Run output: 'tokens ds-v1.4: 458 properties (12 JS-only tokens skipped), fonts 73252 B'.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/sha-run0.txt",
+        "evidence/tests/S2-003/sha-run1.txt",
+        "evidence/tests/S2-003/sha-run2.txt",
+        "evidence/tests/S2-003/tokens-check.txt",
+        "evidence/tests/S2-003/tokens-check-othercwd.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Source of truth is the approved tokens.json (ds-v1.4 at 25ffa39), 360 leaves",
+      "criterion": "AC1",
+      "expected": "tokens.json at 14b9f2a equals the approved file; version ds-v1.4; 360 tokens pinned",
+      "actual": "git diff 25ffa39 14b9f2a on tokens.json and tokens.md is empty; meta.version ds-v1.4; independent leaf walk = 360; unit test pins 360. Note: design/HANDOFF-S1.md still names ds-v1.1 (3a2b7a7) as 'current', so the AC wording 'cited in HANDOFF-S1' points at a superseded version; the task brief and planning cite ds-v1.4. Documentation drift only (planner-owned).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/object-tokens.txt"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Lint proof: literal colour in a temporary .css and in an Astro <style>, then removed",
+      "criterion": "AC2 / C-0004-1",
+      "expected": "npm run lint exits non-zero naming both files; exits 0 after deletion",
+      "actual": "With src/qa-tmp/probe.css (#ff0000) and probe.astro (<style> with #ff0000, 13px, 200ms): npm run lint exit 1, 4 errors (css 1:13 ub-tokens/hardcoded-colour; astro 5:14 colour, 5:32 length, 5:58 duration). After rm -rf src/qa-tmp: npm run lint exit 0.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/lint-proof-violations.txt",
+        "evidence/tests/S2-003/lint-proof-cleanup.txt"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Independent lint matrix (44 cases): flags and allows",
+      "criterion": "AC2",
+      "expected": "Flags hex (3/6/8 digit, any case), rgb/hsl/oklch/color-mix, named colours incl. mixed case and in shorthands, negative/calc/min() lengths, rem/em/ch/vh<>100, ms/s durations in shorthands, literal cubic-bezier, max-width/non-breakpoint/rem/range-syntax/nested @media; allows tokens, 0, %, unitless, 100dvh, currentColor, breakpoint widths, selectors, strings, url(), comments",
+      "actual": "node --test tests/qa/s2-003/lint-matrix.test.mjs: 44 tests, 44 pass, 0 fail. Astro variants: <style is:global>, <style define:vars>, <style lang=scss> are all scanned (3 of 3 flagged).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/lint-matrix.txt",
+        "evidence/tests/S2-003/lint-astro-variants.txt",
+        "tests/qa/s2-003/lint-matrix.test.mjs"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Ruling: SCAFFOLD_EXEMPT for src/layouts/Base.astro",
+      "criterion": "AC2",
+      "expected": "Exemption is narrow, necessary, pinned and time-boxed",
+      "actual": "Base.astro's skip-link <style> really holds #000, #fff, 0.5rem, -4rem, 1rem, 60rem (lines 18-20), so the exemption is needed for lint to pass without editing a file outside S2-003's owned_paths. List is exactly one file, a unit test pins it, and no other .astro is exempt (TC-03 proves other .astro files are linted). ACCEPTED as temporary. Condition: S2-010 must delete the entry and Base.astro's literals; the pin test only stops growth, it does not force removal, so S2-010's acceptance criteria should name it.",
+      "status": "pass",
+      "evidence": [
+        "config/eslint/tokens.mjs (SCAFFOLD_EXEMPT)",
+        "evidence/tests/S2-003/lint-proof-violations.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Fonts: 3 woff2 = 73,252 B (<= 80,000), one preload 21,032 B (<= 30,000), via budget script",
+      "criterion": "AC3",
+      "expected": "Sizes as claimed; npm run build passes budgets",
+      "actual": "wc -c: sans 30,092 + serif 21,032 + serif-italic 22,128 = 73,252. fonts.json preload = [/fonts/instrument-serif-400.woff2] only. npm run build exit 0, budgets PASS (1 route). With a page importing global.css: fonts 73.25 KB, preload 1 (21.03 KB), CSS 4.85 KB gzip (<= 30), all within budget except the family count (see TC-17).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/font-hashes-public.txt",
+        "evidence/tests/S2-003/build.txt",
+        "evidence/tests/S2-003/def01-repro-build.txt"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Fonts byte-identical to vendored source; sha256 in fonts.json; OFL texts",
+      "criterion": "AC5",
+      "expected": "cmp identical for 3 woff2 + 2 OFL files; sha256 values match fonts.json",
+      "actual": "cmp: identical for instrument-sans-var, instrument-serif-400, instrument-serif-400-italic and both OFL texts. sha256 5eb09b5a..., 5a51946d..., 2ee17598... equal the values in src/styles/fonts.json.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/font-cmp.txt",
+        "evidence/tests/S2-003/font-hashes-public.txt",
+        "evidence/tests/S2-003/font-hashes-source.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "@font-face: swap, unicode-range, three browsers actually load the faces",
+      "criterion": "AC3 / AC5",
+      "expected": "font-display swap on the 3 web faces; unicode-range declared; woff2 served 200; 5 faces registered (3 web + 2 local fallbacks)",
+      "actual": "fonts.css declares swap and the latin unicode-range on all three web faces. In chromium, firefox and webkit, document.fonts lists 5 faces, the three web faces report display=swap and status loaded, all woff2 requests returned 200 (3 of 3 browsers pass).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/browser-checks.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Fallback metric overrides: stated values, independent recomputation, method judgement",
+      "criterion": "AC5",
+      "expected": "serif 76.91/128.722/40.307 %; sans 103.51/93.711/24.152 %; method stated and reasonable",
+      "actual": "fonts.json and fonts.css carry exactly the claimed values. Fallback constants (Georgia 1878/-449/0/2048/913; Arial 1854/-434/67/2048/913) match @capsizecss/metrics 3.7.0 fetched from the registry. Independent recomputation with @capsizecss/unpack 4.0.1 (its own width weighting) gives serif 76.492/129.426/40.527 %, sans 102.736/94.416/24.334 %; the builder is within 0.42-0.77 pp on size-adjust and <= 0.71 pp on ascent/descent. The invariant override x size-adjust = font metric / upm holds exactly (serif 0.990/0.310, sans 0.970/0.250). Judged REASONABLE: vertical metrics are exact, the horizontal scale differs by < 1 pp because of a different letter-frequency weight table. The method is stated in the fonts.css header. Minor: the sans fallback lists Helvetica Neue and Helvetica after Arial but computes against Arial's metrics (Arial is first and present wherever Helvetica is); Arial's native lineGap (67) is not neutralised because the web font's lineGap is 0 (DEF-S2-003-06, low).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/override-recompute.txt",
+        "evidence/tests/S2-003/capsize-metrics-3.7.0.txt",
+        "tests/qa/s2-003/recompute-overrides.mjs"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Motion layer: descendants are tier 4 by default (no data-motion), auto restores authored motion, OS reduce and data-motion=reduce zero it",
+      "criterion": "AC4",
+      "expected": "No attribute: transition/animation 0s; data-motion=auto no preference: authored 0.5 s / 0.7 s; auto + prefers-reduced-motion: 0s; data-motion=reduce: 0s",
+      "actual": "On the built global.css, 4 states x 3 browsers (chromium, firefox, webkit) = 12 of 12 as expected for elements below <html>. Probe element .probe with transition 500ms and animation 700ms read 0s / 0s / 1 iteration when no attribute, 0.5s / 0.7s with auto, 0s with auto + reduce, 0s with data-motion=reduce.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/browser-checks.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Motion layer: the <html> element itself under tier 4 / data-motion=reduce (Save-Data, site switch)",
+      "criterion": "AC4",
+      "expected": "The same rules that zero descendants also zero animation, transition and scroll-behavior on <html> when data-motion is absent or 'reduce', before any JS runs (the file's own header says so; scroll-behavior is only meaningful on the root scroller)",
+      "actual": "FAIL in chromium, firefox and webkit. With html{transition:..500ms; animation:..600ms; scroll-behavior:smooth} and no data-motion attribute, or data-motion=reduce, getComputedStyle(html) returns transition 0.5s, animation 0.6s, scroll-behavior smooth. Cause: the selectors are 'html[data-motion=reduce] *' and 'html:not([data-motion=auto]) *', which match descendants only, never <html>. Only the prefers-reduced-motion and prefers-reduced-data media blocks (selector *) reach <html>. So a site-switch or Save-Data user (bootstrap writes data-motion=reduce, which has no media query behind it) and the no-JS default keep smooth root scrolling and any root animation. Unit test only checks the text of the CSS, so it passes (1214/1214).",
+      "status": "fail",
+      "evidence": [
+        "evidence/tests/S2-003/def-html-root.txt",
+        "evidence/tests/S2-003/browser-checks.txt"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "prefers-reduced-data (Save-Data) block present in motion layer",
+      "criterion": "AC4",
+      "expected": "@media (prefers-reduced-data: reduce) zeroes the same properties",
+      "actual": "Present in src/styles/layers/motion.css and asserted by unit test 'the motion layer zeroes ... reduced data'. Behaviour NOT executed: Playwright 1.66 has no reducedData emulation, so this is static inspection plus unit test only. The navigator.connection.saveData path is the bootstrap's job (S2-010).",
+      "status": "pass",
+      "evidence": [
+        "src/styles/layers/motion.css",
+        "evidence/tests/S2-003/vitest-full.txt"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Focus ring tokens apply globally (keyboard Tab)",
+      "criterion": "AC4 / accessibility",
+      "expected": "Tab to first control gives outline 3px solid var(--focus), offset 2px",
+      "actual": "chromium, firefox, webkit: Tab focuses #b; computed outline 3px solid rgb(29,27,23), offset 2px; --border-focus-width 3px, --border-focus-offset 2px, --focus #1d1b17.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/browser-checks.txt"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "Surface defaults in the built CSS: wall default with no data-surface, ink and smoke override, in 3 browsers",
+      "criterion": "AC6 divergence check",
+      "expected": "No attribute: --bg #f2eee6 and html background rgb(242,238,230); [data-surface=ink] --bg #1d1b17; smoke #e6e0d5",
+      "actual": "All three browsers match, including accent-text per surface (sindoor #a3241a on wall, #ee7a66 on ink).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/browser-checks.txt"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Object tokens: elevation.easel.chamfer emits 17 properties, independent walk",
+      "criterion": "AC6",
+      "expected": "17 properties (16 numbers + factor string), values equal the source, unique names",
+      "actual": "tests/qa/s2-003/object-tokens.test.mjs: independent recursive walk of elevation['easel.chamfer'].$value yields 17 leaves (16 numbers, 1 string); each emitted exactly once with the source value. Token-leaf count 360 verified.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/object-tokens.txt"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "title": "Failure modes: unknown / missing $type, wrong object shape, unresolved reference, unsafe value",
+      "criterion": "AC6",
+      "expected": "build throws; resolved reference inside an object is substituted",
+      "actual": "8 of 8 QA tests pass: unknown $type 'bogus' throws, missing $type throws, array/null/boolean leaf and array/empty object value throw, unresolved reference inside an object throws, {space.4} inside an object resolves, a value containing '; }' is refused, CLI --check exits 0 on the clean tree. Builder's own 47 token tests also pass inside the 1214.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/object-tokens.txt"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "title": "Known finding DEF-S2-003-01 reproduces",
+      "criterion": "Brief item 7 (not counted against S2-003)",
+      "expected": "Budget check fails '4 families > 2' once a page imports global.css",
+      "actual": "Reproduced. Temporary src/pages/qa-tmp.astro importing ../styles/global.css, npm run build exit 1: 'FAIL: 4 font families (instrument sans, instrument sans fallback, instrument serif, instrument serif fallback) > 2 [ADR-0014: <= 2 font families]', 'FAIL: 1 of 2 route(s) over budget'. The temp page was deleted and the worktree removed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/def01-repro-build.txt"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "title": "Divergences from the ui-home prototype build-tokens-css.mjs: property-level diff against the approved prototype tokens.css",
+      "criterion": "Brief item 6",
+      "expected": "No change in visual output versus the approved prototype tokens",
+      "actual": "Prototype regenerates byte-identically (336 root properties). Generated tokens.css has 364: 316 identical, 20 differ, 0 missing, 28 extra. The 20 differing are only -family properties (stack now var(--font-stack-display|text), which expands to the same quoted primary face + the metric fallback face + the same remaining stack); 28 extra are font/breakpoint/theme tokens and style/transform/ls-below360/size-wrapped keys that the prototype never read. All 16 responsive media values equal. 10 of 11 surface/accent blocks identical; the absent one is the prototype's [data-surface='paper'] shim. See rulings in the report: all ACCEPTED; paper block carries a downstream hazard (DEF-S2-003-05).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/proto-compare.txt",
+        "tests/qa/s2-003/compare-proto.mjs"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "title": "Baseline gates at 14b9f2a (clean worktree, npm ci)",
+      "criterion": "Brief item 8",
+      "expected": "lint 0, check 0, build 0 with budgets PASS, vitest 1214/1214, tokens:check 0",
+      "actual": "npm run lint exit 0; npm run check exit 0 (0 errors, 0 warnings, 0 hints; 157 files); npm run build exit 0 'PASS: 1 route(s) within budget'; npx vitest run: 39 files, 1214 passed (1214), exit 0 (sourcemap warnings printed, not failures); npm run tokens:check exit 0. npm ci log shows 657 packages added and audited; the wrapping shell command reported exit 1 for reasons not isolated (log tail only), so the npm ci exit code itself is not claimed.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/lint.txt",
+        "evidence/tests/S2-003/astro-check.txt",
+        "evidence/tests/S2-003/build.txt",
+        "evidence/tests/S2-003/vitest-full.txt",
+        "evidence/tests/S2-003/npm-ci.txt"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "title": "Mutation probes, each killed by a named test",
+      "criterion": "Brief: mutation probes",
+      "expected": "Every mutant fails at least one named test",
+      "actual": "A drop chamfer 'factor' leaf silently: 4 failed (elevation.easel.chamfer one custom property per leaf; emits every leaf; byte-identical on two runs; --check passes). B drop font-display from the generator: 1 failed (--check passes on the committed files = stale detection); B2 delete font-display from fonts.css: 2 failed (@font-face font-display swap...; --check). C remove the prefers-reduced-motion block: 1 failed (the motion layer zeroes animation and transition...). D allow hex in the lint: 4 failed (flags colours in every common spelling; lints <style> blocks in .astro files; reports line and column; checks the last declaration...). E remove html:not([data-motion='auto']) selectors: 1 failed (same motion-layer test). Worktree restored with git checkout after each. Weak spot: B (generator) is caught only by the staleness check, not a dedicated test, until fonts.css is regenerated.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/probe-A-chamfer.txt",
+        "evidence/tests/S2-003/probe-B-font-display.txt",
+        "evidence/tests/S2-003/probe-B2-fonts-css-edited.txt",
+        "evidence/tests/S2-003/probe-C-reduced-motion.txt",
+        "evidence/tests/S2-003/probe-D-allow-hex.txt",
+        "evidence/tests/S2-003/probe-E-tier4-default.txt"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "title": "Built CSS shape: layer order and size",
+      "criterion": "AC / performance",
+      "expected": "Seven layers in the declared order; CSS <= 30 KB gzip",
+      "actual": "Built qa-tmp CSS is 19,421 B raw, 4,893 B gzip (4.85 KB budget-script figure). First-appearance order reset, tokens, base, layout, components, motion, utilities is preserved, BUT the 'layer reset, tokens, ...;' ordering statement from global.css is dropped by the build minifier (0 occurrences in output), so order now depends on import order alone (DEF-S2-003-04, low).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/def01-repro-build.txt"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "title": "QA probe hygiene: npx eslint tests/qa and npm run check from the main tree",
+      "criterion": "Brief: probe files",
+      "expected": "Both exit 0",
+      "actual": "npx eslint tests/qa exit 0 (after fixing two lint errors in my own new files); npm run check exit 0 (0 errors, 0 warnings, 0 hints). Main tree tracked files untouched by QA (git status shows only untracked QA outputs).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-003/probe-eslint.txt",
+        "evidence/tests/S2-003/main-tree-astro-check.txt"
+      ]
+    }
+  ],
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null,
+    "notes": "Lighthouse and FPS not run: S2-003 has no rendered UI. Measured instead: built global.css 4,893 B gzip (budget 30 KB), fonts 73,252 B (budget 80,000), one 21,032 B preload (budget 30,000). INP is a field metric: not measurable in lab."
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-003-02",
+      "severity": "medium",
+      "responsible_agent": "fullstack-builder",
+      "status": "open",
+      "title": "Motion layer data-motion selectors never match <html>",
+      "repro": "1) build with a page importing src/styles/global.css 2) load it with reducedMotion no-preference, no data-motion attribute (or data-motion=reduce) 3) add html{transition:background-color 500ms;animation:x 600ms;scroll-behavior:smooth} 4) getComputedStyle(documentElement): transition 0.5s, animation 0.6s, scroll-behavior smooth; expected 0s/0s/auto. Run: node tests/qa/s2-003/browser-checks.mjs (case 'no data-motion attribute', fails in 3 browsers). Fix: add html itself to the two data-motion selector lists, e.g. 'html[data-motion=reduce], html[data-motion=reduce] *, html:not([data-motion=auto]), html:not([data-motion=auto]) *', and add a unit/e2e assertion that html is covered."
+    },
+    {
+      "id": "DEF-S2-003-03",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "status": "open",
+      "title": "Inline style attributes are not scanned by the token lint",
+      "repro": "printf '<p style=\"color:#f00;padding:13px\">x</p>' in src/qa-tmp/p.astro; npx eslint src/qa-tmp reports nothing for the attribute (only <style> blocks are scanned). Within the AC's literal scope (src/**/*.css and <style>), so not a failure; raise as a hardening item for S2-010 (add a JSXAttribute rule for style, or forbid the attribute)."
+    },
+    {
+      "id": "DEF-S2-003-04",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "status": "open",
+      "title": "Built CSS drops the '@layer reset, tokens, base, layout, components, motion, utilities;' ordering statement",
+      "repro": "npm run build with a page importing global.css; grep -c '@layer reset,tokens' on dist _astro/qa-tmp*.css returns 0. Order is currently right only because the imports appear in that order. Any earlier CSS chunk that mentions a layer (e.g. a component style written as @layer components) would reorder the cascade. Suggest a test that asserts the built order, or declaring the statement in a form the minifier keeps."
+    },
+    {
+      "id": "DEF-S2-003-05",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "status": "open",
+      "title": "No [data-surface='paper'] block: prototype sheet and menu markup will lose their role variables",
+      "repro": "The ui-home prototype markup uses data-surface='paper' on #contact-sheet and #site-menu and its tokens.css has a paper block (component.sheet.bg, ink text). The pipeline omits it, which matches tokens.md section 1 ('contact sheet, menu ... use fixed component tokens and ignore the section theme') but any S2-010/011 port that copies data-surface='paper' will inherit the page surface (light text on a paper background when opened over an ink section). Action for S2-010/011: read component.sheet.* / component.menu.* directly, or ask the builder to emit a paper block. Not a defect in S2-003 output."
+    },
+    {
+      "id": "DEF-S2-003-06",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "status": "open",
+      "title": "Sans fallback keeps Arial's native lineGap (67/2048) because no line-gap-override is emitted",
+      "repro": "fonts.css 'Instrument Sans Fallback' has no line-gap-override; Instrument Sans lineGap is 0 so the fallback line box is about 3.3% em taller than the web font for 'line-height: normal'. No current token uses lh normal (grep '-lh: normal' = 0), so no visible effect today; add 'line-gap-override: 0%' for fallbacks when the web font's lineGap is 0."
+    }
+  ],
+  "verdict": "FAIL",
+  "report": "evidence/tests/QA-S2-003-01.md"
+}

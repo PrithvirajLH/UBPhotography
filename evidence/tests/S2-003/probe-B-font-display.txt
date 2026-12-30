@@ -1,0 +1,36 @@
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa003-k7x2
+
+ ❯ tests/unit/tokens/tokens.test.ts (33 tests | 1 failed) 167ms
+   ❯ tokens.css generation (S2-003 AC1, AC6) (9)
+     × --check passes on the committed files 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/tokens/tokens.test.ts > tokens.css generation (S2-003 AC1, AC6) > --check passes on the committed files
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/tokens/tokens.test.ts:69:61
+     67|
+     68|   it('--check passes on the committed files', () => {
+     69|     expect(B.run({ check: true, log: () => undefined }).ok).toBe(true);
+       |                                                             ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 46 passed (47)
+   Start at  00:26:44
+   Duration  5.86s (tests 95%, import 3%, transform 1%)
+

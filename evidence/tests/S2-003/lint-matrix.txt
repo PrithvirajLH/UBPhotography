@@ -1,0 +1,53 @@
+✔ flags: upper-case hex (3.3637ms)
+✔ flags: 8-digit hex (0.8957ms)
+✔ flags: uppercase RGB() (0.9494ms)
+✔ flags: oklch (1.0233ms)
+✔ flags: color-mix literal (1.1294ms)
+✔ flags: named colour mixed case (0.9801ms)
+✔ flags: named colour in border shorthand (1.1256ms)
+✔ flags: named colour in box-shadow (0.8766ms)
+✔ flags: hex inside a custom property (0.7966ms)
+✔ flags: hex inside gradient (0.7676ms)
+✔ flags: negative length (0.7219ms)
+✔ flags: length inside calc (0.6738ms)
+✔ flags: length inside min() (0.8773ms)
+✔ flags: rem (0.7872ms)
+✔ flags: em (0.7585ms)
+✔ flags: upper-case unit (0.7537ms)
+✔ flags: leading-dot number (0.787ms)
+✔ flags: font shorthand size (0.8997ms)
+✔ flags: vh not 100 (0.8054ms)
+✔ flags: ch (0.7298ms)
+✔ flags: seconds (0.712ms)
+✔ flags: ms in animation shorthand (0.8298ms)
+✔ flags: animation-delay (0.755ms)
+✔ flags: cubic-bezier literal (0.9248ms)
+✔ flags: max-width media (1.0312ms)
+✔ flags: min-width non breakpoint (0.7764ms)
+✔ flags: rem media (0.7582ms)
+✔ flags: range syntax media (0.7852ms)
+✔ flags: nested media (0.999ms)
+✔ flags: declaration after nested rule (0.7518ms)
+✔ allows: tokens (0.7122ms)
+✔ allows: zero (0.4065ms)
+✔ allows: percent (0.4222ms)
+✔ allows: unitless (0.4089ms)
+✔ allows: 100dvh (0.4906ms)
+✔ allows: currentColor/transparent/inherit (0.395ms)
+✔ allows: breakpoint 768 media (0.4065ms)
+✔ allows: breakpoint -0.02 media (0.419ms)
+✔ allows: hex-like in selector (0.5559ms)
+✔ allows: hex-like in url (0.5139ms)
+✔ allows: colour word in a selector (0.4163ms)
+✔ allows: colour word in a string (0.4013ms)
+✔ allows: prefers-reduced-motion (0.4315ms)
+✔ allows: comments (0.4301ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.3377
+lint-matrix exit 0

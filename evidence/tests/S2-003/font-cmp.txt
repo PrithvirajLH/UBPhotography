@@ -1,0 +1,5 @@
+identical instrument-sans-var.woff2
+identical instrument-serif-400.woff2
+identical instrument-serif-400-italic.woff2
+identical OFL-instrumentsans.txt
+identical OFL-instrumentserif.txt

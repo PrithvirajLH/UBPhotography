@@ -1,0 +1,16 @@
+✔ chamfer: independent leaf walk equals emitted properties (17: 16 numbers + factor string) (1.619ms)
+✔ token count pinned at 360 in the source (0.1942ms)
+✔ unknown $type throws (2.1863ms)
+✔ missing $type throws (1.3379ms)
+✔ object leaf of wrong shape (array / null / boolean / nested array) throws (4.9197ms)
+✔ unresolved reference inside an object throws; resolved reference inside an object is substituted (3.0433ms)
+✔ css-injection characters in a value are refused (1.1108ms)
+✔ CLI exit code is 1 on bad input (--check with a stale generated file) and 0 on the clean tree (58.3431ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.3226

@@ -1,0 +1,1 @@
+after delete lint exit 0
