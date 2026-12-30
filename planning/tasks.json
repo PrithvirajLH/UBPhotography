@@ -3955,8 +3955,17 @@
       "security": "n/a (design documents, static prototypes and a local Node check; no network).",
       "accessibility": "Adjacent targets >= 8 px apart in the viewer nav zone (tokens.md §6; WCAG 2.2 SC 2.5.8, aim 44 px); focus not obscured by the chip bar (SC 2.4.11, landing 126 / 142); focus ring whole in the bar; PLACEHOLDER tag never truncated; no contrast change.",
       "performance": "n/a (no shipped asset change; the watermark master is a design source, not a shipped asset).",
-      "evidence": {},
-      "status": "in_progress",
+      "evidence": {
+        "commits": [
+          "25ffa39"
+        ],
+        "notes": [
+          "Committed at 25ffa39 before any S2-027 edit (PD-022). check-tokens at 25ffa39: all checks passed (MOTION_COMMIT 1e56ddc)",
+          "Designer OQs: OQ-1 component viewer.md §5 Tab row; OQ-2 player-states.md:45, portfolio.js:273 pending CR-1 + ui-portfolio viewer More placement; OQ-3 focus-ring.md:35 wording -> candidates for S2-026 / next ds patch",
+          "AC15 partial: 4 edits inside owned files but outside sub-scope parentheticals (tokens.md header/contents/§11, home README title, page viewer.md §8 CR-1 row, new measure tool) - reviewer to judge"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -3984,7 +3993,8 @@
         "R-059",
         "R-062",
         "PD-022"
-      ]
+      ],
+      "artifact_version": "25ffa39"
     },
     {
       "id": "S2-025",
