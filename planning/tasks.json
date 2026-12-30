@@ -3953,8 +3953,16 @@
       "security": "n/a (build-time script and a component prop contract; no new input surface).",
       "accessibility": "Empty alt only when explicitly flagged decorative (WCAG 2.2 SC 1.1.1); informative images can no longer ship with alt=\"\" by accident.",
       "performance": "The budget gate counts CSS background images toward the ADR-0014 route budgets; no runtime cost.",
-      "evidence": {},
-      "status": "in_progress",
+      "evidence": {
+        "commits": [
+          "7ed192d",
+          "c54554e"
+        ],
+        "notes": [
+          "Merged at c54554e. Orchestrator: lint 0, check 0 errors, build 0 budgets PASS, vitest 867/867"
+        ]
+      },
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -3968,7 +3976,8 @@
         "QA-S2-002-01 DEF-S2-002-01",
         "QA-S2-006-01 DEF-S2-006-01, DEF-S2-006-02",
         "PD-019"
-      ]
+      ],
+      "artifact_version": "c54554e"
     },
     {
       "id": "S3-001",
