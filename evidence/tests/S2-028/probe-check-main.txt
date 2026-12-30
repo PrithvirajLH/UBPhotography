@@ -1,0 +1,11 @@
+
+> ub-photography@0.0.0 check
+> astro check
+
+[2m00:28:04[22m [34m[types][39m Generated [2m107ms[22m
+[2m00:28:04[22m [34m[check][39m Getting diagnostics for Astro files in C:\Users\user\Downloads\ubPhoto...
+Result (156 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+

@@ -1,0 +1,76 @@
+[2mDefault inspector port 9229 not available, using 9232 instead
+[22m
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w
+
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.com؜" 2ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@exa᠎mple.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@exam⁦ple.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@exam ple.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on " a@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@EXAMPLE.COM" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "A@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@xn--bcher-kva.example" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@bücher.example" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@İ.example" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@ex­ample.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.c" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.123" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@1.2.3.4" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@[::1]" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a b@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@exa mple.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a\tb@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.com\n" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@Ａ.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example。com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a‍@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "o'brien@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@-a.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@a-.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example..com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@com." 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "mailto:a@example.com" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.com?x=1" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.com#f" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.com%0d" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "<a@example.com>" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.com ,b@c.de" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > code-point sweep 0..0x2FFF in local and domain positions agrees 95ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > non-string inputs are rejected by the registry without throwing 0ms
+stdout | tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > percent-encoded forms: report acceptance (ruling evidence)
+ENCODED {"%D8%9C":true,"%E1%A0%8E":true,"%E2%80%AE":true,"%00":true,"%0A":true}
+
+stdout | tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 seed emails through the registry Email field > every email-keyed string in the seed passes Email.parse unchanged
+SEED_EMAILS ["placeholder@example.invalid"]
+
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > normalisation is idempotent 1ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com/a؜b" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com/a᠎b" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://exa᠎mple.com/" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://exa؜mple.com/" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com/?q=؜" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com/#᠎" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com/؜" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com᠎/" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://؜example.com/" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://user:᠎@example.com/" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "mailto:a@example.com؜" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "tel:+911234567890᠎" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com/a‮b" 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > percent-encoded forms: report acceptance (ruling evidence) 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > ordinary urls still accepted 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 legal body > literals 0ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 legal body > 100 blocks ok, 101 rejected, 20000 chars ok, 20001 rejected 3ms
+ ✓ tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 seed emails through the registry Email field > every email-keyed string in the seed passes Email.parse unchanged 1ms
+
+ Test Files  1 passed (1)
+      Tests  59 passed (59)
+   Start at  00:27:58
+   Duration  597ms (transform 53%, tests 24%, import 19%, setup 3%, worker 1%)
+

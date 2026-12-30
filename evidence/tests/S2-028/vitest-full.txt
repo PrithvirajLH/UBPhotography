@@ -1,0 +1,21 @@
+Default inspector port 9229 not available, using 9231 instead
+
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w
+
+12:25:05 AM [vite] (ssr) Failed to load source map for C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w/node_modules/typescript/lib/typescript.js.
+Error: An error occurred while trying to read the map file at typescript.js.map
+Error: ENOENT: no such file or directory, open 'C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa028-r9d4w\node_modules\typescript\lib\typescript.js.map'
+    at Object.readFileSync (node:fs:627:20)
+    at file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w/node_modules/vite/dist/node/chunks/node.js:19199:15
+    at readFromFileMap (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w/node_modules/vite/dist/node/chunks/node.js:18946:13)
+    at exports.fromMapFileComment (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w/node_modules/vite/dist/node/chunks/node.js:19041:12)
+    at exports.fromMapFileSource (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w/node_modules/vite/dist/node/chunks/node.js:19052:22)
+    at extractSourcemapFromFile (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w/node_modules/vite/dist/node/chunks/node.js:19185:87)
+    at loadAndTransform (file:///C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w/node_modules/vite/dist/node/chunks/node.js:19334:22)
+
+ Test Files  40 passed (40)
+      Tests  1259 passed (1259)
+   Start at  00:25:04
+   Duration  10.05s (transform 47%, tests 42%, import 9%, setup 2%)
+

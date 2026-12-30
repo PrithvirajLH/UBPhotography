@@ -1,0 +1,11 @@
+
+> ub-photography@0.0.0 check
+> astro check
+
+00:25:18 [types] Generated 114ms
+00:25:18 [check] Getting diagnostics for Astro files in C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa028-r9d4w...
+Result (142 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+

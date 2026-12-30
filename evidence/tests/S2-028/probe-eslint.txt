@@ -1,0 +1,7 @@
+
+C:\Users\user\Downloads\ubPhoto\tests\qa\s2-003\browser-checks.mjs
+  86:32  error  insertAdjacentHTML: Raw HTML injection is banned (ADR-0010/0015). Render rich text from the AST via src/lib/richtext  no-restricted-syntax
+
+✖ 1 problem (1 error, 0 warnings)
+
+eslint exit 1

@@ -1,0 +1,4 @@
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > finds the seed email(s) and validates each with validateEmail 3ms
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the built snapshots carry only validateEmail-clean addresses too 43ms
+ ✓ tests/unit/seed/emails.test.ts > PD-023 / DEF-S2-021-03: every seed email passes the S2-005 validateEmail directly > the checker can fail: a non-canonical or display-name address is detected 1ms
+      Tests  3 passed (3)

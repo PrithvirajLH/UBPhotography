@@ -1,0 +1,380 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w
+
+ ❯ tests/unit/content/email-parity.test.ts (38 tests | 20 failed) 14ms
+   ❯ registry Email parity with validateEmail (38)
+     × agrees on accept/reject and normalised value: bidi U+202E (QA) 4ms
+     × agrees on accept/reject and normalised value: zero width U+200B (QA) 1ms
+     × agrees on accept/reject and normalised value: leading NUL (QA) 0ms
+     × agrees on accept/reject and normalised value: trailing NEL U+0085 (QA) 0ms
+     × agrees on accept/reject and normalised value: double dot domain (QA) 0ms
+     × agrees on accept/reject and normalised value: trailing dot (QA) 0ms
+     × agrees on accept/reject and normalised value: IP literal (QA) 0ms
+     × agrees on accept/reject and normalised value: leading dot local 0ms
+     × agrees on accept/reject and normalised value: double dot local 0ms
+     × agrees on accept/reject and normalised value: hyphen label start 0ms
+     × agrees on accept/reject and normalised value: percent 0ms
+     × rejects QA repro bidi U+202E 0ms
+     × rejects QA repro zero width U+200B 0ms
+     × rejects QA repro leading NUL 0ms
+     × rejects QA repro trailing U+0085 0ms
+     × rejects QA repro a@b..co 0ms
+     × rejects QA repro trailing dot 0ms
+     × rejects QA repro [1.2.3.4] 0ms
+     × kills a mutant that bypasses validateEmail (legacy regex grammar disagrees on the table) 1ms
+     × source calls validateEmail and holds no email regex of its own 1ms
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts (58 tests | 11 failed) 20ms
+   ❯ QA S2-028 email parity (independent inputs) (41)
+     × agrees on "a@exam⁦ple.com" 4ms
+     × agrees on "a‍@example.com" 0ms
+     × agrees on "o'brien@example.com" 0ms
+     × agrees on "a@-a.com" 0ms
+     × agrees on "a@a-.com" 0ms
+     × agrees on "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com" 0ms
+     × agrees on "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com" 0ms
+     × agrees on "a@example..com" 0ms
+     × agrees on "a@example.com#f" 0ms
+     × agrees on "a@example.com%0d" 0ms
+     × code-point sweep 0..0x2FFF in local and domain positions agrees 0ms
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  31 failed | 327 passed (358)
+   Start at  00:26:23
+   Duration  653ms (transform 58%, import 28%, tests 7%, setup 6%, worker 1%)
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: bidi U+202E (QA)
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: zero width U+200B (QA)
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: leading NUL (QA)
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: trailing NEL U+0085 (QA)
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: double dot domain (QA)
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: trailing dot (QA)
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: IP literal (QA)
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: leading dot local
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: double dot local
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: hyphen label start
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > agrees on accept/reject and normalised value: percent
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/email-parity.test.ts:62:25
+     60|     const lib = validateEmail(input);
+     61|     const reg = Email.safeParse(input);
+     62|     expect(reg.success).toBe(lib.ok);
+       |                         ^
+     63|     if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     64|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > rejects QA repro bidi U+202E
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > rejects QA repro zero width U+200B
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > rejects QA repro leading NUL
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > rejects QA repro trailing U+0085
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > rejects QA repro a@b..co
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > rejects QA repro trailing dot
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > rejects QA repro [1.2.3.4]
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/content/email-parity.test.ts:76:44
+     74|   ])('rejects QA repro %s', (_n, input) => {
+     75|     expect(validateEmail(input).ok).toBe(false);
+     76|     expect(Email.safeParse(input).success).toBe(false);
+       |                                            ^
+     77|   });
+     78|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > kills a mutant that bypasses validateEmail (legacy regex grammar disagrees on the table)
+AssertionError: expected [ 'bidi U+202E (QA)', …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "bidi U+202E (QA)",
++   "zero width U+200B (QA)",
++   "leading NUL (QA)",
++   "trailing NEL U+0085 (QA)",
++   "double dot domain (QA)",
++   "trailing dot (QA)",
++   "IP literal (QA)",
++   "leading dot local",
++   "double dot local",
++   "hyphen label start",
++   "percent",
++ ]
+
+ ❯ tests/unit/content/email-parity.test.ts:84:40
+     82|
+     83|   it('kills a mutant that bypasses validateEmail (legacy regex grammar…
+     84|     expect(disagreements(viaRegistry)).toEqual([]);
+       |                                        ^
+     85|     const legacy: Parse = (s) => {
+     86|       const t = s.trim();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  tests/unit/content/email-parity.test.ts > registry Email parity with validateEmail > source calls validateEmail and holds no email regex of its own
+AssertionError: expected 'export const Email = tag(\n  z\n    .…' not to match /\/\^|\.test\(|n…/\^|\.test\(|new RegExp
+
+- Expected:
+/\/\^|\.test\(|new RegExp/
+
++ Received:
+"export const Email = tag(
+  z
+    .string()
+    .check(
+      z.overwrite((s) => {
+        const r = validateEmail(s);
+        return r.ok ? r.email : s;
+      }),
+    )
+    .refine((s) => s.length <= 254 && /^[^\\s@<>?&,;\"]+@[^\\s@<>?&,;\"]+\\.[^\\s@<>?&,;\"]+$/.test(s), {
+      message: 'Must be a single plain email address',
+    }),
+  { class: 'S-EMAIL', max: 254 },
+);
+
+"
+
+ ❯ tests/unit/content/email-parity.test.ts:101:23
+     99|     const block = src.slice(a, src.indexOf('/** 2.18 DateOnly'));
+    100|     expect(block).toContain('validateEmail(');
+    101|     expect(block).not.toMatch(/\/\^|\.test\(|new RegExp/);
+       |                       ^
+    102|   });
+    103| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@exam⁦ple.com"
+AssertionError: "a@exam⁦ple.com": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a‍@example.com"
+AssertionError: "a‍@example.com": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "o'brien@example.com"
+AssertionError: "o'brien@example.com": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@-a.com"
+AssertionError: "a@-a.com": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@a-.com"
+AssertionError: "a@a-.com": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com"
+AssertionError: "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+AssertionError: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example..com"
+AssertionError: "a@example..com": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.com#f"
+AssertionError: "a@example.com#f": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > agrees on "a@example.com%0d"
+AssertionError: "a@example.com%0d": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ agree tests/unit/qa-probes/s2-028.probe.test.ts:14:42
+     12|   const lib = validateEmail(s);
+     13|   const reg = Email.safeParse(s);
+     14|   expect(reg.success, JSON.stringify(s)).toBe(lib.ok);
+       |                                          ^
+     15|   if (lib.ok && reg.success) expect(reg.data).toBe(lib.email);
+     16| };
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:27:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 email parity (independent inputs) > code-point sweep 0..0x2FFF in local and domain positions agrees
+Error: disagree U+0 "a\u0000b@example.com"
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:36:96
+     34|         const lib = validateEmail(s);
+     35|         const reg = Email.safeParse(s);
+     36|         if (reg.success !== lib.ok || (lib.ok && reg.success && reg.da…
+       |                                                                                                ^
+     37|       }
+     38|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+

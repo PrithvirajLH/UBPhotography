@@ -1,0 +1,111 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa028-r9d4w
+
+ ❯ tests/unit/sanitise/url.test.ts (69 tests | 4 failed) 18ms
+   ❯ DEF-S2-021-02: U+061C and U+180E are rejected, not dropped (7)
+     × rejects U+180E raw in path 3ms
+     × rejects U+180E raw in host 3ms
+     × rejects the raw character instead of letting the URL parser percent-encode it 0ms
+     × rejects raw U+061C / U+180E with the forbidden-character reason (not silently normalised) 2ms
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts (58 tests | 4 failed) 144ms
+   ❯ QA S2-028 URL code points (15)
+     × rejects raw "https://example.com/a᠎b" 5ms
+     × rejects raw "https://exa᠎mple.com/" 4ms
+     × rejects raw "https://example.com/#᠎" 0ms
+     × rejects raw "https://example.com᠎/" 0ms
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  8 failed | 350 passed (358)
+   Start at  00:27:01
+   Duration  857ms (transform 57%, import 24%, tests 13%, setup 6%, worker 1%)
+
+[2mDefault inspector port 9229 not available, using 9232 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com/a᠎b"
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://exa᠎mple.com/"
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com/#᠎"
+ FAIL  tests/unit/qa-probes/s2-028.probe.test.ts > QA S2-028 URL code points > rejects raw "https://example.com᠎/"
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/qa-probes/s2-028.probe.test.ts:59:18
+     57|   it.each(bad)('rejects raw %j', (u) => {
+     58|     const r = validateUrl(u);
+     59|     expect(r.ok).toBe(false);
+       |                  ^
+     60|   });
+     61|   it('percent-encoded forms: report acceptance (ruling evidence)', () …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/sanitise/url.test.ts > DEF-S2-021-02: U+061C and U+180E are rejected, not dropped > rejects U+180E raw in path
+ FAIL  tests/unit/sanitise/url.test.ts > DEF-S2-021-02: U+061C and U+180E are rejected, not dropped > rejects U+180E raw in host
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/sanitise/url.test.ts:117:18
+    115|   ])('rejects %s', (_name, u) => {
+    116|     const r = validateUrl(u);
+    117|     expect(r.ok).toBe(false);
+       |                  ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/sanitise/url.test.ts > DEF-S2-021-02: U+061C and U+180E are rejected, not dropped > rejects the raw character instead of letting the URL parser percent-encode it
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/sanitise/url.test.ts:125:60
+    123|     expect(new URL('https://example.com/a\u180Eb').pathname).toBe('/a%…
+    124|     expect(validateUrl('https://example.com/a\u061Cb').ok).toBe(false);
+    125|     expect(validateUrl('https://example.com/a\u180Eb').ok).toBe(false);
+       |                                                            ^
+    126|   });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/unit/sanitise/url.test.ts > DEF-S2-021-02: U+061C and U+180E are rejected, not dropped > rejects raw U+061C / U+180E with the forbidden-character reason (not silently normalised)
+AssertionError: expected { ok: true, kind: 'https', …(1) } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": StringContaining "control, bidi",
++   "href": "https://example.com/a%E1%A0%8Eb",
++   "kind": "https",
++   "ok": true,
+  }
+
+ ❯ tests/unit/sanitise/url.test.ts:135:17
+    133|     for (const ch of ['\u061C', '\u180E']) {
+    134|       const r = validateUrl(`https://example.com/a${ch}b`);
+    135|       expect(r).toEqual({ ok: false, reason: expect.stringContaining('…
+       |                 ^
+    136|     }
+    137|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

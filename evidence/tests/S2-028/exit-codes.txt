@@ -1,0 +1,5 @@
+vitest exit 0
+lint exit 0
+check exit 0
+probe exit 1
+probe exit 0

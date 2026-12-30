@@ -1,0 +1,52 @@
+[
+ {
+  "name": "M1-restore-regex",
+  "applied": true,
+  "exit": 1,
+  "failed": 31,
+  "killed": true
+ },
+ {
+  "name": "M2-always-accept",
+  "applied": true,
+  "exit": 1,
+  "failed": 52,
+  "killed": true
+ },
+ {
+  "name": "M3-skip-overwrite",
+  "applied": true,
+  "exit": 1,
+  "failed": 11,
+  "killed": true
+ },
+ {
+  "name": "M4-regex-and-legacy-lowercase",
+  "applied": true,
+  "exit": 1,
+  "failed": 36,
+  "killed": true
+ },
+ {
+  "name": "M5-drop-U+061C",
+  "applied": true,
+  "exit": 1,
+  "failed": 6,
+  "killed": true
+ },
+ {
+  "name": "M6-drop-U+180E",
+  "applied": true,
+  "exit": 1,
+  "failed": 8,
+  "killed": true
+ },
+ {
+  "name": "M7-legal-120-30000",
+  "applied": true,
+  "exit": 1,
+  "failed": 2,
+  "killed": true
+ }
+]
+src dirty after restore: ""
