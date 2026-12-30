@@ -1,0 +1,113 @@
+{
+  "schema": "ubstudio.review/v1",
+  "id": "REV-S2-014-02",
+  "type": "creative_review",
+  "task_id": "S2-014",
+  "artifact": "design/ui/pages/{work,collection,project,films}/, design/ui/sections/{work.index,collection.projects,films.index,text.block,story.media,gallery.grid,film.feature,project.credits,project.next}.md, design/ui/sections/README.md §4/§5, design/prototypes/ui-portfolio/ (ui-portfolio-v1.1; served from git archive ee1437d on 127.0.0.1:4189, stopped by PID after review)",
+  "artifact_version": "ee1437d",
+  "reviewer": "creative-reviewer",
+  "reviewed_at": "2026-12-30T18:30:00Z",
+  "evidence_inspected": [
+    "evidence/screenshots/S2-014/attempt2/review-measure-a.json (full-bleed 6 sizes x 3 prints, DPR file choice, viewer film 4 sizes, film error x4, compact cap x3, films pill x5, grids, watermark)",
+    "evidence/screenshots/S2-014/attempt2/review-measure-c.json (overflow 19 pages x 9 widths; weights DPR 1 and 2.75)",
+    "evidence/screenshots/S2-014/attempt2/review-measure-d.json (chip bar, chapter jump auto/reduce, slideshow, viewer open/close focus, contact sheet)",
+    "evidence/screenshots/S2-014/attempt2/fullbleed-s-sangeet-{320x568,390x844,768x1024,1024x768,1440x900,1920x1080}.png",
+    "evidence/screenshots/S2-014/attempt2/fullbleed-m1p-{320x568,390x844,768x1024,1024x768,1440x900,1920x1080}.png",
+    "evidence/screenshots/S2-014/attempt2/viewer-film-{poster,loading,playing}-{320x568,390x844,768x1024,1440x900}.png",
+    "evidence/screenshots/S2-014/attempt2/film-error-focus-{films,project}-390.png",
+    "evidence/screenshots/S2-014/attempt2/viewer-compact-{844x390,740x360,667x375}.png",
+    "evidence/screenshots/S2-014/attempt2/viewer-compact-844x390-more-focus.png",
+    "evidence/screenshots/S2-014/attempt2/films-top-{390x844,1024x768,1280x800,1440x900,1920x1080}.png",
+    "evidence/screenshots/S2-014/attempt2/films-feature-playing-{1024x768,1440x900}.png",
+    "evidence/screenshots/S2-014/attempt2/collection-grid-{390,768,1024,1440,1920}.png",
+    "evidence/screenshots/S2-014/attempt2/collection-full-{390,1440}.png",
+    "evidence/screenshots/S2-014/attempt2/s-collection-projects-1440.png",
+    "evidence/screenshots/S2-014/attempt2/wm-1080-full.png",
+    "evidence/screenshots/S2-014/attempt2/wm-1920-full.png",
+    "evidence/screenshots/S2-014/attempt2/project-chapter-jump-reduce-390.png",
+    "evidence/screenshots/S2-014/attempt2/contact-sheet-project-390.png",
+    "evidence/screenshots/S2-014/attempt2/probe-a.mjs, probe-b.mjs, probe-c.mjs, probe-d.mjs (reviewer scripts, Playwright 1.66.0 Chromium)",
+    "git diff 4625b7b ee1437d (design/ui/pages, design/ui/sections, design/prototypes/ui-portfolio); git show --stat ee1437d (only owned paths touched)",
+    "design/ui/pages/project/viewer.md v1.1, design/ui/pages/films/player-states.md v1.1, design/ui/sections/story.media.md v1.1, collection.projects.md v1.1, films.index.md v1.1, work.index.md, design/ui/sections/README.md §4",
+    "design/motion/portfolio.md at ee1437d (committed; §0.3, §2.1, V7, §4 F1-F7), not the uncommitted S2-023 working-tree edits",
+    "evidence/reviews/REV-S2-014-01.md/.json"
+  ],
+  "applicable_categories": [
+    "original_art_direction",
+    "photographic_storytelling",
+    "mobile_ux",
+    "motion_craftsmanship",
+    "accessibility",
+    "client_conversion"
+  ],
+  "excluded_categories": {
+    "admin_usability": "No admin surface in S2-014 (public S3 page designs)."
+  },
+  "scores": {
+    "original_art_direction": { "score": 19, "max": 20, "notes": "D1 Salon carried coherently. Full-bleed now gives the story its breath (1050x700 print on the wall at 1440, edge-to-edge 366x244 at 390), and 4-item collections hang 2x2 instead of leaving an orphan. -1: a height-capped portrait full-bleed sits centred while its wall label stays on cols 4-10, so label and print do not share an edge at >= 1024 (DEF-12)." },
+    "photographic_storytelling": { "score": 19, "max": 20, "notes": "The Sangeet climax is now the largest image in the story at every width (366 vs 326 inset at 390; 1050 vs 624 at 1440), whole frame, 0 crop (rendered ratio 1.5006 = intrinsic). Portrait whole frame specimen narrows correctly to the height cap. Collection intro now speaks about landscape work. -1 for the portrait label alignment noted above." },
+    "mobile_ux": { "score": 19, "max": 20, "notes": "0/171 overflow. Viewer film pill and the 148 px controls group stay between Prev and Next at 320 and 390. Compact caption no longer runs under More at 844x390, 740x360 or 667x375. Chip bar 54/110, jump lands at 126. -1: in the viewer a playing film has no seek, time or mute on a phone (DEF-11)." },
+    "motion_craftsmanship": { "score": 14, "max": 15, "notes": "F2 (static disc, no live region), F3 (instant swap, conditional focus to Pause), F4 (error below the poster, polite region) and V7 (step away re-renders the slot; the film item pauses a slideshow) now all behave as the approved portfolio.md says. Reduced-motion jump is instant. -1: judged from stills and behaviour, not frame recordings (labelled assumption, as in attempt 1)." },
+    "accessibility": { "score": 9, "max": 10, "notes": "Film error focus now moves to Try again by keyboard and pointer on both pages, with a visible 3 px ring; 'could not be played' wording; polite region present from load and cleared on retry. Viewer film group is role=group 'Film controls', 44x44 targets, aria-pressed on Captions, Tab order matches CR-7. -1: viewer film has no keyboard seek or mute, and no defined place for caption cues (DEF-11)." },
+    "client_conversion": { "score": 10, "max": 10, "notes": "The films feature Play pill now sits in the first viewport at 1024x768, 1280x800, 1440x900 (y 525-581) and 1920x1080, beside the poster and never on it. Contact sheet reachable after scrolling in 2 taps (rows at y 393-663 at 390x844)." }
+  },
+  "normalization": "sum(score)/sum(max) over applicable categories x 100, 1 decimal",
+  "score_sum": 90,
+  "max_sum": 95,
+  "overall_score": 94.7,
+  "verdict": "APPROVED",
+  "acceptance_criteria": [
+    { "ac": 1, "text": "Every layout variant at every breakpoint, 390 first", "status": "met", "evidence": "story.media.md §2 full-bleed table now matches the prototype at all 6 sizes (review-measure-a.json fullbleed); other variants unchanged from attempt 1 (met)." },
+    { "ac": 2, "text": "Gallery viewer: swipe, keys, Escape, close, focus trap/return, captions, zoom", "status": "met", "evidence": "Regression: open focus Close, Escape returns focus to the tile (review-measure-d.json); native modal dialog confirmed (probe-b)." },
+    { "ac": 3, "text": "Film states incl. error; no autoplay", "status": "met (medium DEF-11 on the viewer film playing state)", "evidence": "Error focus to Try again x4; F2/F3 behaviour; viewer loading/playing drawn at 320/390/768/1440." },
+    { "ac": 4, "text": "Contact <= 2 taps; inline CTA on stories", "status": "met", "evidence": "Contact sheet rows WhatsApp/Call/Send an inquiry/Email at y 393/490/587/663 after scrolling project.html at 390." },
+    { "ac": 5, "text": "Weight <= 900 KB with image counts", "status": "met", "evidence": "Reproduced to the byte at DPR 2.75: work 732,540 (6), collection 690,678 (5), project 879,279 (11), films 608,735 (6); DPR 1 also matches." },
+    { "ac": 6, "text": "Creative review APPROVED >= 90", "status": "met", "evidence": "This review, 94.7, no open critical/high." },
+    { "ac": 7, "text": "UD-004 F1 chip bar", "status": "met", "evidence": "54 px bar at y 56, header+bar 110, jump lands 126 in auto and reduce; attempt-1 ring/2/12/40-char checks unchanged code." },
+    { "ac": 8, "text": "UD-004 F4 slideshow toggle", "status": "met", "evidence": "96x44, 'Pause slideshow' while playing, 'Play slideshow' + Next aria-disabled at end; reaching the film pauses with 'Slideshow paused at a film'." },
+    { "ac": 9, "text": "UD-004 F5 watermark", "status": "met", "evidence": "wm-1080 and wm-1920 each show 6 figures (3 photos x bottom-right/bottom-left); mark legible, clear of subjects." },
+    { "ac": 10, "text": "DA-6 caption reservation", "status": "met", "evidence": "R 66 compact, 102 portrait, side column at 1440 unchanged; compact More band fixed." },
+    { "ac": 11, "text": "REV-S2-020-01 ruling 4", "status": "met", "evidence": "viewer.md matches §4.1 (attempt 1); README §4 now lists chips (wrap, never truncate) and the collapsed viewer caption as the bounded exceptions; §5 deferral note removed." }
+  ],
+  "attempt1_defects": [
+    { "id": "DEF-S2-014-01", "status": "verified", "note": "Landscape 296x197 / 366x244 / 736x491 / 852x568 / 1050x700 / 1308x872 at 320/390/768/1024/1440/1920; portrait 245x368 / 366x549 / 549x824 / 379x568 / 467x700 / 587x880; rendered ratio = 1280/853 and 1280/1920 everywhere, all within 100vh-200. DPR 2.75 at 390 fetches 828 w; layout width comes from CSS." },
+    { "id": "DEF-S2-014-02", "status": "verified", "note": "Focus on Try again (keyboard and pointer, films and project); text 'could not be played'; retry returns focus to the pill and clears the status." },
+    { "id": "DEF-S2-014-03", "status": "verified", "note": "Pill 168/186/193 px and playing group 148 px stay clear of Prev/Next at 320/390; loading and playing drawn; step away restores the slot." },
+    { "id": "DEF-S2-014-04", "status": "verified", "note": "README §4 rewritten per ruling 4; §5 deferral note removed." },
+    { "id": "DEF-S2-014-05", "status": "verified", "note": "player-states §3: loading announces nothing (F2); error in a polite region (F4); ended silent (F4). Prototype status region is empty during loading." },
+    { "id": "DEF-S2-014-06", "status": "designer part verified; defect remains open", "note": "viewer.md §1/§4 marked 'pending CR-1; fallback poster centre'. The portfolio.md amendment (S2-023) and component viewer.md §2 (S2-024) are not part of this artifact." },
+    { "id": "DEF-S2-014-07", "status": "verified", "note": "Caption text box ends at 720 vs More left 772 at 844x390 (12 px clear at 740x360 and 667x375); ellipsis visible; tag untruncated." },
+    { "id": "DEF-S2-014-08", "status": "verified", "note": "Pill at y 525-581 at 1440x900, in the first viewport at 1024-1920, never on the poster." },
+    { "id": "DEF-S2-014-09", "status": "verified", "note": "Intro is landscape copy; 4 cards hang 2x2 at 1024/1440/1920. Prototype spans cols 1-12 at 1024 (DEF-14)." },
+    { "id": "DEF-S2-014-10", "status": "verified", "note": "6 figures per page." }
+  ],
+  "rulings": [
+    "Claims checked independently: overflow 0/171 and all 8 weights reproduced exactly; DEF-07 figure: the caption's content box ends at x 720 at 844x390 (designer says <= 717; both are clear of More at 772).",
+    "CR-2, CR-3, CR-4 and CR-7 are applied within the designer's own files only; the design-system component edits stay routed to S2-024.",
+    "The check-tokens FAIL on design/motion/ while S2-023 is in flight (PD-019) is not an S2-014 defect.",
+    "Viewer film playing group vs F1-F6: consistent with F3 (instant, conditional focus to Pause), F5 (no auto-hide, nothing over the picture) and V7. It is incomplete against player-states §2/§3 (DEF-11)."
+  ],
+  "observations": [
+    "Assumption: motion judged from behaviour and stills, not frame recordings.",
+    "At 1440 DPR 2 the full-bleed takes the 1280 w file for a 1050 px print (0.61 file px per device px); the production ladder adds 1920 w per story.media.md §2. Prototype limit, not a defect.",
+    "When the films feature plays at >= 1024, the pill column empties and the bar lands under the poster; focus moving to Pause scrolls it into view. This is accepted as a visitor action."
+  ],
+  "defects": [
+    { "id": "DEF-S2-014-01", "severity": "high", "status": "resolved", "location": "portfolio.css .sm-wide; project.html #s-sangeet; s-story-media.html #m1/#m1p", "description": "Full-bleed cropped to 4:5 (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-02", "severity": "medium", "status": "resolved", "location": "films/project ?filmfail=1", "description": "Error focus dropped to body (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-03", "severity": "medium", "status": "resolved", "location": "viewer film item", "description": "Pressed pill covered Prev/Next (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-04", "severity": "medium", "status": "resolved", "location": "sections/README.md §4", "description": "Ruling 4 not applied (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-05", "severity": "medium", "status": "resolved", "location": "player-states.md §3", "description": "Politeness contradicted F2/F4 (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-06", "severity": "medium", "status": "open", "location": "design/motion/portfolio.md §2.1/V7 (S2-023) and design/design-system/components/viewer.md §2 (S2-024) vs page viewer.md §4", "description": "CR-1 is accepted on merit; the page spec is now correctly marked conditional, but the approved motion and component specs still put the pill on the poster.", "required_correction": "Position-only amendment to portfolio.md with creative re-review (S2-023); component viewer.md §2 update (S2-024); planner gates S3-011 on both. Fallback: poster centre.", "responsible_agent": "motion-designer" },
+    { "id": "DEF-S2-014-07", "severity": "low", "status": "resolved", "location": "compact cap 844x390", "description": "More overlapped the caption (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-08", "severity": "low", "status": "resolved", "location": "films.html 1440x900", "description": "Play pill at the fold (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-09", "severity": "low", "status": "resolved", "location": "collection.html", "description": "Wrong intro copy; orphan card (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-10", "severity": "low", "status": "resolved", "location": "wm-1080/1920", "description": "Missing bottom-left variants (attempt 1).", "required_correction": "Done at ee1437d.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-11", "severity": "medium", "status": "open", "location": "design/ui/pages/project/viewer.md §4 'States (DEF-03)'; design/ui/pages/films/player-states.md §7; prototype project.html?viewer=g-reception:8&vfilm=playing at 320x568, 390x844, 1440x900 (viewer-film-playing-*.png)", "description": "The playing state of a film in the viewer has only Pause/Play, Captions and Full screen. Compared with the film player's own anatomy (player-states §2/§3: Seek slider with aria-valuetext, elapsed/total time, Mute, caption band), the viewer film has no seek (keyboard users cannot move through a film without going full screen), no time and no mute. The spec does not say where caption cues render, given that the caption reservation already holds the photo caption and cues may never go over the picture. It also defines no ended or error state for the viewer film, says nothing of what the toolbar slideshow toggle (visible word 'Play') does while a film plays beside the film's own Pause, and draws no controls for the CR-1 fallback (pill on the poster).", "required_correction": "Complete player-states §7 and viewer.md §4. (a) Add Seek (or state and justify a reduced set) with time and Mute, fitting 320 without covering Prev/Next. A second row may take space from the photo area only if the photo-area constancy rule is kept per item. (b) Say where cues render, never over the picture. (c) Add ended and error rows, following F4. (d) State the slideshow toggle's behaviour while a film plays (for example aria-disabled, or it pauses the film). (e) Give the fallback layout if CR-1 fails. Capture 320/390/1440.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-12", "severity": "low", "status": "open", "location": "s-story-media.html #m1p at 1024x768 and 1440x900 (fullbleed-m1p-1440x900.png); story.media.md §2", "description": "A height-capped portrait full-bleed narrows and centres (mat x 469-972 at 1440), but its wall label stays on cols 4-10 (x 390), so the label starts 79 px left of the print. At 1024 the gap is 19 px. Label and print share no edge.", "required_correction": "Specify label alignment for narrowed full-bleed prints (for example, align the label to the print's left edge, or centre both), and apply it in the prototype.", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-13", "severity": "low", "status": "open", "location": "films.html at 1024x768 (films-top-1024x768.png); films.index.md §2", "description": "The label column is taller than the poster, so the Play pill top (y 380) sits 11 px above the poster mat's top edge (y 391) and reads as floating.", "required_correction": "Keep the pill at or below the poster top at 1024 (for example, top-align the column, or move the credit after Read the story).", "responsible_agent": "ui-ux-designer" },
+    { "id": "DEF-S2-014-14", "severity": "low", "status": "open", "location": "collection.html .cards--grid at 1024x768 (collection-grid-1024.png) vs collection.projects.md §2", "description": "The spec says a 2- or 4-item grid hangs in cols 2-11. At 1024 the max-width (10/12 of container max) exceeds the viewport, so the cards span cols 1-12 (x 48-976). At 1440 it is correct (x 160-1280).", "required_correction": "Make the 2-up width relative to the current container (cols 2-11 at every width >= 1024), or amend the spec to say cols 1-12 at 1024.", "responsible_agent": "ui-ux-designer" }
+  ],
+  "re_review_requirements": "Approval binds to ee1437d only. Any later change to the S2-014 files needs re-review. DEF-S2-014-11 (medium) must be fixed before S3-011/S3-012 build the viewer film: give the planner a re-review of player-states §7 and viewer.md §4 with captures at 320/390/1440. DEF-06 closes when the S2-023 amendment passes creative re-review and S2-024 updates component viewer.md §2. Lows DEF-12..14 may be fixed with DEF-11 or scheduled.",
+  "report": "evidence/reviews/REV-S2-014-02.md"
+}

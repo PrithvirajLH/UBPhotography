@@ -1,0 +1,120 @@
+{
+ "overflow": {
+  "checks": 171,
+  "fail": []
+ },
+ "weight": {
+  "work@1": {
+   "tot": 300547,
+   "img": 86370,
+   "n": 6,
+   "imgs": [
+    "wedding-hands-held-ceremony-4x5-320.jpg",
+    "event-prayer-candles-4x5-320.jpg",
+    "architecture-jal-mahal-jaipur-4x5-320.jpg",
+    "wedding-rings-succulent-4x5-320.jpg",
+    "landscape-gurudongmar-lake-peaks-4x5-320.jpg",
+    "product-spices-flatlay-dark-4x5-320.jpg"
+   ]
+  },
+  "collection@1": {
+   "tot": 286259,
+   "img": 72244,
+   "n": 5,
+   "imgs": [
+    "landscape-tea-hill-munnar-4x5-320.jpg",
+    "landscape-gurudongmar-lake-peaks-4x5-320.jpg",
+    "landscape-chandrashila-stone-hut-4x5-320.jpg",
+    "landscape-desert-dunes-blue-sky-4x5-320.jpg",
+    "landscape-coastal-town-sepia-sky-4x5-320.jpg"
+   ]
+  },
+  "project@1": {
+   "tot": 428397,
+   "img": 187836,
+   "n": 11,
+   "imgs": [
+    "wedding-hands-held-ceremony-4x5-320.jpg",
+    "product-spices-flatlay-dark-4x5-320.jpg",
+    "wedding-mehndi-hands-ritual-plate-4x5-320.jpg",
+    "wedding-floral-wreath-fence-4x5-320.jpg",
+    "event-paper-lanterns-canopy-640.jpg",
+    "event-sparkler-sparks-dark-4x5-320.jpg",
+    "event-lamp-flame-dark-4x5-320.jpg",
+    "texture-dark-leaves-4x5-320.jpg",
+    "texture-submerged-wood-4x5-320.jpg",
+    "product-wire-wrapped-pendant-4x5-320.jpg",
+    "event-firework-burst-night-16x9-640.jpg"
+   ]
+  },
+  "films@1": {
+   "tot": 401573,
+   "img": 195017,
+   "n": 6,
+   "imgs": [
+    "wedding-hands-held-ceremony-16x9-640.jpg",
+    "landscape-gurudongmar-lake-peaks-16x9-640.jpg",
+    "event-paper-lanterns-canopy-16x9-640.jpg",
+    "architecture-jal-mahal-jaipur-16x9-640.jpg",
+    "event-firework-burst-night-16x9-640.jpg",
+    "landscape-clouds-over-forest-hills-16x9-640.jpg"
+   ]
+  },
+  "work@2.75": {
+   "tot": 732540,
+   "img": 518363,
+   "n": 6,
+   "imgs": [
+    "wedding-hands-held-ceremony-4x5-828.jpg",
+    "event-prayer-candles-4x5-828.jpg",
+    "architecture-jal-mahal-jaipur-4x5-828.jpg",
+    "landscape-gurudongmar-lake-peaks-4x5-828.jpg",
+    "product-spices-flatlay-dark-4x5-828.jpg",
+    "wedding-rings-succulent-4x5-828.jpg"
+   ]
+  },
+  "collection@2.75": {
+   "tot": 690678,
+   "img": 476663,
+   "n": 5,
+   "imgs": [
+    "landscape-tea-hill-munnar-4x5-828.jpg",
+    "landscape-chandrashila-stone-hut-4x5-828.jpg",
+    "landscape-desert-dunes-blue-sky-4x5-828.jpg",
+    "landscape-gurudongmar-lake-peaks-4x5-828.jpg",
+    "landscape-coastal-town-sepia-sky-4x5-828.jpg"
+   ]
+  },
+  "project@2.75": {
+   "tot": 879279,
+   "img": 638718,
+   "n": 11,
+   "imgs": [
+    "wedding-hands-held-ceremony-4x5-828.jpg",
+    "product-spices-flatlay-dark-4x5-828.jpg",
+    "wedding-mehndi-hands-ritual-plate-4x5-828.jpg",
+    "wedding-floral-wreath-fence-4x5-828.jpg",
+    "event-paper-lanterns-canopy-828.jpg",
+    "event-sparkler-sparks-dark-4x5-480.jpg",
+    "event-lamp-flame-dark-4x5-480.jpg",
+    "texture-dark-leaves-4x5-480.jpg",
+    "product-wire-wrapped-pendant-4x5-480.jpg",
+    "texture-submerged-wood-4x5-480.jpg",
+    "event-firework-burst-night-16x9-828.jpg"
+   ]
+  },
+  "films@2.75": {
+   "tot": 608735,
+   "img": 402179,
+   "n": 6,
+   "imgs": [
+    "wedding-hands-held-ceremony-16x9-828.jpg",
+    "event-paper-lanterns-canopy-16x9-828.jpg",
+    "landscape-gurudongmar-lake-peaks-16x9-828.jpg",
+    "architecture-jal-mahal-jaipur-16x9-828.jpg",
+    "event-firework-burst-night-16x9-828.jpg",
+    "landscape-clouds-over-forest-hills-16x9-828.jpg"
+   ]
+  }
+ }
+}

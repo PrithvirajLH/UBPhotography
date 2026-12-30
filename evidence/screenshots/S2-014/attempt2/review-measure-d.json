@@ -1,0 +1,52 @@
+{
+ "chips-auto": {
+  "bar": [
+   56,
+   54
+  ],
+  "coverBottom": 110,
+  "header": 56,
+  "docW": 390,
+  "jump": {
+   "focus": "chapter-pheras",
+   "headTop": 126,
+   "current": "Work"
+  }
+ },
+ "chips-reduce": {
+  "bar": [
+   56,
+   54
+  ],
+  "coverBottom": 110,
+  "header": 56,
+  "docW": 390,
+  "jump": {
+   "focus": "chapter-pheras",
+   "headTop": 126,
+   "current": "Work"
+  }
+ },
+ "slideshowPlaying": {
+  "name": "Pause slideshow",
+  "rect": [
+   96,
+   44
+  ]
+ },
+ "slideshowEnded": {
+  "name": "Play slideshow",
+  "next": "true",
+  "status": ""
+ },
+ "viewerOpenClose": {
+  "onOpen": "Close viewer",
+  "afterEscapeInTile": true
+ },
+ "contact": [
+  "WhatsAppUsually the quic@393",
+  "Call+91 XXXXX XXXXX · ca@490",
+  "Send an inquiryA short f@587",
+  "Emailowner email address@663"
+ ]
+}

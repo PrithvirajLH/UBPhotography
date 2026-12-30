@@ -1,0 +1,1540 @@
+{
+ "fullbleed": {
+  "320x568 project.html#s-sangeet": {
+   "img": [
+    296,
+    197.3
+   ],
+   "mat": [
+    320,
+    221
+   ],
+   "matLeft": 0,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.495,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "event-paper-lanterns-canopy-640.jpg",
+   "natural": [
+    299,
+    200
+   ],
+   "capH": 368,
+   "fitsCap": true,
+   "insetW": 256,
+   "docW": 320
+  },
+  "320x568 s-story-media.html#m1": {
+   "img": [
+    296,
+    197.3
+   ],
+   "mat": [
+    320,
+    221
+   ],
+   "matLeft": 0,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.495,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "architecture-jal-mahal-jaipur-640.jpg",
+   "natural": [
+    299,
+    200
+   ],
+   "capH": 368,
+   "fitsCap": true,
+   "insetW": 256,
+   "docW": 320
+  },
+  "320x568 s-story-media.html#m1p": {
+   "img": [
+    245.3,
+    368
+   ],
+   "mat": [
+    269,
+    392
+   ],
+   "matLeft": 25,
+   "renderedRatio": 0.6667,
+   "intrinsicRatio": 0.6659,
+   "objectFit": "cover",
+   "aspect": "1280 / 1920",
+   "file": "event-lamp-flame-dark-2x3-640.jpg",
+   "natural": [
+    299,
+    449
+   ],
+   "capH": 368,
+   "fitsCap": true,
+   "insetW": 256,
+   "docW": 320
+  },
+  "390x844 project.html#s-sangeet": {
+   "img": [
+    366,
+    243.9
+   ],
+   "mat": [
+    390,
+    268
+   ],
+   "matLeft": 0,
+   "renderedRatio": 1.5007,
+   "intrinsicRatio": 1.495,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "event-paper-lanterns-canopy-640.jpg",
+   "natural": [
+    299,
+    200
+   ],
+   "capH": 644,
+   "fitsCap": true,
+   "insetW": 326,
+   "docW": 390
+  },
+  "390x844 s-story-media.html#m1": {
+   "img": [
+    366,
+    243.9
+   ],
+   "mat": [
+    390,
+    268
+   ],
+   "matLeft": 0,
+   "renderedRatio": 1.5007,
+   "intrinsicRatio": 1.495,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "architecture-jal-mahal-jaipur-640.jpg",
+   "natural": [
+    299,
+    200
+   ],
+   "capH": 644,
+   "fitsCap": true,
+   "insetW": 326,
+   "docW": 390
+  },
+  "390x844 s-story-media.html#m1p": {
+   "img": [
+    366,
+    549
+   ],
+   "mat": [
+    390,
+    573
+   ],
+   "matLeft": 0,
+   "renderedRatio": 0.6667,
+   "intrinsicRatio": 0.6659,
+   "objectFit": "cover",
+   "aspect": "1280 / 1920",
+   "file": "event-lamp-flame-dark-2x3-640.jpg",
+   "natural": [
+    299,
+    449
+   ],
+   "capH": 644,
+   "fitsCap": true,
+   "insetW": 326,
+   "docW": 390
+  },
+  "768x1024 project.html#s-sangeet": {
+   "img": [
+    736,
+    490.5
+   ],
+   "mat": [
+    768,
+    522
+   ],
+   "matLeft": 0,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.502,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "event-paper-lanterns-canopy-828.jpg",
+   "natural": [
+    736,
+    490
+   ],
+   "capH": 824,
+   "fitsCap": true,
+   "insetW": 504,
+   "docW": 768
+  },
+  "768x1024 s-story-media.html#m1": {
+   "img": [
+    736,
+    490.5
+   ],
+   "mat": [
+    768,
+    522
+   ],
+   "matLeft": 0,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.502,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "architecture-jal-mahal-jaipur-828.jpg",
+   "natural": [
+    736,
+    490
+   ],
+   "capH": 824,
+   "fitsCap": true,
+   "insetW": 504,
+   "docW": 768
+  },
+  "768x1024 s-story-media.html#m1p": {
+   "img": [
+    549.3,
+    824
+   ],
+   "mat": [
+    581,
+    856
+   ],
+   "matLeft": 93,
+   "renderedRatio": 0.6667,
+   "intrinsicRatio": 0.6663,
+   "objectFit": "cover",
+   "aspect": "1280 / 1920",
+   "file": "event-lamp-flame-dark-2x3-640.jpg",
+   "natural": [
+    549,
+    824
+   ],
+   "capH": 824,
+   "fitsCap": true,
+   "insetW": 504,
+   "docW": 768
+  },
+  "1024x768 project.html#s-sangeet": {
+   "img": [
+    852.3,
+    568
+   ],
+   "mat": [
+    888,
+    604
+   ],
+   "matLeft": 68,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.5,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "event-paper-lanterns-canopy-1280.jpg",
+   "natural": [
+    852,
+    568
+   ],
+   "capH": 568,
+   "fitsCap": true,
+   "insetW": 416,
+   "docW": 1024
+  },
+  "1024x768 s-story-media.html#m1": {
+   "img": [
+    852.3,
+    568
+   ],
+   "mat": [
+    888,
+    604
+   ],
+   "matLeft": 68,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.5,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "architecture-jal-mahal-jaipur-1280.jpg",
+   "natural": [
+    852,
+    568
+   ],
+   "capH": 568,
+   "fitsCap": true,
+   "insetW": 416,
+   "docW": 1024
+  },
+  "1024x768 s-story-media.html#m1p": {
+   "img": [
+    378.7,
+    568
+   ],
+   "mat": [
+    415,
+    604
+   ],
+   "matLeft": 305,
+   "renderedRatio": 0.6667,
+   "intrinsicRatio": 0.6655,
+   "objectFit": "cover",
+   "aspect": "1280 / 1920",
+   "file": "event-lamp-flame-dark-2x3-640.jpg",
+   "natural": [
+    378,
+    568
+   ],
+   "capH": 568,
+   "fitsCap": true,
+   "insetW": 416,
+   "docW": 1024
+  },
+  "1440x900 project.html#s-sangeet": {
+   "img": [
+    1050.4,
+    700
+   ],
+   "mat": [
+    1086,
+    736
+   ],
+   "matLeft": 177,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.5,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "event-paper-lanterns-canopy-1280.jpg",
+   "natural": [
+    1050,
+    700
+   ],
+   "capH": 700,
+   "fitsCap": true,
+   "insetW": 624,
+   "docW": 1440
+  },
+  "1440x900 s-story-media.html#m1": {
+   "img": [
+    1050.4,
+    700
+   ],
+   "mat": [
+    1086,
+    736
+   ],
+   "matLeft": 177,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.5,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "architecture-jal-mahal-jaipur-1280.jpg",
+   "natural": [
+    1050,
+    700
+   ],
+   "capH": 700,
+   "fitsCap": true,
+   "insetW": 624,
+   "docW": 1440
+  },
+  "1440x900 s-story-media.html#m1p": {
+   "img": [
+    466.7,
+    700
+   ],
+   "mat": [
+    503,
+    736
+   ],
+   "matLeft": 469,
+   "renderedRatio": 0.6667,
+   "intrinsicRatio": 0.6657,
+   "objectFit": "cover",
+   "aspect": "1280 / 1920",
+   "file": "event-lamp-flame-dark-2x3-640.jpg",
+   "natural": [
+    466,
+    700
+   ],
+   "capH": 700,
+   "fitsCap": true,
+   "insetW": 624,
+   "docW": 1440
+  },
+  "1920x1080 project.html#s-sangeet": {
+   "img": [
+    1308,
+    871.7
+   ],
+   "mat": [
+    1344,
+    908
+   ],
+   "matLeft": 288,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.5017,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "event-paper-lanterns-canopy-1280.jpg",
+   "natural": [
+    1308,
+    871
+   ],
+   "capH": 880,
+   "fitsCap": true,
+   "insetW": 624,
+   "docW": 1920
+  },
+  "1920x1080 s-story-media.html#m1": {
+   "img": [
+    1308,
+    871.7
+   ],
+   "mat": [
+    1344,
+    908
+   ],
+   "matLeft": 288,
+   "renderedRatio": 1.5006,
+   "intrinsicRatio": 1.5017,
+   "objectFit": "cover",
+   "aspect": "1280 / 853",
+   "file": "architecture-jal-mahal-jaipur-1280.jpg",
+   "natural": [
+    1308,
+    871
+   ],
+   "capH": 880,
+   "fitsCap": true,
+   "insetW": 624,
+   "docW": 1920
+  },
+  "1920x1080 s-story-media.html#m1p": {
+   "img": [
+    586.7,
+    880
+   ],
+   "mat": [
+    623,
+    916
+   ],
+   "matLeft": 649,
+   "renderedRatio": 0.6667,
+   "intrinsicRatio": 0.6659,
+   "objectFit": "cover",
+   "aspect": "1280 / 1920",
+   "file": "event-lamp-flame-dark-2x3-640.jpg",
+   "natural": [
+    586,
+    880
+   ],
+   "capH": 880,
+   "fitsCap": true,
+   "insetW": 624,
+   "docW": 1920
+  }
+ },
+ "fullbleedDpr": {
+  "390@2.75 #s-sangeet": {
+   "file": "event-paper-lanterns-canopy-828.jpg",
+   "css": [
+    366,
+    244
+   ],
+   "devPxPerFilePx": 3.35
+  },
+  "390@2.75 #m1p": {
+   "file": "event-lamp-flame-dark-2x3-828.jpg",
+   "css": [
+    366,
+    549
+   ],
+   "devPxPerFilePx": 3.35
+  },
+  "1440@2 #s-sangeet": {
+   "file": "event-paper-lanterns-canopy-1280.jpg",
+   "css": [
+    1050,
+    700
+   ],
+   "devPxPerFilePx": 2
+  },
+  "1440@2 #m1p": {
+   "file": "event-lamp-flame-dark-2x3-1280.jpg",
+   "css": [
+    467,
+    700
+   ],
+   "devPxPerFilePx": 2
+  }
+ },
+ "viewerFilm": {
+  "320x568": {
+   "poster": {
+    "prev": [
+     12,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     252,
+     512,
+     56,
+     56
+    ],
+    "mid": [
+     76,
+     514,
+     168,
+     52
+    ],
+    "names": [
+     "Play film 0:42"
+    ],
+    "group": null,
+    "focus": "Close viewer",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+    "docW": 320,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     76,
+     244
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "168x52"
+    ],
+    "btnY": [
+     514
+    ]
+   },
+   "loading": {
+    "prev": [
+     12,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     252,
+     512,
+     56,
+     56
+    ],
+    "mid": [
+     76,
+     514,
+     168,
+     52
+    ],
+    "names": [
+     "Loading film [disabled]"
+    ],
+    "group": null,
+    "focus": "Loading film",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+    "docW": 320,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     76,
+     244
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "168x52"
+    ],
+    "btnY": [
+     514
+    ]
+   },
+   "playing": {
+    "prev": [
+     12,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     252,
+     512,
+     56,
+     56
+    ],
+    "mid": [
+     86,
+     518,
+     148,
+     44
+    ],
+    "names": [
+     "Pause film",
+     "Captions [pressed=false]",
+     "Full screen"
+    ],
+    "group": "Film controls",
+    "focus": "Pause film",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame",
+    "docW": 320,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     86,
+     234
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "44x44",
+     "44x44",
+     "44x44"
+    ],
+    "btnY": [
+     518,
+     518,
+     518
+    ]
+   },
+   "tabFromPause": [
+    "Captions",
+    "Full screen",
+    "Next photograph",
+    "PLACEHOLDER · Demo sit",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "More",
+    "Previous photograph"
+   ],
+   "afterToggles": [
+    "Play film",
+    "Captions [pressed=true]",
+    "Full screen"
+   ]
+  },
+  "390x844": {
+   "poster": {
+    "prev": [
+     12,
+     788,
+     56,
+     56
+    ],
+    "next": [
+     322,
+     788,
+     56,
+     56
+    ],
+    "mid": [
+     102,
+     790,
+     186,
+     52
+    ],
+    "names": [
+     "Play film 0:42"
+    ],
+    "group": null,
+    "focus": "Close viewer",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+    "docW": 390,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     102,
+     288
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "186x52"
+    ],
+    "btnY": [
+     790
+    ]
+   },
+   "loading": {
+    "prev": [
+     12,
+     788,
+     56,
+     56
+    ],
+    "next": [
+     322,
+     788,
+     56,
+     56
+    ],
+    "mid": [
+     106,
+     790,
+     179,
+     52
+    ],
+    "names": [
+     "Loading film [disabled]"
+    ],
+    "group": null,
+    "focus": "Loading film",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+    "docW": 390,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     106,
+     284
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "179x52"
+    ],
+    "btnY": [
+     790
+    ]
+   },
+   "playing": {
+    "prev": [
+     12,
+     788,
+     56,
+     56
+    ],
+    "next": [
+     322,
+     788,
+     56,
+     56
+    ],
+    "mid": [
+     121,
+     794,
+     148,
+     44
+    ],
+    "names": [
+     "Pause film",
+     "Captions [pressed=false]",
+     "Full screen"
+    ],
+    "group": "Film controls",
+    "focus": "Pause film",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame",
+    "docW": 390,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     121,
+     269
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "44x44",
+     "44x44",
+     "44x44"
+    ],
+    "btnY": [
+     794,
+     794,
+     794
+    ]
+   },
+   "tabFromPause": [
+    "Captions",
+    "Full screen",
+    "Next photograph",
+    "PLACEHOLDER · Demo sit",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Pause film"
+   ],
+   "afterToggles": [
+    "Play film",
+    "Captions [pressed=true]",
+    "Full screen"
+   ]
+  },
+  "768x1024": {
+   "poster": {
+    "prev": [
+     0,
+     433,
+     56,
+     56
+    ],
+    "next": [
+     712,
+     433,
+     56,
+     56
+    ],
+    "mid": [
+     0,
+     968,
+     768,
+     56
+    ],
+    "names": [
+     "Play film 0:42"
+    ],
+    "group": null,
+    "focus": "Close viewer",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+    "docW": 768,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     291,
+     477
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "186x52"
+    ],
+    "btnY": [
+     970
+    ]
+   },
+   "loading": {
+    "prev": [
+     0,
+     433,
+     56,
+     56
+    ],
+    "next": [
+     712,
+     433,
+     56,
+     56
+    ],
+    "mid": [
+     0,
+     968,
+     768,
+     56
+    ],
+    "names": [
+     "Loading film [disabled]"
+    ],
+    "group": null,
+    "focus": "Loading film",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+    "docW": 768,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     295,
+     473
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "179x52"
+    ],
+    "btnY": [
+     970
+    ]
+   },
+   "playing": {
+    "prev": [
+     0,
+     433,
+     56,
+     56
+    ],
+    "next": [
+     712,
+     433,
+     56,
+     56
+    ],
+    "mid": [
+     0,
+     968,
+     768,
+     56
+    ],
+    "names": [
+     "Pause film",
+     "Captions [pressed=false]",
+     "Full screen"
+    ],
+    "group": "Film controls",
+    "focus": "Pause film",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame",
+    "docW": 768,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     310,
+     458
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "44x44",
+     "44x44",
+     "44x44"
+    ],
+    "btnY": [
+     974,
+     974,
+     974
+    ]
+   },
+   "tabFromPause": [
+    "Captions",
+    "Full screen",
+    "Next photograph",
+    "PLACEHOLDER · Demo sit",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Pause film"
+   ],
+   "afterToggles": [
+    "Play film",
+    "Captions [pressed=true]",
+    "Full screen"
+   ]
+  },
+  "1440x900": {
+   "poster": {
+    "prev": [
+     8,
+     422,
+     56,
+     56
+    ],
+    "next": [
+     1056,
+     422,
+     56,
+     56
+    ],
+    "mid": [
+     0,
+     844,
+     1120,
+     56
+    ],
+    "names": [
+     "Play film 0:42"
+    ],
+    "group": null,
+    "focus": "Close viewer",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+    "docW": 1440,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     464,
+     656
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "193x52"
+    ],
+    "btnY": [
+     846
+    ]
+   },
+   "loading": {
+    "prev": [
+     8,
+     422,
+     56,
+     56
+    ],
+    "next": [
+     1056,
+     422,
+     56,
+     56
+    ],
+    "mid": [
+     0,
+     844,
+     1120,
+     56
+    ],
+    "names": [
+     "Loading film [disabled]"
+    ],
+    "group": null,
+    "focus": "Loading film",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Demo image",
+    "docW": 1440,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     468,
+     652
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "185x52"
+    ],
+    "btnY": [
+     846
+    ]
+   },
+   "playing": {
+    "prev": [
+     8,
+     422,
+     56,
+     56
+    ],
+    "next": [
+     1056,
+     422,
+     56,
+     56
+    ],
+    "mid": [
+     0,
+     844,
+     1120,
+     56
+    ],
+    "names": [
+     "Pause film",
+     "Captions [pressed=false]",
+     "Full screen"
+    ],
+    "group": "Film controls",
+    "focus": "Pause film",
+    "credit": "Poster: Photo: milosz ebert · CC0 1.0 via Wikimedia Commons Stand-in frame",
+    "docW": 1440,
+    "live": [
+     "polite:Film 9 of 15: The evening, in motion",
+     "polite:"
+    ],
+    "span": [
+     486,
+     634
+    ],
+    "clearOfPrevNext": true,
+    "btnSizes": [
+     "44x44",
+     "44x44",
+     "44x44"
+    ],
+    "btnY": [
+     850,
+     850,
+     850
+    ]
+   },
+   "tabFromPause": [
+    "Captions",
+    "Full screen",
+    "Next photograph",
+    "PLACEHOLDER · Demo sit",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Pause film"
+   ],
+   "afterToggles": [
+    "Play film",
+    "Captions [pressed=true]",
+    "Full screen"
+   ]
+  },
+  "stepAway": {
+   "playing": "Pause film, Captions, Full screen | credit: 1.0 via Wikimedia Commons Stand-in frame",
+   "afterNext": " | credit: CC0 1.0 via Wikimedia Commons Demo image",
+   "afterBack": "Play film 0:42 | credit: CC0 1.0 via Wikimedia Commons Demo image"
+  },
+  "slideshowReach": {
+   "play": "Play slideshow",
+   "mid": "Play film 0:42",
+   "status": "Film 9 of 15: The evening, in motion | Slideshow paused at a film"
+  }
+ },
+ "filmError": {
+  "films.html keyboard": {
+   "focus": "BUTTON:Try again",
+   "state": "error",
+   "status": "This film could not be played.",
+   "statusRole": "status",
+   "statusClass": "film-status vh",
+   "errText": "This film could not be played. Check your connection and try again. Try again",
+   "errShown": true,
+   "ring": "solid 3px",
+   "duringLoading": {
+    "focus": "BUTTON:Loading film",
+    "status": ""
+   },
+   "afterRetry": "Play film 3:20 / status=\"\""
+  },
+  "films.html pointer": {
+   "focus": "BUTTON:Try again",
+   "state": "error",
+   "status": "This film could not be played.",
+   "statusRole": "status",
+   "statusClass": "film-status vh",
+   "errText": "This film could not be played. Check your connection and try again. Try again",
+   "errShown": true,
+   "ring": "none 3px",
+   "duringLoading": {
+    "focus": "BUTTON:Loading film",
+    "status": ""
+   },
+   "afterRetry": "Play film 3:20 / status=\"\""
+  },
+  "project.html keyboard": {
+   "focus": "BUTTON:Try again",
+   "state": "error",
+   "status": "This film could not be played.",
+   "statusRole": "status",
+   "statusClass": "film-status vh",
+   "errText": "This film could not be played. Check your connection and try again. Try again",
+   "errShown": true,
+   "ring": "solid 3px",
+   "duringLoading": {
+    "focus": "BUTTON:Loading film",
+    "status": ""
+   },
+   "afterRetry": "Play film 2:40 / status=\"\""
+  },
+  "project.html pointer": {
+   "focus": "BUTTON:Try again",
+   "state": "error",
+   "status": "This film could not be played.",
+   "statusRole": "status",
+   "statusClass": "film-status vh",
+   "errText": "This film could not be played. Check your connection and try again. Try again",
+   "errShown": true,
+   "ring": "none 3px",
+   "duringLoading": {
+    "focus": "BUTTON:Loading film",
+    "status": ""
+   },
+   "afterRetry": "Play film 2:40 / status=\"\""
+  },
+  "okPath": {
+   "statusDuringLoading": "",
+   "focus": "Pause film",
+   "state": "playing"
+  }
+ },
+ "compact": {
+  "844x390": {
+   "compact": true,
+   "collapsed": true,
+   "R": "66",
+   "capBox": [
+    0,
+    268,
+    844,
+    334
+   ],
+   "more": [
+    772,
+    290,
+    836,
+    334
+   ],
+   "moreHidden": false,
+   "ends": {
+    ".v-cap-text": {
+     "box": [
+      56,
+      278,
+      788,
+      298
+     ],
+     "textMaxRightVisible": 703
+    },
+    ".v-ct": {
+     "box": [
+      172,
+      302,
+      538,
+      323
+     ],
+     "textMaxRightVisible": 538
+    }
+   },
+   "tag": [
+    60,
+    304,
+    164,
+    322
+   ],
+   "tagText": "Demo image",
+   "gapToMore": {
+    ".v-cap-text": -16,
+    ".v-ct": 234
+   }
+  },
+  "tabSeq": [
+   "More",
+   "Previous photograph",
+   "Next photograph",
+   "PLACEHOLDER · Demo s"
+  ],
+  "740x360": {
+   "compact": true,
+   "collapsed": true,
+   "R": "66",
+   "capBox": [
+    0,
+    238,
+    740,
+    304
+   ],
+   "more": [
+    668,
+    260,
+    732,
+    304
+   ],
+   "moreHidden": false,
+   "ends": {
+    ".v-cap-text": {
+     "box": [
+      16,
+      248,
+      724,
+      268
+     ],
+     "textMaxRightVisible": 651
+    },
+    ".v-ct": {
+     "box": [
+      132,
+      272,
+      498,
+      293
+     ],
+     "textMaxRightVisible": 498
+    }
+   },
+   "tag": [
+    20,
+    274,
+    124,
+    292
+   ],
+   "tagText": "Demo image",
+   "gapToMore": {
+    ".v-cap-text": -56,
+    ".v-ct": 170
+   }
+  },
+  "667x375": {
+   "compact": true,
+   "collapsed": true,
+   "R": "66",
+   "capBox": [
+    0,
+    253,
+    667,
+    319
+   ],
+   "more": [
+    595,
+    275,
+    659,
+    319
+   ],
+   "moreHidden": false,
+   "ends": {
+    ".v-cap-text": {
+     "box": [
+      16,
+      263,
+      651,
+      283
+     ],
+     "textMaxRightVisible": 573
+    },
+    ".v-ct": {
+     "box": [
+      132,
+      287,
+      498,
+      308
+     ],
+     "textMaxRightVisible": 498
+    }
+   },
+   "tag": [
+    20,
+    289,
+    124,
+    307
+   ],
+   "tagText": "Demo image",
+   "gapToMore": {
+    ".v-cap-text": -56,
+    ".v-ct": 97
+   }
+  }
+ },
+ "filmsPill": {
+  "390x844": {
+   "pill": [
+    20,
+    551,
+    187,
+    56
+   ],
+   "bottom": 607,
+   "inFirstViewport": true,
+   "posterMat": [
+    0,
+    297,
+    390,
+    230
+   ],
+   "label": [
+    0,
+    607,
+    390,
+    214
+   ],
+   "overlapsPoster": false
+  },
+  "1024x768": {
+   "pill": [
+    683,
+    380,
+    193,
+    56
+   ],
+   "bottom": 436,
+   "inFirstViewport": true,
+   "posterMat": [
+    48,
+    391,
+    611,
+    359
+   ],
+   "label": [
+    683,
+    456,
+    293,
+    294
+   ],
+   "overlapsPoster": false,
+   "playing": {
+    "state": "playing",
+    "pauseBtn": [
+     66,
+     724
+    ],
+    "posterMat": [
+     48,
+     339,
+     611,
+     502
+    ]
+   }
+  },
+  "1280x800": {
+   "pill": [
+    853,
+    453,
+    193,
+    56
+   ],
+   "bottom": 509,
+   "inFirstViewport": true,
+   "posterMat": [
+    48,
+    340,
+    781,
+    455
+   ],
+   "label": [
+    853,
+    529,
+    379,
+    266
+   ],
+   "overlapsPoster": false
+  },
+  "1440x900": {
+   "pill": [
+    960,
+    525,
+    193,
+    56
+   ],
+   "bottom": 581,
+   "inFirstViewport": true,
+   "posterMat": [
+    48,
+    352,
+    888,
+    515
+   ],
+   "label": [
+    960,
+    601,
+    432,
+    266
+   ],
+   "overlapsPoster": false,
+   "playing": {
+    "state": "playing",
+    "pauseBtn": [
+     66,
+     856
+    ],
+    "posterMat": [
+     48,
+     315,
+     888,
+     658
+    ]
+   }
+  },
+  "1920x1080": {
+   "pill": [
+    1200,
+    525,
+    193,
+    56
+   ],
+   "bottom": 581,
+   "inFirstViewport": true,
+   "posterMat": [
+    288,
+    352,
+    888,
+    515
+   ],
+   "label": [
+    1200,
+    601,
+    432,
+    266
+   ],
+   "overlapsPoster": false
+  }
+ },
+ "collection": {
+  "390": {
+   "columns": "390px",
+   "items": 4,
+   "rows": 4,
+   "cardW": 390,
+   "listW": 390,
+   "listLeft": 0,
+   "intro": "This paragraph stands in for the owner’s introduction to the landscape work: the places, the seasons and the patience the pictures took. Placeholder collection intro"
+  },
+  "768": {
+   "columns": "320px 320px",
+   "items": 4,
+   "rows": 2,
+   "cardW": 320,
+   "listW": 688,
+   "listLeft": 40,
+   "intro": "This paragraph stands in for the owner’s introduction to the landscape work: the places, the seasons and the patience the pictures took. Placeholder collection intro"
+  },
+  "1024": {
+   "columns": "452px 452px",
+   "items": 4,
+   "rows": 2,
+   "cardW": 452,
+   "listW": 1024,
+   "listLeft": 0,
+   "intro": "This paragraph stands in for the owner’s introduction to the landscape work: the places, the seasons and the patience the pictures took. Placeholder collection intro"
+  },
+  "1440": {
+   "columns": "548px 548px",
+   "items": 4,
+   "rows": 2,
+   "cardW": 548,
+   "listW": 1216,
+   "listLeft": 112,
+   "intro": "This paragraph stands in for the owner’s introduction to the landscape work: the places, the seasons and the patience the pictures took. Placeholder collection intro"
+  },
+  "1920": {
+   "columns": "548px 548px",
+   "items": 4,
+   "rows": 2,
+   "cardW": 548,
+   "listW": 1216,
+   "listLeft": 352,
+   "intro": "This paragraph stands in for the owner’s introduction to the landscape work: the places, the seasons and the patience the pictures took. Placeholder collection intro"
+  },
+  "specimen1440": [
+   {
+    "n": 4,
+    "cols": 2,
+    "w": 1216
+   },
+   {
+    "n": 1,
+    "cols": 3,
+    "w": 1440
+   }
+  ]
+ },
+ "work": {
+  "1440": [
+   {
+    "n": 14,
+    "cols": 3
+   }
+  ],
+  "specimen1440": [
+   {
+    "n": 14,
+    "cols": 3
+   },
+   {
+    "n": 3,
+    "cols": 3
+   }
+  ]
+ },
+ "wm-1080.html": [
+  "1080 × 720 · light (bright sky and sand) · position bottom-right (default) · mark 151 px wide (14 %)",
+  "1080 × 720 · light (bright sky and sand) · position bottom-left · mark 151 px wide (14 %), margin 32",
+  "1080 × 718 · dark (near-black teal) · position bottom-right (default) · mark 151 px wide (14 %), mar",
+  "1080 × 718 · dark (near-black teal) · position bottom-left · mark 151 px wide (14 %), margin 32 px (",
+  "1080 × 810 · busy (carved marble detail) · position bottom-right (default) · mark 151 px wide (14 %)",
+  "1080 × 810 · busy (carved marble detail) · position bottom-left · mark 151 px wide (14 %), margin 32"
+ ],
+ "wm-1920.html": [
+  "1920 × 1280 · light (bright sky and sand) · position bottom-right (default) · mark 269 px wide (14 %",
+  "1920 × 1280 · light (bright sky and sand) · position bottom-left · mark 269 px wide (14 %), margin 5",
+  "1920 × 1276 · dark (near-black teal) · position bottom-right (default) · mark 269 px wide (14 %), ma",
+  "1920 × 1276 · dark (near-black teal) · position bottom-left · mark 269 px wide (14 %), margin 58 px ",
+  "1920 × 1440 · busy (carved marble detail) · position bottom-right (default) · mark 269 px wide (14 %",
+  "1920 × 1440 · busy (carved marble detail) · position bottom-left · mark 269 px wide (14 %), margin 5"
+ ]
+}
