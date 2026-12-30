@@ -2340,22 +2340,25 @@
       "accessibility": "n/a (no UI).",
       "performance": "Hash-based CSP keeps pages static (no nonce rendering).",
       "mandatory": true,
-      "artifact_version": "3a5165f",
+      "artifact_version": "dab3b84",
       "evidence": {
         "commits": [
           "24b7abb",
-          "3a5165f"
+          "3a5165f",
+          "e369a29",
+          "dab3b84"
         ],
         "notes": [
           "Merged at 3a5165f. Orchestrator: lint 0, build 0 (RUN headers, budgets PASS), vitest 855/857 with 2 ESLint 5 s timeouts (DEF-S2-021-01, isolated rerun pass)",
           "Builder: CSP split into header policy (all non-script/style directives incl. frame-ancestors) + Astro hashed meta (script-src/style-src); style-src-attr unsafe-inline for Picture LQIP (OD-002); concurrence ADR-0018 d2 CONCUR, d4 CONCUR-WITH-CONDITIONS, PD-010 CONCUR",
-          "QA attempt 1 PASS 12/12 at 3a5165f (QA-S2-008-01), but QA reports AC3 \"module reachable from src/studio or src/scripts-client\" only partly met (DEF-S2-008-01). Orchestrator does not tick AC3; rework attempt 2 to walk the import graph (OD-007)"
+          "QA attempt 1 PASS 12/12 at 3a5165f (QA-S2-008-01), but QA reports AC3 \"module reachable from src/studio or src/scripts-client\" only partly met (DEF-S2-008-01). Orchestrator does not tick AC3; rework attempt 2 to walk the import graph (OD-007)",
+          "Rework merged at dab3b84 (secrets guard walks import graph). Orchestrator: lint 0, check 0, build 0 budgets PASS, vitest 1071/1071. QA attempt 2 dispatched"
         ],
         "tests": [
           "evidence/tests/QA-S2-008-01.json"
         ]
       },
-      "status": "in_progress",
+      "status": "in_review",
       "blockers": [],
       "attempt_count": 0,
       "owned_paths": [
@@ -4048,10 +4051,42 @@
         "notes": [
           "Committed at 25ffa39 before any S2-027 edit (PD-022). check-tokens at 25ffa39: all checks passed (MOTION_COMMIT 1e56ddc)",
           "Designer OQs: OQ-1 component viewer.md §5 Tab row; OQ-2 player-states.md:45, portfolio.js:273 pending CR-1 + ui-portfolio viewer More placement; OQ-3 focus-ring.md:35 wording -> candidates for S2-026 / next ds patch",
-          "AC15 partial: 4 edits inside owned files but outside sub-scope parentheticals (tokens.md header/contents/§11, home README title, page viewer.md §8 CR-1 row, new measure tool) - reviewer to judge"
-        ]
+          "AC15 partial: 4 edits inside owned files but outside sub-scope parentheticals (tokens.md header/contents/§11, home README title, page viewer.md §8 CR-1 row, new measure tool) - reviewer to judge",
+          "Creative attempt 1 APPROVED 94.1 (80/85) at 25ffa39; DEF-S2-024-01 medium -> S2-026"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S2-024-01.json"
+        ],
+        "artifacts": [
+          "design/design-system/tokens.json",
+          "design/design-system/tokens.md",
+          "design/design-system/components/viewer.md",
+          "design/design-system/components/chapter-bar.md",
+          "design/design-system/assets/watermark",
+          "design/prototypes/ui-home/viewer-caption.html",
+          "evidence/screenshots/S2-024"
+        ],
+        "acceptance": {
+          "AC1 DEF-S2-022-01 (REV-S2-022-01 §8): the viewer.md §4": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC2 DEF-S2-022-01: a measured box table and captures o": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC3 DEF-S2-022-01 coordination: if the caps, photo are": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC4 DEF-S2-022-02: the More label centre is within +-2": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC5 DEF-S2-022-03: tokens.md §8.3 and §20 state the sa": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC6 O-2: `git grep -n \"ds-v1.1\\|ui-home-v1.1\" design/u": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC7 CR-2: tokens.md §5.2, chapter-bar.md §4 and sectio": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC8 CR-3: chapter-bar.md specifies the inset box-shado": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC9 OQ-7: chapter-bar.md states the sticky end at the ": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC10 CR-4: matted-print.md states triptych 1 + 2 below ": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC11 CR-6: the SHA-256 of the two master files is liste": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC12 CR-1: component viewer.md §2 matches S2-023's appr": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC13 `node design/design-system/tools/check-tokens.mjs`": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC14 design/prototypes/ui-portfolio/css/tokens.css is r": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC15 Diff limited to this task's owned_paths; one chang": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC16 Creative review APPROVED >= 90 with no open critic": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)",
+          "AC17 Sequencing (PD-022): this task's artifact_version ": "PASS - evidence/reviews/REV-S2-024-01.md per-AC table (met)"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -4134,10 +4169,26 @@
           "c54554e"
         ],
         "notes": [
-          "Merged at c54554e. Orchestrator: lint 0, check 0 errors, build 0 budgets PASS, vitest 867/867"
-        ]
+          "Merged at c54554e. Orchestrator: lint 0, check 0 errors, build 0 budgets PASS, vitest 867/867",
+          "QA attempt 1 PASS 15/15 at c54554e; DEF-S2-025-01/-02 low -> S2-030"
+        ],
+        "tests": [
+          "evidence/tests/QA-S2-025-01.json"
+        ],
+        "artifacts": [
+          "scripts/check-budgets.mjs",
+          "src/components/Picture.astro",
+          "evidence/tests/S2-025"
+        ],
+        "acceptance": {
+          "AC1 DEF-S2-002-01: a fixture with a 2 MB image referen": "PASS - evidence/tests/QA-S2-025-01.md",
+          "AC2 DEF-S2-006-01: the QA mutant (fetchpriority remove": "PASS - evidence/tests/QA-S2-025-01.md",
+          "AC3 DEF-S2-006-02: `<Picture alt=\"\">` without `decorat": "PASS - evidence/tests/QA-S2-025-01.md",
+          "AC4 Existing tests/unit/check-budgets/ and tests/unit/": "PASS - evidence/tests/QA-S2-025-01.md",
+          "AC5 Independent QA (qa-performance) PASS bound to this": "PASS - evidence/tests/QA-S2-025-01.md"
+        }
       },
-      "status": "in_review",
+      "status": "done",
       "blockers": [],
       "attempt_count": 0,
       "mandatory": true,
@@ -10567,13 +10618,16 @@
       "id": "DEF-S2-014-06",
       "task_id": "S2-014",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-014-01)",
       "responsible_agent": "motion-designer",
       "summary": "CR-1 accepted: portfolio.md §2.1/V7 and viewer.md §2 still put film pill on poster; position-only amendment + re-review, then viewer.md §2 and planner PD gating S3-011; page spec marks pending CR-1 with poster-centre fallback",
       "report": "evidence/reviews/REV-S2-014-01.json",
       "found_in": "4625b7b",
-      "carried_to": "S2-024 (DA-7 component viewer.md §2, DA-8 page marker removal, DA-9 check-tokens baseline); motion part resolved at 1e56ddc (REV-S2-023-01)"
+      "carried_to": "S2-024 (DA-7 component viewer.md §2, DA-8 page marker removal, DA-9 check-tokens baseline); motion part resolved at 1e56ddc (REV-S2-023-01)",
+      "fixed_in": "1e56ddc + 25ffa39",
+      "verified_in": "25ffa39",
+      "verification_note": "Motion part REV-S2-023-01; viewer.md part REV-S2-024-01"
     },
     {
       "id": "DEF-S2-014-07",
@@ -10635,49 +10689,61 @@
       "id": "DEF-S2-022-01",
       "task_id": "S2-022",
       "severity": "medium",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-022-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "viewer.md §4.1 More box anchored to R bottom touches the 56x56 Next button (0 px gap, 56 px overlap) at 390x844/375x667/320x568/844x390; tokens.md §6 requires >=8 px between targets; fix and re-review before S3-011",
       "report": "evidence/reviews/REV-S2-022-01.json",
       "found_in": "548c1c4",
-      "carried_to": "S2-024 (ds-v1.4; gates S3-011; PD-019, PD-020)"
+      "carried_to": "S2-024 (ds-v1.4; gates S3-011; PD-019, PD-020)",
+      "fixed_in": "25ffa39",
+      "verified_in": "25ffa39",
+      "verification_note": "Verified in REV-S2-024-01"
     },
     {
       "id": "DEF-S2-022-02",
       "task_id": "S2-022",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-022-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "Standard cap: More label centre 15.3 px below credit row it should end; align baseline or reword §4.1",
       "report": "evidence/reviews/REV-S2-022-01.json",
       "found_in": "548c1c4",
-      "carried_to": "S2-024 (with DEF-S2-022-01)"
+      "carried_to": "S2-024 (with DEF-S2-022-01)",
+      "fixed_in": "25ffa39",
+      "verified_in": "25ffa39",
+      "verification_note": "Verified in REV-S2-024-01"
     },
     {
       "id": "DEF-S2-022-03",
       "task_id": "S2-022",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "creative-reviewer (REV-S2-022-01)",
       "responsible_agent": "ui-ux-designer",
       "summary": "tokens.md §20 says hero shadow computed per geometry but §8.3 publishes a constant (prototype applies constant at 1024/1440/1920); state one rule",
       "report": "evidence/reviews/REV-S2-022-01.json",
       "found_in": "548c1c4",
-      "carried_to": "S2-024 (single rule) + S2-011 AC (build rule); PD-019"
+      "carried_to": "S2-024 (single rule) + S2-011 AC (build rule); PD-019",
+      "fixed_in": "25ffa39",
+      "verified_in": "25ffa39",
+      "verification_note": "Verified in REV-S2-024-01"
     },
     {
       "id": "DEF-S2-002-01",
       "task_id": "S2-002",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-002-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "Images referenced only via CSS url() are neither counted nor listed as excluded (2 MB CSS background -> exit 0, images 0.00 KB)",
       "report": "evidence/tests/QA-S2-002-01.json",
       "found_in": "c32029e",
-      "carried_to": "S2-025 (gates S2-011); PD-019"
+      "carried_to": "S2-025 (gates S2-011); PD-019",
+      "fixed_in": "7ed192d",
+      "verified_in": "c54554e",
+      "verification_note": "Verified in QA-S2-025-01"
     },
     {
       "id": "DEF-S2-005-01",
@@ -10711,25 +10777,31 @@
       "id": "DEF-S2-006-01",
       "task_id": "S2-006",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-006-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "Builder LCP test does not detect removal of fetchpriority=high on <img> (preload link also contains it); QA probe kills the mutant",
       "report": "evidence/tests/QA-S2-006-01.json",
       "found_in": "c32029e",
-      "carried_to": "S2-025 (gates S2-011); PD-019"
+      "carried_to": "S2-025 (gates S2-011); PD-019",
+      "fixed_in": "7ed192d",
+      "verified_in": "c54554e",
+      "verification_note": "Verified in QA-S2-025-01"
     },
     {
       "id": "DEF-S2-006-02",
       "task_id": "S2-006",
       "severity": "low",
-      "status": "open",
+      "status": "verified",
       "found_by": "qa-performance (QA-S2-006-01)",
       "responsible_agent": "fullstack-builder",
       "summary": "<Picture> accepts alt=\"\" without an explicit decorative flag (task a11y note says empty alt is explicitly flagged)",
       "report": "evidence/tests/QA-S2-006-01.json",
       "found_in": "c32029e",
-      "carried_to": "S2-025 (gates S2-011) + S2-011 AC; PD-019"
+      "carried_to": "S2-025 (gates S2-011) + S2-011 AC; PD-019",
+      "fixed_in": "7ed192d",
+      "verified_in": "c54554e",
+      "verification_note": "Verified in QA-S2-025-01"
     },
     {
       "id": "DEF-S2-023-01",
@@ -10919,6 +10991,42 @@
       "report": "evidence/tests/QA-S2-021-01.json",
       "found_in": "98f8322",
       "carried_to": "none (informational)"
+    },
+    {
+      "id": "DEF-S2-024-01",
+      "task_id": "S2-024",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-024-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "R (position:relative) paints over top edge of Next outside focus ring at all 4 sizes (focus-ring never-clipped rule); state nav row stacks above R or inset ring; fix specimen; capture all 4 ring edges >=3 px clear of More at 390x844 and 844x390; fold O-6 (viewport clips ring bottom). Before S3-011",
+      "report": "evidence/reviews/REV-S2-024-01.json",
+      "found_in": "25ffa39",
+      "carried_to": "S2-026 (PD-023)"
+    },
+    {
+      "id": "DEF-S2-025-01",
+      "task_id": "S2-025",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-025-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "check-budgets CSS url() unit-test gaps: external-image fail, data: skip and #fragment skip mutants survive",
+      "report": "evidence/tests/QA-S2-025-01.json",
+      "found_in": "c54554e",
+      "carried_to": "S2-030 (PD-023)"
+    },
+    {
+      "id": "DEF-S2-025-02",
+      "task_id": "S2-025",
+      "severity": "low",
+      "status": "open",
+      "found_by": "qa-performance (QA-S2-025-01)",
+      "responsible_agent": "fullstack-builder",
+      "summary": "style-attribute url() not entity-decoded (&quot; gives false missing image, fails closed); @import url() counted as image",
+      "report": "evidence/tests/QA-S2-025-01.json",
+      "found_in": "c54554e",
+      "carried_to": "S2-030 (PD-023)"
     }
   ]
 }
