@@ -351,6 +351,339 @@
         "accessed": "2026-12-17",
         "licence_log": "design/prototypes/_shared/LICENCES.md"
       }
+    },
+    "seed-hands-held-ceremony": {
+      "id": "seed-hands-held-ceremony",
+      "inputHash": "84fe7aa2f26d8240",
+      "width": 3840,
+      "height": 2560,
+      "aspectRatio": 1.5,
+      "dominantColor": "#bd8580",
+      "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsABABoJaACdAD1q5kWKAD+84K6d1xseCDOZzG4hBysTOg2c+RM4FOwbKE28Lc0ixvlnLbtX5D8CeK6BEKAAAA=",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "alt": "Close crop of a couple in Indian wedding clothes holding hands: the bride's hennaed hand and red-and-gold bangles over the groom's hand against his ivory sherwani; faces out of frame.",
+      "renditions": {
+        "avif": [
+          {
+            "width": 320,
+            "height": 213,
+            "bytes": 10094,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-320.avif"
+          },
+          {
+            "width": 640,
+            "height": 427,
+            "bytes": 36364,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-640.avif"
+          },
+          {
+            "width": 828,
+            "height": 552,
+            "bytes": 62171,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-828.avif"
+          },
+          {
+            "width": 1080,
+            "height": 720,
+            "bytes": 107816,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-1080.avif"
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "bytes": 198283,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-1440.avif"
+          },
+          {
+            "width": 1920,
+            "height": 1280,
+            "bytes": 352859,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-1920.avif"
+          }
+        ],
+        "webp": [
+          {
+            "width": 320,
+            "height": 213,
+            "bytes": 10860,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-320.webp"
+          },
+          {
+            "width": 640,
+            "height": 427,
+            "bytes": 39258,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-640.webp"
+          },
+          {
+            "width": 828,
+            "height": 552,
+            "bytes": 68564,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-828.webp"
+          },
+          {
+            "width": 1080,
+            "height": 720,
+            "bytes": 116662,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-1080.webp"
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "bytes": 213600,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-1440.webp"
+          },
+          {
+            "width": 1920,
+            "height": 1280,
+            "bytes": 376696,
+            "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-1920.webp"
+          }
+        ]
+      },
+      "og": {
+        "width": 1200,
+        "height": 630,
+        "bytes": 132994,
+        "path": "/media-seed/seed-hands-held-ceremony/seed-hands-held-ceremony-og.jpg"
+      },
+      "provenance": {
+        "is_placeholder": true,
+        "source_file": "demo-wedding-hands-held-ceremony.jpg",
+        "source_url": "[Commons file page](https://commons.wikimedia.org/wiki/File:Groom_takes_bride%27s_hand_in_India_(Unsplash).jpg) · [download](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Groom_takes_bride%27s_hand_in_India_%28Unsplash%29.jpg/3840px-Groom_takes_bride%27s_hand_in_India_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail) · original: https://unsplash.com/photos/EeN8KSwYMjw",
+        "author": "Saad (via Unsplash, uploaded to Wikimedia Commons)",
+        "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+        "attribution": "Not required (Commons AttributionRequired=false); credit appreciated: \"Photo: Saad / Unsplash (CC0)\"",
+        "release": "Person partly visible (hands/torso only; face out of frame; not identifiable). No model release stated by source; CC0 does not license publicity/likeness rights (CC0 §1(iii), §4(c)). Do not crop or caption to imply identity.",
+        "restrictions": "No trademark/patent rights waived (CC0 §4(a)); third-party rights not cleared (CC0 §4(c)); PLACEHOLDER demo use only, never presented as owner/client work.",
+        "accessed": "2026-12-17",
+        "licence_log": "design/prototypes/_shared/LICENCES.md"
+      }
+    },
+    "seed-mehndi-ritual-plate": {
+      "id": "seed-mehndi-ritual-plate",
+      "inputHash": "f3c3914c6e5ed2da",
+      "width": 3840,
+      "height": 2563,
+      "aspectRatio": 1.4982,
+      "dominantColor": "#4f5253",
+      "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAQCdASoQAAsABABoJZACsO/7AwX3CAD+eTq8E4pJUeAkVve28d/jNXGbh61sUmkSQozOUYIk50IpWbIKOy8Fi9b65y4dea0+OgPqKu9+v8PccApXtTO36kyPtmEseMZ6CczAAAA=",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "alt": "Overhead view of two hands covered in intricate mehndi, held over a steel plate ringed by small bowls of ritual offerings.",
+      "renditions": {
+        "avif": [
+          {
+            "width": 320,
+            "height": 213,
+            "bytes": 13496,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-320.avif"
+          },
+          {
+            "width": 640,
+            "height": 427,
+            "bytes": 34508,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-640.avif"
+          },
+          {
+            "width": 828,
+            "height": 552,
+            "bytes": 48154,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-828.avif"
+          },
+          {
+            "width": 1080,
+            "height": 721,
+            "bytes": 69762,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-1080.avif"
+          },
+          {
+            "width": 1440,
+            "height": 961,
+            "bytes": 105406,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-1440.avif"
+          },
+          {
+            "width": 1920,
+            "height": 1282,
+            "bytes": 166804,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-1920.avif"
+          }
+        ],
+        "webp": [
+          {
+            "width": 320,
+            "height": 213,
+            "bytes": 14402,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-320.webp"
+          },
+          {
+            "width": 640,
+            "height": 427,
+            "bytes": 37194,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-640.webp"
+          },
+          {
+            "width": 828,
+            "height": 552,
+            "bytes": 53004,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-828.webp"
+          },
+          {
+            "width": 1080,
+            "height": 721,
+            "bytes": 75710,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-1080.webp"
+          },
+          {
+            "width": 1440,
+            "height": 961,
+            "bytes": 112518,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-1440.webp"
+          },
+          {
+            "width": 1920,
+            "height": 1282,
+            "bytes": 178654,
+            "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-1920.webp"
+          }
+        ]
+      },
+      "og": {
+        "width": 1200,
+        "height": 630,
+        "bytes": 109799,
+        "path": "/media-seed/seed-mehndi-ritual-plate/seed-mehndi-ritual-plate-og.jpg"
+      },
+      "provenance": {
+        "is_placeholder": true,
+        "source_file": "demo-wedding-mehndi-hands-ritual-plate.jpg",
+        "source_url": "[Commons file page](https://commons.wikimedia.org/wiki/File:Groom_hands_in_India_(Unsplash).jpg) · [download](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Groom_hands_in_India_%28Unsplash%29.jpg/3840px-Groom_hands_in_India_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail) · original: https://unsplash.com/photos/3lW7xgA6gp4",
+        "author": "Pablo Heimplatz (via Unsplash, uploaded to Wikimedia Commons)",
+        "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+        "attribution": "Not required (Commons AttributionRequired=false); credit appreciated: \"Photo: Pablo Heimplatz / Unsplash (CC0)\"",
+        "release": "Person partly visible (hands/torso only; face out of frame; not identifiable). No model release stated by source; CC0 does not license publicity/likeness rights (CC0 §1(iii), §4(c)). Do not crop or caption to imply identity.",
+        "restrictions": "No trademark/patent rights waived (CC0 §4(a)); third-party rights not cleared (CC0 §4(c)); PLACEHOLDER demo use only, never presented as owner/client work.",
+        "accessed": "2026-12-17",
+        "licence_log": "design/prototypes/_shared/LICENCES.md"
+      }
+    },
+    "seed-rings-succulent": {
+      "id": "seed-rings-succulent",
+      "inputHash": "85fe6e1ddceb1ed7",
+      "width": 3840,
+      "height": 2564,
+      "aspectRatio": 1.4977,
+      "dominantColor": "#695d5b",
+      "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAsABABoJZQAAxf9chocOAAA/vMzBjNUAad8nm8wGy0tZMvp1X1ABgiIyIDohQABXtHHd8YAAA==",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "alt": "Two wedding bands resting on a pale blue-green succulent rosette in a small white pot, on a grey stone ledge in low light.",
+      "renditions": {
+        "avif": [
+          {
+            "width": 320,
+            "height": 213,
+            "bytes": 4116,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-320.avif"
+          },
+          {
+            "width": 640,
+            "height": 427,
+            "bytes": 9299,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-640.avif"
+          },
+          {
+            "width": 828,
+            "height": 553,
+            "bytes": 12647,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-828.avif"
+          },
+          {
+            "width": 1080,
+            "height": 721,
+            "bytes": 17254,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-1080.avif"
+          },
+          {
+            "width": 1440,
+            "height": 962,
+            "bytes": 24647,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-1440.avif"
+          },
+          {
+            "width": 1920,
+            "height": 1282,
+            "bytes": 37512,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-1920.avif"
+          }
+        ],
+        "webp": [
+          {
+            "width": 320,
+            "height": 213,
+            "bytes": 3722,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-320.webp"
+          },
+          {
+            "width": 640,
+            "height": 427,
+            "bytes": 8766,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-640.webp"
+          },
+          {
+            "width": 828,
+            "height": 553,
+            "bytes": 12080,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-828.webp"
+          },
+          {
+            "width": 1080,
+            "height": 721,
+            "bytes": 17138,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-1080.webp"
+          },
+          {
+            "width": 1440,
+            "height": 962,
+            "bytes": 25254,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-1440.webp"
+          },
+          {
+            "width": 1920,
+            "height": 1282,
+            "bytes": 38120,
+            "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-1920.webp"
+          }
+        ]
+      },
+      "og": {
+        "width": 1200,
+        "height": 630,
+        "bytes": 33748,
+        "path": "/media-seed/seed-rings-succulent/seed-rings-succulent-og.jpg"
+      },
+      "provenance": {
+        "is_placeholder": true,
+        "source_file": "demo-wedding-rings-succulent.jpg",
+        "source_url": "[Commons file page](https://commons.wikimedia.org/wiki/File:The_rings_(Unsplash).jpg) · [download](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/The_rings_%28Unsplash%29.jpg/3840px-The_rings_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail) · original: https://unsplash.com/photos/rb4Fse4yjNM",
+        "author": "Artsy Vibes (via Unsplash, uploaded to Wikimedia Commons)",
+        "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+        "attribution": "Not required (Commons AttributionRequired=false); credit appreciated: \"Photo: Artsy Vibes / Unsplash (CC0)\"",
+        "release": "No people. No property release needed or stated.",
+        "restrictions": "No trademark/patent rights waived (CC0 §4(a)); third-party rights not cleared (CC0 §4(c)); PLACEHOLDER demo use only, never presented as owner/client work.",
+        "accessed": "2026-12-17",
+        "licence_log": "design/prototypes/_shared/LICENCES.md"
+      }
     }
   }
 }

@@ -41,8 +41,15 @@ describe('shipped seeds (OD-001): every rendition within budget, no exceptions',
   const roles: [string, number][] = [['hero828Avif', 828], ['thumb640Avif', 640], ['full1080Avif', 1080]];
   const images = manifest.images as Record<string, { renditions: { avif: R[] } }>;
 
-  it('ships exactly dunes, pots, wood and not the dome', () => {
-    expect(SEED_SET.map((s: { id: string }) => s.id)).toEqual(['seed-rippled-dunes', 'seed-weathered-pots', 'seed-submerged-wood']);
+  it('ships exactly the pinned seed set (dunes, pots, wood, plus the three S2-007 wedding photographs) and not the dome', () => {
+    expect(SEED_SET.map((s: { id: string }) => s.id)).toEqual([
+      'seed-rippled-dunes',
+      'seed-weathered-pots',
+      'seed-submerged-wood',
+      'seed-hands-held-ceremony',
+      'seed-mehndi-ritual-plate',
+      'seed-rings-succulent',
+    ]);
     expect(Object.keys(images)).toEqual(SEED_SET.map((s: { id: string }) => s.id));
     expect(JSON.stringify(manifest)).not.toContain('ranakpur');
   });
