@@ -1,0 +1,6 @@
+M06a-sections-imports-content: applied=true exit=1 killed=true clean=true Tests  2 failed | 13 passed (15)
+M06b-components-imports-content: applied=true exit=1 killed=true clean=true Tests  2 failed | 13 passed (15)
+M06c-layouts-transitive-via-lib: applied=true exit=1 killed=true clean=true Tests  2 failed | 13 passed (15)
+M06d-sections-imports-adapter: applied=true exit=1 killed=true clean=true Tests  1 failed | 14 passed (15)
+(node:37652) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

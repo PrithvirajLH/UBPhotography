@@ -1,0 +1,195 @@
+[
+  {
+    "id": "C01-brace-glob",
+    "probe": "import.meta.glob('../{content,x}/*.ts') brace pattern",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 13 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C02-dynamic-import-template-literal",
+    "probe": "dynamic import with template literal, no expressions",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 13 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C03-export-star-trailing-slash",
+    "probe": "export * from '../content/'",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 13 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C04-astro-in-new-widgets-dir",
+    "probe": ".astro under new src/widgets/ importing ../content",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 13 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C05-cjs-require",
+    "probe": ".cjs file requiring ../content/index",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 13 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C06-cjs-transitive-extensionless",
+    "probe": "ts renderer imports ./qa-helper (a .cjs, no extension) which requires ../content",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 13 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C07-root-relative-specifier",
+    "probe": "import from '/src/content/index.ts' (Vite root-relative)",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  15 passed (15)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C08-mts-renderer",
+    "probe": "a .mts renderer imports ../content",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  15 passed (15)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C09-regex-literal-comment-opener",
+    "probe": "regex literal containing /* hides a following import from the comment stripper",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  15 passed (15)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C10-computed-dynamic-import-LIMIT",
+    "probe": "dynamic import with computed specifier",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  15 passed (15)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C11-template-with-expression-LIMIT",
+    "probe": "dynamic import template literal WITH expression",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  15 passed (15)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C12-glob-brace-adapter",
+    "probe": "import.meta.glob('../lib/{data,x}/static/*.ts') toward the adapter",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  1 failed | 14 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C13-jsx-renderer",
+    "probe": "a .jsx renderer imports ../content",
+    "applied": true,
+    "vitest_exit": 0,
+    "killed": false,
+    "tests_line": "Tests  15 passed (15)",
+    "failing_tests": [],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C14-multiline-import",
+    "probe": "multi-line named import from ../content",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 13 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  },
+  {
+    "id": "C15-comment-lookalike-string",
+    "probe": "string containing // before a real import on same line",
+    "applied": true,
+    "vitest_exit": 1,
+    "killed": true,
+    "tests_line": "Tests  2 failed | 13 passed (15)",
+    "failing_tests": [
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "× tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively",
+      "FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content"
+    ],
+    "tree_clean_after": true
+  }
+]

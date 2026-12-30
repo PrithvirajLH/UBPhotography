@@ -1,0 +1,8 @@
+B01-trailing-slash-specifier: applied=true exit=1 killed=true clean=true Tests  2 failed | 13 passed (15)
+B02-import-meta-glob: applied=true exit=1 killed=true clean=true Tests  2 failed | 13 passed (15)
+B03-astro-frontmatter: applied=true exit=1 killed=true clean=true Tests  2 failed | 13 passed (15)
+B04-require-call: applied=true exit=1 killed=true clean=true Tests  2 failed | 13 passed (15)
+B05-motion-dir: applied=true exit=1 killed=true clean=true Tests  2 failed | 13 passed (15)
+B06-unlisted-renderer-dir: applied=true exit=1 killed=true clean=true Tests  1 failed | 14 passed (15)
+(node:35204) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

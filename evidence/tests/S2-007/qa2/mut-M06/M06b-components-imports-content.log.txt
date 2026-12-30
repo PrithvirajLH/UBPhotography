@@ -1,0 +1,77 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa007r-46195927
+
+ × tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively 21ms
+   → expected [ Array(1) ] to deeply equal []
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no page imports src/content (pages may use the adapter, never the seed documents) 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > the LiveSnapshot contract module does not reach the seed documents or the adapter (type-level boundary) 1ms
+ × tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content 6ms
+   → expected [ 'src/components/qa-mut.ts' ] to deeply equal []
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > the seed module does not import the adapter (no cycle) 2ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags a renderer that imports the seed directly 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags a transitive path and a dynamic import 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags `export * from` and `import type` of the seed 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags trailing-slash, duplicate-separator and ./ specifiers 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags import.meta.glob (string, array, eager, root-relative) that reaches the seed or adapter 1ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > does not flag a glob that stays outside the seed and adapter 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > flags require() of the seed 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > treats a brand-new directory as a renderer directory 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > comment stripping does not eat code after a glob containing /* 0ms
+ ✓ tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > checker fixtures (the check can fail) > accepts a renderer that imports only the LiveSnapshot types 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  00:43:00
+   Duration  231ms (tests 35%, transform 28%, import 23%, setup 10%, worker 4%)
+
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > no renderer file (anything under src/ except the seed, the adapter and pages) reaches src/content or the static adapter, directly or transitively
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "src/components/qa-mut.ts",
++     "src/content/index.ts",
++   ],
++ ]
+
+ ❯ tests/unit/seed/boundary.test.ts:135:57
+    133|     const renderers = rendererFiles(files);
+    134|     expect(renderers.length).toBeGreaterThan(20);
+    135|     expect(reaches(renderers, SEED_AND_ADAPTER, files)).toEqual([]);
+       |                                                         ^
+    136|   });
+    137|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/seed/boundary.test.ts > renderers cannot import src/content (AC: renderers consume only LiveSnapshot) > only src/lib/data/static imports src/content
+AssertionError: expected [ 'src/components/qa-mut.ts' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/components/qa-mut.ts",
++ ]
+
+ ❯ tests/unit/seed/boundary.test.ts:156:21
+    154|     const importers = [...files.keys()].filter((f) => specifiersOf(fil…
+    155|     const outside = importers.filter((f) => !f.startsWith('src/content…
+    156|     expect(outside).toEqual([]);
+       |                     ^
+    157|   });
+    158|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

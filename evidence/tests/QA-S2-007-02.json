@@ -1,0 +1,197 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-007-02",
+  "type": "qa_report",
+  "task_id": "S2-007",
+  "artifact_version": "b3fc285",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T19:14:40.034Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree at b3fc285 (removed afterwards), npm ci (public registry)",
+    "node": "v26.15.0",
+    "browsers": [
+      "none (data/build/unit gate; no browser used)"
+    ],
+    "viewports": [],
+    "network": "none",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "S2-007 changes no UI; rework changed only tests/unit/seed/boundary.test.ts. No viewport, browser, Lighthouse or FPS tests run (not applicable). Probes were copied to tests/unit/qa-probes of the worktree because vitest excludes tests/qa."
+  },
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Clean worktree at b3fc285: npm ci, lint, check, build + budgets, full vitest",
+      "criterion": "Gates (orchestrator claim)",
+      "expected": "lint 0, check 0 errors, build 0 with budgets PASS, vitest 1265/1265",
+      "actual": "npm ci exit 0; lint exit 0; astro check exit 0 (0 errors/0 warnings/0 hints); build exit 0, \"PASS: 1 route(s) within budget\"; vitest (after build) 40 files, 1265 passed, exit 0. Matches the builder claim.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/npm-ci.txt",
+        "evidence/tests/S2-007/qa2/lint.txt",
+        "evidence/tests/S2-007/qa2/check.txt",
+        "evidence/tests/S2-007/qa2/build.txt",
+        "evidence/tests/S2-007/qa2/vitest-baseline.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "AC2 original bypasses B01-B06 (trailing slash, import.meta.glob, .astro, require, src/motion, unlisted src/ui dir)",
+      "criterion": "AC2",
+      "expected": "All six fail tests/unit/seed/boundary.test.ts (vitest exit 1), tree restored clean",
+      "actual": "`node tests/qa/s2-007/mutate.mjs <out> B` exit 0: B01-B06 applied, vitest exit 1 each, killed=true, tree_clean_after=true for all six (B01-B05 2 failed, B06 1 failed). DEF-S2-007-01 repro now caught.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/mutate-B.txt",
+        "evidence/tests/S2-007/qa2/mut-B/mutation-results.json"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "AC2 required mutations M06a-d (sections/components -> content, layouts -> lib helper -> content, sections -> adapter)",
+      "criterion": "AC2",
+      "expected": "Each fails the boundary test",
+      "actual": "M06a, M06b, M06c, M06d each vitest exit 1, killed, tree clean. No regression of the original detections.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/mutate-M06.txt",
+        "evidence/tests/S2-007/qa2/mut-M06/mutation-results.json"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "AC2 new bypass probes that must be caught: {content,x} brace glob, template-literal dynamic import (no expressions), export * from ../content/, .astro under new src/widgets/, .cjs require, extensionless import of a .cjs helper, brace glob to the adapter, multi-line import, string with // before a real import",
+      "criterion": "AC2",
+      "expected": "Each fails the boundary test",
+      "actual": "C01, C02, C03, C04, C05, C06, C12, C14, C15: each vitest exit 1, killed=true, tree clean (2 failed, or 1 failed for the adapter-only C12). Brace patterns are handled conservatively (a glob segment with {} stops the static base, so the whole parent directory is treated as reached).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/mutate-C.txt",
+        "evidence/tests/S2-007/qa2/mut-C/mutation-results.json"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "AC2 non-static forms (computed dynamic import, template literal with an expression)",
+      "criterion": "AC2 (documented limitation)",
+      "expected": "Not detectable by a static check; recorded as limitation not defect",
+      "actual": "C10 `import(p)` with p computed via join, and C11 import(`../content/${n}`): boundary test stays green (exit 0). Documented limitation per brief: a static import-graph check cannot resolve runtime-built specifiers. Mitigation outside this task: an ESLint no-restricted-imports / no-restricted-syntax rule (none exists in eslint.config.mjs) would not help for computed strings either.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/mutate-C.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "AC2 extra static forms outside the builder claim: root-relative `/src/content/...` specifier, .mts and .jsx renderer files, regex literal containing /* before an import",
+      "criterion": "AC2 (hardening)",
+      "expected": "Ideally caught; builder did not claim them",
+      "actual": "C07 (import from \"/src/content/index.ts\"), C08 (src/sections/qa-mut.mts), C13 (src/sections/qa-mut.jsx) and C09 (`const re = /\\/*/;` then import ../content): boundary test stays green (exit 0, 15/15). C07 and C08 are proved real imports by tests run in the worktree (bypass-resolve.txt: root-relative specifier resolves seedDocuments; a .mts module imports under vitest). Causes: resolve() returns undefined for any specifier not starting with \".\"; readTree() only reads ts|tsx|js|mjs|cjs|astro; stripComments() does not understand regex literals so /* inside one starts a comment. None is in the repo today; all need deliberate evasion. Recorded as low defects DEF-S2-007-04..06 (AC2 itself, as claimed, is met).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/mutate-C.txt",
+        "evidence/tests/S2-007/qa2/bypass-resolve.txt"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Regression: QA probes for AC1, AC3-AC11, OD-008, audit (copied into tests/unit/qa-probes of the worktree)",
+      "criterion": "AC1, AC3-AC11, OD-008",
+      "expected": "All pass; rework changed only boundary.test.ts",
+      "actual": "4 files, 77/77 pass, exit 0 (same 77 as attempt 1). No product file changed between d172536 and b3fc285 other than the test, so no behavioural regression.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "DEF-S2-007-01 retest",
+      "criterion": "AC2",
+      "expected": "B01, B02, B06 (and B04) now detected",
+      "actual": "All six B mutations killed (TC-02); builder claims of renderer scope, normalisation, require(), glob forms, string-aware stripping verified by C01-C06, C12, C14, C15. DEF-S2-007-01 is resolved (verified).",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/mutate-B.txt",
+        "evidence/tests/S2-007/qa2/mutate-C.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Probe hygiene: npx eslint tests/qa and npm run check from the main tree",
+      "criterion": "QA process",
+      "expected": "eslint exit 0, astro check 0 errors",
+      "actual": "`npx eslint tests/qa` exit 0; `npm run check` (main tree) exit 0, 157 files, 0 errors, 0 warnings, 0 hints.",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-007/qa2/eslint-tests-qa.txt",
+        "evidence/tests/S2-007/qa2/check-main-tree.txt"
+      ]
+    }
+  ],
+  "performance": {
+    "lab": null,
+    "field": null,
+    "fps": null,
+    "note": "Not applicable: build-time data and unit-level task. INP not measurable in lab."
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-007-01",
+      "severity": "medium",
+      "responsible_agent": "fullstack-builder",
+      "title": "Boundary import-graph test can be bypassed",
+      "repro": "node tests/qa/s2-007/mutate.mjs <out> B in a clean worktree at b3fc285: B01-B06 all killed.",
+      "status": "resolved"
+    },
+    {
+      "id": "DEF-S2-007-02",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "Placeholder guard only inspects bound fields (carried from attempt 1, routed elsewhere, not re-tested)",
+      "repro": "See QA-S2-007-01.",
+      "status": "open"
+    },
+    {
+      "id": "DEF-S2-007-03",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "Seed copy contains claim-like text (carried from attempt 1, routed elsewhere, not re-tested)",
+      "repro": "See QA-S2-007-01.",
+      "status": "open"
+    },
+    {
+      "id": "DEF-S2-007-04",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "Boundary checker ignores root-relative specifiers (/src/content/index.ts)",
+      "repro": "In a clean worktree at b3fc285: node tests/qa/s2-007/mutate.mjs <out> C07 . Creates src/sections/qa-mut.ts with `import { seedDocuments } from \"/src/content/index.ts\"`; boundary.test.ts passes 15/15 (expected fail). resolve() returns undefined for specifiers not starting with \".\". Fix: also resolve specifiers starting with \"/\" against the project root (and bare \"src/...\" if ever aliased).",
+      "status": "open"
+    },
+    {
+      "id": "DEF-S2-007-05",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "Boundary checker does not scan .mts/.cts/.jsx (and other framework) source files",
+      "repro": "node tests/qa/s2-007/mutate.mjs <out> C08 (and C13): src/sections/qa-mut.mts / qa-mut.jsx importing ../content/index.ts; boundary test passes. readTree() filters /\\.(ts|tsx|js|mjs|cjs|astro)$/. Fix: add mts, cts, jsx (and svelte/vue if ever used) to the filter and to resolve() candidates (also .cjs for extensionless imports).",
+      "status": "open"
+    },
+    {
+      "id": "DEF-S2-007-06",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "stripComments is not regex-literal aware: a /* inside a regex literal hides the following code",
+      "repro": "node tests/qa/s2-007/mutate.mjs <out> C09: src/sections/qa-mut.ts is `export const re = /\\/*/;` followed by `import { seedDocuments } from \"../content\";`; boundary test passes. Fix: do not strip comments (scan with a real parser such as the TypeScript API/es-module-lexer) or handle regex literals.",
+      "status": "open"
+    }
+  ],
+  "verdict": "PASS",
+  "report": "evidence/tests/QA-S2-007-02.md"
+}
