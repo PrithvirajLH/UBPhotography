@@ -2811,12 +2811,16 @@
           "4625b7b"
         ],
         "notes": [
-          "Designer handoff ui-portfolio-v1: AC1-5,7-10 claimed met, AC6 pending creative; CR-1..7, OQ-1..8 raised"
+          "Designer handoff ui-portfolio-v1: AC1-5,7-10 claimed met, AC6 pending creative; CR-1..7, OQ-1..8 raised",
+          "Creative attempt 1 REJECTED 85.3 at 4625b7b (high DEF-S2-014-01); rework attempt 2"
+        ],
+        "reviews": [
+          "evidence/reviews/REV-S2-014-01.json"
         ]
       },
-      "status": "in_review",
+      "status": "in_progress",
       "blockers": [],
-      "attempt_count": 0,
+      "attempt_count": 1,
       "owned_paths": [
         "design/ui/pages/work/",
         "design/ui/pages/collection/",
@@ -9420,6 +9424,116 @@
       "report": "evidence/reviews/REV-S2-020-01.json",
       "found_in": "09668b2",
       "carried_to": "S2-022"
+    },
+    {
+      "id": "DEF-S2-014-01",
+      "task_id": "S2-014",
+      "severity": "high",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Full-bleed story print crops landscapes to 4:5 at every width (.sm-prints .mat img 4/5 cover beats .sm-wide img); spec promises whole frame",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-02",
+      "task_id": "S2-014",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "After film error focus falls to body not Try again; wording loaded vs played",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-03",
+      "task_id": "S2-014",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Viewer film pill on press grows to 430 px at x -20 (390), covers Prev/Next; no viewer loading/playing state",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-04",
+      "task_id": "S2-014",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "AC11: sections/README §4 still says chips truncate; collapsed viewer caption not listed as ellipsis exception",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-05",
+      "task_id": "S2-014",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "player-states.md §3 live-region politeness conflicts with approved portfolio.md F2/F4",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-06",
+      "task_id": "S2-014",
+      "severity": "medium",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "motion-designer",
+      "summary": "CR-1 accepted: portfolio.md §2.1/V7 and viewer.md §2 still put film pill on poster; position-only amendment + re-review, then viewer.md §2 and planner PD gating S3-011; page spec marks pending CR-1 with poster-centre fallback",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-07",
+      "task_id": "S2-014",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Compact cap 844x390: More box covers end of 1-line caption; lines sharing More band must end >=72 px before inner edge",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-08",
+      "task_id": "S2-014",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Films 1440x900: feature Play pill at y~890, at the fold",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-09",
+      "task_id": "S2-014",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "Collection page: wedding placeholder text on Landscapes; 4-card grid orphan at >=1024",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
+    },
+    {
+      "id": "DEF-S2-014-10",
+      "task_id": "S2-014",
+      "severity": "low",
+      "status": "open",
+      "found_by": "creative-reviewer (REV-S2-014-01)",
+      "responsible_agent": "ui-ux-designer",
+      "summary": "watermark.md §3 claims bottom-left shown for every photo; only the dark one",
+      "report": "evidence/reviews/REV-S2-014-01.json",
+      "found_in": "4625b7b"
     }
   ]
 }
