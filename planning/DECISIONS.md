@@ -2121,3 +2121,9 @@ Recorded by product-planner from the orchestrator brief (items 1–11). Nothing 
 - **Options:** (a) per-aspect 4:5 ladders generated at the focal point. This amends C-0008-6, because a focal change re-encodes the 4:5 ladder, and it affects R2 storage and admin ingest. (b) Keep one ladder and use height-aware `sizes`. This accepts heavier fetches on 4:5 prints, measured against the budget.
 - **Planner recommendation:** (a) for the seed path, as the reviewer recommends, if the builder confirms the budget and the admin re-encode cost. Record it as ADR-0008 Amendment 2.
 - **Gate:** S3-010 AC. The decision must be accepted before the build starts, and at 390 DPR 2.75 every 4:5 print must fetch a candidate at least as tall as its device-pixel height. If (a) is chosen, the pipeline change is planned as its own task, or as an S3-010 owned path, in sequence with S3-017 on process-seed-media.mjs.
+
+### OD-006 — S2-023 owned_paths extended to design/motion/budgets.md:45 (orchestrator, task assignment)
+- **Status:** accepted 2026-12-30.
+- **Context:** S2-023 AC4 requires `git grep -n "4 swaps" design/motion` to return only historical lines. budgets.md:45 (the Tier 4 cell of the "Luminance events" row) still reads "≤ 4 swaps/s (≤ 2 pairs)". That is a v3 leftover contradicting the approved v4 §5.2 (≤ 3). No active task owns budgets.md.
+- **Decision:** Add budgets.md to S2-023 owned_paths, limited to that cell plus one v4.1 change note. It is a text-only correction to the already-approved value; no budget value changes.
+- **Consequences:** AC4 can be met in full. The S2-023 creative review covers the edit.

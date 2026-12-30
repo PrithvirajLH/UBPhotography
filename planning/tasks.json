@@ -3778,7 +3778,8 @@
       "owned_paths": [
         "design/motion/portfolio.md (§2.1, V7, lines placing the viewer film pill, §5 C2/C4 trigger text for OQ-6, matching §11 test hooks, §12-§13, change table)",
         "design/motion/signature-spec.md (line 633 row and change note only)",
-        "design/motion/motion-tokens.md (`flash.window.maxStarts` description cell and change note only)"
+        "design/motion/motion-tokens.md (`flash.window.maxStarts` description cell and change note only)",
+        "design/motion/budgets.md (line 45 Tier 4 luminance-events cell + v4.1 note only)"
       ],
       "traceability": [
         "REV-S2-014-01 §5 DEF-S2-014-06, §6 CR-1, CR-7, OQ-6",
