@@ -1,0 +1,2432 @@
+{
+ "overflow": {
+  "checks": 171,
+  "fail": []
+ },
+ "chips": {
+  "project@320x568": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    83,
+    180
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    320
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 96,
+   "n": 6,
+   "sw": 549,
+   "cw": 320,
+   "doc": 320,
+   "scrollY": 1376,
+   "labels": [
+    "Haldi",
+    "Mehendi",
+    "Sangeet"
+   ]
+  },
+  "project@390x844": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    83,
+    180
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    390
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 96,
+   "n": 6,
+   "sw": 549,
+   "cw": 390,
+   "doc": 390,
+   "scrollY": 1477,
+   "labels": [
+    "Haldi",
+    "Mehendi",
+    "Sangeet"
+   ]
+  },
+  "project@768x1024": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    103,
+    200
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    768
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 96,
+   "n": 6,
+   "sw": 768,
+   "cw": 768,
+   "doc": 768,
+   "scrollY": 1631,
+   "labels": [
+    "Haldi",
+    "Mehendi",
+    "Sangeet"
+   ]
+  },
+  "project@1440x900": {
+   "inflowH": 54,
+   "barTop": 72,
+   "barH": 54,
+   "cover": 126,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    72,
+    126,
+    453,
+    550
+   ],
+   "scroller": [
+    72,
+    126,
+    0,
+    1440
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 96,
+   "n": 6,
+   "sw": 1440,
+   "cw": 1440,
+   "doc": 1440,
+   "scrollY": 1603,
+   "labels": [
+    "Haldi",
+    "Mehendi",
+    "Sangeet"
+   ]
+  },
+  "project-2ch@320x568": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    121,
+    227
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    320
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 98,
+   "n": 2,
+   "sw": 320,
+   "cw": 320,
+   "doc": 320,
+   "scrollY": 1376,
+   "labels": [
+    "Ceremony",
+    "Reception"
+   ]
+  },
+  "project-2ch@390x844": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    121,
+    227
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    390
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 98,
+   "n": 2,
+   "sw": 390,
+   "cw": 390,
+   "doc": 390,
+   "scrollY": 1477,
+   "labels": [
+    "Ceremony",
+    "Reception"
+   ]
+  },
+  "project-2ch@768x1024": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    141,
+    247
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    768
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 98,
+   "n": 2,
+   "sw": 768,
+   "cw": 768,
+   "doc": 768,
+   "scrollY": 1631,
+   "labels": [
+    "Ceremony",
+    "Reception"
+   ]
+  },
+  "project-2ch@1440x900": {
+   "inflowH": 54,
+   "barTop": 72,
+   "barH": 54,
+   "cover": 126,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    72,
+    126,
+    491,
+    597
+   ],
+   "scroller": [
+    72,
+    126,
+    0,
+    1440
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 98,
+   "n": 2,
+   "sw": 1440,
+   "cw": 1440,
+   "doc": 1440,
+   "scrollY": 1603,
+   "labels": [
+    "Ceremony",
+    "Reception"
+   ]
+  },
+  "project-12ch@320x568": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    263,
+    513
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    320
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 240,
+   "n": 12,
+   "sw": 3008,
+   "cw": 320,
+   "doc": 320,
+   "scrollY": 1376,
+   "labels": [
+    "Haldi at the family home, early morning",
+    "Mehendi in the courtyard under the neem",
+    "Sangeet night: songs from both families"
+   ]
+  },
+  "project-12ch@390x844": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    263,
+    513
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    390
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 240,
+   "n": 12,
+   "sw": 3008,
+   "cw": 390,
+   "doc": 390,
+   "scrollY": 1477,
+   "labels": [
+    "Haldi at the family home, early morning",
+    "Mehendi in the courtyard under the neem",
+    "Sangeet night: songs from both families"
+   ]
+  },
+  "project-12ch@768x1024": {
+   "inflowH": 54,
+   "barTop": 56,
+   "barH": 54,
+   "cover": 110,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    56,
+    110,
+    283,
+    533
+   ],
+   "scroller": [
+    56,
+    110,
+    0,
+    768
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 240,
+   "n": 12,
+   "sw": 3048,
+   "cw": 768,
+   "doc": 768,
+   "scrollY": 1631,
+   "labels": [
+    "Haldi at the family home, early morning",
+    "Mehendi in the courtyard under the neem",
+    "Sangeet night: songs from both families"
+   ]
+  },
+  "project-12ch@1440x900": {
+   "inflowH": 54,
+   "barTop": 72,
+   "barH": 54,
+   "cover": 126,
+   "focused": "chip-2",
+   "outline": "solid 3px",
+   "ring": [
+    72,
+    126,
+    633,
+    883
+   ],
+   "scroller": [
+    72,
+    126,
+    0,
+    1440
+   ],
+   "chipH": [
+    44
+   ],
+   "maxW": 240,
+   "n": 12,
+   "sw": 3406,
+   "cw": 1440,
+   "doc": 1440,
+   "scrollY": 1603,
+   "labels": [
+    "Haldi at the family home, early morning",
+    "Mehendi in the courtyard under the neem",
+    "Sangeet night: songs from both families"
+   ]
+  },
+  "jump@390-reduce": {
+   "focused": "chapter-pheras",
+   "top": 126,
+   "active": "Pheras",
+   "hash": "#chapter-pheras"
+  },
+  "end@390-reduce": {
+   "active": "Reception",
+   "barTop": -1590
+  },
+  "jump@390-no-preference": {
+   "focused": "chapter-pheras",
+   "top": 126,
+   "active": "Pheras",
+   "hash": "#chapter-pheras"
+  },
+  "end@390-no-preference": {
+   "active": "Reception",
+   "barTop": -1590
+  },
+  "jump@1440-reduce": {
+   "focused": "chapter-pheras",
+   "top": 142,
+   "active": "Pheras",
+   "hash": "#chapter-pheras"
+  },
+  "end@1440-reduce": {
+   "active": "Reception",
+   "barTop": -1015
+  },
+  "jump@1440-no-preference": {
+   "focused": "chapter-pheras",
+   "top": 142,
+   "active": "Pheras",
+   "hash": "#chapter-pheras"
+  },
+  "end@1440-no-preference": {
+   "active": "Reception",
+   "barTop": -1015
+  },
+  "stickyEnd": [
+   0,
+   -469,
+   390,
+   54
+  ]
+ },
+ "contact": {
+  "work": {
+   "visibleAfterScroll": [
+    true,
+    117,
+    44
+   ],
+   "rows": [
+    [
+     "WhatsApp",
+     393,
+     482,
+     true
+    ],
+    [
+     "Call",
+     490,
+     579,
+     true
+    ],
+    [
+     "Send an inquiry",
+     587,
+     655,
+     true
+    ],
+    [
+     "Email",
+     663,
+     752,
+     true
+    ]
+   ],
+   "focusAfterOpen": "Close",
+   "afterEsc": "Contact"
+  },
+  "collection": {
+   "visibleAfterScroll": [
+    true,
+    117,
+    44
+   ],
+   "rows": [
+    [
+     "WhatsApp",
+     393,
+     482,
+     true
+    ],
+    [
+     "Call",
+     490,
+     579,
+     true
+    ],
+    [
+     "Send an inquiry",
+     587,
+     655,
+     true
+    ],
+    [
+     "Email",
+     663,
+     752,
+     true
+    ]
+   ],
+   "focusAfterOpen": "Close",
+   "afterEsc": "Contact"
+  },
+  "project": {
+   "visibleAfterScroll": [
+    true,
+    117,
+    44
+   ],
+   "rows": [
+    [
+     "WhatsApp",
+     393,
+     482,
+     true
+    ],
+    [
+     "Call",
+     490,
+     579,
+     true
+    ],
+    [
+     "Send an inquiry",
+     587,
+     655,
+     true
+    ],
+    [
+     "Email",
+     663,
+     752,
+     true
+    ]
+   ],
+   "focusAfterOpen": "Close",
+   "afterEsc": "Contact"
+  },
+  "films": {
+   "visibleAfterScroll": [
+    true,
+    117,
+    44
+   ],
+   "rows": [
+    [
+     "WhatsApp",
+     393,
+     482,
+     true
+    ],
+    [
+     "Call",
+     490,
+     579,
+     true
+    ],
+    [
+     "Send an inquiry",
+     587,
+     655,
+     true
+    ],
+    [
+     "Email",
+     663,
+     752,
+     true
+    ]
+   ],
+   "focusAfterOpen": "Close",
+   "afterEsc": "Contact"
+  }
+ },
+ "viewer": {
+  "320x568": {
+   "focusOnOpen": "Close viewer",
+   "open": {
+    "count": "3 of 15",
+    "photo": [
+     0,
+     56,
+     320,
+     354
+    ],
+    "cap": [
+     0,
+     410,
+     320,
+     102
+    ],
+    "play": [
+     108,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     212,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     264,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     12,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     252,
+     512,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     320,
+     214,
+     "architecture-weathered-pots-window-640.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "tabCycle": [
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a"
+   ],
+   "step1": {
+    "count": "3 of 15",
+    "photo": [
+     0,
+     56,
+     320,
+     354
+    ],
+    "cap": [
+     0,
+     410,
+     320,
+     102
+    ],
+    "play": [
+     108,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     212,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     264,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     12,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     252,
+     512,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     320,
+     214,
+     "architecture-weathered-pots-window-640.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "longItem": {
+    "count": "3 of 15",
+    "photo": [
+     0,
+     56,
+     320,
+     354
+    ],
+    "cap": [
+     0,
+     410,
+     320,
+     102
+    ],
+    "play": [
+     108,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     212,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     264,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     12,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     252,
+     512,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     320,
+     214,
+     "architecture-weathered-pots-window-640.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "film": {
+    "count": "3 of 15",
+    "photo": [
+     0,
+     56,
+     320,
+     354
+    ],
+    "cap": [
+     0,
+     410,
+     320,
+     102
+    ],
+    "play": [
+     108,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     212,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     264,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     12,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     252,
+     512,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     320,
+     214,
+     "architecture-weathered-pots-window-640.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "filmMid": null,
+   "afterEsc": {
+    "open": false,
+    "focus": "2",
+    "gal": "g-reception"
+   }
+  },
+  "390x844": {
+   "focusOnOpen": "Close viewer",
+   "open": {
+    "count": "3 of 15",
+    "photo": [
+     0,
+     56,
+     390,
+     630
+    ],
+    "cap": [
+     0,
+     686,
+     390,
+     102
+    ],
+    "play": [
+     178,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     282,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     334,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     12,
+     788,
+     56,
+     56
+    ],
+    "next": [
+     322,
+     788,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     390,
+     260,
+     "architecture-weathered-pots-window-640.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "tabCycle": [
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a"
+   ],
+   "step1": {
+    "count": "3 of 15",
+    "photo": [
+     0,
+     56,
+     390,
+     630
+    ],
+    "cap": [
+     0,
+     686,
+     390,
+     102
+    ],
+    "play": [
+     178,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     282,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     334,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     12,
+     788,
+     56,
+     56
+    ],
+    "next": [
+     322,
+     788,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     390,
+     260,
+     "architecture-weathered-pots-window-640.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "longItem": {
+    "count": "3 of 15",
+    "photo": [
+     0,
+     56,
+     390,
+     630
+    ],
+    "cap": [
+     0,
+     686,
+     390,
+     102
+    ],
+    "play": [
+     178,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     282,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     334,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     12,
+     788,
+     56,
+     56
+    ],
+    "next": [
+     322,
+     788,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     390,
+     260,
+     "architecture-weathered-pots-window-640.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "film": {
+    "count": "3 of 15",
+    "photo": [
+     0,
+     56,
+     390,
+     630
+    ],
+    "cap": [
+     0,
+     686,
+     390,
+     102
+    ],
+    "play": [
+     178,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     282,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     334,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     12,
+     788,
+     56,
+     56
+    ],
+    "next": [
+     322,
+     788,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     390,
+     260,
+     "architecture-weathered-pots-window-640.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "filmMid": null,
+   "afterEsc": {
+    "open": false,
+    "focus": "2",
+    "gal": "g-reception"
+   }
+  },
+  "768x1024": {
+   "focusOnOpen": "Close viewer",
+   "open": {
+    "count": "3 of 15",
+    "photo": [
+     56,
+     56,
+     656,
+     810
+    ],
+    "cap": [
+     0,
+     866,
+     768,
+     102
+    ],
+    "play": [
+     556,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     660,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     712,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     0,
+     433,
+     56,
+     56
+    ],
+    "next": [
+     712,
+     433,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     656,
+     437,
+     "architecture-weathered-pots-window-828.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "tabCycle": [
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a"
+   ],
+   "step1": {
+    "count": "3 of 15",
+    "photo": [
+     56,
+     56,
+     656,
+     810
+    ],
+    "cap": [
+     0,
+     866,
+     768,
+     102
+    ],
+    "play": [
+     556,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     660,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     712,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     0,
+     433,
+     56,
+     56
+    ],
+    "next": [
+     712,
+     433,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     656,
+     437,
+     "architecture-weathered-pots-window-828.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "longItem": {
+    "count": "3 of 15",
+    "photo": [
+     56,
+     56,
+     656,
+     810
+    ],
+    "cap": [
+     0,
+     866,
+     768,
+     102
+    ],
+    "play": [
+     556,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     660,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     712,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     0,
+     433,
+     56,
+     56
+    ],
+    "next": [
+     712,
+     433,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     656,
+     437,
+     "architecture-weathered-pots-window-828.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "film": {
+    "count": "3 of 15",
+    "photo": [
+     56,
+     56,
+     656,
+     810
+    ],
+    "cap": [
+     0,
+     866,
+     768,
+     102
+    ],
+    "play": [
+     556,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     660,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     712,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     0,
+     433,
+     56,
+     56
+    ],
+    "next": [
+     712,
+     433,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "102",
+    "cap_": "102",
+    "collapsed": false,
+    "img": [
+     656,
+     437,
+     "architecture-weathered-pots-window-828.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "filmMid": null,
+   "afterEsc": {
+    "open": false,
+    "focus": "2",
+    "gal": "g-reception"
+   }
+  },
+  "1440x900": {
+   "focusOnOpen": "Close viewer",
+   "open": {
+    "count": "3 of 15",
+    "photo": [
+     72,
+     56,
+     976,
+     788
+    ],
+    "cap": [
+     1120,
+     56,
+     320,
+     77
+    ],
+    "play": [
+     1228,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     1332,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     1384,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     8,
+     422,
+     56,
+     56
+    ],
+    "next": [
+     1056,
+     422,
+     56,
+     56
+    ],
+    "more": null,
+    "collapsed": false,
+    "img": [
+     976,
+     650,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "tabCycle": [
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a"
+   ],
+   "step1": {
+    "count": "3 of 15",
+    "photo": [
+     72,
+     56,
+     976,
+     788
+    ],
+    "cap": [
+     1120,
+     56,
+     320,
+     77
+    ],
+    "play": [
+     1228,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     1332,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     1384,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     8,
+     422,
+     56,
+     56
+    ],
+    "next": [
+     1056,
+     422,
+     56,
+     56
+    ],
+    "more": null,
+    "collapsed": false,
+    "img": [
+     976,
+     650,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "longItem": {
+    "count": "3 of 15",
+    "photo": [
+     72,
+     56,
+     976,
+     788
+    ],
+    "cap": [
+     1120,
+     56,
+     320,
+     77
+    ],
+    "play": [
+     1228,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     1332,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     1384,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     8,
+     422,
+     56,
+     56
+    ],
+    "next": [
+     1056,
+     422,
+     56,
+     56
+    ],
+    "more": null,
+    "collapsed": false,
+    "img": [
+     976,
+     650,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "film": {
+    "count": "3 of 15",
+    "photo": [
+     72,
+     56,
+     976,
+     788
+    ],
+    "cap": [
+     1120,
+     56,
+     320,
+     77
+    ],
+    "play": [
+     1228,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     1332,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     1384,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     8,
+     422,
+     56,
+     56
+    ],
+    "next": [
+     1056,
+     422,
+     56,
+     56
+    ],
+    "more": null,
+    "collapsed": false,
+    "img": [
+     976,
+     650,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "filmMid": null,
+   "afterEsc": {
+    "open": false,
+    "focus": "2",
+    "gal": "g-reception"
+   }
+  },
+  "844x390": {
+   "focusOnOpen": "Close viewer",
+   "open": {
+    "count": "3 of 15",
+    "photo": [
+     56,
+     56,
+     732,
+     212
+    ],
+    "cap": [
+     0,
+     268,
+     844,
+     66
+    ],
+    "play": [
+     632,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     736,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     788,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     0,
+     134,
+     56,
+     56
+    ],
+    "next": [
+     788,
+     134,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "66",
+    "cap_": "66",
+    "collapsed": false,
+    "img": [
+     318,
+     212,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "tabCycle": [
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a"
+   ],
+   "step1": {
+    "count": "3 of 15",
+    "photo": [
+     56,
+     56,
+     732,
+     212
+    ],
+    "cap": [
+     0,
+     268,
+     844,
+     66
+    ],
+    "play": [
+     632,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     736,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     788,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     0,
+     134,
+     56,
+     56
+    ],
+    "next": [
+     788,
+     134,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "66",
+    "cap_": "66",
+    "collapsed": false,
+    "img": [
+     318,
+     212,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "longItem": {
+    "count": "3 of 15",
+    "photo": [
+     56,
+     56,
+     732,
+     212
+    ],
+    "cap": [
+     0,
+     268,
+     844,
+     66
+    ],
+    "play": [
+     632,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     736,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     788,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     0,
+     134,
+     56,
+     56
+    ],
+    "next": [
+     788,
+     134,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "66",
+    "cap_": "66",
+    "collapsed": false,
+    "img": [
+     318,
+     212,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "film": {
+    "count": "3 of 15",
+    "photo": [
+     56,
+     56,
+     732,
+     212
+    ],
+    "cap": [
+     0,
+     268,
+     844,
+     66
+    ],
+    "play": [
+     632,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     736,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     788,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     0,
+     134,
+     56,
+     56
+    ],
+    "next": [
+     788,
+     134,
+     56,
+     56
+    ],
+    "more": null,
+    "capR": "66",
+    "cap_": "66",
+    "collapsed": false,
+    "img": [
+     318,
+     212,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "filmMid": null,
+   "afterEsc": {
+    "open": false,
+    "focus": "2",
+    "gal": "g-reception"
+   }
+  },
+  "1920x1080": {
+   "focusOnOpen": "Close viewer",
+   "open": {
+    "count": "3 of 15",
+    "photo": [
+     72,
+     56,
+     1456,
+     968
+    ],
+    "cap": [
+     1600,
+     56,
+     320,
+     77
+    ],
+    "play": [
+     1708,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     1812,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     1864,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     8,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     1536,
+     512,
+     56,
+     56
+    ],
+    "more": null,
+    "collapsed": false,
+    "img": [
+     1453,
+     968,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "tabCycle": [
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a",
+    "Play slideshow",
+    "Zoom in",
+    "Close viewer",
+    "Previous photograph",
+    "Next photograph",
+    "PLACEHOLDER · Demo site · brand facts and demo photographs a"
+   ],
+   "step1": {
+    "count": "3 of 15",
+    "photo": [
+     72,
+     56,
+     1456,
+     968
+    ],
+    "cap": [
+     1600,
+     56,
+     320,
+     77
+    ],
+    "play": [
+     1708,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     1812,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     1864,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     8,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     1536,
+     512,
+     56,
+     56
+    ],
+    "more": null,
+    "collapsed": false,
+    "img": [
+     1453,
+     968,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "longItem": {
+    "count": "3 of 15",
+    "photo": [
+     72,
+     56,
+     1456,
+     968
+    ],
+    "cap": [
+     1600,
+     56,
+     320,
+     77
+    ],
+    "play": [
+     1708,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     1812,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     1864,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     8,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     1536,
+     512,
+     56,
+     56
+    ],
+    "more": null,
+    "collapsed": false,
+    "img": [
+     1453,
+     968,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "film": {
+    "count": "3 of 15",
+    "photo": [
+     72,
+     56,
+     1456,
+     968
+    ],
+    "cap": [
+     1600,
+     56,
+     320,
+     77
+    ],
+    "play": [
+     1708,
+     6,
+     96,
+     44
+    ],
+    "zoom": [
+     1812,
+     6,
+     44,
+     44
+    ],
+    "close": [
+     1864,
+     6,
+     44,
+     44
+    ],
+    "prev": [
+     8,
+     512,
+     56,
+     56
+    ],
+    "next": [
+     1536,
+     512,
+     56,
+     56
+    ],
+    "more": null,
+    "collapsed": false,
+    "img": [
+     1453,
+     968,
+     "architecture-weathered-pots-window-1280.jpg"
+    ],
+    "ph": {
+     "w": 104,
+     "sw": 102,
+     "cw": 102,
+     "inside": true,
+     "text": "Demo image"
+    }
+   },
+   "filmMid": null,
+   "afterEsc": {
+    "open": false,
+    "focus": "2",
+    "gal": "g-reception"
+   }
+  }
+ },
+ "slideshow@390": {
+  "paused": {
+   "vis": "Play slideshow",
+   "name": "Play slideshow",
+   "aria": null,
+   "box": [
+    96,
+    44
+   ],
+   "status": "",
+   "count": "3 of 15"
+  },
+  "playing": {
+   "vis": "Pause slideshow",
+   "name": "Pause slideshow",
+   "aria": null,
+   "box": [
+    96,
+    44
+   ],
+   "status": "Slideshow playing",
+   "count": "3 of 15"
+  },
+  "after5s": {
+   "vis": "Pause slideshow",
+   "name": "Pause slideshow",
+   "aria": null,
+   "box": [
+    96,
+    44
+   ],
+   "status": "Slideshow playing",
+   "count": "4 of 15"
+  },
+  "pausedAgain": {
+   "vis": "Play slideshow",
+   "name": "Play slideshow",
+   "aria": null,
+   "box": [
+    96,
+    44
+   ],
+   "status": "Slideshow paused",
+   "count": "4 of 15"
+  },
+  "afterSwipeLeft": "5 of 15",
+  "edgeSwipeIgnored": "5 of 15",
+  "zoom": {
+   "name": "Zoom out",
+   "t": "scale(2)"
+  },
+  "swipeWhileZoomed": "5 of 15",
+  "ended": {
+   "count": "15 of 15",
+   "name": "Play slideshow",
+   "status": "Slideshow ended",
+   "next": "true"
+  }
+ },
+ "slideshow@1440": {
+  "paused": {
+   "vis": "Play slideshow",
+   "name": "Play slideshow",
+   "aria": null,
+   "box": [
+    96,
+    44
+   ],
+   "status": "",
+   "count": "3 of 15"
+  },
+  "playing": {
+   "vis": "Pause slideshow",
+   "name": "Pause slideshow",
+   "aria": null,
+   "box": [
+    96,
+    44
+   ],
+   "status": "Slideshow playing",
+   "count": "3 of 15"
+  },
+  "after5s": {
+   "vis": "Pause slideshow",
+   "name": "Pause slideshow",
+   "aria": null,
+   "box": [
+    96,
+    44
+   ],
+   "status": "Slideshow playing",
+   "count": "4 of 15"
+  },
+  "pausedAgain": {
+   "vis": "Play slideshow",
+   "name": "Play slideshow",
+   "aria": null,
+   "box": [
+    96,
+    44
+   ],
+   "status": "Slideshow paused",
+   "count": "4 of 15"
+  },
+  "afterSwipeLeft": "5 of 15",
+  "edgeSwipeIgnored": "5 of 15",
+  "zoom": {
+   "name": "Zoom out",
+   "t": "scale(2)"
+  },
+  "swipeWhileZoomed": "5 of 15",
+  "ended": {
+   "count": "15 of 15",
+   "name": "Play slideshow",
+   "status": "Slideshow ended",
+   "next": "true"
+  }
+ },
+ "film": {
+  "ok-autoplayEls": [
+   0,
+   0,
+   0
+  ],
+  "ok-loading": {
+   "label": "Loading film",
+   "dis": "true",
+   "status": ""
+  },
+  "ok-after": {
+   "focus": "Pause film",
+   "state": "playing"
+  },
+  "fail-autoplayEls": [
+   0,
+   0,
+   0
+  ],
+  "fail-loading": {
+   "label": "Loading film",
+   "dis": "true",
+   "status": ""
+  },
+  "fail-after": {
+   "focus": "PLACEHOLDER · Demo site · brand facts and demo photographs a",
+   "state": "error"
+  }
+ },
+ "weight": {
+  "work@1": {
+   "tot": 294438,
+   "img": 86370,
+   "n": 6,
+   "imgs": [
+    "wedding-hands-held-ceremony-4x5-320.jpg",
+    "event-prayer-candles-4x5-320.jpg",
+    "architecture-jal-mahal-jaipur-4x5-320.jpg",
+    "landscape-gurudongmar-lake-peaks-4x5-320.jpg",
+    "product-spices-flatlay-dark-4x5-320.jpg",
+    "wedding-rings-succulent-4x5-320.jpg"
+   ]
+  },
+  "collection@1": {
+   "tot": 280097,
+   "img": 72244,
+   "n": 5,
+   "imgs": [
+    "landscape-tea-hill-munnar-4x5-320.jpg",
+    "landscape-gurudongmar-lake-peaks-4x5-320.jpg",
+    "landscape-chandrashila-stone-hut-4x5-320.jpg",
+    "landscape-desert-dunes-blue-sky-4x5-320.jpg",
+    "landscape-coastal-town-sepia-sky-4x5-320.jpg"
+   ]
+  },
+  "project@1": {
+   "tot": 422173,
+   "img": 187836,
+   "n": 11,
+   "imgs": [
+    "wedding-hands-held-ceremony-4x5-320.jpg",
+    "product-spices-flatlay-dark-4x5-320.jpg",
+    "wedding-mehndi-hands-ritual-plate-4x5-320.jpg",
+    "wedding-floral-wreath-fence-4x5-320.jpg",
+    "event-paper-lanterns-canopy-640.jpg",
+    "event-sparkler-sparks-dark-4x5-320.jpg",
+    "event-lamp-flame-dark-4x5-320.jpg",
+    "texture-dark-leaves-4x5-320.jpg",
+    "product-wire-wrapped-pendant-4x5-320.jpg",
+    "texture-submerged-wood-4x5-320.jpg",
+    "event-firework-burst-night-16x9-640.jpg"
+   ]
+  },
+  "films@1": {
+   "tot": 395468,
+   "img": 195017,
+   "n": 6,
+   "imgs": [
+    "wedding-hands-held-ceremony-16x9-640.jpg",
+    "event-paper-lanterns-canopy-16x9-640.jpg",
+    "architecture-jal-mahal-jaipur-16x9-640.jpg",
+    "landscape-gurudongmar-lake-peaks-16x9-640.jpg",
+    "event-firework-burst-night-16x9-640.jpg",
+    "landscape-clouds-over-forest-hills-16x9-640.jpg"
+   ]
+  },
+  "work@2.75": {
+   "tot": 726431,
+   "img": 518363,
+   "n": 6,
+   "imgs": [
+    "wedding-hands-held-ceremony-4x5-828.jpg",
+    "event-prayer-candles-4x5-828.jpg",
+    "architecture-jal-mahal-jaipur-4x5-828.jpg",
+    "landscape-gurudongmar-lake-peaks-4x5-828.jpg",
+    "product-spices-flatlay-dark-4x5-828.jpg",
+    "wedding-rings-succulent-4x5-828.jpg"
+   ]
+  },
+  "collection@2.75": {
+   "tot": 684516,
+   "img": 476663,
+   "n": 5,
+   "imgs": [
+    "landscape-tea-hill-munnar-4x5-828.jpg",
+    "landscape-desert-dunes-blue-sky-4x5-828.jpg",
+    "landscape-coastal-town-sepia-sky-4x5-828.jpg",
+    "landscape-gurudongmar-lake-peaks-4x5-828.jpg",
+    "landscape-chandrashila-stone-hut-4x5-828.jpg"
+   ]
+  },
+  "project@2.75": {
+   "tot": 873055,
+   "img": 638718,
+   "n": 11,
+   "imgs": [
+    "wedding-hands-held-ceremony-4x5-828.jpg",
+    "product-spices-flatlay-dark-4x5-828.jpg",
+    "wedding-mehndi-hands-ritual-plate-4x5-828.jpg",
+    "wedding-floral-wreath-fence-4x5-828.jpg",
+    "event-paper-lanterns-canopy-828.jpg",
+    "event-sparkler-sparks-dark-4x5-480.jpg",
+    "event-lamp-flame-dark-4x5-480.jpg",
+    "texture-dark-leaves-4x5-480.jpg",
+    "product-wire-wrapped-pendant-4x5-480.jpg",
+    "texture-submerged-wood-4x5-480.jpg",
+    "event-firework-burst-night-16x9-828.jpg"
+   ]
+  },
+  "films@2.75": {
+   "tot": 602630,
+   "img": 402179,
+   "n": 6,
+   "imgs": [
+    "wedding-hands-held-ceremony-16x9-828.jpg",
+    "event-firework-burst-night-16x9-828.jpg",
+    "landscape-gurudongmar-lake-peaks-16x9-828.jpg",
+    "event-paper-lanterns-canopy-16x9-828.jpg",
+    "architecture-jal-mahal-jaipur-16x9-828.jpg",
+    "landscape-clouds-over-forest-hills-16x9-828.jpg"
+   ]
+  }
+ }
+}

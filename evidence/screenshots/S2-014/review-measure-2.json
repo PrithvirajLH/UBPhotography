@@ -1,0 +1,1397 @@
+{
+ "320x568": {
+  "open": {
+   "count": "3 of 15",
+   "photo": [
+    0,
+    56,
+    320,
+    354
+   ],
+   "cap": [
+    0,
+    410,
+    320,
+    102
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 0,
+   "ph": {
+    "box": [
+     162,
+     445,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    320,
+    214,
+    "architecture-weathered-pots-window-640.jpg"
+   ]
+  },
+  "steps": [
+   [
+    "4 of 15",
+    354,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "5 of 15",
+    354,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "6 of 15",
+    354,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "7 of 15",
+    354,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "8 of 15",
+    354,
+    102,
+    "More/false",
+    true,
+    41,
+    true,
+    true
+   ]
+  ],
+  "long": {
+   "count": "8 of 15",
+   "photo": [
+    0,
+    56,
+    320,
+    354
+   ],
+   "cap": [
+    0,
+    410,
+    320,
+    102
+   ],
+   "more": [
+    248,
+    468,
+    64,
+    44
+   ],
+   "moreTxt": "More/false",
+   "collapsed": true,
+   "clamp": "2",
+   "capTextH": 41,
+   "ph": {
+    "box": [
+     20,
+     467,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": true,
+   "mid": null,
+   "img": [
+    320,
+    180,
+    "landscape-manali-forested-peaks-640.jpg"
+   ]
+  },
+  "expanded": {
+   "count": "8 of 15",
+   "photo": [
+    0,
+    56,
+    320,
+    229
+   ],
+   "cap": [
+    0,
+    285,
+    320,
+    227
+   ],
+   "more": [
+    248,
+    468,
+    64,
+    44
+   ],
+   "moreTxt": "Less/true",
+   "collapsed": true,
+   "clamp": "none",
+   "capTextH": 162,
+   "ph": {
+    "box": [
+     162,
+     482,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    320,
+    180,
+    "landscape-manali-forested-peaks-640.jpg"
+   ]
+  },
+  "afterStep": {
+   "count": "9 of 15",
+   "photo": [
+    0,
+    56,
+    320,
+    354
+   ],
+   "cap": [
+    0,
+    410,
+    320,
+    102
+   ],
+   "more": [
+    248,
+    468,
+    64,
+    44
+   ],
+   "moreTxt": "More/false",
+   "collapsed": true,
+   "clamp": "2",
+   "capTextH": 41,
+   "ph": {
+    "box": [
+     20,
+     467,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": true,
+   "mid": [
+    "Play film 0:42",
+    67,
+    514,
+    186,
+    52
+   ],
+   "img": [
+    320,
+    214,
+    "texture-rippled-dunes-monochrome-640.jpg"
+   ]
+  },
+  "film": {
+   "count": "8 of 15",
+   "photo": [
+    0,
+    56,
+    320,
+    354
+   ],
+   "cap": [
+    0,
+    410,
+    320,
+    102
+   ],
+   "more": [
+    248,
+    468,
+    64,
+    44
+   ],
+   "moreTxt": "More/false",
+   "collapsed": true,
+   "clamp": "2",
+   "capTextH": 41,
+   "ph": {
+    "box": [
+     20,
+     467,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": true,
+   "mid": null,
+   "img": [
+    320,
+    180,
+    "landscape-manali-forested-peaks-640.jpg"
+   ]
+  },
+  "tabs": [
+   "BUTTON|More|inDialog=true",
+   "BUTTON|Previous photograph|inDialog=true",
+   "BUTTON|Next photograph|inDialog=true",
+   "BODY|PLACEHOLDER · Demo site · brand facts and demo pho|inDialog=false",
+   "BUTTON|Play slideshow|inDialog=true",
+   "BUTTON|Zoom in|inDialog=true",
+   "BUTTON|Close viewer|inDialog=true"
+  ],
+  "esc": "BUTTON|Open photograph 3 of 15 in the viewer: Terracotta |inDialog=false"
+ },
+ "390x844": {
+  "open": {
+   "count": "3 of 15",
+   "photo": [
+    0,
+    56,
+    390,
+    630
+   ],
+   "cap": [
+    0,
+    686,
+    390,
+    102
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 0,
+   "ph": {
+    "box": [
+     90,
+     721,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    390,
+    260,
+    "architecture-weathered-pots-window-640.jpg"
+   ]
+  },
+  "steps": [
+   [
+    "4 of 15",
+    630,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "5 of 15",
+    630,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "6 of 15",
+    630,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "7 of 15",
+    630,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "8 of 15",
+    630,
+    102,
+    "More/false",
+    true,
+    41,
+    true,
+    true
+   ]
+  ],
+  "long": {
+   "count": "8 of 15",
+   "photo": [
+    0,
+    56,
+    390,
+    630
+   ],
+   "cap": [
+    0,
+    686,
+    390,
+    102
+   ],
+   "more": [
+    318,
+    744,
+    64,
+    44
+   ],
+   "moreTxt": "More/false",
+   "collapsed": true,
+   "clamp": "2",
+   "capTextH": 41,
+   "ph": {
+    "box": [
+     20,
+     743,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": true,
+   "mid": null,
+   "img": [
+    390,
+    219,
+    "landscape-manali-forested-peaks-640.jpg"
+   ]
+  },
+  "expanded": {
+   "count": "8 of 15",
+   "photo": [
+    0,
+    56,
+    390,
+    525
+   ],
+   "cap": [
+    0,
+    581,
+    390,
+    207
+   ],
+   "more": [
+    318,
+    744,
+    64,
+    44
+   ],
+   "moreTxt": "Less/true",
+   "collapsed": true,
+   "clamp": "none",
+   "capTextH": 142,
+   "ph": {
+    "box": [
+     90,
+     758,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    390,
+    219,
+    "landscape-manali-forested-peaks-640.jpg"
+   ]
+  },
+  "afterStep": {
+   "count": "9 of 15",
+   "photo": [
+    0,
+    56,
+    390,
+    630
+   ],
+   "cap": [
+    0,
+    686,
+    390,
+    102
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 20,
+   "ph": {
+    "box": [
+     90,
+     741,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": [
+    "Play film 0:42",
+    102,
+    790,
+    186,
+    52
+   ],
+   "img": [
+    390,
+    260,
+    "texture-rippled-dunes-monochrome-640.jpg"
+   ]
+  },
+  "film": {
+   "count": "9 of 15",
+   "photo": [
+    0,
+    56,
+    390,
+    630
+   ],
+   "cap": [
+    0,
+    686,
+    390,
+    102
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 20,
+   "ph": {
+    "box": [
+     90,
+     741,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": [
+    "Play film 0:42",
+    102,
+    790,
+    186,
+    52
+   ],
+   "img": [
+    390,
+    260,
+    "texture-rippled-dunes-monochrome-640.jpg"
+   ]
+  },
+  "tabs": [
+   "BUTTON|Previous photograph|inDialog=true",
+   "BUTTON|Play film 0:42|inDialog=true",
+   "BUTTON|Next photograph|inDialog=true",
+   "BODY|PLACEHOLDER · Demo site · brand facts and demo pho|inDialog=false",
+   "BUTTON|Play slideshow|inDialog=true",
+   "BUTTON|Zoom in|inDialog=true",
+   "BUTTON|Close viewer|inDialog=true"
+  ],
+  "esc": "BUTTON|Open photograph 3 of 15 in the viewer: Terracotta |inDialog=false"
+ },
+ "768x1024": {
+  "open": {
+   "count": "3 of 15",
+   "photo": [
+    56,
+    56,
+    656,
+    810
+   ],
+   "cap": [
+    0,
+    866,
+    768,
+    102
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 0,
+   "ph": {
+    "box": [
+     441,
+     881,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    656,
+    437,
+    "architecture-weathered-pots-window-828.jpg"
+   ]
+  },
+  "steps": [
+   [
+    "4 of 15",
+    810,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "5 of 15",
+    810,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "6 of 15",
+    810,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "7 of 15",
+    810,
+    102,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "8 of 15",
+    810,
+    102,
+    "More/false",
+    true,
+    41,
+    true,
+    true
+   ]
+  ],
+  "long": {
+   "count": "8 of 15",
+   "photo": [
+    56,
+    56,
+    656,
+    810
+   ],
+   "cap": [
+    0,
+    866,
+    768,
+    102
+   ],
+   "more": [
+    696,
+    924,
+    64,
+    44
+   ],
+   "moreTxt": "More/false",
+   "collapsed": true,
+   "clamp": "2",
+   "capTextH": 41,
+   "ph": {
+    "box": [
+     60,
+     923,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    656,
+    369,
+    "landscape-manali-forested-peaks-828.jpg"
+   ]
+  },
+  "expanded": {
+   "count": "8 of 15",
+   "photo": [
+    56,
+    56,
+    656,
+    787
+   ],
+   "cap": [
+    0,
+    843,
+    768,
+    125
+   ],
+   "more": [
+    696,
+    924,
+    64,
+    44
+   ],
+   "moreTxt": "Less/true",
+   "collapsed": true,
+   "clamp": "none",
+   "capTextH": 81,
+   "ph": {
+    "box": [
+     429,
+     939,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    656,
+    369,
+    "landscape-manali-forested-peaks-828.jpg"
+   ]
+  },
+  "afterStep": {
+   "count": "9 of 15",
+   "photo": [
+    56,
+    56,
+    656,
+    810
+   ],
+   "cap": [
+    0,
+    866,
+    768,
+    102
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 20,
+   "ph": {
+    "box": [
+     455,
+     901,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": [
+    "Play film 0:42",
+    291,
+    970,
+    186,
+    52
+   ],
+   "img": [
+    656,
+    437,
+    "texture-rippled-dunes-monochrome-828.jpg"
+   ]
+  },
+  "film": {
+   "count": "9 of 15",
+   "photo": [
+    56,
+    56,
+    656,
+    810
+   ],
+   "cap": [
+    0,
+    866,
+    768,
+    102
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 20,
+   "ph": {
+    "box": [
+     455,
+     901,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": [
+    "Play film 0:42",
+    291,
+    970,
+    186,
+    52
+   ],
+   "img": [
+    656,
+    437,
+    "texture-rippled-dunes-monochrome-828.jpg"
+   ]
+  },
+  "tabs": [
+   "BUTTON|Previous photograph|inDialog=true",
+   "BUTTON|Play film 0:42|inDialog=true",
+   "BUTTON|Next photograph|inDialog=true",
+   "BODY|PLACEHOLDER · Demo site · brand facts and demo pho|inDialog=false",
+   "BUTTON|Play slideshow|inDialog=true",
+   "BUTTON|Zoom in|inDialog=true",
+   "BUTTON|Close viewer|inDialog=true"
+  ],
+  "esc": "BUTTON|Open photograph 3 of 15 in the viewer: Terracotta |inDialog=false"
+ },
+ "1440x900": {
+  "open": {
+   "count": "3 of 15",
+   "photo": [
+    72,
+    56,
+    976,
+    788
+   ],
+   "cap": [
+    1120,
+    56,
+    320,
+    77
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 0,
+   "ph": {
+    "box": [
+     1274,
+     97,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    976,
+    650,
+    "architecture-weathered-pots-window-1280.jpg"
+   ]
+  },
+  "steps": [
+   [
+    "4 of 15",
+    788,
+    77,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "5 of 15",
+    788,
+    77,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "6 of 15",
+    788,
+    77,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "7 of 15",
+    788,
+    77,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "8 of 15",
+    788,
+    356,
+    null,
+    false,
+    279,
+    true,
+    true
+   ]
+  ],
+  "long": {
+   "count": "8 of 15",
+   "photo": [
+    72,
+    56,
+    976,
+    788
+   ],
+   "cap": [
+    1120,
+    56,
+    320,
+    356
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 279,
+   "ph": {
+    "box": [
+     1274,
+     376,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    976,
+    549,
+    "landscape-manali-forested-peaks-1280.jpg"
+   ]
+  },
+  "film": {
+   "count": "9 of 15",
+   "photo": [
+    72,
+    56,
+    976,
+    788
+   ],
+   "cap": [
+    1120,
+    56,
+    320,
+    132
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 56,
+   "ph": {
+    "box": [
+     1274,
+     153,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": [
+    "Play film 0:42",
+    464,
+    846,
+    193,
+    52
+   ],
+   "img": [
+    976,
+    650,
+    "texture-rippled-dunes-monochrome-1280.jpg"
+   ]
+  },
+  "tabs": [
+   "BUTTON|Previous photograph|inDialog=true",
+   "BUTTON|Play film 0:42|inDialog=true",
+   "BUTTON|Next photograph|inDialog=true",
+   "BODY|PLACEHOLDER · Demo site · brand facts and demo pho|inDialog=false",
+   "BUTTON|Play slideshow|inDialog=true",
+   "BUTTON|Zoom in|inDialog=true",
+   "BUTTON|Close viewer|inDialog=true"
+  ],
+  "esc": "BUTTON|Open photograph 3 of 15 in the viewer: Terracotta |inDialog=false"
+ },
+ "844x390": {
+  "open": {
+   "count": "3 of 15",
+   "photo": [
+    56,
+    56,
+    732,
+    212
+   ],
+   "cap": [
+    0,
+    268,
+    844,
+    66
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 0,
+   "ph": {
+    "box": [
+     441,
+     283,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    318,
+    212,
+    "architecture-weathered-pots-window-1280.jpg"
+   ]
+  },
+  "steps": [
+   [
+    "4 of 15",
+    212,
+    66,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "5 of 15",
+    212,
+    66,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "6 of 15",
+    212,
+    66,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "7 of 15",
+    212,
+    66,
+    null,
+    false,
+    0,
+    true,
+    true
+   ],
+   [
+    "8 of 15",
+    212,
+    66,
+    "More/false",
+    true,
+    20,
+    true,
+    true
+   ]
+  ],
+  "long": {
+   "count": "8 of 15",
+   "photo": [
+    56,
+    56,
+    732,
+    212
+   ],
+   "cap": [
+    0,
+    268,
+    844,
+    66
+   ],
+   "more": [
+    772,
+    290,
+    64,
+    44
+   ],
+   "moreTxt": "More/false",
+   "collapsed": true,
+   "clamp": "1",
+   "capTextH": 20,
+   "ph": {
+    "box": [
+     60,
+     304,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    377,
+    212,
+    "landscape-manali-forested-peaks-1280.jpg"
+   ]
+  },
+  "expanded": {
+   "count": "8 of 15",
+   "photo": [
+    56,
+    56,
+    732,
+    173
+   ],
+   "cap": [
+    0,
+    229,
+    844,
+    105
+   ],
+   "more": [
+    772,
+    290,
+    64,
+    44
+   ],
+   "moreTxt": "Less/true",
+   "collapsed": true,
+   "clamp": "none",
+   "capTextH": 61,
+   "ph": {
+    "box": [
+     429,
+     305,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": null,
+   "img": [
+    308,
+    173,
+    "landscape-manali-forested-peaks-1280.jpg"
+   ]
+  },
+  "afterStep": {
+   "count": "9 of 15",
+   "photo": [
+    56,
+    56,
+    732,
+    212
+   ],
+   "cap": [
+    0,
+    268,
+    844,
+    66
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 20,
+   "ph": {
+    "box": [
+     455,
+     303,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": [
+    "Play film 0:42",
+    329,
+    336,
+    186,
+    52
+   ],
+   "img": [
+    318,
+    212,
+    "texture-rippled-dunes-monochrome-1280.jpg"
+   ]
+  },
+  "film": {
+   "count": "9 of 15",
+   "photo": [
+    56,
+    56,
+    732,
+    212
+   ],
+   "cap": [
+    0,
+    268,
+    844,
+    66
+   ],
+   "more": null,
+   "moreTxt": null,
+   "collapsed": false,
+   "clamp": "none",
+   "capTextH": 20,
+   "ph": {
+    "box": [
+     455,
+     303,
+     104,
+     18
+    ],
+    "full": true,
+    "inside": true
+   },
+   "ctTrunc": false,
+   "mid": [
+    "Play film 0:42",
+    329,
+    336,
+    186,
+    52
+   ],
+   "img": [
+    318,
+    212,
+    "texture-rippled-dunes-monochrome-1280.jpg"
+   ]
+  },
+  "tabs": [
+   "BUTTON|Previous photograph|inDialog=true",
+   "BUTTON|Play film 0:42|inDialog=true",
+   "BUTTON|Next photograph|inDialog=true",
+   "BODY|PLACEHOLDER · Demo site · brand facts and demo pho|inDialog=false",
+   "BUTTON|Play slideshow|inDialog=true",
+   "BUTTON|Zoom in|inDialog=true",
+   "BUTTON|Close viewer|inDialog=true"
+  ],
+  "esc": "BUTTON|Open photograph 3 of 15 in the viewer: Terracotta |inDialog=false"
+ },
+ "vfilm0": {
+  "count": "9 of 15",
+  "photo": [
+   0,
+   56,
+   390,
+   630
+  ],
+  "cap": [
+   0,
+   686,
+   390,
+   102
+  ],
+  "more": null,
+  "moreTxt": null,
+  "collapsed": false,
+  "clamp": "none",
+  "capTextH": 20,
+  "ph": {
+   "box": [
+    90,
+    741,
+    104,
+    18
+   ],
+   "full": true,
+   "inside": true
+  },
+  "ctTrunc": false,
+  "mid": [
+   "Play film 0:42",
+   102,
+   790,
+   186,
+   52
+  ],
+  "img": [
+   390,
+   260,
+   "texture-rippled-dunes-monochrome-640.jpg"
+  ]
+ },
+ "vfilm1": {
+  "count": "9 of 15",
+  "photo": [
+   0,
+   56,
+   390,
+   630
+  ],
+  "cap": [
+   0,
+   686,
+   390,
+   102
+  ],
+  "more": null,
+  "moreTxt": null,
+  "collapsed": false,
+  "clamp": "none",
+  "capTextH": 20,
+  "ph": {
+   "box": [
+    90,
+    741,
+    104,
+    18
+   ],
+   "full": true,
+   "inside": true
+  },
+  "ctTrunc": false,
+  "mid": [
+   "No demo video is licensed (PLACEHOLDER)",
+   -20,
+   790,
+   430,
+   52
+  ],
+  "img": [
+   390,
+   260,
+   "texture-rippled-dunes-monochrome-640.jpg"
+  ]
+ },
+ "vfilmFocus": "BUTTON|No demo video is licensed (PLACEHOLDER)|inDialog=true",
+ "err-films.html?filmfail=1": {
+  "focus": "BODY|PLACEHOLDER · Demo site · brand facts and demo pho|inDialog=false",
+  "retry": [
+   false,
+   true,
+   "Try again"
+  ],
+  "err": [
+   "This film could not be loaded. Check your connection and try again. Try again",
+   null,
+   null
+  ]
+ },
+ "err-project.html?filmfail=1": {
+  "focus": "BODY|PLACEHOLDER · Demo site · brand facts and demo pho|inDialog=false",
+  "retry": [
+   false,
+   true,
+   "Try again"
+  ],
+  "err": [
+   "This film could not be loaded. Check your connection and try again. Try again",
+   null,
+   null
+  ]
+ },
+ "dpr": {
+  "hero": [
+   "wedding-hands-held-ceremony-4x5-828.jpg",
+   300,
+   366
+  ],
+  "sangeet": [
+   "event-paper-lanterns-canopy-828.jpg",
+   300,
+   300,
+   375
+  ]
+ }
+}
