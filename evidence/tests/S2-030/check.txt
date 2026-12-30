@@ -1,0 +1,13 @@
+
+> ub-photography@0.0.0 check
+> astro check
+
+[2m00:21:31[22m [34m[vite][39m [optimizer] bundling dependencies...
+[2m00:21:31[22m [34m[types][39m Generated [2m2.56s[22m
+[2m00:21:31[22m [34m[check][39m Getting diagnostics for Astro files in C:\Users\user\AppData\Local\Temp\claude\s\608171362107\scratchpad\qa030-fresh104858195...
+Result (138 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+npm run check exit 0

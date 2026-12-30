@@ -1,0 +1,59 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+ ❯ tests/unit/check-budgets/css-url.test.ts (13 tests | 1 failed) 2167ms
+   ❯ check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) (5)
+     × data: url() values add no image and no problem 116ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 35 passed (36)
+   Start at  00:25:12
+   Duration  5.87s (tests 98%, transform 1%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+(node:15312) [DEP0187] DeprecationWarning: Passing invalid argument types to fs.existsSync is deprecated
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:9600) [DEP0187] DeprecationWarning: Passing invalid argument types to fs.existsSync is deprecated
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) > data: url() values add no image and no problem
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:53:25
+     51|     });
+     52|     const { result, failures } = run(root);
+     53|     expect(result.code).toBe(0);
+       |                         ^
+     54|     expect(failures).toEqual([]);
+     55|     expect(names(result)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+---- QA probes ----
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (140.5895ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (153.321ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (180.2543ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (185.7824ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (190.0555ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (88.7667ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (201.1943ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (213.6763ms)
+✔ Q9 numeric entity forms of quote and amp resolve (187.041ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1633.2256

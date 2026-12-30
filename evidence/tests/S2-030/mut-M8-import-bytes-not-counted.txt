@@ -1,0 +1,123 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+ ❯ tests/unit/check-budgets/css-url.test.ts (13 tests | 1 failed) 2234ms
+   ❯ check-budgets: CSS @import is a stylesheet, not an image (DEF-S2-025-02) (4)
+     × follows the imported sheet: its bytes count as CSS and its url() images and cycles are handled 336ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 35 passed (36)
+   Start at  00:30:27
+   Duration  5.79s (tests 98%, transform 1%, import 1%)
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: CSS @import is a stylesheet, not an image (DEF-S2-025-02) > follows the imported sheet: its bytes count as CSS and its url() images and cycles are handled
+AssertionError: expected [ '/css/s.css' ] to deeply equal [ '/css/a.css', '/css/b.css', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "/css/a.css",
+-   "/css/b.css",
+    "/css/s.css",
+  ]
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:149:22
+    147|     expect(result.routes[0].totals.images).toBe(5000);
+    148|     const cssNames = result.routes[0].cssItems.map((c: { name: string …
+    149|     expect(cssNames).toEqual(['/css/a.css', '/css/b.css', '/css/s.css'…
+       |                      ^
+    150|   });
+    151|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+---- QA probes ----
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (149.5796ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (209.7367ms)
+✖ Q3 three-sheet @import chain with image in the last sheet is counted (155.814ms)
+✖ Q4 @import cycle terminates, no double count, images counted once (157.4043ms)
+✖ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (160.2309ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (98.4354ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (182.8225ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (178.3055ms)
+✔ Q9 numeric entity forms of quote and amp resolve (195.3618ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1567.0442
+
+✖ failing tests:
+
+test at ..\..\..\..\..\..\..\..\Downloads\ubPhoto\tests\qa\s2-030\css-url-probes.test.mjs:54:1
+✖ Q3 three-sheet @import chain with image in the last sheet is counted (155.814ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '/c/1.css',
+  -   '/c/2.css',
+  -   '/c/3.css'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:64:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/c/1.css' ],
+    expected: [ '/c/1.css', '/c/2.css', '/c/3.css' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\..\..\..\..\..\Downloads\ubPhoto\tests\qa\s2-030\css-url-probes.test.mjs:68:1
+✖ Q4 @import cycle terminates, no double count, images counted once (157.4043ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '/a.css',
+  -   '/b.css'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:77:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/a.css' ],
+    expected: [ '/a.css', '/b.css' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\..\..\..\..\..\Downloads\ubPhoto\tests\qa\s2-030\css-url-probes.test.mjs:81:1
+✖ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (160.2309ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(css.includes('/s/x.css'))
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:89:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

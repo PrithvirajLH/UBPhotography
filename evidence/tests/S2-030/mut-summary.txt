@@ -1,0 +1,15 @@
+M1-ext-css-push-removed: vitest exit 1 (2 failed | 34 passed (36)); QA probes fail=0 exit 0 => KILLED by builder tests
+M1b-ext-img-push-removed: vitest exit 0 (36 passed (36)); QA probes fail=0 exit 0 => SURVIVED
+M2a-data-skip-regex: vitest exit 1 (1 failed | 35 passed (36)); QA probes fail=0 exit 0 => KILLED by builder tests
+M2b-css-skip-removed: vitest exit 1 (1 failed | 35 passed (36)); QA probes fail=0 exit 0 => KILLED by builder tests
+M2c-img-skip-removed: vitest exit 0 (36 passed (36)); QA probes fail=0 exit 0 => SURVIVED
+M3-fragment-strip: vitest exit 1 (1 failed | 35 passed (36)); QA probes fail=0 exit 0 => KILLED by builder tests
+M4-startsWith-hash (claimed equivalent): vitest exit 0 (36 passed (36)); QA probes fail=0 exit 0 => SURVIVED
+M5-entity-decode-off: vitest exit 1 (3 failed | 33 passed (36)); QA probes fail=2 exit 1 => KILLED by builder tests
+M6-import-strip-off: vitest exit 1 (3 failed | 33 passed (36)); QA probes fail=3 exit 1 => KILLED by builder tests
+M7-import-cycle-guard-off: vitest exit null (exit null signal SIGTERM); QA probes fail=undefined exit null => KILLED by builder tests
+M8-import-bytes-not-counted: vitest exit 1 (1 failed | 35 passed (36)); QA probes fail=3 exit 1 => KILLED by builder tests
+M9-import-not-scanned: vitest exit 1 (2 failed | 34 passed (36)); QA probes fail=2 exit 1 => KILLED by builder tests
+M10-import-external-silent: vitest exit 1 (1 failed | 35 passed (36)); QA probes fail=1 exit 1 => KILLED by builder tests
+M11-import-missing-silent: vitest exit 1 (1 failed | 35 passed (36)); QA probes fail=2 exit 1 => KILLED by builder tests
+M12-named-entity-amp-off: vitest exit 1 (1 failed | 35 passed (36)); QA probes fail=1 exit 1 => KILLED by builder tests

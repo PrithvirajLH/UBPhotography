@@ -1,0 +1,30 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  00:25:26
+   Duration  6.69s (tests 99%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+---- QA probes ----
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (216.5502ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (191.248ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (156.6923ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (172.1236ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (175.7802ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (96.3836ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (218.0263ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (234.032ms)
+✔ Q9 numeric entity forms of quote and amp resolve (186.8583ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1727.6526

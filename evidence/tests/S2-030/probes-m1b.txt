@@ -1,0 +1,39 @@
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (308.7052ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (302.6012ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (255.6707ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (229.5183ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (313.0314ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (115.6115ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (232.9288ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (227.9758ms)
+✔ Q9 numeric entity forms of quote and amp resolve (227.8045ms)
+✖ Q10 <img src> external image fails the route (HTML path, pins mutant M1b) (94.7606ms)
+✔ Q11 <img src="data:..."> adds no image and no problem (HTML path, pins mutant M2c) (106.8211ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2526.0583
+
+✖ failing tests:
+
+test at tests\qa\s2-030\css-url-probes.test.mjs:130:1
+✖ Q10 <img src> external image fails the route (HTML path, pins mutant M1b) (94.7606ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:132:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

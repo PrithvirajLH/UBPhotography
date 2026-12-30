@@ -1,0 +1,93 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+ ❯ tests/unit/check-budgets/css-url.test.ts (13 tests | 1 failed) 2129ms
+   ❯ check-budgets: CSS @import is a stylesheet, not an image (DEF-S2-025-02) (4)
+     × a missing or external imported stylesheet fails closed 109ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 35 passed (36)
+   Start at  00:31:07
+   Duration  5.88s (tests 98%, transform 1%)
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: CSS @import is a stylesheet, not an image (DEF-S2-025-02) > a missing or external imported stylesheet fails closed
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:161:33
+    159|   it('a missing or external imported stylesheet fails closed', () => {
+    160|     const missing = run(fixture({ 'index.html': page('<style>@import "…
+    161|     expect(missing.result.code).toBe(1);
+       |                                 ^
+    162|     expect(missing.failures.some((f) => /missing stylesheet \/nope\.cs…
+    163|     const ext = run(fixture({ 'index.html': page('<style>@import url(h…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+---- QA probes ----
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (160.1895ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (188.1284ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (171.3275ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (192.3726ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (198.4771ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (84.5141ms)
+✖ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (90.8584ms)
+✖ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (211.2354ms)
+✔ Q9 numeric entity forms of quote and amp resolve (171.4527ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1550.5467
+
+✖ failing tests:
+
+test at ..\..\..\..\..\..\..\..\Downloads\ubPhoto\tests\qa\s2-030\css-url-probes.test.mjs:102:1
+✖ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (90.8584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:104:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\..\..\..\..\..\Downloads\ubPhoto\tests\qa\s2-030\css-url-probes.test.mjs:111:1
+✖ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (211.2354ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(failures.some((f) => /missing stylesheet/.test(f)))
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:118:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

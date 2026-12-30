@@ -1,0 +1,74 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+ ❯ tests/unit/check-budgets/css-url.test.ts (13 tests | 1 failed) 2436ms
+   ❯ check-budgets: style attribute entities (DEF-S2-025-02) (4)
+     × decodeEntities handles named, decimal and hex entities in one pass 3ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 35 passed (36)
+   Start at  00:31:21
+   Duration  5.98s (tests 99%, transform 1%)
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: style attribute entities (DEF-S2-025-02) > decodeEntities handles named, decimal and hex entities in one pass
+AssertionError: expected 'a&amp;b' to be 'a&b' // Object.is equality
+
+Expected: "a&b"
+Received: "a&amp;b"
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:84:39
+     82|     expect(decodeEntities('url(&quot;/b.jpg&quot;)')).toBe('url("/b.jp…
+     83|     expect(decodeEntities('&#39;a&#x27;&apos;')).toBe("'a''");
+     84|     expect(decodeEntities('a&amp;b')).toBe('a&b');
+       |                                       ^
+     85|     expect(decodeEntities('&amp;quot;')).toBe('&quot;');
+     86|     expect(decodeEntities('&bogus; &#0; &#xD800;')).toBe('&bogus; &#0;…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+---- QA probes ----
+✖ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (0.995ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (176.1754ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (153.721ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (189.6014ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (359.137ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (97.4494ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (246.0334ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (200.0769ms)
+✔ Q9 numeric entity forms of quote and amp resolve (202.2916ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1713.3065
+
+✖ failing tests:
+
+test at ..\..\..\..\..\..\..\..\Downloads\ubPhoto\tests\qa\s2-030\css-url-probes.test.mjs:38:1
+✖ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (0.995ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '&amp;quot;'
+  - '&quot;'
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:39:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '&amp;quot;',
+    expected: '&quot;',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

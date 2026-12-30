@@ -1,0 +1,138 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+ ❯ tests/unit/check-budgets/css-url.test.ts (13 tests | 3 failed) 1578ms
+   ❯ check-budgets: style attribute entities (DEF-S2-025-02) (4)
+     × style="background-image:url(&quot;/img/a.avif&quot;)" resolves and counts its bytes 68ms
+     × numeric and apostrophe entities also resolve (&#39; &#x22;) 269ms
+     × a genuinely missing entity-quoted file still fails closed, with the decoded path 71ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 33 passed (36)
+   Start at  00:26:07
+   Duration  4.16s (tests 98%, transform 1%, setup 1%)
+
+[2mDefault inspector port 9229 not available, using 9231 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: style attribute entities (DEF-S2-025-02) > style="background-image:url(&quot;/img/a.avif&quot;)" resolves and counts its bytes
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "missing image /&quot;/img/a.avif&quot;",
++ ]
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:95:22
+     93|     });
+     94|     const { result, failures, out } = run(root);
+     95|     expect(failures).toEqual([]);
+       |                      ^
+     96|     expect(names(result)).toEqual(['/img/a.avif']);
+     97|     expect(result.routes[0].totals.images).toBe(4000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: style attribute entities (DEF-S2-025-02) > numeric and apostrophe entities also resolve (&#39; &#x22;)
+AssertionError: expected [ 'missing image /&' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "missing image /&",
++ ]
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:108:22
+    106|     });
+    107|     const { result, failures } = run(root);
+    108|     expect(failures).toEqual([]);
+       |                      ^
+    109|     expect(names(result)).toEqual(['/img/a.png', '/img/b.png']);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: style attribute entities (DEF-S2-025-02) > a genuinely missing entity-quoted file still fails closed, with the decoded path
+AssertionError: expected [ Array(1) ] to include 'missing image /img/gone.jpg'
+ ❯ tests/unit/check-budgets/css-url.test.ts:116:22
+    114|     const { result, failures } = run(root);
+    115|     expect(result.code).toBe(1);
+    116|     expect(failures).toContain('missing image /img/gone.jpg');
+       |                      ^
+    117|   });
+    118| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+---- QA probes ----
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (109.6264ms)
+✖ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (131.6491ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (106.6838ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (108.8559ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (105.2803ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (55.9875ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (143.9452ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (130.7879ms)
+✖ Q9 numeric entity forms of quote and amp resolve (96.5343ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1066.9575
+
+✖ failing tests:
+
+test at ..\..\..\..\..\..\..\..\Downloads\ubPhoto\tests\qa\s2-030\css-url-probes.test.mjs:47:1
+✖ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (131.6491ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'missing image /&quot;/b.jpg&quot;'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:49:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'missing image /&quot;/b.jpg&quot;' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\..\..\..\..\..\Downloads\ubPhoto\tests\qa\s2-030\css-url-probes.test.mjs:121:1
+✖ Q9 numeric entity forms of quote and amp resolve (96.5343ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'missing image /&'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/user/Downloads/ubPhoto/tests/qa/s2-030/css-url-probes.test.mjs:126:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'missing image /&' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

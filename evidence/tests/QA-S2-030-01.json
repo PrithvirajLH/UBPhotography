@@ -1,0 +1,303 @@
+{
+  "schema": "ubstudio.qa/v1",
+  "id": "QA-S2-030-01",
+  "type": "qa_report",
+  "task_id": "S2-030",
+  "artifact_version": "b0f2ef2",
+  "tester": "qa-performance",
+  "tested_at": "2026-12-30T19:07:47.709Z",
+  "environment": {
+    "kind": "desktop",
+    "os": "Windows 11 Pro 10.0.26300; clean git worktree at b0f2ef2 (npm ci, public registry)",
+    "node": "v26.15.0",
+    "browsers": [
+      "none (build-tooling gate; no browser used)"
+    ],
+    "viewports": [],
+    "network": "none",
+    "cpu_throttle": "none",
+    "physical_devices": [],
+    "note": "Build-script change only; no viewport, browser, Lighthouse or FPS tests were run (not applicable). Worktree was deregistered from git but its directory could not be fully deleted on Windows (locked node_modules/.cloudflare entries) under the scratchpad."
+  },
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "blocked": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Clean worktree at b0f2ef2: npm ci, lint, check, build, budgets, full vitest",
+      "criterion": "AC4",
+      "expected": "All exit 0; budgets PASS; vitest all pass (orchestrator: 1167)",
+      "actual": "npm ci exit 0; lint 0; astro check 0; build 0; npm run budgets 0 (PASS: 1 route within budget); vitest 37 files, 1167/1167 passed, exit 0",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/npm-ci.txt",
+        "evidence/tests/S2-030/lint.txt",
+        "evidence/tests/S2-030/check.txt",
+        "evidence/tests/S2-030/build.txt",
+        "evidence/tests/S2-030/budgets.txt",
+        "evidence/tests/S2-030/vitest.txt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Budgets output on real build unchanged vs S2-025 baseline",
+      "criterion": "AC4",
+      "expected": "Same table as QA-S2-025-01 rerun-budgets (CSS 0.30 KB, HTML 1.01 KB, images 0, weight 1.30 KB, ok)",
+      "actual": "Row identical: / 0.00 JS, 0.30 CSS, 1.01 HTML, 0 fonts, 0 images, 1.30 KB weight, ok; PASS",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/budgets.txt"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Mutant: delete external CSS url() problems.push (M1)",
+      "criterion": "AC1",
+      "expected": "At least one test fails",
+      "actual": "vitest exit 1, 2 failed of 36 (css-url.test.ts); KILLED",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/mut-M1-ext-css-push-removed.txt",
+        "evidence/tests/S2-030/mut-summary.txt"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Mutants: delete data: skip at both sites (M2a resolveRef regex, M2b cssUrlImages r.skip)",
+      "criterion": "AC1",
+      "expected": "Each kills at least one test",
+      "actual": "M2a: 1 failed; M2b: 1 failed; both KILLED",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/mut-M2a-data-skip-regex.txt",
+        "evidence/tests/S2-030/mut-M2b-css-skip-removed.txt"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Mutant: delete #fragment strip in resolveRef (M3)",
+      "criterion": "AC1",
+      "expected": "At least one test fails",
+      "actual": "vitest 1 failed of 36; KILLED",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/mut-M3-fragment-strip.txt"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Judge builder claim: ref.startsWith(#) in cssUrlImages is an equivalent mutant (M4)",
+      "criterion": "AC1",
+      "expected": "Mutant survives and is behaviourally equivalent",
+      "actual": "M4 survived all 36 tests and 11 QA probes. Reasoning confirmed: a ref beginning with # makes resolveRef strip to an empty string and return {skip:true}, which the next line continues past; no other side effect. Equivalent; claim accepted",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/mut-M4-startsWith-hash.txt"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Extra mutants on new code: entity decode off, import strip off, cycle guard off, import bytes/scan/external/missing silent, &amp; entity off (M5-M12)",
+      "criterion": "AC1/AC2/AC3",
+      "expected": "Each killed",
+      "actual": "All 8 KILLED by builder tests (M7 cycle guard off hangs, killed by 120 s timeout SIGTERM, i.e. infinite loop rather than assertion failure); QA probes independently kill M5, M6, M8-M12",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/mut-summary.txt",
+        "evidence/tests/S2-030/mut-M5-entity-decode-off.txt",
+        "evidence/tests/S2-030/mut-M6-import-strip-off.txt",
+        "evidence/tests/S2-030/mut-M7-import-cycle-guard-off.txt",
+        "evidence/tests/S2-030/mut-M8-import-bytes-not-counted.txt",
+        "evidence/tests/S2-030/mut-M9-import-not-scanned.txt",
+        "evidence/tests/S2-030/mut-M10-import-external-silent.txt",
+        "evidence/tests/S2-030/mut-M11-import-missing-silent.txt",
+        "evidence/tests/S2-030/mut-M12-named-entity-amp-off.txt"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "AC2 fixture: style=\"background-image:url(&quot;/img/a.avif&quot;)\" resolves and counts bytes; genuinely missing entity-quoted file fails closed",
+      "criterion": "AC2",
+      "expected": "No failure, bytes counted; missing file exit 1 with decoded path",
+      "actual": "Builder tests pass (css-url.test.ts, 36 tests incl. these). QA Q2 (/b.jpg resolves, exit 0, image counted) and Q9 (&#34; and &#38; numeric forms) pass",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/vitest.txt",
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Replay of QA-S2-025-01 extra-entity repro (url(&quot;/b.jpg&quot;))",
+      "criterion": "AC2 / DEF-S2-025-02",
+      "expected": "Resolves /b.jpg, exit 0 (was false \"missing image /&quot;/b.jpg&quot;\")",
+      "actual": "QA probe Q2: failures [], code 0, image /b.jpg counted. FIXED",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Double-encoded &amp;quot; in style attribute",
+      "criterion": "AC2 (extra)",
+      "expected": "Decoded once only; not silently ignored",
+      "actual": "decodeEntities(\"&amp;quot;\") === \"&quot;\". url(&amp;quot;/b.jpg&amp;quot;) decodes to url(&quot;/b.jpg&quot;) and fails closed with \"missing image /&quot;/b.jpg&quot;\" (exit 1), which matches what a browser would request (literal path). Not silent. Acceptable",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "@import url(\"x.css\"), @import \"y.css\", @import url(z.css) screen are not images",
+      "criterion": "AC3",
+      "expected": "No image, no missing-image failure",
+      "actual": "Builder test and QA Q6 (three syntaxes with media queries): failures [], images []. pass",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/vitest.txt",
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Replay of QA-S2-025-01 extra-import repro (@import url(/b.css) counted as image)",
+      "criterion": "AC3 / DEF-S2-025-02",
+      "expected": "Not counted as an image; imported sheet followed",
+      "actual": "Q6 and Q3: no image row for the .css; imported sheets listed in cssItems with their gzip bytes. FIXED",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Three-sheet @import chain with image in the last sheet",
+      "criterion": "AC3 (extra)",
+      "expected": "Image counted once, three CSS items",
+      "actual": "Q3: images [/i/deep.png] 4000 B; css [/c/1.css,/c/2.css,/c/3.css]; no failures",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "@import cycle (a<->b, self import twice)",
+      "criterion": "AC3 (extra)",
+      "expected": "Terminates; no double count",
+      "actual": "Q4: terminates; css [/a.css,/b.css]; image counted once (3000 B)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Inline <style> with @import",
+      "criterion": "AC3 (extra)",
+      "expected": "Resolved relative to page, followed",
+      "actual": "Q5: imported sheet bytes counted as CSS, its relative url() image /s/y.png counted",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "title": "Fail-closed on missing and external @import; judge acceptability",
+      "criterion": "AC3",
+      "expected": "Named, non-silent failure",
+      "actual": "Q7: missing -> exit 1 \"missing stylesheet /gone.css\"; external (https and protocol-relative) -> exit 1 \"external CSS @import before interaction ...\". Acceptable: consistent with how external <img> and url() images already fail closed (size unknown, cannot verify budget); an external stylesheet is also a render-blocking request, so failing the gate is the conservative choice. Note: real external @import (e.g. Google Fonts) on the homepage would need an explicit decision later; not a defect",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "title": "Trailing @import without semicolon plus real image in same <style> (no over-stripping)",
+      "criterion": "AC3 (extra)",
+      "expected": "Image counted; missing sheet fails closed",
+      "actual": "Q8 pass",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "title": "Diff limited to owned_paths",
+      "criterion": "AC5",
+      "expected": "Only scripts/check-budgets.mjs and tests/unit/check-budgets/",
+      "actual": "git diff --name-only b0f2ef2^1 b0f2ef2: scripts/check-budgets.mjs, tests/unit/check-budgets/css-url.test.ts (42 changed lines in script, CSS handling only)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/diff-names.txt"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "title": "QA probe hygiene: eslint tests/qa and npm run check from the main tree",
+      "criterion": "process",
+      "expected": "Both exit 0",
+      "actual": "npx eslint tests/qa exit 0; npm run check exit 0 (153 files, 0 errors, 0 warnings, 0 hints)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/eslint-qa.txt",
+        "evidence/tests/S2-030/check-main.txt"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "title": "Coverage-gap probe on HTML <img> path (M1b external <img> push removed, M2c <img> data: skip removed)",
+      "criterion": "AC1 (adjacent, out of scope)",
+      "expected": "Builder tests kill adjacent mutants",
+      "actual": "M1b and M2c SURVIVED the 36 builder tests; QA probes Q10/Q11 kill both (each 1 failed). Real behaviour is correct (probes pass on b0f2ef2). Test-coverage gap on pre-existing S2-025 code, not S2-030 scope: DEF-S2-030-01 (low)",
+      "status": "pass",
+      "evidence": [
+        "evidence/tests/S2-030/mut-M1b-ext-img-push-removed.txt",
+        "evidence/tests/S2-030/mut-M2c-img-skip-removed.txt",
+        "evidence/tests/S2-030/probes-m1b.txt",
+        "evidence/tests/S2-030/probes-m2c.txt",
+        "evidence/tests/S2-030/probes.txt"
+      ]
+    }
+  ],
+  "performance": {
+    "lab": "not applicable (no UI change)",
+    "field_data": "none"
+  },
+  "defects": [
+    {
+      "id": "DEF-S2-030-01",
+      "severity": "low",
+      "responsible_agent": "fullstack-builder",
+      "title": "Unit tests do not pin the HTML <img> path of check-budgets: external <img> problems.push and the <img> data: skip survive mutation",
+      "repro": [
+        "node tests/qa/s2-030/mut.mjs <worktree> <outdir> (mutants M1b, M2c) or delete the \"external image before interaction\" problems.push / the r.skip line in the <img> loop of scripts/check-budgets.mjs",
+        "npx vitest run tests/unit/check-budgets -> 36 pass (survives)",
+        "QA probes Q10/Q11 in tests/qa/s2-030/css-url-probes.test.mjs fail on the mutants"
+      ],
+      "expected": "a unit test fails",
+      "actual": "all pass; behaviour itself is correct at b0f2ef2",
+      "note": "Pre-existing S2-025 code, outside S2-030 scope; optional hardening, does not block S2-030"
+    }
+  ],
+  "prior_defects": [
+    {
+      "id": "DEF-S2-025-01",
+      "status": "fixed"
+    },
+    {
+      "id": "DEF-S2-025-02",
+      "status": "fixed"
+    }
+  ],
+  "verdict": "PASS"
+}

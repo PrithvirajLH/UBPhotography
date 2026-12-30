@@ -1,0 +1,57 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+ ❯ tests/unit/check-budgets/css-url.test.ts (13 tests | 1 failed) 2277ms
+   ❯ check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) (5)
+     × a #fragment or ?query suffix is stripped and the file still counts 362ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 35 passed (36)
+   Start at  00:25:40
+   Duration  5.90s (tests 98%, transform 1%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) > a #fragment or ?query suffix is stripped and the file still counts
+AssertionError: expected [ 'missing image /i/a.png#x' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "missing image /i/a.png#x",
++ ]
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:74:22
+     72|     });
+     73|     const { result, failures } = run(root);
+     74|     expect(failures).toEqual([]);
+       |                      ^
+     75|     expect(names(result)).toEqual(['/i/a.png', '/i/b.png']);
+     76|     expect(result.routes[0].totals.images).toBe(5000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+---- QA probes ----
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (178.0404ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (160.9574ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (157.4145ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (158.8182ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (189.3257ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (93.8552ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (197.4517ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (165.1271ms)
+✔ Q9 numeric entity forms of quote and amp resolve (164.5456ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1542.2967

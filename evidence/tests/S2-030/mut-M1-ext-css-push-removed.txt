@@ -1,0 +1,75 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+ ❯ tests/unit/check-budgets/css-url.test.ts (13 tests | 2 failed) 3424ms
+   ❯ check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) (5)
+     × an external CSS url() image FAILS the route (not only listed in excluded) 121ms
+     × a protocol-relative external CSS url() image also fails 171ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 34 passed (36)
+   Start at  00:24:23
+   Duration  8.32s (tests 99%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) > an external CSS url() image FAILS the route (not only listed in excluded)
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:39:25
+     37|     const root = fixture({ 'index.html': page('<style>.c{background:ur…
+     38|     const { result, failures } = run(root);
+     39|     expect(result.code).toBe(1);
+       |                         ^
+     40|     expect(failures.some((f) => /external CSS url\(\) image before int…
+     41|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) > a protocol-relative external CSS url() image also fails
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:45:35
+     43|   it('a protocol-relative external CSS url() image also fails', () => {
+     44|     const root = fixture({ 'index.html': page('<style>.c{background:ur…
+     45|     expect(run(root).result.code).toBe(1);
+       |                                   ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+---- QA probes ----
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (252.8656ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (226.663ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (191.4169ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (217.1483ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (186.333ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (95.8488ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (249.7742ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (234.2966ms)
+✔ Q9 numeric entity forms of quote and amp resolve (190.6844ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1920.8693

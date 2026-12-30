@@ -1,0 +1,55 @@
+
+ RUN  v5.1.2 C:/Users/user/AppData/Local/Temp/claude/s/608171362107/scratchpad/qa030-fresh104858195
+
+ ❯ tests/unit/check-budgets/css-url.test.ts (13 tests | 1 failed) 2414ms
+   ❯ check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) (5)
+     × data: url() values add no image and no problem 131ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 35 passed (36)
+   Start at  00:24:55
+   Duration  5.79s (tests 99%, transform 1%)
+
+[2mDefault inspector port 9229 not available, using 9230 instead
+[22m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/check-budgets/css-url.test.ts > check-budgets: CSS url() guards (DEF-S2-025-01 mutation pins) > data: url() values add no image and no problem
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/unit/check-budgets/css-url.test.ts:53:25
+     51|     });
+     52|     const { result, failures } = run(root);
+     53|     expect(result.code).toBe(0);
+       |                         ^
+     54|     expect(failures).toEqual([]);
+     55|     expect(names(result)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+---- QA probes ----
+✔ Q1 double-encoded &amp;quot; in style attr is decoded exactly once (stays &quot; text, not a quote) (154.0768ms)
+✔ Q2 single-encoded entity quote resolves /b.jpg (regression of QA-S2-025 extra-entity repro) (156.7713ms)
+✔ Q3 three-sheet @import chain with image in the last sheet is counted (158.7323ms)
+✔ Q4 @import cycle terminates, no double count, images counted once (226.1486ms)
+✔ Q5 inline <style> @import is followed relative to the page, bytes counted as CSS (171.1045ms)
+✔ Q6 @import is never listed as an image (all three syntaxes, with media query) (89.2331ms)
+✔ Q7 fail-closed: missing @import and external @import exit 1 with a named reason (not silent) (220.6637ms)
+✔ Q8 @import-looking text inside a non-import url() image still counts (no over-stripping) (188.1596ms)
+✔ Q9 numeric entity forms of quote and amp resolve (173.4965ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1626.8371
