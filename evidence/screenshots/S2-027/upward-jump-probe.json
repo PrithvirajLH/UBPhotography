@@ -1,0 +1,238 @@
+{
+ "harness": "evidence/screenshots/S2-027/upward-jump-probe.mjs",
+ "playwright": "1.66.0",
+ "runs": [
+  {
+   "viewport": "390x844",
+   "line_y": 126,
+   "ch1HeadingTopAtScroll0": 600,
+   "scrollend": true,
+   "mode": "instant",
+   "start_current": 5,
+   "after_current": null,
+   "after_log": [
+    "scrollend:null"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "390x844",
+   "line_y": 126,
+   "ch1HeadingTopAtScroll0": 600,
+   "scrollend": true,
+   "mode": "home",
+   "start_current": 5,
+   "after_current": null,
+   "after_log": [
+    "io:5",
+    "io:4",
+    "scrollend:null"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "390x844",
+   "line_y": 126,
+   "ch1HeadingTopAtScroll0": 600,
+   "scrollend": false,
+   "mode": "instant",
+   "start_current": 5,
+   "after_current": 5,
+   "after_log": [],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": 1
+  },
+  {
+   "viewport": "390x844",
+   "line_y": 126,
+   "ch1HeadingTopAtScroll0": 600,
+   "scrollend": false,
+   "mode": "home",
+   "start_current": 5,
+   "after_current": 5,
+   "after_log": [],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "390x844",
+   "line_y": 126,
+   "ch1HeadingTopAtScroll0": 40,
+   "scrollend": true,
+   "mode": "instant",
+   "start_current": 5,
+   "after_current": 1,
+   "after_log": [
+    "scrollend:1",
+    "io:1"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "390x844",
+   "line_y": 126,
+   "ch1HeadingTopAtScroll0": 40,
+   "scrollend": true,
+   "mode": "home",
+   "start_current": 5,
+   "after_current": 1,
+   "after_log": [
+    "io:1",
+    "scrollend:1"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "390x844",
+   "line_y": 126,
+   "ch1HeadingTopAtScroll0": 40,
+   "scrollend": false,
+   "mode": "instant",
+   "start_current": 5,
+   "after_current": 1,
+   "after_log": [
+    "io:1"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "390x844",
+   "line_y": 126,
+   "ch1HeadingTopAtScroll0": 40,
+   "scrollend": false,
+   "mode": "home",
+   "start_current": 5,
+   "after_current": 1,
+   "after_log": [
+    "io:1"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "1440x900",
+   "line_y": 142,
+   "ch1HeadingTopAtScroll0": 600,
+   "scrollend": true,
+   "mode": "instant",
+   "start_current": 5,
+   "after_current": null,
+   "after_log": [
+    "scrollend:null"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "1440x900",
+   "line_y": 142,
+   "ch1HeadingTopAtScroll0": 600,
+   "scrollend": true,
+   "mode": "home",
+   "start_current": 5,
+   "after_current": null,
+   "after_log": [
+    "scrollend:null"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "1440x900",
+   "line_y": 142,
+   "ch1HeadingTopAtScroll0": 600,
+   "scrollend": false,
+   "mode": "instant",
+   "start_current": 5,
+   "after_current": 5,
+   "after_log": [],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": 1
+  },
+  {
+   "viewport": "1440x900",
+   "line_y": 142,
+   "ch1HeadingTopAtScroll0": 600,
+   "scrollend": false,
+   "mode": "home",
+   "start_current": 5,
+   "after_current": null,
+   "after_log": [
+    "io:5",
+    "io:4",
+    "io:3",
+    "io:2",
+    "io:1",
+    "io:null"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "1440x900",
+   "line_y": 142,
+   "ch1HeadingTopAtScroll0": 40,
+   "scrollend": true,
+   "mode": "instant",
+   "start_current": 5,
+   "after_current": 1,
+   "after_log": [
+    "scrollend:1",
+    "io:1"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "1440x900",
+   "line_y": 142,
+   "ch1HeadingTopAtScroll0": 40,
+   "scrollend": true,
+   "mode": "home",
+   "start_current": 5,
+   "after_current": 1,
+   "after_log": [
+    "io:2",
+    "io:1",
+    "io:1",
+    "scrollend:1"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "1440x900",
+   "line_y": 142,
+   "ch1HeadingTopAtScroll0": 40,
+   "scrollend": false,
+   "mode": "instant",
+   "start_current": 5,
+   "after_current": 1,
+   "after_log": [
+    "io:1"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  },
+  {
+   "viewport": "1440x900",
+   "line_y": 142,
+   "ch1HeadingTopAtScroll0": 40,
+   "scrollend": false,
+   "mode": "home",
+   "start_current": 5,
+   "after_current": 1,
+   "after_log": [
+    "io:1"
+   ],
+   "after_scrollY": 0,
+   "followUp_ch1_into_band": null
+  }
+ ],
+ "browser": "160.0.8195.19"
+}
